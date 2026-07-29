@@ -1,0 +1,7 @@
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, create_at, create_by, update_at, update_by) VALUES
+('YQG','signingCard','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM'),
+('YQG','signingCard','REQUEST',0,'data','请求体',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM'),
+('YQG','signingCard','REQUEST',1,'user_id','用户编号','$.userId','String','$.data.user_id','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM'),
+('YQG','signingCard','REQUEST',1,'code_verify_no','验证码校验编号','$.seqNo','String','$.data.code_verify_no','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM'),
+('YQG','signingCard','REQUEST',1,'code','验证码','$.verifyCode','String','$.data.code','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM'),
+('YQG','signingCard','REQUEST',1,'order_no','订单编号 ','$.thirdOrderNo','String','$.data.order_no','string','data',NULL,NULL,NULL,NULL,NULL,NULL,'2023-05-29 19:27:20', 'SYSTEM', '2023-05-29 19:27:20', 'SYSTEM');

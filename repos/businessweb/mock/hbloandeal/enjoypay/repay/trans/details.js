@@ -1,0 +1,31 @@
+export const repayTransDetailsRes = {
+  transDetailsList: [
+    {
+      merchantName: '商户名称',
+      merchantLogo: '',
+      transTime: '交易时间',
+      transAmtStr: '¥12122.00',
+      transAmt: '1212200',
+      transStatus: '交易状态',
+      transStatusDesc: '描述123',
+      tag: '优惠标签',
+      billId: 'billId',
+      billNo: 'billNo',
+    },
+    {
+      merchantName: '商户名称2',
+      merchantLogo: '',
+      transTime: '交易时间2',
+      transAmtStr: '¥12162.00',
+      transAmt: '1216200',
+      transStatus: '交易状态1',
+      transStatusDesc: '描述321',
+      tag: '优惠2',
+      billId: 'billId2',
+      billNo: 'billNo2',
+    },
+  ],
+  hasNextPage: false,
+  bottomTips: '底部文案',
+  pageIndex: 1,
+};

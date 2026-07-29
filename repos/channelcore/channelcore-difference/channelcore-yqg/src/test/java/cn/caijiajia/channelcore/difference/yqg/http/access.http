@@ -1,0 +1,11 @@
+POST /channelcore/api_yqg/gateway/yqg/api/v1/user/check HTTP/1.1
+#Host: localhost:8080
+Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "phone_md5": "ff6c7e9a7fb69f024a66e4b3845a107c",
+  "identity_number_md5": "35a6e444e5067c70fa73787a691dcb2d",
+  "product_id": "2333"
+}

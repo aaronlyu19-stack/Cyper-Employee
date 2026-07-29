@@ -1,0 +1,144 @@
+{
+  "dcpCourse": {
+    "courses": [
+      {
+        "message": "还享花在哪用？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/scene.png",
+        "url": "https://c.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=address"
+      },
+      {
+        "message": "还享花怎么付款？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/pay.png",
+        "url": "https://c.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=pay"
+      },
+      {
+        "message": "还享花怎么还款？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/repay.png",
+        "url": "https://c.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=billpay"
+      }
+    ],
+    "subTitle": "查看更多教程",
+    "title": "怎么使用还享花",
+    "url": "https://c.lattebank.com/huanbeiapp/useDirection"
+  },
+  "dcpHomeFastEntrance": [
+    {
+      "buttonName": "付款码",
+      "jumpUrl": "huanbei://enjoyPayPaymentCode"
+    },
+    {
+      "buttonName": "自动还款卡",
+      "jumpUrl": "huanbei://lc/myBankCard"
+    },
+    {
+      "buttonName": "提现记录",
+      "jumpUrl": "huanbei://lc/enjoyPayWithDrawHistory"
+    },
+    {
+      "buttonName": "在线客服",
+      "jumpUrl": "huanbei://onlineConsult?enterPageId=enjoyPayHomeNew&moduleName=%E8%BF%98%E4%BA%AB%E8%8A%B1-%E4%B8%BB%E9%A1%B5&enterId=1"
+    }
+  ],
+  "jumpThirdButton": {
+    "bottomBtnMark": "",
+    "bottomTipMark": "免费提额",
+    "leftButton": {
+      "backGroundColor": "#3DB271",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到微信",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=WECHAT"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431685014816012",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/wx.png",
+      "openAccount": false,
+      "payChannel": "WECHAT",
+      "scene": "HOME_PAGE",
+      "text": "去微信使用",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=WECHAT&scene=HOME_PAGE&cardNo=6236431685014816012"
+    },
+    "rightButton": {
+      "backGroundColor": "#1577FF",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到支付宝",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=ALIPAY"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431685014816012",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/zfb.png",
+      "openAccount": false,
+      "payChannel": "ALIPAY",
+      "scene": "HOME_PAGE",
+      "text": "去支付宝使用",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=ALIPAY&scene=HOME_PAGE&cardNo=6236431685014816012"
+    }
+  },
+  "mainCardInfo": {
+    "availableStr": "99,708.00",
+    "bindDesc": "开卡成功后即可绑定微信/支付宝消费",
+    "cardNo": "6236431685014816012",
+    "frozen": false,
+    "guideButtonName": "立即提额\u003E",
+    "guideButtonUrl": "huanbei://lc/wm?relativeUrl=https%3A%2F%2Fc.lattebank.com%2Fhbmembership%2FjudgeMember%3FtitleBarHidden%3D1&__beginFlow=1&productClass=ENJOY_PAY",
+    "limitDetailsJumpUrl": "huanbei://mPaaS/enjoyPayDetail?uid=5693b979-e7a4-46aa-8e07-4c1fc510789e",
+    "logPictureUrl": "https://lattehtml.lattebank.com/cms/imageUrl/em1w4up2t1s.png",
+    "overpayInfo": {
+      "buttonDesc": "溢缴款还款",
+      "buttonUrl": "huanbei://enjoyPayRepay?productType=ENJOY_PAY",
+      "disable": true
+    }
+  },
+  "middleCardInfo": {
+    "couponButton": {
+      "buttonDesc": "优惠券",
+      "disabled": false,
+      "url": "huanbei://lc/wm?relativeUrl=https%3A%2F%2Fc.lattebank.com%2Fhbcoupon%2Fdcp-coupons"
+    },
+    "couponContent": "0张",
+    "couponCount": 0,
+    "couponTag": "待使用",
+    "fastRepayAmount": "\u003Cfont size='14' color='#707681'\u003E292.00\u003C/font\u003E",
+    "fastRepayButton": {
+      "buttonDesc": "\u003Cfont size='15' color='#333E45'\u003E\u003Cstrong\u003E快速还款\u003C/strong\u003E\u003C/font\u003E",
+      "buttonDescH5": "\u003Cspan style='color: #333E45;'\u003E\u003Cstrong\u003E快速还款\u003C/strong\u003E\u003C/span\u003E",
+      "disabled": false,
+      "url": "https://c.lattebank.com/loanweb/repayment/v2/confirm?billtype=one&surveyPageId=repayment_confirm&__beginFlow=1"
+    },
+    "iconDesc": "",
+    "myBillButton": {
+      "buttonDesc": "我的账单",
+      "disabled": false,
+      "url": "huanbei://mPaaS/dcpBill?titleBarHidden=1&billTypeEnum=REPAY"
+    },
+    "myBillContent": "本期已结清",
+    "stageButton": {
+      "buttonDesc": "分期设置",
+      "disabled": false,
+      "url": ""
+    },
+    "stageContent": "当前不分期"
+  },
+  "topTips": {
+    "openAcctChannel": "hb_qzdj_kjrkep_tie_0910",
+    "text": "复制卡号，绑定至微信支付宝即可使用还享花付款"
+  },
+  "useNewProcess": true
+}

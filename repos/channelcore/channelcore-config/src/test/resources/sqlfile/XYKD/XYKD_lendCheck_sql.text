@@ -1,0 +1,21 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','交易鉴权','lendCheck','$.method','lendCheck','lendCheck',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM','2023-06-25 14:26:31', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','lendCheck','REQUEST',0,'referralKey','分配的产品id',NULL,NULL,'$.referralKey','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',0,'key','加密后的密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',0,'content','加密后的接口参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Integer',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',0,'sign','数据签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',0,'flowNo','请求流水号',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',1,'uid','用户ID','$.uid','String',NULL,NULL,'content','{
+    "handleType":"LEND_CHECK",
+    "method":"uidConvert",
+    "handleParam":{
+        "userId":"$.content.xyUserId"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.LendCheckFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',1,'channel','渠道','$.channel','String',NULL,NULL,'content',NULL,NULL,NULL,'XYKD',NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',1,'cuid','小赢用户标识','$.cuid','String','$.content.xyUserId','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM'),
+('XYKD','lendCheck','REQUEST',1,'bankCardId','卡id','$.bankCardId','String','$.content.bankCardId','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-25 14:26:31', 'SYSTEM', '2023-06-25 14:26:31', 'SYSTEM');

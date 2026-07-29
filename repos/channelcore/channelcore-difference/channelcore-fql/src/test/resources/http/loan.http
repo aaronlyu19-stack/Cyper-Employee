@@ -1,0 +1,25 @@
+###订单列表
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "page": 2,
+  "pageSize":1,
+  "orderStateList":"[360,20,350]",
+  "method": "trade.query.orderList"
+}
+
+###还款计划
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "open_id": "fqlapi202304101116001",
+  "year": 2023,
+  "month": 5,
+  "method": "repayment.query.month"
+}

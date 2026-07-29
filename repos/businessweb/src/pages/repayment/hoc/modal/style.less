@@ -1,0 +1,29 @@
+.modal-wrapper-hoc {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  &.bottom-location {
+    align-items: flex-end;
+  }
+
+  &.middle-location {
+    align-items: center;
+  }
+
+  &.display-none {
+    display: none;
+  }
+}
+
+.page-hidden {
+  position: fixed;
+  width: 100%;
+}

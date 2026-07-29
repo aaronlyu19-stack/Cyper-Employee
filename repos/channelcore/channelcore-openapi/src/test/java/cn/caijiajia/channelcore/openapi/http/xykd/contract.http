@@ -1,0 +1,68 @@
+### 授信场景
+POST /channelcore/openapi/test/XYKD/sceneAgree HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "scene": "APPLY",
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 绑卡场景
+POST /channelcore/openapi/test/XYKD/sceneAgree HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "scene": "BIND_CARD",
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 借款场景
+POST /channelcore/openapi/test/XYKD/sceneAgree HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "scene": "LOAN",
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 还款贷后签章
+POST /channelcore/openapi/test/XYKD/sceneAgree HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "scene": "REPAY",
+    "xyUserId": "12342345dsdd",
+    "loanOrderId": "dnnwnd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}

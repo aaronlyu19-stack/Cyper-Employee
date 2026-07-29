@@ -1,0 +1,82 @@
+.tradeRecordPage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fd;
+
+  .tabBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 104px;
+    min-height: 104px;
+    color: #999;
+    font-weight: 500;
+    font-size: 32px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+    text-align: center;
+    background-color: #fff;
+    border-bottom: 2px solid #f8f8f8;
+
+    .tabItem {
+      position: relative;
+      align-items: center;
+      width: 50%;
+      height: 104px;
+      line-height: 104px;
+      text-align: center;
+    }
+
+    .tabItemActive {
+      color: #1d96e5;
+    }
+
+    .tabBtmLine {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 40px);
+      width: 80px;
+      height: 6px;
+      border-radius: 40px;
+    }
+
+    .tabBtmLineActive {
+      background-color: #1d96e5;
+    }
+  }
+
+  .contentBox {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: scroll;
+    // border: 1px solid red;
+
+    .swiperBox {
+      box-sizing: border-box;
+      height: 100%;
+      // border: 1px solid blue;
+
+      .swiperItemBox {
+        position: relative;
+        height: 100%;
+        overflow: auto;
+        // border: 1px solid palegreen;
+      }
+
+      .swiperItemBoxHidden {
+        // display: none;
+        width: 0;
+        height: 0;
+        visibility: hidden;
+      }
+    }
+  }
+}

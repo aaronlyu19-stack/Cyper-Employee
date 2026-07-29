@@ -1,0 +1,36 @@
+@ratio: 2px;
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-end;
+}
+
+.modalContainer {
+  border-top-left-radius: 5px * @ratio;
+  border-top-right-radius: 5px * @ratio;
+  max-height: 60%;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-end;
+}
+
+.modalFooter {
+  padding: 15px * @ratio;
+  text-align: center;
+  font-family: PingFangSC-Regular;
+  font-size: 14px * @ratio;
+  color: #333333;
+  letter-spacing: 0;
+  font-weight: 400;
+  border-bottom: 2px solid #f8f8f8;
+
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: center;
+
+  opacity: 0.6;
+  background: #f7f7f7;
+}

@@ -1,0 +1,236 @@
+.monthBillPage {
+  min-height: 100vh;
+  background-color: #f8f9fd;
+
+  .divider {
+    width: 750px;
+    height: 30px;
+  }
+
+  .dividerV2 {
+    width: 750px;
+    height: 40px;
+  }
+
+  .cardTabArea {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 104px;
+    margin: 0 30px;
+    color: #999;
+    font-weight: 500;
+    font-size: 32px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+    text-align: center;
+    background: #fff;
+    border-bottom: 2px solid #f8f8f8;
+    border-radius: 16px 16px 0 0;
+
+    .cardTab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      width: 50%;
+      height: 100%;
+    }
+
+    .activeTab {
+      color: #1d96e5;
+    }
+
+    .activeTab::after {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 40px);
+      width: 80px;
+      height: 6px;
+      background: #1d96e5;
+      border-radius: 40px;
+      content: '';
+    }
+  }
+
+  .topCardArea {
+    margin: 0 30px;
+    padding: 40px 24px;
+    background: #fff;
+    border-radius: 16px;
+
+    .amountDesc {
+      color: #333;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: 48px;
+    }
+
+    .pendingRepayAmount {
+      color: #333;
+      font-weight: 500;
+      font-size: 72px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+    }
+
+    .hadRepayAmount {
+      color: #333;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+    }
+  }
+
+  .topCardAreaWithTab {
+    border-radius: 0 0 16px 16px;
+  }
+
+  .billListArea {
+    background: transparent;
+
+    .billListAreaTitle {
+      margin-bottom: 24px;
+      margin-left: 30px;
+      color: #333;
+      font-weight: 500;
+      font-size: 28px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+    }
+
+    .billListAreaContent {
+      background: transparent;
+
+      .ItmBox {
+        margin: 0 30px 30px;
+        background: #fff;
+        border-radius: 16px;
+
+        .ItmTitleBox {
+          display: flex;
+          align-items: center;
+          padding: 30px 24px;
+          border-bottom: 1px solid #f8f8f8;
+
+          .day {
+            margin-right: 8px;
+            color: #666;
+            font-weight: 400;
+            font-size: 28px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            line-height: normal;
+          }
+
+          .overdueTag {
+            margin-right: 8px;
+            padding: 0 12px;
+            color: #e02020;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            border: 1px solid #e02020;
+            border-radius: 8px;
+          }
+
+          .freeRepayTag {
+            padding: 0 12px;
+            color: #4fb662;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            border: 1px solid #4fb662;
+            border-radius: 8px;
+          }
+        }
+
+        .ItmContentBox {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 30px 24px;
+
+          .leftBox {
+            background: transparent;
+
+            .lendAmt {
+              color: #333;
+              font-weight: 500;
+              font-size: 32px;
+              font-family: 'PingFang SC';
+              font-style: normal;
+              line-height: normal;
+            }
+
+            .lendInfo {
+              margin-top: 16px;
+              color: #333;
+              font-weight: 400;
+              font-size: 28px;
+              font-family: 'PingFang SC';
+              font-style: normal;
+              line-height: normal;
+            }
+          }
+
+          .rightBox {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            .desc {
+              color: #333;
+              font-weight: 400;
+              font-size: 28px;
+              font-family: 'PingFang SC';
+              font-style: normal;
+              line-height: normal;
+              text-align: right;
+            }
+
+            .icon {
+              width: 30px;
+              min-width: 30px;
+              height: 30px;
+              min-height: 30px;
+            }
+          }
+        }
+      }
+
+      .ItmBox:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .listHidden {
+    display: none;
+  }
+
+  .bottomArea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+    text-align: center;
+  }
+}

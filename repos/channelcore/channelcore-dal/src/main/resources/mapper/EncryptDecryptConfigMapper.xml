@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.EncryptDecryptConfigMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfig" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="type" property="type" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="sign_encrypt_type" property="signEncryptType" jdbcType="VARCHAR" />
+    <result column="encoding" property="encoding" jdbcType="VARCHAR" />
+    <result column="encrypt_config" property="encryptConfig" jdbcType="BIT" />
+    <result column="inner_puk" property="innerPuk" jdbcType="VARCHAR" />
+    <result column="outer_puk" property="outerPuk" jdbcType="VARCHAR" />
+    <result column="sign" property="sign" jdbcType="BIT" />
+    <result column="sign_type" property="signType" jdbcType="VARCHAR" />
+    <result column="sign_algorithm" property="signAlgorithm" jdbcType="VARCHAR" />
+    <result column="sign_fields" property="signFields" jdbcType="VARCHAR" />
+    <result column="sign_field_path" property="signFieldPath" jdbcType="VARCHAR" />
+    <result column="sign_field" property="signField" jdbcType="VARCHAR" />
+    <result column="sign_encoding" property="signEncoding" jdbcType="VARCHAR" />
+    <result column="encrypt" property="encrypt" jdbcType="BIT" />
+    <result column="encrypt_type" property="encryptType" jdbcType="VARCHAR" />
+    <result column="encrypt_algorithm" property="encryptAlgorithm" jdbcType="VARCHAR" />
+    <result column="secure_random_algorithm" property="secureRandomAlgorithm" jdbcType="VARCHAR" />
+    <result column="encrypt_field_path" property="encryptFieldPath" jdbcType="VARCHAR" />
+    <result column="encrypt_key_field_path" property="encryptKeyFieldPath" jdbcType="VARCHAR" />
+    <result column="encrypt_key_algorithm" property="encryptKeyAlgorithm" jdbcType="VARCHAR" />
+    <result column="method_field_path" property="methodFieldPath" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="create_by" property="createBy" jdbcType="VARCHAR" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="update_by" property="updateBy" jdbcType="VARCHAR" />
+  </resultMap>
+  <resultMap id="ResultMapWithBLOBs" type="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfigWithBLOBs" extends="BaseResultMap" >
+    <result column="inner_prk" property="innerPrk" jdbcType="LONGVARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="LONGVARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, type, channel, sign_encrypt_type, encoding, encrypt_config, inner_puk, outer_puk, 
+    sign, sign_type, sign_algorithm, sign_fields, sign_field_path, sign_field, sign_encoding, 
+    encrypt, encrypt_type, encrypt_algorithm, secure_random_algorithm, encrypt_field_path, 
+    encrypt_key_field_path, encrypt_key_algorithm, method_field_path, created_at, create_by, 
+    updated_at, update_by
+  </sql>
+  <sql id="Blob_Column_List" >
+    inner_prk, ext_info
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from encrypt_decrypt_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfigWithBLOBs" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into encrypt_decrypt_config (type, channel, sign_encrypt_type, 
+      encoding, encrypt_config, inner_puk, 
+      outer_puk, sign, sign_type, 
+      sign_algorithm, sign_fields, sign_field_path, 
+      sign_field, sign_encoding, encrypt, 
+      encrypt_type, encrypt_algorithm, secure_random_algorithm, 
+      encrypt_field_path, encrypt_key_field_path, 
+      encrypt_key_algorithm, method_field_path, created_at, 
+      create_by, updated_at, update_by, 
+      inner_prk, ext_info)
+    values (#{type,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{signEncryptType,jdbcType=VARCHAR}, 
+      #{encoding,jdbcType=VARCHAR}, #{encryptConfig,jdbcType=BIT}, #{innerPuk,jdbcType=VARCHAR}, 
+      #{outerPuk,jdbcType=VARCHAR}, #{sign,jdbcType=BIT}, #{signType,jdbcType=VARCHAR}, 
+      #{signAlgorithm,jdbcType=VARCHAR}, #{signFields,jdbcType=VARCHAR}, #{signFieldPath,jdbcType=VARCHAR}, 
+      #{signField,jdbcType=VARCHAR}, #{signEncoding,jdbcType=VARCHAR}, #{encrypt,jdbcType=BIT}, 
+      #{encryptType,jdbcType=VARCHAR}, #{encryptAlgorithm,jdbcType=VARCHAR}, #{secureRandomAlgorithm,jdbcType=VARCHAR}, 
+      #{encryptFieldPath,jdbcType=VARCHAR}, #{encryptKeyFieldPath,jdbcType=VARCHAR}, 
+      #{encryptKeyAlgorithm,jdbcType=VARCHAR}, #{methodFieldPath,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{createBy,jdbcType=VARCHAR}, #{updatedAt,jdbcType=TIMESTAMP}, #{updateBy,jdbcType=VARCHAR}, 
+      #{innerPrk,jdbcType=LONGVARCHAR}, #{extInfo,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfigWithBLOBs" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into encrypt_decrypt_config
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="signEncryptType != null" >
+        sign_encrypt_type,
+      </if>
+      <if test="encoding != null" >
+        encoding,
+      </if>
+      <if test="encryptConfig != null" >
+        encrypt_config,
+      </if>
+      <if test="innerPuk != null" >
+        inner_puk,
+      </if>
+      <if test="outerPuk != null" >
+        outer_puk,
+      </if>
+      <if test="sign != null" >
+        sign,
+      </if>
+      <if test="signType != null" >
+        sign_type,
+      </if>
+      <if test="signAlgorithm != null" >
+        sign_algorithm,
+      </if>
+      <if test="signFields != null" >
+        sign_fields,
+      </if>
+      <if test="signFieldPath != null" >
+        sign_field_path,
+      </if>
+      <if test="signField != null" >
+        sign_field,
+      </if>
+      <if test="signEncoding != null" >
+        sign_encoding,
+      </if>
+      <if test="encrypt != null" >
+        encrypt,
+      </if>
+      <if test="encryptType != null" >
+        encrypt_type,
+      </if>
+      <if test="encryptAlgorithm != null" >
+        encrypt_algorithm,
+      </if>
+      <if test="secureRandomAlgorithm != null" >
+        secure_random_algorithm,
+      </if>
+      <if test="encryptFieldPath != null" >
+        encrypt_field_path,
+      </if>
+      <if test="encryptKeyFieldPath != null" >
+        encrypt_key_field_path,
+      </if>
+      <if test="encryptKeyAlgorithm != null" >
+        encrypt_key_algorithm,
+      </if>
+      <if test="methodFieldPath != null" >
+        method_field_path,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="createBy != null" >
+        create_by,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="updateBy != null" >
+        update_by,
+      </if>
+      <if test="innerPrk != null" >
+        inner_prk,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="signEncryptType != null" >
+        #{signEncryptType,jdbcType=VARCHAR},
+      </if>
+      <if test="encoding != null" >
+        #{encoding,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptConfig != null" >
+        #{encryptConfig,jdbcType=BIT},
+      </if>
+      <if test="innerPuk != null" >
+        #{innerPuk,jdbcType=VARCHAR},
+      </if>
+      <if test="outerPuk != null" >
+        #{outerPuk,jdbcType=VARCHAR},
+      </if>
+      <if test="sign != null" >
+        #{sign,jdbcType=BIT},
+      </if>
+      <if test="signType != null" >
+        #{signType,jdbcType=VARCHAR},
+      </if>
+      <if test="signAlgorithm != null" >
+        #{signAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="signFields != null" >
+        #{signFields,jdbcType=VARCHAR},
+      </if>
+      <if test="signFieldPath != null" >
+        #{signFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="signField != null" >
+        #{signField,jdbcType=VARCHAR},
+      </if>
+      <if test="signEncoding != null" >
+        #{signEncoding,jdbcType=VARCHAR},
+      </if>
+      <if test="encrypt != null" >
+        #{encrypt,jdbcType=BIT},
+      </if>
+      <if test="encryptType != null" >
+        #{encryptType,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptAlgorithm != null" >
+        #{encryptAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="secureRandomAlgorithm != null" >
+        #{secureRandomAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptFieldPath != null" >
+        #{encryptFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptKeyFieldPath != null" >
+        #{encryptKeyFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptKeyAlgorithm != null" >
+        #{encryptKeyAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="methodFieldPath != null" >
+        #{methodFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="innerPrk != null" >
+        #{innerPrk,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfigWithBLOBs" >
+    update encrypt_decrypt_config
+    <set >
+      <if test="type != null" >
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="signEncryptType != null" >
+        sign_encrypt_type = #{signEncryptType,jdbcType=VARCHAR},
+      </if>
+      <if test="encoding != null" >
+        encoding = #{encoding,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptConfig != null" >
+        encrypt_config = #{encryptConfig,jdbcType=BIT},
+      </if>
+      <if test="innerPuk != null" >
+        inner_puk = #{innerPuk,jdbcType=VARCHAR},
+      </if>
+      <if test="outerPuk != null" >
+        outer_puk = #{outerPuk,jdbcType=VARCHAR},
+      </if>
+      <if test="sign != null" >
+        sign = #{sign,jdbcType=BIT},
+      </if>
+      <if test="signType != null" >
+        sign_type = #{signType,jdbcType=VARCHAR},
+      </if>
+      <if test="signAlgorithm != null" >
+        sign_algorithm = #{signAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="signFields != null" >
+        sign_fields = #{signFields,jdbcType=VARCHAR},
+      </if>
+      <if test="signFieldPath != null" >
+        sign_field_path = #{signFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="signField != null" >
+        sign_field = #{signField,jdbcType=VARCHAR},
+      </if>
+      <if test="signEncoding != null" >
+        sign_encoding = #{signEncoding,jdbcType=VARCHAR},
+      </if>
+      <if test="encrypt != null" >
+        encrypt = #{encrypt,jdbcType=BIT},
+      </if>
+      <if test="encryptType != null" >
+        encrypt_type = #{encryptType,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptAlgorithm != null" >
+        encrypt_algorithm = #{encryptAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="secureRandomAlgorithm != null" >
+        secure_random_algorithm = #{secureRandomAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptFieldPath != null" >
+        encrypt_field_path = #{encryptFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptKeyFieldPath != null" >
+        encrypt_key_field_path = #{encryptKeyFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="encryptKeyAlgorithm != null" >
+        encrypt_key_algorithm = #{encryptKeyAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="methodFieldPath != null" >
+        method_field_path = #{methodFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="innerPrk != null" >
+        inner_prk = #{innerPrk,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfigWithBLOBs" >
+    update encrypt_decrypt_config
+    set type = #{type,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      sign_encrypt_type = #{signEncryptType,jdbcType=VARCHAR},
+      encoding = #{encoding,jdbcType=VARCHAR},
+      encrypt_config = #{encryptConfig,jdbcType=BIT},
+      inner_puk = #{innerPuk,jdbcType=VARCHAR},
+      outer_puk = #{outerPuk,jdbcType=VARCHAR},
+      sign = #{sign,jdbcType=BIT},
+      sign_type = #{signType,jdbcType=VARCHAR},
+      sign_algorithm = #{signAlgorithm,jdbcType=VARCHAR},
+      sign_fields = #{signFields,jdbcType=VARCHAR},
+      sign_field_path = #{signFieldPath,jdbcType=VARCHAR},
+      sign_field = #{signField,jdbcType=VARCHAR},
+      sign_encoding = #{signEncoding,jdbcType=VARCHAR},
+      encrypt = #{encrypt,jdbcType=BIT},
+      encrypt_type = #{encryptType,jdbcType=VARCHAR},
+      encrypt_algorithm = #{encryptAlgorithm,jdbcType=VARCHAR},
+      secure_random_algorithm = #{secureRandomAlgorithm,jdbcType=VARCHAR},
+      encrypt_field_path = #{encryptFieldPath,jdbcType=VARCHAR},
+      encrypt_key_field_path = #{encryptKeyFieldPath,jdbcType=VARCHAR},
+      encrypt_key_algorithm = #{encryptKeyAlgorithm,jdbcType=VARCHAR},
+      method_field_path = #{methodFieldPath,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR},
+      inner_prk = #{innerPrk,jdbcType=LONGVARCHAR},
+      ext_info = #{extInfo,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.EncryptDecryptConfig" >
+    update encrypt_decrypt_config
+    set type = #{type,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      sign_encrypt_type = #{signEncryptType,jdbcType=VARCHAR},
+      encoding = #{encoding,jdbcType=VARCHAR},
+      encrypt_config = #{encryptConfig,jdbcType=BIT},
+      inner_puk = #{innerPuk,jdbcType=VARCHAR},
+      outer_puk = #{outerPuk,jdbcType=VARCHAR},
+      sign = #{sign,jdbcType=BIT},
+      sign_type = #{signType,jdbcType=VARCHAR},
+      sign_algorithm = #{signAlgorithm,jdbcType=VARCHAR},
+      sign_fields = #{signFields,jdbcType=VARCHAR},
+      sign_field_path = #{signFieldPath,jdbcType=VARCHAR},
+      sign_field = #{signField,jdbcType=VARCHAR},
+      sign_encoding = #{signEncoding,jdbcType=VARCHAR},
+      encrypt = #{encrypt,jdbcType=BIT},
+      encrypt_type = #{encryptType,jdbcType=VARCHAR},
+      encrypt_algorithm = #{encryptAlgorithm,jdbcType=VARCHAR},
+      secure_random_algorithm = #{secureRandomAlgorithm,jdbcType=VARCHAR},
+      encrypt_field_path = #{encryptFieldPath,jdbcType=VARCHAR},
+      encrypt_key_field_path = #{encryptKeyFieldPath,jdbcType=VARCHAR},
+      encrypt_key_algorithm = #{encryptKeyAlgorithm,jdbcType=VARCHAR},
+      method_field_path = #{methodFieldPath,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

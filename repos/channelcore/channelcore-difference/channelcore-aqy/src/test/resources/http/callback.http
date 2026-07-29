@@ -1,0 +1,20 @@
+### 图片下载
+POST https://jr-test.iqiyi.com/jr-gateway-loan/jr-channel-huanbeiloan/pic/query
+Content-Type: application/json
+
+{
+	"bizContent": "YFV6TqrH4fPhCXyPObA852ehhcyaHj01Kgbfq2GhVCtdWP31NCh/jJq+LMc8bbtQFEojobIE9tYmXKcLwN1zL0LHZ3p2YXyUMWbjoVamB6MUykUF6+X4zoevdTV5RY9tAAz/xHybgafr/T48lH7H3/nrQrRKNAajCiO3lor56a6fSs91wWhDGU+2RCg2C2wo",
+	"key": "OUez0Qh9VXc+TLjNirUniQGkp/pUaTTlEHfvHTJlEwaLLS4a/TBWyxqJ+olz3KhMFD5QomTnOothgNye0eNl33lNdd7DyWk9Gag/5WWKUXTiz/Yk5qC4bEsoXK48dKX0IuRGF09rOCjdLsoih005ISQQD3Pod4pvvZw+BD64T1I=",
+	"partner": "AQY",
+	"productId": "HuanBei",
+	"requestNo": "d7dd8cf2-c536-4d1e-a0a2-9478681fb202",
+	"requestTime": 1676533738746,
+	"sign": "PQTbUSeqcGuRsmEhFQTrZT2qgYu+SZzOl/augD5mkpaYOVFvKSjXWTRN9fxyZ1eZWZ7X+tYEcUgyO5xufftnDiCqZk1xVJq439pVSP92tCwWsZbkG/iqsNEyTp07PfC/1e9OPUMhV/wxncTLc5BQT78/E+bnYT8hfIR1OgVSL4M=",
+	"userId": "112233445566"
+}
+
+### 图片下载接口测试
+POST /channelcore/api_aqy/test/openapi/v2/pic/trans HTTP/1.1
+Host: localhost:8080
+
+http://10.63.9.21:8081/api/v1/core/file/test_oss_upload/12869_1480402602_2.jpg

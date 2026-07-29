@@ -1,0 +1,42 @@
+### 进件提交
+POST /channelcore/api_fql/test/FQL/creditApply HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditId":"110101199607287203",
+  "method":"credit.apply.credit",
+  "openId":"fdsfdsf324222232",
+  "mobile":"13318378454",
+  "name":"屈一凡",
+  "collegeLevel":"本科毕业",
+  "extendInfo":"{\"face\":{\"image_best\":\"https%3A%2F%2Fimg1.fenqile.com%2Fhumanface%2FM00%2F21%2FE2%2FEgkFAFd6TWaACeNMAAAo0yu6xmE278.jpg%3Fe%3D1680875973%26token%3Da7e1ce3b9d78dcce3130ae35dfd7f945d7df54fa%3Ad170b48c5dacf76ead5e3e5de09cd46e1d8d0a65%3A6D5D55D1F05E60B2E0312DAEE35CC72A89BB3C07BE4292AC4FE7D009A8D5B2CE8171B07204173A8DD58651230653731E\",\"verify_result\":1,\"confidence\":\"89.5\",\"supplier_code\":\"KS\"},\"supplement\":{\"live_address\":\"深圳市南山区储能大厦\",\"work_city\":\"未知\",\"live_city\":\"未知\",\"occupation\":\"8\",\"industry_category\":\"15\",\"salary_id\":\"5\",\"live_county_code\":-999999,\"work_county\":\"未知\",\"live_province_code\":-999999,\"debt_rank\":\"1\",\"work_province_code\":-999999,\"company_address\":\"深圳市南山区储能大厦\",\"live_county\":\"未知\",\"marital_status\":\"5\",\"live_province\":\"未知\",\"work_city_code\":-999999,\"occupation_code\":\"1\",\"work_county_code\":-999999,\"company\":\"未知\",\"live_city_code\":-999999,\"professional_title\":\"1\",\"email\":\"92119033799@163.com\",\"work_province\":\"未知\"},\"contact_list\":[{\"mobile\":\"13360531965\",\"name\":\"李四\",\"relation\":\"同事\"},{\"mobile\":\"13301865532\",\"name\":\"张三\",\"relation\":\"父母\"}],\"security_param\":{\"equipment_name\":\"Mozilla/5.0 (Linux; Android 8.0.0; SM-G955U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Mobile Safari/537.36\",\"position_info\":{\"province\":\"未知\",\"county_code\":\"-999999\",\"city\":\"未知\",\"street\":\"深圳市南山区储能大厦\",\"county\":\"未知\",\"city_code\":\"-999999\",\"province_code\":\"-999999\"},\"http_refer\":\"https%3A%2F%2Fjdd.fenqile.com%2Fweex%2Fweb%2Fallapi%2Fauth%2Froute.html%3Fnum%3D347\",\"os_version\":\"\",\"total_storage\":\"\",\"model\":\"\",\"ip_address\":\"10.1.71.109\",\"equipment_type\":3,\"machine_code\":\"s_08fcab93ba1c134ff5b9492f03870e96\"},\"ocr\":{\"birthday\":\"1996.6.6\",\"credit_back_url\":\"https://img1.fenqile.com/humanface/M00/21/E2/EgkFAFd6TWaACeNMAAAo0yu6xmE278.jpg?e%3D1680875973%26token%3Da7e1ce3b9d78dcce3130ae35dfd7f945d7df54fa:d170b48c5dacf76ead5e3e5de09cd46e1d8d0a65:6D5D55D1F05E60B2E0312DAEE35CC72A89BB3C07BE4292AC4FE7D009A8D5B2CE8171B07204173A8DD58651230653731E\",\"address\":\"深圳市南山区储能大厦\",\"agency\":\"普惠公安局\",\"gender\":\"男\",\"valid_date_begin\":\"2018.01.01\",\"nation\":\"汉\",\"valid_date_end\":\"2038.01.01\",\"credit_front_url\":\"https://img1.fenqile.com/humanface/M00/21/E2/EgkFAFd6TWaACeNMAAAo0yu6xmE278.jpg?e%3D1680875973%26token%3Da7e1ce3b9d78dcce3130ae35dfd7f945d7df54fa:d170b48c5dacf76ead5e3e5de09cd46e1d8d0a65:6D5D55D1F05E60B2E0312DAEE35CC72A89BB3C07BE4292AC4FE7D009A8D5B2CE8171B07204173A8DD58651230653731E\"}}",
+  "selectInfo":"{\"card_no\":\"6222023803980989793\",\"card_mobile\":\"13390213568\"}"
+}
+
+
+### 加载提交成功的授信
+POST /channelcore/testUserApplySubmitJob HTTP/1.1
+Host: localhost:8080
+
+### 查询授信审核结果
+POST /channelcore/api_fql/test/FQL/queryCredit?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "open_id": "fqlapi202304101116001",
+  "credit_flow_id": "f82882c2875f48588aa34e1fd5b57b48",
+  "method": "user.query.quota"
+}
+
+### 查询用户额度信息和授信信息
+POST /channelcore/api_fql/test/FQL/fqlCreditLimit?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "method": "user.query.quota",
+  "openId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "creditFlowId": "9aee89ba-c2ea-4045-b744-068bb0efe431"
+}

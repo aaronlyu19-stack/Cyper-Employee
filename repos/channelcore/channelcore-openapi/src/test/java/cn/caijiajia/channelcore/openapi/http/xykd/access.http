@@ -1,0 +1,16 @@
+### 撞库
+POST /channelcore/openapi/test/XYKD/access HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "mobileMd5": "466bd132d74cfcbd29c8e1d51a50a7e7",
+    "identityMd5": "8785183338d8f95cba92266ea3ba843b"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}

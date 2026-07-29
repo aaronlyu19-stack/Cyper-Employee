@@ -1,0 +1,109 @@
+.repayment-result-detail {
+  padding: 0 36px 50px;
+  background-color: #fff;
+
+  &-privilege {
+    min-height: 116px;
+    background: url('../../../img/downloadBg.png') no-repeat;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    &_title {
+      color: #ff5a2b;
+      font-size: 28px;
+      letter-spacing: 0.78px;
+      text-align: center;
+    }
+  }
+
+  .hervy-top-line::before {
+    position: absolute;
+    top: -6px;
+    left: -2%;
+    width: 104%;
+    height: 6px;
+    background-color: #dfdfdf;
+    border-radius: 10px;
+    box-shadow: 1px 3px 6px 0 rgba(0, 0, 0, 0.08);
+    content: '';
+  }
+
+  .normal-top-line::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #dfdfdf;
+    content: '';
+  }
+
+  &-list {
+    position: relative;
+    padding: 0 0 0 28px;
+    border-right: 1px solid #dfdfdf;
+    border-left: 1px solid #dfdfdf;
+
+    &-itm {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: content-box;
+
+      .repayment-flex-center-between {
+        width: 100%;
+
+        .key {
+          color: #9a9da0;
+          font-size: 24px;
+        }
+
+        .value {
+          color: #333e45;
+          font-size: 24px;
+
+          img {
+            box-sizing: content-box;
+            width: 28px;
+            height: 28px;
+            padding-right: 8px;
+          }
+        }
+      }
+
+      .desc {
+        margin-top: 14px;
+        color: #9a9da0;
+        font-size: 20px;
+        line-height: 20px;
+      }
+    }
+
+    &-itm:last-child {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .list-itm-no-border {
+      margin-bottom: 24px;
+    }
+
+    .list-itm-border {
+      height: 78px;
+    }
+
+    .list-itm-border:not(:first-child) {
+      border-top: 1px dashed #dfdfdf;
+    }
+
+    &::after {
+      position: absolute;
+      right: -1px;
+      left: -1px;
+      height: 22px;
+      background: url('../../../img/edge.png');
+      background-size: 100% 100%;
+      content: '';
+    }
+  }
+}

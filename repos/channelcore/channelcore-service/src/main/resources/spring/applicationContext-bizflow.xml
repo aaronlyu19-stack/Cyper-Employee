@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Application context definition. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans-4.3.xsd">
+
+    <!-- 执行或重试线程池 需要应用方根据自己实际业务数量灵活配置-->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="redisClientService"/>
+    </bean>
+</beans>

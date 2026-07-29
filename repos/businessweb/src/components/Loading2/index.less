@@ -1,0 +1,25 @@
+.loading2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .icon {
+    width: 52px;
+    height: 52px;
+    background-image: url(./loading.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    animation: rotate 1s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

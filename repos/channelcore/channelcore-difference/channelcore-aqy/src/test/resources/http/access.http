@@ -1,0 +1,14 @@
+// 准入撞库
+POST /channelcore/api_aqy/test/AQY/access HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+	"mobileNo": "c49807adec6d993ddc571ca603d76867",
+	"userName": "韩建政",
+	"userId": "2211327134266081285555112144",
+	"idNo": "84a074cb419254d340b454b9f964999c"
+}
+
+###
+POST https://mapi.bestpay.com.cn/mapi/pfEntrance

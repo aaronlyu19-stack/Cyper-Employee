@@ -1,0 +1,56 @@
+.bottom-popup {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background-color: #fff;
+
+  &-header {
+    color: #333e45;
+    font-size: 28px;
+    line-height: 100px;
+    background: #f8f9fa;
+
+    &_close {
+      position: absolute;
+      top: 34px;
+      left: 30px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &-content {
+    align-items: center;
+    max-height: 502px;
+    padding: 31px 100px 0;
+    overflow: scroll;
+
+    &_crossline {
+      width: 100%;
+      height: 1px;
+      margin-bottom: 34px;
+      border-top: dashed 1px #979797;
+    }
+
+    &_itm {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 46px;
+
+      &__label {
+        color: #676e76;
+        font-family: PingFangSC-Regular;
+      }
+
+      &__value {
+        color: #333e45;
+        font-family: PingFangSC-Medium;
+      }
+    }
+
+    .last-bottom {
+      margin-bottom: 20px;
+    }
+  }
+}

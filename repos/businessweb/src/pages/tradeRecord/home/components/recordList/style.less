@@ -1,0 +1,512 @@
+.enjoyPayFixedItem {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: 100%;
+  padding: 0 30px;
+  background-color: rgba(0, 0, 0, 0);
+  // border-bottom: 2px solid rgb(191, 191, 191);
+
+  .recordItemContent {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 690px;
+    padding: 30px 24px;
+    background-color: #fff;
+    border-bottom: 2px solid #f8f8f8;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+
+    .recordItemLeft {
+      width: 60px;
+
+      img {
+        display: block;
+        width: 60px;
+        min-width: 60px;
+        height: 60px;
+        min-height: 60px;
+      }
+    }
+
+    .recordItemCenter {
+      flex: 1;
+      margin: 0 16px 0 12px;
+
+      .centerLine {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+
+        span {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .centerLineTag {
+          flex-shrink: 0;
+          height: 40px;
+          margin-left: 8px;
+          padding: 0 12px;
+          color: #4fb662;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          border: 2px solid #4fb662;
+          border-radius: 8px;
+        }
+
+        .blueLineTag {
+          color: #1d96e5;
+          border: 2px solid #1d96e5;
+        }
+
+        .orangeLineTag {
+          color: #ff673f;
+          background-color: #fff0ec;
+          border: 2px solid #ff673f;
+        }
+
+        .onlyAmtExtra {
+          margin-bottom: -48px;
+        }
+      }
+
+      .preLine {
+        margin-bottom: 12px;
+        color: #666;
+        font-weight: 400;
+        font-size: 24px;
+
+        img {
+          display: block;
+          width: 24px;
+          min-width: 24px;
+          height: 24px;
+          min-height: 24px;
+          margin-left: 8px;
+        }
+
+        .preLineIcon {
+          display: block;
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+          margin-right: 8px;
+          margin-left: 0;
+        }
+      }
+
+      .subLine {
+        margin-top: 12px;
+        color: #666;
+        font-weight: 400;
+        font-size: 24px;
+
+        img {
+          display: block;
+          width: 24px;
+          min-width: 24px;
+          height: 24px;
+          min-height: 24px;
+          margin-left: 8px;
+        }
+      }
+    }
+
+    .recordItemRight {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 36px;
+      height: 100%;
+      margin: auto;
+
+      img {
+        display: block;
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+      }
+
+      .enjoyPayIcon {
+        transform: rotate(90deg);
+      }
+
+      .enjoyPayIconInvert {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+}
+
+.listContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  .recordItemBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 690px;
+    margin-top: 30px;
+    overflow: hidden;
+    background-color: #fff;
+    // border: 1px solid paleturquoise;
+    border-radius: 28px;
+
+    .recordItemTitle {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 690px;
+      height: 66px;
+      padding: 0 24px;
+      color: #999;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+    }
+
+    .recordItemContent {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      width: 642px;
+      padding: 30px 0;
+      background-color: #fff;
+      border-bottom: 2px solid #f8f8f8;
+
+      .recordItemLeft {
+        width: 60px;
+
+        img {
+          display: block;
+          width: 60px;
+          min-width: 60px;
+          height: 60px;
+          min-height: 60px;
+        }
+      }
+
+      .recordItemCenter {
+        flex: 1;
+        margin: 0 16px 0 12px;
+
+        .centerLine {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          color: #333;
+          font-weight: 500;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+
+          span {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+          }
+
+          .centerLineTag {
+            flex-shrink: 0;
+            height: 40px;
+            margin-left: 8px;
+            padding: 0 12px;
+            color: #4fb662;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            border: 2px solid #4fb662;
+            border-radius: 8px;
+          }
+
+          .blueLineTag {
+            color: #1d96e5;
+            border: 2px solid #1d96e5;
+          }
+
+          .orangeLineTag {
+            color: #ff673f;
+            background-color: #fff0ec;
+            border: 2px solid #ff673f;
+          }
+
+          .onlyAmtExtra {
+            margin-bottom: -48px;
+          }
+        }
+
+        .preLine {
+          margin-bottom: 12px;
+          color: #666;
+          font-weight: 400;
+          font-size: 24px;
+
+          img {
+            display: block;
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            min-height: 24px;
+            margin-left: 8px;
+          }
+
+          .preLineIcon {
+            display: block;
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+            margin-right: 8px;
+            margin-left: 0;
+          }
+        }
+
+        .subLine {
+          margin-top: 12px;
+          color: #666;
+          font-weight: 400;
+          font-size: 24px;
+
+          img {
+            display: block;
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            min-height: 24px;
+            margin-left: 8px;
+          }
+        }
+      }
+
+      .recordItemRight {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 36px;
+        height: 100%;
+        margin: auto;
+
+        img {
+          display: block;
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+        }
+
+        .enjoyPayIcon {
+          transform: rotate(90deg);
+        }
+
+        .enjoyPayIconInvert {
+          transform: rotate(-90deg);
+        }
+      }
+    }
+
+    .recordItemContent:last-child {
+      border-bottom: none;
+    }
+
+    .expandRecordItemContent {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      width: 642px;
+      padding: 30px 0;
+      background-color: #fff;
+      border-bottom: 2px solid #f8f8f8;
+
+      .expandRecordItemLeft {
+        width: 60px;
+
+        img {
+          display: block;
+          width: 60px;
+          min-width: 60px;
+          height: 60px;
+          min-height: 60px;
+        }
+      }
+
+      .expandRecordItemCenter {
+        flex: 1;
+        margin: 0 16px 0 12px;
+
+        .expandCenterLine {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+
+          span {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+          }
+
+          .expandCenterLineTagOrange {
+            flex-shrink: 0;
+            height: 40px;
+            margin-right: 8px;
+            padding: 0 12px;
+            color: #ff673f;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            background-color: #fff0ec;
+            border: 2px solid #ff673f;
+            border-radius: 8px;
+          }
+        }
+
+        .expandSubLine {
+          margin-top: 12px;
+          color: #666;
+          font-weight: 400;
+          font-size: 24px;
+
+          img {
+            display: block;
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            min-height: 24px;
+            margin-left: 8px;
+          }
+        }
+      }
+
+      .expandRecordItemRight {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 36px;
+        height: 100%;
+        margin: auto;
+
+        img {
+          display: block;
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+        }
+      }
+    }
+
+    .expandRecordItemContent:last-child {
+      border-bottom: none;
+    }
+
+    .inlineBottomTip {
+      height: 36px;
+      margin-top: 24px;
+      color: #999;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+    }
+  }
+
+  .recordItemBox:last-child {
+    margin-bottom: 30px;
+  }
+}
+
+.bottomText {
+  margin-bottom: 40px;
+  color: #999;
+  font-weight: 400;
+  font-size: 24px;
+  font-family: 'PingFang SC';
+  font-style: normal;
+  text-align: center;
+}
+
+.loadingV3Top {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 120px;
+
+  img,
+  .emptyPlaceholder {
+    flex-shrink: 0;
+    width: 396px;
+    height: 340px;
+  }
+
+  .emptyText {
+    margin-top: 40px;
+    color: #6d878f;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    text-align: center;
+  }
+
+  .emptyBtn {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 80px;
+    margin-top: 40px;
+    color: #fff;
+    font-weight: 400;
+    font-size: 32px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    text-align: center;
+    background-color: #1d96e5;
+    border-radius: 50px;
+  }
+}
+
+.initLoading {
+  max-width: 262px;
+  max-height: 20px;
+
+  img {
+    width: 62px !important;
+    height: 20px !important;
+  }
+
+  span {
+    margin-top: 21px;
+  }
+}

@@ -1,0 +1,24 @@
+@startuml
+interface Credit
+interface ICreditApplyService{
+    void apply();
+}
+interface ICreditQueryService{
+    CreditQuery query();
+}
+
+
+
+Credit <|-- ICreditApplyService
+Credit <|-- ICreditQueryService
+ICreditApplyService <|-- CreditApplyServiceImpl
+ICreditQueryService <|-- CreditQueryServiceImpl
+BaseBizFlowProcess <|-- CreditApplyServiceImpl
+
+
+abstract BaseBizFlowProcess{
+    abstract ProcessResult doProcess();
+}
+
+
+@enduml

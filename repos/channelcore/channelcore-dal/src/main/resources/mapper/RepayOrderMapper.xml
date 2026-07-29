@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.RepayOrderMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.RepayOrder">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="serial" jdbcType="VARCHAR" property="serial" />
+    <result column="channel" jdbcType="VARCHAR" property="channel" />
+    <result column="cuid" jdbcType="VARCHAR" property="cuid" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="order_no" jdbcType="VARCHAR" property="orderNo" />
+    <result column="stages" jdbcType="VARCHAR" property="stages" />
+    <result column="repay_type" jdbcType="VARCHAR" property="repayType" />
+    <result column="repay_from" jdbcType="VARCHAR" property="repayFrom" />
+    <result column="inner_serial" jdbcType="VARCHAR" property="innerSerial" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="message" jdbcType="VARCHAR" property="message" />
+    <result column="ext_info" jdbcType="VARCHAR" property="extInfo" />
+    <result column="result_info" jdbcType="VARCHAR" property="resultInfo" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, serial, channel, cuid, uid, order_no, stages, repay_type, repay_from, inner_serial,
+    status, message, ext_info, result_info, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from bus_repay_order
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.RepayOrder">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_repay_order (serial, channel, cuid,
+      uid, order_no, stages,
+      repay_type, repay_from, inner_serial,
+      status, message, ext_info,
+      result_info, created_at, updated_at
+      )
+    values (#{serial,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR},
+      #{uid,jdbcType=VARCHAR}, #{orderNo,jdbcType=VARCHAR}, #{stages,jdbcType=VARCHAR},
+      #{repayType,jdbcType=VARCHAR}, #{repayFrom,jdbcType=VARCHAR}, #{innerSerial,jdbcType=VARCHAR},
+      #{status,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR}, #{extInfo,jdbcType=VARCHAR},
+      #{resultInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.RepayOrder">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_repay_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="serial != null">
+        serial,
+      </if>
+      <if test="channel != null">
+        channel,
+      </if>
+      <if test="cuid != null">
+        cuid,
+      </if>
+      <if test="uid != null">
+        uid,
+      </if>
+      <if test="orderNo != null">
+        order_no,
+      </if>
+      <if test="stages != null">
+        stages,
+      </if>
+      <if test="repayType != null">
+        repay_type,
+      </if>
+      <if test="repayFrom != null">
+        repay_from,
+      </if>
+      <if test="innerSerial != null">
+        inner_serial,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="message != null">
+        message,
+      </if>
+      <if test="extInfo != null">
+        ext_info,
+      </if>
+      <if test="resultInfo != null">
+        result_info,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="serial != null">
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null">
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="stages != null">
+        #{stages,jdbcType=VARCHAR},
+      </if>
+      <if test="repayType != null">
+        #{repayType,jdbcType=VARCHAR},
+      </if>
+      <if test="repayFrom != null">
+        #{repayFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="innerSerial != null">
+        #{innerSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null">
+        #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null">
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="resultInfo != null">
+        #{resultInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.RepayOrder">
+    update bus_repay_order
+    <set>
+      <if test="serial != null">
+        serial = #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null">
+        cuid = #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        order_no = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="stages != null">
+        stages = #{stages,jdbcType=VARCHAR},
+      </if>
+      <if test="repayType != null">
+        repay_type = #{repayType,jdbcType=VARCHAR},
+      </if>
+      <if test="repayFrom != null">
+        repay_from = #{repayFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="innerSerial != null">
+        inner_serial = #{innerSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null">
+        message = #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null">
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="resultInfo != null">
+        result_info = #{resultInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.RepayOrder">
+    update bus_repay_order
+    set serial = #{serial,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      cuid = #{cuid,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      order_no = #{orderNo,jdbcType=VARCHAR},
+      stages = #{stages,jdbcType=VARCHAR},
+      repay_type = #{repayType,jdbcType=VARCHAR},
+      repay_from = #{repayFrom,jdbcType=VARCHAR},
+      inner_serial = #{innerSerial,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      message = #{message,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      result_info = #{resultInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs"></update>
+
+  <select id="queryRepayOrdersByOrderNos" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from bus_repay_order
+    where order_no in
+    <foreach close=")" collection="orderNos" item="orderNo" open="(" separator=",">
+      #{orderNo}
+    </foreach>
+  </select>
+
+  <select id="queryRepayOrders" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from bus_repay_order
+    where
+    <if test="channel != null" >
+      channel = #{channel,jdbcType=VARCHAR} and
+    </if>
+    <if test="status != null" >
+      status = #{status,jdbcType=VARCHAR} and
+    </if>
+    <if test="startTime != null" >
+      updated_at &gt; #{startTime,jdbcType=TIMESTAMP} and
+    </if>
+    <if test="endTime != null" >
+      updated_at &lt; #{endTime,jdbcType=TIMESTAMP} and
+    </if>
+    <if test="startId != null" >
+      id &gt; #{startId,jdbcType=BIGINT}
+    </if>
+    order by id asc
+    limit #{limits,jdbcType=INTEGER}
+  </select>
+
+</mapper>

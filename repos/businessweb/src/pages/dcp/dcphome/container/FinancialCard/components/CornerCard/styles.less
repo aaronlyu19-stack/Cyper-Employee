@@ -1,0 +1,31 @@
+.corner-card-wrapper {
+  min-width: 466px;
+  height: 81px;
+  padding: 0 0 2px 38px;
+  position: absolute;
+  top: -12px;
+  right: -13px;
+  z-index: 9;
+  font-family: PingFangSC-Regular;
+  font-size: 24px;
+  line-height: 33px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-image: url('../imgs/bg_quota@2x.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  .date {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 10px;
+
+    &.warn {
+      color: #ff6c42;
+    }
+  }
+}

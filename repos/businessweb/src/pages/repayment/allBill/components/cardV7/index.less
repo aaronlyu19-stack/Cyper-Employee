@@ -1,0 +1,141 @@
+@border: 1px solid #f6f6f6;
+@main-color: #333e45;
+@secondary-color: #9a9da0;
+
+.cardV7 {
+  margin: 0 30px;
+  border-radius: 16px 16px 0 0;
+
+  .info {
+    padding: 24px 0 30px 24px;
+    background-color: linear-gradient(99deg, #1daeff 0%, #008fec 100.54%);
+    background-image: url('../../../img/cardBg.png');
+    background-size: cover;
+    border-radius: 16px;
+
+    .overview {
+      position: relative;
+      background: transparent;
+    }
+
+    .dashedLine {
+      width: 642px;
+      height: 2px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      background-image: url('../../../img/line.png');
+      background-size: cover;
+    }
+
+    .borrowingRecord {
+      position: absolute;
+      top: 8px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 176px;
+      height: 52px;
+      text-align: center;
+      background: linear-gradient(91deg, #fbfdff 37.7%, #ebf7ff 98.97%);
+      border-radius: 200px;
+
+      .borrowingRecordText {
+        color: #1d96e5;
+        font-weight: 500;
+        font-size: 24px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: 36px;
+      }
+
+      .borrowingRecordIcon {
+        width: 28px;
+        height: 28px;
+        margin-right: 8px;
+      }
+    }
+
+    .countText {
+      display: flex;
+      align-items: center;
+      justify-content: left;
+      color: #fff;
+      font-size: 28px;
+      font-family: PingFangSC-Medium;
+      letter-spacing: 0.6px;
+
+      .tipsBox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 140px;
+        height: 36px;
+        margin-left: 6px;
+        font-weight: normal;
+        font-size: 22px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 30px;
+        background: rgba(248, 248, 248, 0.2);
+        border-radius: 20px;
+
+        .tipsBoxIcon {
+          width: 20px;
+          height: 20px;
+          margin-left: 8px;
+        }
+      }
+    }
+
+    .amount {
+      margin-top: 16px;
+      color: #fff;
+
+      .dollar {
+        margin-right: 4px;
+        font-size: 36px;
+        font-family: PingFangSC-Medium;
+      }
+
+      .integer {
+        color: #fff;
+        font-weight: 400;
+        font-size: 72px;
+        font-family: shuhe-regular;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .decimal {
+        font-size: 72px;
+        font-family: shuhe-regular;
+      }
+    }
+
+    .desc {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-right: 24px;
+      color: #fff;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      letter-spacing: 0.3px;
+
+      .descIcon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .rightDesc {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  }
+}

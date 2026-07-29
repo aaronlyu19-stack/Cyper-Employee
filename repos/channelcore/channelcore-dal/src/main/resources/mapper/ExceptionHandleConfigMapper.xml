@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.ExceptionHandleConfigMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.ExceptionHandleConfig" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="interface_code" property="interfaceCode" jdbcType="VARCHAR" />
+    <result column="config_default" property="configDefault" jdbcType="BIT" />
+    <result column="error_codes" property="errorCodes" jdbcType="VARCHAR" />
+    <result column="error_code_value" property="errorCodeValue" jdbcType="VARCHAR" />
+    <result column="error_code_path" property="errorCodePath" jdbcType="VARCHAR" />
+    <result column="error_message_value" property="errorMessageValue" jdbcType="VARCHAR" />
+    <result column="error_message_path" property="errorMessagePath" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="create_by" property="createBy" jdbcType="VARCHAR" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="update_by" property="updateBy" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, channel, interface_code, config_default, error_codes, error_code_value, error_code_path, 
+    error_message_value, error_message_path, ext_info, created_at, create_by, updated_at, 
+    update_by
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from exception_handle_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ExceptionHandleConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into exception_handle_config (channel, interface_code, config_default, 
+      error_codes, error_code_value, error_code_path, 
+      error_message_value, error_message_path, ext_info, 
+      created_at, create_by, updated_at, 
+      update_by)
+    values (#{channel,jdbcType=VARCHAR}, #{interfaceCode,jdbcType=VARCHAR}, #{configDefault,jdbcType=BIT}, 
+      #{errorCodes,jdbcType=VARCHAR}, #{errorCodeValue,jdbcType=VARCHAR}, #{errorCodePath,jdbcType=VARCHAR}, 
+      #{errorMessageValue,jdbcType=VARCHAR}, #{errorMessagePath,jdbcType=VARCHAR}, #{extInfo,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{createBy,jdbcType=VARCHAR}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{updateBy,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ExceptionHandleConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into exception_handle_config
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="interfaceCode != null" >
+        interface_code,
+      </if>
+      <if test="configDefault != null" >
+        config_default,
+      </if>
+      <if test="errorCodes != null" >
+        error_codes,
+      </if>
+      <if test="errorCodeValue != null" >
+        error_code_value,
+      </if>
+      <if test="errorCodePath != null" >
+        error_code_path,
+      </if>
+      <if test="errorMessageValue != null" >
+        error_message_value,
+      </if>
+      <if test="errorMessagePath != null" >
+        error_message_path,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="createBy != null" >
+        create_by,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="updateBy != null" >
+        update_by,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceCode != null" >
+        #{interfaceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="configDefault != null" >
+        #{configDefault,jdbcType=BIT},
+      </if>
+      <if test="errorCodes != null" >
+        #{errorCodes,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCodeValue != null" >
+        #{errorCodeValue,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCodePath != null" >
+        #{errorCodePath,jdbcType=VARCHAR},
+      </if>
+      <if test="errorMessageValue != null" >
+        #{errorMessageValue,jdbcType=VARCHAR},
+      </if>
+      <if test="errorMessagePath != null" >
+        #{errorMessagePath,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ExceptionHandleConfig" >
+    update exception_handle_config
+    <set >
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceCode != null" >
+        interface_code = #{interfaceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="configDefault != null" >
+        config_default = #{configDefault,jdbcType=BIT},
+      </if>
+      <if test="errorCodes != null" >
+        error_codes = #{errorCodes,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCodeValue != null" >
+        error_code_value = #{errorCodeValue,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCodePath != null" >
+        error_code_path = #{errorCodePath,jdbcType=VARCHAR},
+      </if>
+      <if test="errorMessageValue != null" >
+        error_message_value = #{errorMessageValue,jdbcType=VARCHAR},
+      </if>
+      <if test="errorMessagePath != null" >
+        error_message_path = #{errorMessagePath,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ExceptionHandleConfig" >
+    update exception_handle_config
+    set channel = #{channel,jdbcType=VARCHAR},
+      interface_code = #{interfaceCode,jdbcType=VARCHAR},
+      config_default = #{configDefault,jdbcType=BIT},
+      error_codes = #{errorCodes,jdbcType=VARCHAR},
+      error_code_value = #{errorCodeValue,jdbcType=VARCHAR},
+      error_code_path = #{errorCodePath,jdbcType=VARCHAR},
+      error_message_value = #{errorMessageValue,jdbcType=VARCHAR},
+      error_message_path = #{errorMessagePath,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

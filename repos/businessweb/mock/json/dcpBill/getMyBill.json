@@ -1,0 +1,411 @@
+{
+  "hisBillDetail": {
+    "accountNo": "202306",
+    "allRepaymentUrl": "https://c.lattebank.com/loanweb/repayment/v2/confirm?billtype=all&surveyPageId=repayment_confirm",
+    "billGeneralCard": {
+      "billAmountDetailInfo": {
+        "brightInfo": [
+          {
+            "content": "\u003Cspan style='color: #707681; font-size: 14px'\u003E每期账单金额=每笔消费交易本金+利息的总和；按日计息，计息时间为交易日至出账日\u003C/span\u003E",
+            "itemCaption": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E合计需还\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E515.70\u003C/span\u003E"
+          }
+        ],
+        "darkInfo": [
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总本金\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E505.30\u003C/span\u003E"
+          },
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总息费\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E10.40\u003C/span\u003E"
+          }
+        ]
+      },
+      "billAmountExtItemRichText": "",
+      "billClearDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E好棒！比个心\u003C/span\u003E",
+      "billClearTitle": "",
+      "billCleared": false,
+      "cardTag": "未出账",
+      "cardTagColor": "#3BBDDF",
+      "cardTitle": "\u003Cspan style='color: #9A9DA0'\u003E6月剩余待还\u0028元\u0029\u003C/span\u003E",
+      "haveBill": true,
+      "repayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 36px'\u003E515.70\u003C/span\u003E",
+      "repayDateDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E最后还款日\u003C/span\u003E\u003Cspan style='color: #FF322C; font-size: 12px'\u003E06月10日\u00289天后\u0029\u003C/span\u003E"
+    },
+    "billStatus": "无账单",
+    "bottomBar": {
+      "buttonInfo": {
+        "buttonDesc": "立即还款",
+        "disabled": false,
+        "url": "https://c.lattebank.com/loanweb/repayment/v2/confirm?billtype=one&surveyPageId=repayment_confirm&__beginFlow=1"
+      },
+      "repayAmountDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E6月剩余应还\u003C/span\u003E\u003Cspan style='color: #333E45; font-size: 24px'\u003E515.70\u003C/span\u003E",
+      "repayingTip": ""
+    },
+    "hasNextPage": true,
+    "maxYearNo": 2024,
+    "minYearNo": 2023,
+    "monthBillInfoList": [
+      {
+        "billMonthStr": "202301",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E0.00\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E1月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E无账单\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202302",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E0.00\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E2月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E无账单\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202303",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E0.00\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E3月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E无账单\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202304",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E0.00\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E4月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E无账单\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202305",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E0.00\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E5月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E无账单\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202306",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E515.70\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E6月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202307",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E7月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202308",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E8月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202309",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E9月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202310",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E10月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202311",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E11月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      },
+      {
+        "billMonthStr": "202312",
+        "billRepayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E94.75\u003C/span\u003E",
+        "cardTitle": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E12月账单\u003C/span\u003E",
+        "statusDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E待还\u003C/span\u003E"
+      }
+    ],
+    "needGrey": false,
+    "remainTotalAmount": "1557.85",
+    "showEntrance": true,
+    "topTitle": "账单列表",
+    "yearNo": 2023
+  },
+  "repayBillDetail": {
+    "accountNo": "202306",
+    "billGeneralCard": {
+      "billAmountDetailInfo": {
+        "brightInfo": [
+          {
+            "content": "\u003Cspan style='color: #707681; font-size: 14px'\u003E每期账单金额=每笔消费交易本金+利息的总和；按日计息，计息时间为交易日至出账日\u003C/span\u003E",
+            "itemCaption": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E合计需还\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E515.70\u003C/span\u003E"
+          }
+        ],
+        "darkInfo": [
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总本金\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E505.30\u003C/span\u003E"
+          },
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总息费\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E10.40\u003C/span\u003E"
+          }
+        ]
+      },
+      "billAmountExtItemRichText": "",
+      "billClearDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E好棒！比个心\u003C/span\u003E",
+      "billClearTitle": "",
+      "billCleared": false,
+      "cardTag": "未出账",
+      "cardTagColor": "#3BBDDF",
+      "cardTitle": "\u003Cspan style='color: #9A9DA0'\u003E6月剩余应还\u0028元\u0029\u003C/span\u003E",
+      "haveBill": true,
+      "repayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 36px'\u003E515.70\u003C/span\u003E",
+      "repayDateDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E最后还款日\u003C/span\u003E\u003Cspan style='color: #FF322C; font-size: 12px'\u003E06月10日\u00289天后\u0029\u003C/span\u003E"
+    },
+    "billStatus": "无账单",
+    "billTotalNumberDesc": "本月账单明细共31笔",
+    "bottomBar": {
+      "buttonInfo": {
+        "buttonDesc": "立即还款",
+        "disabled": false,
+        "url": "https://c.lattebank.com/loanweb/repayment/v2/confirm?billtype=one&surveyPageId=repayment_confirm&__beginFlow=1"
+      },
+      "repayAmountDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E6月剩余应还\u003C/span\u003E\u003Cspan style='color: #333E45; font-size: 24px'\u003E515.70\u003C/span\u003E",
+      "repayingTip": ""
+    },
+    "goodsInfoList": [
+      {
+        "billId": "ee204ee8-98ae-49cc-8f0d-71fbfa767e05",
+        "billNo": "EP202305311099034",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "2.01",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E2.01\u003C/span\u003E",
+        "goodsDesc": "都昌县聪静百货店",
+        "goodsOrderNo": "ee204ee8-98ae-49cc-8f0d-71fbfa767e05",
+        "occurDate": "05月31日",
+        "occurDateStr": "20230531123724",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "f9fbfb01-f84b-4d28-a48b-ab89ba2ac3ca",
+        "billNo": "EP202305301138263",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "5.04",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E5.04\u003C/span\u003E",
+        "goodsDesc": "扫二维码付款",
+        "goodsOrderNo": "f9fbfb01-f84b-4d28-a48b-ab89ba2ac3ca",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530154509",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "f8e53e13-6944-4969-961a-a849fe1f48d3",
+        "billNo": "EP202305301110691",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "10.07",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E10.07\u003C/span\u003E",
+        "goodsDesc": "扫二维码付款",
+        "goodsOrderNo": "f8e53e13-6944-4969-961a-a849fe1f48d3",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530133140",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "5f9ccaeb-85a3-45f7-a074-f6ede1efa92f",
+        "billNo": "EP202305301110593",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "1.01",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E1.01\u003C/span\u003E",
+        "goodsDesc": "豫上网",
+        "goodsOrderNo": "5f9ccaeb-85a3-45f7-a074-f6ede1efa92f",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530133111",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "69a27468-4c7b-4677-a8b4-ff34a3d10be1",
+        "billNo": "EP202305301109936",
+        "billType": "NORMAL",
+        "display": true,
+        "goodsAmount": "17.29",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E17.29\u003C/span\u003E",
+        "goodsDesc": "\u003Cspan style='color: #333E45'\u003E第1/\u003Cspan style='color: #9A9DA0'\u003E12\u003C/span\u003E期 扫二维码付款\u003C/span\u003E",
+        "goodsOrderNo": "69a27468-4c7b-4677-a8b4-ff34a3d10be1",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530132758",
+        "stage": 1,
+        "totalStage": 12
+      },
+      {
+        "billId": "9d424080-f324-4e2e-ae6d-22d816d8532c",
+        "billNo": "EP202305301038131",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "21.15",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E21.15\u003C/span\u003E",
+        "goodsDesc": "扫二维码付款",
+        "goodsOrderNo": "9d424080-f324-4e2e-ae6d-22d816d8532c",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530074630",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "ca2e402c-afb8-4694-9fb8-858760f124dd",
+        "billNo": "EP202305301020946",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "8.06",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E8.06\u003C/span\u003E",
+        "goodsDesc": "扫二维码付款",
+        "goodsOrderNo": "ca2e402c-afb8-4694-9fb8-858760f124dd",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530050401",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "94eeb0d1-cb15-4ffb-8829-e1f981d46d0a",
+        "billNo": "EP202305291172827",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "15.12",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E15.12\u003C/span\u003E",
+        "goodsDesc": "扫二维码付款",
+        "goodsOrderNo": "94eeb0d1-cb15-4ffb-8829-e1f981d46d0a",
+        "occurDate": "05月29日",
+        "occurDateStr": "20230529184003",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "0c76bee9-5ebe-4e9a-a5e1-00aa197f17f2",
+        "billNo": "EP202305281182729",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "10.09",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E10.09\u003C/span\u003E",
+        "goodsDesc": "微信零钱充值账户",
+        "goodsOrderNo": "0c76bee9-5ebe-4e9a-a5e1-00aa197f17f2",
+        "occurDate": "05月28日",
+        "occurDateStr": "20230528190234",
+        "stage": 1,
+        "totalStage": 1
+      },
+      {
+        "billId": "634d3598-a894-4c74-a291-b4557ab6a078",
+        "billNo": "EP202305271130906",
+        "billType": "NORMAL",
+        "display": false,
+        "goodsAmount": "18.17",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E18.17\u003C/span\u003E",
+        "goodsDesc": "胖东来天使城餐饮",
+        "goodsOrderNo": "634d3598-a894-4c74-a291-b4557ab6a078",
+        "occurDate": "05月27日",
+        "occurDateStr": "20230527150116",
+        "stage": 1,
+        "totalStage": 1
+      }
+    ],
+    "hasNextPage": true,
+    "pageNo": 0,
+    "topTitle": "6月应还"
+  },
+  "toRepayBillDetail": {
+    "accountNo": "202307",
+    "billGeneralCard": {
+      "billAmountDetailInfo": {
+        "brightInfo": [
+          {
+            "content": "\u003Cspan style='color: #707681; font-size: 14px'\u003E每期账单金额=每笔消费交易本金+利息的总和；按日计息，计息时间为交易日至出账日\u003C/span\u003E",
+            "itemCaption": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E合计需还\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #333E45; font-size: 14px'\u003E94.75\u003C/span\u003E"
+          }
+        ],
+        "darkInfo": [
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总本金\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E81.40\u003C/span\u003E"
+          },
+          {
+            "itemCaption": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E总息费\u003C/span\u003E",
+            "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 14px'\u003E13.35\u003C/span\u003E"
+          }
+        ]
+      },
+      "billAmountExtItemRichText": "",
+      "billClearDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E好棒！比个心\u003C/span\u003E",
+      "billClearTitle": "",
+      "billCleared": false,
+      "cardTag": "未出账",
+      "cardTagColor": "#3BBDDF",
+      "cardTitle": "\u003Cspan style='color: #9A9DA0'\u003E7月剩余待还\u0028元\u0029\u003C/span\u003E",
+      "haveBill": true,
+      "repayAmountDesc": "\u003Cspan style='color: #333E45; font-size: 36px'\u003E94.75\u003C/span\u003E",
+      "repayDateDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E最后还款日\u003C/span\u003E\u003Cspan style='color: #FF322C; font-size: 12px'\u003E07月10日\u002839天后\u0029\u003C/span\u003E"
+    },
+    "billStatus": "无账单",
+    "billTotalNumberDesc": "本月账单明细共3笔",
+    "bottomBar": {
+      "buttonInfo": {
+        "buttonDesc": "提前还款",
+        "disabled": false,
+        "url": "https://c.lattebank.com/loanweb/repayment/v2/confirm?billtype=one&surveyPageId=repayment_confirm&__beginFlow=1"
+      },
+      "repayAmountDesc": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E6月剩余应还\u003C/span\u003E\u003Cspan style='color: #333E45; font-size: 24px'\u003E515.70\u003C/span\u003E",
+      "repayingTip": ""
+    },
+    "goodsInfoList": [
+      {
+        "billId": "69a27468-4c7b-4677-a8b4-ff34a3d10be1",
+        "billNo": "EP202305301109936",
+        "billType": "NORMAL",
+        "display": true,
+        "goodsAmount": "18.91",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E18.91\u003C/span\u003E",
+        "goodsDesc": "\u003Cspan style='color: #333E45'\u003E第2/\u003Cspan style='color: #9A9DA0'\u003E12\u003C/span\u003E期 扫二维码付款\u003C/span\u003E",
+        "goodsOrderNo": "69a27468-4c7b-4677-a8b4-ff34a3d10be1",
+        "occurDate": "05月30日",
+        "occurDateStr": "20230530132758",
+        "stage": 2,
+        "totalStage": 12
+      },
+      {
+        "billId": "77e0b41b-c4c0-4d3c-896b-267a1ea80220",
+        "billNo": "EP202305201212382",
+        "billType": "NORMAL",
+        "display": true,
+        "goodsAmount": "47.47",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E47.47\u003C/span\u003E",
+        "goodsDesc": "\u003Cspan style='color: #333E45'\u003E第2/\u003Cspan style='color: #9A9DA0'\u003E12\u003C/span\u003E期 李凯利\u003C/span\u003E",
+        "goodsOrderNo": "77e0b41b-c4c0-4d3c-896b-267a1ea80220",
+        "occurDate": "05月20日",
+        "occurDateStr": "20230520194913",
+        "stage": 2,
+        "totalStage": 12
+      },
+      {
+        "billId": "f2048dcc-7fa5-48b9-b15e-697453dce29e",
+        "billNo": "EP202305181079027",
+        "billType": "NORMAL",
+        "display": true,
+        "goodsAmount": "28.37",
+        "goodsAmountDesc": "\u003Cspan style='color: #333E45; font-size: 15px'\u003E28.37\u003C/span\u003E",
+        "goodsDesc": "\u003Cspan style='color: #333E45'\u003E第2/\u003Cspan style='color: #9A9DA0'\u003E12\u003C/span\u003E期 微信零钱充值账户\u003C/span\u003E",
+        "goodsOrderNo": "f2048dcc-7fa5-48b9-b15e-697453dce29e",
+        "occurDate": "05月18日",
+        "occurDateStr": "20230518105239",
+        "stage": 2,
+        "totalStage": 12
+      }
+    ],
+    "hasNextPage": true,
+    "pageNo": 0,
+    "topTitle": "7月待还"
+  }
+}

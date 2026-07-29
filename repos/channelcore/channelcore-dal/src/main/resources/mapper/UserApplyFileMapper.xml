@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.UserApplyFileMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyFile" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="serial" property="serial" jdbcType="VARCHAR" />
+    <result column="cuid" property="cuid" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="lawid" property="lawid" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="VARCHAR" />
+    <result column="address" property="address" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, serial, cuid, uid, channel, lawid, type, address, ext_info, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from bus_user_apply_file
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyFile" >
+    insert into bus_user_apply_file (id, serial, cuid, 
+      uid, channel, lawid, 
+      type, address, ext_info, 
+      created_at, updated_at)
+    values (#{id,jdbcType=BIGINT}, #{serial,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR}, 
+      #{uid,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{lawid,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{extInfo,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyFile" >
+    insert into bus_user_apply_file
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="serial != null" >
+        serial,
+      </if>
+      <if test="cuid != null" >
+        cuid,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="lawid != null" >
+        lawid,
+      </if>
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="address != null" >
+        address,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="serial != null" >
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null" >
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawid != null" >
+        #{lawid,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null" >
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

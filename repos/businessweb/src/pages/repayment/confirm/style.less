@@ -1,0 +1,727 @@
+@import '../global.less';
+
+.repayment-confirm-new {
+  min-height: 100vh;
+  // background-color: #eda1a1;
+  padding-bottom: 246px;
+  background-color: #f8f9fd;
+
+  &-public {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 642px;
+    height: 144px; // 0517 高度改为60px
+    font-size: 28px;
+    background-color: #fff;
+
+    .img-select {
+      min-width: 40px;
+      height: 40px; // 图片由不带边的36px修改为带边的40px
+    }
+
+    &-box {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      &-icon {
+        width: 60px;
+        min-width: 60px;
+        height: 60px;
+        min-height: 60px;
+      }
+
+      &-name {
+        display: flex;
+        flex-direction: column;
+        margin-left: 20px;
+
+        &-main {
+          margin-bottom: 8px;
+
+          &-time {
+            margin-left: 8px;
+            color: #999;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: normal;
+          }
+        }
+
+        &-extra {
+          color: #666;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: 36px; /* 150% */
+        }
+      }
+    }
+
+    .text {
+      color: #666;
+      font-size: 22px;
+    }
+
+    .showDisable {
+      color: #d1d1d1;
+    }
+
+    .public-short-divider {
+      position: absolute;
+      bottom: 0;
+      width: 690px;
+      height: 1px;
+      background: #f8f8f8;
+    }
+  }
+
+  &-tip {
+    width: 100%;
+    height: 28px;
+    min-height: 28px;
+    margin-bottom: 26px;
+    color: #666;
+    font-size: 24px;
+    font-family: PingFangSC-Regular;
+    line-height: 28px;
+    text-align: center;
+  }
+
+  &_discount {
+    margin: 20px 0;
+    color: #333e45;
+    font-size: 28px;
+    // background-color: #fff;
+
+    &-coupon {
+      height: 100px;
+      padding: 0 30px;
+
+      .img-coupon {
+        box-sizing: content-box;
+        width: 48px;
+        height: 48px;
+        padding-right: 18px;
+      }
+
+      .img-right-arrow {
+        box-sizing: content-box;
+        width: 12px;
+        height: 20px;
+        padding-left: 10px;
+      }
+    }
+
+    &-overpayment {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      height: 120px;
+      margin: 28px 30px;
+      padding: 0 24px;
+      color: #333;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      background-color: #fff;
+      border-radius: 16px;
+
+      &.has-border {
+        border-top: 1px solid #dfdfdf;
+      }
+
+      &-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        div {
+          height: 40px;
+          line-height: 40px;
+        }
+      }
+
+      &-left-icon {
+        width: 60px;
+        min-width: 60px;
+        height: 60px;
+        min-height: 60px;
+        margin-right: 20px;
+      }
+
+      &-left-amount {
+        margin-left: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: 40px;
+      }
+
+      &-right-icon {
+        width: 40px;
+        min-width: 40px;
+        height: 40px; // 图片由不带边的36px修改为带边的40px
+        min-height: 40px;
+      }
+
+      .overpayment-amount {
+        color: #ff673f;
+      }
+    }
+  }
+
+  &-bottom-tips {
+    width: 100%;
+    margin-top: 24px;
+    padding: 0 30px;
+    color: #666;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+  }
+
+  .tip-content {
+    &_title {
+      margin: 0 auto 20px;
+      color: #333;
+      font-size: 36px;
+      font-family: PingFangSC-Medium;
+      text-align: center;
+    }
+  }
+
+  .repay-disabled {
+    // opacity: 0.7;
+    color: #d1d1d1;
+  }
+
+  &-card {
+    margin-top: 20px;
+    background-color: #fff;
+
+    &-main-list {
+      position: relative;
+      width: 642px;
+      height: 144px;
+
+      &-short-divider {
+        position: absolute;
+        bottom: 0;
+        width: 645px;
+        height: 1px;
+        background: #f8f8f8;
+      }
+    }
+
+    &-repay-disabled > &-list__left {
+      color: #666;
+      opacity: 0.6;
+    }
+
+    .img-logo {
+      position: absolute;
+      top: 50%;
+      left: -10px;
+      width: 28px;
+      height: 28px;
+      margin-right: 10px;
+      line-height: 0;
+      transform: translateY(-50%);
+    }
+
+    .img-switch {
+      width: 40px;
+      height: 40px; // 图片由不带边的36px修改为带边的40px
+      margin-left: 20px;
+    }
+
+    .img-switch-close {
+      transform: rotate(90deg);
+    }
+
+    .img-switch-open {
+      transform: rotate(-90deg);
+    }
+
+    .img-select {
+      width: 40px;
+      height: 40px; // 图片由不带边的36px修改为带边的40px
+    }
+
+    &-list {
+      height: 100px;
+      color: #333e45;
+      font-size: 28px;
+
+      &__left {
+        &-headicon {
+          width: 60px;
+          height: 60px;
+          min-height: 60px;
+          min-height: 60px;
+          margin-right: 20px;
+        }
+
+        .repay-name {
+          // padding-left: 10px; // 0517 左改为5
+        }
+
+        .repay-tag {
+          // line-height: 28px;
+          display: inline-flex;
+          align-items: center;
+          justify-items: center;
+          margin-left: 10px;
+          font-family: PingFangSC-Regular;
+
+          & > span {
+            display: block;
+            padding: 0 10px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 20px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: 28px; /* 140% */
+            background: linear-gradient(180deg, #ff866b 0%, #ff4e39 100%);
+            border-radius: 14px 14px 14px 0;
+          }
+        }
+
+        &-head {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start !important;
+
+          .head-name {
+            display: flex;
+            align-items: center;
+            // margin-bottom: 10px;
+          }
+
+          .head-extra {
+            color: #666;
+            font-size: 22px;
+
+            .head-extra-text {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: center;
+              margin-top: 10px;
+
+              .head-extra-icon {
+                width: 24px;
+                min-width: 24px;
+                height: 24px;
+                min-height: 24px;
+                margin-top: 2px;
+                margin-left: 8px;
+              }
+            }
+          }
+        }
+      }
+
+      &__right {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: flex-end;
+        margin-right: 30px;
+
+        &__tips {
+          margin-top: 8px;
+          margin-right: 30px;
+          overflow: hidden;
+          color: #666;
+          font-size: 22px;
+          line-height: 30px;
+          white-space: nowrap;
+          text-align: right;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .card-info-container {
+        .info {
+          position: relative;
+          height: 40px;
+          padding-left: 28px;
+
+          .tag {
+            height: 36px;
+            padding: 0 6px;
+            color: #fff;
+            font-size: 22px;
+            background: #74d4e3;
+            border-radius: 4px;
+          }
+        }
+
+        .desc {
+          margin: 4px 0 0 40px;
+          color: #9a9da0;
+          font-size: 26px;
+        }
+      }
+    }
+
+    &-sub-list {
+      &__left {
+        margin-left: 80px;
+      }
+
+      &:last-child {
+        border: none;
+      }
+    }
+
+    &-sub-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 690px;
+      height: 144px;
+      min-height: 144px;
+      padding: 30px 0;
+      background: #fff;
+      border-bottom: 2px solid #f8f8f8;
+
+      &-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+
+        .sub-card-item-logo {
+          width: 60px;
+          min-width: 60px;
+          height: 60px;
+          min-height: 60px;
+        }
+
+        .sub-card-item-text {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          margin-left: 20px;
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: normal;
+
+          .sub-card-item-name {
+          }
+
+          .sub-card-item-desc {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            // justify-content: flex-start;
+            margin-top: 8px;
+            color: #666;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: 36px; /* 150% */
+
+            .desc-extra-icon {
+              width: 24px;
+              min-width: 24px;
+              height: 24px;
+              min-height: 24px;
+              margin-left: 8px;
+            }
+          }
+        }
+      }
+
+      &-icon {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        min-height: 40px;
+      }
+    }
+
+    &-sub-item-repay-disabled > &-sub-item-left {
+      color: #555;
+      opacity: 0.6;
+    }
+
+    &-add {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #333e45;
+      font-size: 28px;
+      line-height: 100px;
+      border: none;
+
+      &_content {
+        display: flex;
+        align-items: center;
+        margin-left: 80px;
+
+        &_left {
+          width: 28px;
+          height: 28px;
+          margin-right: 16px;
+        }
+      }
+
+      &_right {
+        width: 40px;
+        height: 40px;
+        margin-right: 30px;
+      }
+    }
+  }
+
+  &-fold {
+    width: 690px;
+    margin: 28px 30px 0;
+    padding: 0 24px;
+    overflow: hidden;
+    background-color: #fff;
+    border-radius: 16px;
+
+    &-list {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      height: 100px;
+      border-bottom: 1px solid #f8f8f8;
+
+      &-left {
+        flex: 2;
+        box-sizing: border-box;
+        height: 100%;
+        padding: 30px 30px 30px 0;
+        color: #333;
+        font-size: 28px;
+        line-height: 40px;
+        text-align: left;
+      }
+
+      &-right {
+        display: flex;
+        flex: 2;
+        align-items: center;
+        justify-content: flex-end;
+        box-sizing: border-box;
+        min-width: 200px;
+        height: 100%;
+        padding: 30px 0 30px 30px;
+
+        &-text {
+          margin-right: 18px;
+          overflow: hidden;
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: normal;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+
+        .fold-img-switch {
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          max-height: 36px;
+        }
+      }
+    }
+
+    &-repayWay-list {
+      display: flex;
+      flex-direction: column;
+
+      &-addcard {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 642px;
+        height: 100px;
+        color: #1d96e5;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+
+        &-icon {
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+        }
+      }
+    }
+
+    .img-logo {
+      position: absolute;
+      top: 50%;
+      left: -10px;
+      width: 28px;
+      height: 28px;
+      margin-right: 10px;
+      line-height: 0;
+      transform: translateY(-50%);
+    }
+
+    .img-switch {
+      width: 40px;
+      height: 40px; // 图片由不带边的36px修改为带边的40px
+      margin-left: 20px;
+    }
+
+    .img-switch-close {
+      transform: rotate(90deg);
+    }
+
+    .img-switch-open {
+      transform: rotate(-90deg);
+    }
+
+    .img-select {
+      width: 40px;
+      height: 40px; // 图片由不带边的36px修改为带边的40px
+    }
+  }
+
+  &-vode-error {
+    margin: 6px 0 0 30px;
+    color: red;
+    font-size: 26px;
+  }
+
+  &-bottom-area {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    // max-height: 254px;
+    padding: 0 30px 30px;
+    background-color: #fff;
+    // background-color: #e2c0c0;
+    border-top: 1px solid #efefef;
+
+    &-agreement {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: left;
+      height: 34px;
+      margin-top: 30px;
+
+      &-icon {
+        flex-shrink: 0;
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        min-height: 38px;
+        margin-right: 10px;
+      }
+
+      &-text {
+        color: #5c5c5c;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      &-contract {
+        // color: #5c5c5c;
+        color: #1d96e5;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+    }
+
+    &-button {
+      width: 690px;
+      height: 100px;
+      min-height: 100px;
+      margin-top: 30px;
+      margin-bottom: 26px;
+      color: #fff;
+      font-size: 32px;
+      background-image: linear-gradient(124deg, #00b5e4 0%, #377be6 100%);
+      border-radius: 50px;
+    }
+  }
+
+  .disable {
+    background-image: linear-gradient(135deg, #00b5e4 0%, #377be6 100%);
+    opacity: 0.4;
+  }
+
+  .head-margin {
+    padding: 20px 0; // 0517 10
+
+    &-box {
+      // padding-left: 10px; // 0517 5
+    }
+  }
+
+  .special-head {
+    min-height: 120px; // 0517 60
+  }
+
+  .special-list {
+    height: 120px;
+  }
+}
+
+.repayment-confirm-new-bottomHeighter {
+  padding-bottom: 310px;
+}
+
+.short-divider {
+  position: absolute;
+  bottom: 0;
+  width: 690px;
+  height: 1px;
+  margin: 0 30px;
+  background: #f8f8f8;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #f1f1f1;
+}

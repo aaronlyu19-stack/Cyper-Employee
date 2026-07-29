@@ -1,0 +1,137 @@
+// @border: 1px solid #f6f6f6;
+// @main-color: #333e45;
+// @secondary-color: #9a9da0;
+
+.bill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: content-box;
+  height: 192px;
+  padding: 0 30px;
+  background-color: #fff;
+  border-radius: 2px;
+  box-shadow: 0 6px 14px 0 rgba(0, 0, 0, 0.06);
+
+  &.padding-72 {
+    padding-bottom: 72px;
+  }
+
+  &-empty {
+    min-height: 234px;
+  }
+
+  &-clear {
+    margin-top: 30px;
+
+    img {
+      width: 126px;
+      height: 152px;
+      margin-right: 20px;
+    }
+  }
+
+  &-empty,
+  &-clear {
+    margin-left: 10px;
+
+    .main {
+      color: #333e45;
+      font-size: 52px;
+    }
+
+    .desc {
+      margin-top: 24px;
+      color: #9a9da0;
+      font-size: 24px;
+    }
+  }
+
+  &-desc {
+    width: 100%;
+    color: #9a9da0;
+
+    .left {
+      font-size: 28px;
+    }
+
+    .right {
+      font-size: 24px;
+    }
+  }
+
+  &-main {
+    display: flex;
+    margin-top: 40px;
+
+    &-amount {
+      color: #333e45;
+      font-size: 72px;
+    }
+
+    &-tag {
+      margin: 16px 0 0 20px;
+      color: #33cced;
+      font-size: 24px;
+
+      span {
+        display: flex;
+        padding: 0 9px;
+      }
+    }
+  }
+
+  &-info {
+    position: absolute;
+    top: 192px;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    background-color: #fff;
+
+    &.expanded-list {
+      max-height: 40vw;
+    }
+
+    &-list {
+      margin: 10px 30px 0;
+      overflow: hidden;
+
+      &.collapsed {
+        max-height: 0;
+        transition: max-height 0.2s ease-in;
+      }
+
+      &.expanded {
+        max-height: 300px;
+        transition: max-height 0.2s ease-in;
+      }
+
+      .dashed-line {
+        margin: 20px 0;
+      }
+    }
+
+    &-collapsed {
+      height: 80px;
+      text-align: center;
+    }
+  }
+
+  &-icon {
+    width: 20px;
+    height: 12px;
+    margin-top: 38px;
+
+    &.collapsed {
+      transform: rotate(0deg);
+      transition: transform 0.2s ease-in;
+    }
+
+    &.expanded {
+      transform: rotate(180deg);
+      transition: transform 0.2s ease-in;
+    }
+  }
+}

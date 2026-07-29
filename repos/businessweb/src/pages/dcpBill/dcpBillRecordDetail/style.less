@@ -1,0 +1,140 @@
+.BillRecordDetail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  // width: 100%;
+  width: 750px;
+  // width: 100vw;
+  height: 100vh;
+  padding-top: 30px;
+  background-color: #f8f9fd;
+  // background-color: #5b70c6;
+
+  .mainDetail {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 690px;
+    height: 284px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+
+    .mainTitle {
+      box-sizing: border-box;
+      height: 48px;
+      color: #333;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 48px;
+
+      /* 171.429% */
+      text-align: center;
+    }
+
+    .mainAmt {
+      height: 100px;
+      margin-top: 8px;
+      color: #333;
+      font-weight: 500;
+      font-size: 72px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 100px;
+      text-align: center;
+    }
+
+    .mainStatus {
+      height: 40px;
+      margin-top: 8px;
+      color: #666;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 40px;
+      text-align: center;
+    }
+  }
+
+  .subDetail {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 690px;
+    // height: 500px;
+    margin-top: 24px;
+    color: #333;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+    background: #fff;
+    border-radius: 16px;
+
+    .subDetailItem {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      width: 642px;
+      height: 100px;
+      min-height: 100px;
+      border-bottom: 1px solid #f8f8f8;
+
+      .itemRight {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        .itemTag {
+          align-items: center;
+          box-sizing: border-box;
+          max-width: 140px;
+          height: 40px;
+          min-height: 40px;
+          max-height: 40px;
+          margin-right: 8px;
+          padding: 0 8px;
+          overflow: hidden;
+          color: #ff673f;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: 36px;
+
+          /* 100% */
+          white-space: nowrap;
+          text-align: center;
+          text-overflow: ellipsis;
+          border: 2px solid #ff673f;
+          border-radius: 8px;
+        }
+
+        .itemRightIcon {
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+          margin-top: 1px;
+          margin-left: 4px;
+        }
+      }
+    }
+  }
+
+  .subDetailTop {
+    margin-top: 30px !important;
+  }
+}

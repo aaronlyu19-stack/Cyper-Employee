@@ -1,0 +1,19 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('YQG','还款试算','repayTrial','$.method','/yqg/api/v1/repayment/getRepayDetail','repayTrial',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM','2023-06-15 11:27:31', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('YQG','repayTrial','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','REQUEST',0,'data','请求体',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','REQUEST',1,'order_no','订单编号','$.thirdOrderNo','String','$.data.order_no','String','data',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','REQUEST',1,'period_nos','期数','$.periodNos','String','$.data.period_nos','String','data',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','REQUEST',1,'userId','授信编号','$.userId','String',NULL,NULL,'data','{"handleType":"LEND","method":"queryLendOrderBySerial","handleParam":{"serial":"$.data.order_no","channel":"YQG"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}','$.cuid',NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'amount','待还金额','$.amount','Integer','$.amount','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'principal','待还本金','$.principal','Integer','$.principal','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'interest','待还利息','$.fee','Integer','$.interest','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'service_fee','待还服务费','$.warrantyFee','Integer','$.service_fee','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'overdue_interest','待还罚息','$.interest','Integer','$.overdue_interest','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'other_fee','待还其他费用',NULL,NULL,'$.other_fee','Double',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'remark','费用明细',NULL,NULL,'$.remark','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'bank_name','银行名称',NULL,NULL,'$.bank_name','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'bank_card','还款卡号',NULL,NULL,'$.bank_card','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM'),
+('YQG','repayTrial','RESPONSE',0,'can_change_card','是否支持更换还款卡',NULL,NULL,'$.can_change_card','Integer',NULL,NULL,NULL,NULL,'1',NULL,NULL,'2023-06-15 11:27:31', 'SYSTEM', '2023-06-15 11:27:31', 'SYSTEM');

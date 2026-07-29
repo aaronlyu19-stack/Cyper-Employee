@@ -1,0 +1,56 @@
+.dialog {
+  // -ms-touch-action: none;
+  // touch-action: none;
+}
+
+.dialogMask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  background-color: rgba(0, 0, 0, 0.6);
+  touch-action: none;
+}
+
+.dialogWrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  height: 100%;
+  touch-action: none;
+}
+
+.dialogContent {
+  position: relative;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 640px;
+  background: #fff;
+
+  .safearea {
+    width: 100%;
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom);
+    background: #fff;
+  }
+}
+
+.dialogBody {
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.pageHidden {
+  position: fixed;
+  width: 100%;
+}

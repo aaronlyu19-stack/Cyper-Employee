@@ -1,0 +1,96 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','推送借据及还款计划','repayPlanNotify','$.method','repayPlanNotify','repayPlanNotify',1,'HTTP_OUT',NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM','2025-01-14 18:26:20', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','repayPlanNotify','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'drawReqNo','平台授信申请号','$.thirdOrderNo',NULL,'$.content.drawReqNo','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'fundDrawNo','平台借款申请号','$.thirdOrderNo',NULL,'$.content.fundDrawNo','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanAmt','放款金额','$.amount',NULL,'$.content.loanAmt','BigDecimal','content','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.amount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanTerm','借款期数','$.orderInfo.totalStage',NULL,'$.content.loanTerm','Integer','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanYearRate','放款年利率','$.annualFeeRate',NULL,'$.content.loanYearRate','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanSuccTime','放款成功时间',NULL,NULL,'$.content.loanSuccTime','String','content','{"handleType":"DATE","method":"long2Str","handleParam":{"longDate":"$.lendSuccessTime","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'interestMethod','计息方式',NULL,NULL,'$.content.interestMethod','String','content',NULL,NULL,NULL,'2',NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'repayMethod','还款方式',NULL,NULL,'$.content.repayMethod','String','content',NULL,NULL,NULL,'2',NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanStatus','借据状态',NULL,NULL,'$.content.loanStatus','String','content','{"handleType":"LEND_PLAN","method":"loanStatusConvert","handleParam":{"overDueDays":"$.orderInfo.exceedDay","loanStatus":"$.loanStatus","message":"$.message","payFlag":"$.orderInfo.payFlag"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanSettleTime','结清时间',NULL,NULL,'$.content.loanSettleTime','String','content','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.orderInfo.settleDate","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanOverdueDays','逾期天数','$.orderInfo.exceedDay',NULL,'$.content.loanOverdueDays','Integer','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',1,'loanRepayPlanList','借据还款计划','$.orderInfo.plans','List<Object>','$.content.loanRepayPlanList','List<Object>','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'periodNo','期次','$.stageNo',NULL,'$.periodNo','Integer','loanRepayPlanList',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'dateDue','应还款日期','$.dueTime',NULL,'$.dateDue','String','loanRepayPlanList','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.repaymentDate","format":"yyyy-MM-dd"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'deserveTotalAmt','本期应还总额','$.amount',NULL,'$.deserveTotalAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.amount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'deservePrinAmt','本期应还本金','$.principal',NULL,'$.deservePrinAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.principal"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'deserveIntAmt','本期应还利息','$.fee',NULL,'$.deserveIntAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.fee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'deserveOintAmt','应还罚息','$.interest',NULL,'$.deserveOintAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.fee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'deserveOtherFeeAmt','应还其他费用','$.warrantyFee',NULL,'$.deserveOtherFeeAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "LEND_PLAN",
+ "method": "sumAndFen2Yuan",
+ "handleParam": {"sum1": "$.warrantyFee", "sum2": "$.prepaymentFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.NumberFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'actTotalAmt','已还总金额','$.paidAmount',NULL,'$.actTotalAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidAmount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'actPrinAmt','已还本金','$.paidPrincipal',NULL,'$.actPrinAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidPrincipal"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'actIntAmt','已还利息','$.paidFee',NULL,'$.actIntAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'actOintAmt','已还罚息','$.paidInterest',NULL,'$.actOintAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidInterest"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'actOtherFeeAmt','应还其他费用','$.paidWarrantyFee',NULL,'$.actOtherFeeAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "LEND_PLAN",
+ "method": "sumAndFen2Yuan",
+ "handleParam": {"sum1": "$.paidWarrantyFee", "sum2": "$.paidPrepaymentFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.NumberFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'status','当期状态',NULL,NULL,'$.status','String','loanRepayPlanList','{"handleType":"LEND_PLAN","method":"lendStatusConvert","handleParam":{"overDueDays":"$.overDueDays","loanStatus":"$.lendStatus"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'overdueDays','当期逾期天数','$.overDueDays',NULL,'$.overdueDays','Integer','loanRepayPlanList',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'settleTime','当期结清时间',NULL,NULL,'$.settleTime','String','loanRepayPlanList','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.repaidAt","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'result','响应码',NULL,NULL,'$.content.result','Integer','bizData',NULL,NULL,NULL,'1',NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','REQUEST',2,'reasonDesc','失败原因描述',NULL,NULL,'$.content.reasonDesc','String','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','RESPONSE',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM'),
+('LXJ','repayPlanNotify','RESPONSE',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:26:20', 'SYSTEM', '2025-01-14 18:26:20', 'SYSTEM');

@@ -1,0 +1,12 @@
+SELECT
+	 concat('(\'',uid,'\',\'',
+	cuid,'\',\'',
+	serial ,'\',\'',
+	'DC_HB','\',\'',
+	'20240620','\'),'
+	)
+FROM
+	channelcore.bus_user_apply bua
+WHERE
+	channel = 'MSXJ'
+	and status = 'ACCEPTED';

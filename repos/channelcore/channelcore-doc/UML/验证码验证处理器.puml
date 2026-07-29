@@ -1,0 +1,13 @@
+@startuml
+
+
+abstract class BaseBizFlowProcess{
+                                 abstract ProcessResult doProcess()
+                                 }
+
+BaseBizFlowProcess <|-- VerifyVcodeProcess
+
+class VerifyVcodeProcess {
+verifyVcode()
+}
+@enduml

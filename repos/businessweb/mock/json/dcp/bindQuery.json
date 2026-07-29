@@ -1,0 +1,75 @@
+{
+  "aliPayBindPictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/bangding/zfb.png",
+  "bindCardTipPupop": {
+    "countDownTimes": 10,
+    "message": "绑定后将按您的消费偏好设置分期期数并产生分期费用，相关疑问可咨询400-681-6666",
+    "needCountDown": true,
+    "negativeInfo": {
+      "disabled": false,
+      "text": "不再提示"
+    },
+    "positiveInfo": {
+      "disabled": false,
+      "text": "去绑定"
+    },
+    "title": "温馨提示"
+  },
+  "jumpThirdButton": {
+    "leftButton": {
+      "backGroundColor": "#3DB271",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到微信",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=WECHAT"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431666015920870",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/wx.png",
+      "openAccount": false,
+      "payChannel": "WECHAT",
+      "scene": "BIND_CARD",
+      "text": "打开微信",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=WECHAT&scene=BIND_CARD&cardNo=6236431666015920870"
+    },
+    "rightButton": {
+      "backGroundColor": "#1577FF",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到支付宝",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=ALIPAY"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431666015920870",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/zfb.png",
+      "openAccount": false,
+      "payChannel": "ALIPAY",
+      "scene": "BIND_CARD",
+      "text": "打开支付宝",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=ALIPAY&scene=BIND_CARD&cardNo=6236431666015920870"
+    }
+  },
+  "mainCardBindInfo": {
+    "cardNo": "6236431666015920870",
+    "jumpName": "手机号不用了，点击更新预留信息",
+    "jumpUrl": "huanbei://mPaaS/enjoyPayUpdateAccountInfo?payChannel=WECHAT",
+    "mobile": "134****6168",
+    "name": "*美玲"
+  },
+  "weChatBindPictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/bangding/wx.png"
+}

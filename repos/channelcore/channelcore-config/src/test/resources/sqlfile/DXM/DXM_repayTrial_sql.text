@@ -1,0 +1,20 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('DXM','还款试算','repayTrial','$.method','repayTrial','repayTrial',1,'HTTP_IN',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM','2023-08-14 16:52:50', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('DXM','repayTrial','REQUEST',0,'icode','度小满分配的机构码',NULL,NULL,'$.icode','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'key','对称加密密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'salt','对称加密 IV',NULL,NULL,'$.salt','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'data','对称加密后的业务数据',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'bizType','具体业务类型',NULL,NULL,'$.bizType','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'alg','加密算法',NULL,NULL,'$.alg','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',0,'version','版本',NULL,NULL,'$.version','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',1,'reqSn','请求流水号',NULL,NULL,'$.data.reqSn','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',1,'timestamp','毫秒时间戳',NULL,NULL,'$.data.timestamp','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',1,'bizMsg','业务数据',NULL,NULL,'$.data.bizMsg','Object','data',NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',2,'instLoanId','合作机构借据ID','$.thirdOrderNo','String','$.data.bizMsg.instLoanId','String','bizMsg',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',2,'customerId','客户ID','$.userId','String','$.data.bizMsg.customerId','Long','bizMsg',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',2,'repaymentType','还款类型',NULL,NULL,'$.data.bizMsg.repaymentType',NULL,'bizMsg',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',2,'repaymentAmount','还款金额',NULL,NULL,'$.data.bizMsg.repaymentAmount',NULL,'bizMsg',NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM'),
+('DXM','repayTrial','REQUEST',2,'period','还款期序',NULL,NULL,'$.data.bizMsg.period',NULL,'bizMsg',NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-14 16:52:50', 'SYSTEM', '2023-08-14 16:52:50', 'SYSTEM');

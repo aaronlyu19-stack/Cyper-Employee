@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.SensitiveCusMobMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.SensitiveCusMob" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="contact_name" property="contactName" jdbcType="VARCHAR" />
+    <result column="mob_md5" property="mobMd5" jdbcType="VARCHAR" />
+    <result column="mob_sha" property="mobSha" jdbcType="VARCHAR" />
+    <result column="key_word" property="keyWord" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, uid, contact_name, mob_md5, mob_sha, key_word, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select
+    <include refid="Base_Column_List" />
+    from sensitive_cus_mob
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.SensitiveCusMob" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into sensitive_cus_mob (uid, contact_name, mob_md5,
+      mob_sha, key_word, created_at,
+      updated_at)
+    values (#{uid,jdbcType=VARCHAR}, #{contactName,jdbcType=VARCHAR}, #{mobMd5,jdbcType=VARCHAR},
+      #{mobSha,jdbcType=VARCHAR}, #{keyWord,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP},
+      #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.SensitiveCusMob" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into sensitive_cus_mob
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="contactName != null" >
+        contact_name,
+      </if>
+      <if test="mobMd5 != null" >
+        mob_md5,
+      </if>
+      <if test="mobSha != null" >
+        mob_sha,
+      </if>
+      <if test="keyWord != null" >
+        key_word,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="contactName != null" >
+        #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="mobMd5 != null" >
+        #{mobMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="mobSha != null" >
+        #{mobSha,jdbcType=VARCHAR},
+      </if>
+      <if test="keyWord != null" >
+        #{keyWord,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.SensitiveCusMob" >
+    update sensitive_cus_mob
+    <set >
+      <if test="uid != null" >
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="contactName != null" >
+        contact_name = #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="mobMd5 != null" >
+        mob_md5 = #{mobMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="mobSha != null" >
+        mob_sha = #{mobSha,jdbcType=VARCHAR},
+      </if>
+      <if test="keyWord != null" >
+        key_word = #{keyWord,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.SensitiveCusMob" >
+    update sensitive_cus_mob
+    set uid = #{uid,jdbcType=VARCHAR},
+      contact_name = #{contactName,jdbcType=VARCHAR},
+      mob_md5 = #{mobMd5,jdbcType=VARCHAR},
+      mob_sha = #{mobSha,jdbcType=VARCHAR},
+      key_word = #{keyWord,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" parameterType="java.util.List">
+    insert into `sensitive_cus_mob`
+    (uid, contact_name, mob_md5, mob_sha, key_word)
+    values
+    <foreach collection="list" item="sensitiveCusMob" separator=",">
+      (
+      #{sensitiveCusMob.uid,jdbcType=VARCHAR},
+      #{sensitiveCusMob.contactName,jdbcType=VARCHAR},
+      #{sensitiveCusMob.mobMd5,jdbcType=VARCHAR},
+      #{sensitiveCusMob.mobSha,jdbcType=VARCHAR},
+      #{sensitiveCusMob.keyWord,jdbcType=VARCHAR}
+      )
+    </foreach>
+  </insert>
+
+</mapper>

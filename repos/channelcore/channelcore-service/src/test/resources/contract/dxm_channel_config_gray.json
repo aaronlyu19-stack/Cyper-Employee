@@ -1,0 +1,85 @@
+{
+  "accessConfig" : {
+    "accessFactor" : "MD5_MOBILE_CERTIFICATE_NO",
+    "accessStrategy" : false,
+    "accessTimeOut" : 1500,
+    "accessTypeList" : [ "AUDIT_CORE" ],
+    "accessWhiteList" : { },
+    "checkAccessReject" : false,
+    "checkAccessRejectDays" : 30,
+    "checkAccessSuccessHours" : 24
+  },
+  "cardConfig" : {
+    "cardFunction" : "DXM",
+    "cardNoNeedBindAsset" : false,
+    "cardSystemCode" : "DXM",
+    "lendBindCardImmediately" : false,
+    "repayBindCardImmediately" : false,
+    "secondBindCardMode" : "SIMPLE",
+    "signAndLendSubmit" : false,
+    "signAndRepaySubmit" : false,
+    "signedAndSendCode" : true
+  },
+  "channel" : "DXM",
+  "channelBaseConfig" : {
+    "appBindCardShow" : false,
+    "appContractShow" : false,
+    "appId" : "1202",
+    "appOrderInfoShow" : false,
+    "businessType" : "API_ASSET",
+    "channelName" : "度小满",
+    "egressAlias" : "egress_api_dxm",
+    "productId" : "dxmchannel",
+    "publicKey" : "1"
+  },
+  "contractConfig" : {
+    "bindCard" : "BINDCARD_STEP",
+    "contractMap" : {
+      "BIND_CARD" : "BINDCARD_STEP",
+      "CREDIT_APPLY" : "APPLY_STEP",
+      "FILTER_CREDIT_APPLY_CODE" : "",
+      "LEND" : "LOAN_STEP",
+      "FILTER_LEND_CODE" : "",
+      "FILTER_BIND_CARD_CODE" : ""
+    },
+    "contractUrl" : "https://c.sit.lattebank.com/channelcore",
+    "creditApply" : "APPLY_STEP",
+    "filterBindCardCode" : "",
+    "filterCreditApplyCode" : "",
+    "filterLendCode" : "",
+    "forcePopupContractList" : [ "nanjingbank_grjkht", "nanjingbank_wtbzht_zhx12", "nanjingbank_wtbzht_zhx24", "nanjingbank_dbh_zhx", "nanjingbank_zxsqs", "nanjingbank_ytsm", "nanjingbank_grzxcxsysqs", "xayh_grjkht", "xayh_wtdbht12", "xayh_wtdbht24", "xayh_wtdbht_zhx12", "xayh_wtdbht_zhx24", "xayh_zhsqs", "xayh_fxscnh", "MEIZHOUBANK.grjkht", "MEIZHOUBANK.grjkedht", "MEIZHOUBANK.grwtdbht24", "MEIZHOUBANK.grwtdbht12", "MEIZHOUBANK.grzxsqs", "MEIZHOUBANK.pdgrxxsqs", "MEIZHOUBANK.bhzxgrxxsqs", "MEIZHOUBANK.grxxcxjsysqs", "MEIZHOUBANK.wtkksqs", "htyh_grxfdkht", "htyh_grwtdbht", "htyh.wtdbhtzqllb", "htyh_wtdbhtzsph", "htyh_gezxsqs", "htyh_cns", "htyh_grxxcxsysqs", "people_credit" ],
+    "lend" : "LOAN_STEP",
+    "sceneCodes" : [ "APPLY_STEP", "LOAN_STEP", "BINDCARD_STEP" ],
+    "signUrlPrefix" : "https://c.sit.lattebank.com"
+  },
+  "creditConfig" : {
+    "apiAssetLightWhiteList" : [ ],
+    "applyChannel" : "DXM",
+    "availableQuotaChangeNotify" : "/extrisk/distr/t/instCommonCallback",
+    "creditAccessFeatures" : [ ],
+    "creditCoreTokenId" : "f4a089cf-617e-42de-837e-a0c814e534fe",
+    "creditResultNotify" : "/extrisk/distr/t/instCommonCallback",
+    "creditStrategy" : false,
+    "creditTemplate" : "DXM_APPLY",
+    "fileDownloadNotify" : "/extrisk/distr/t/instCommonCallback",
+    "newContract" : true,
+    "supplier" : "TC"
+  },
+  "lendConfig" : {
+    "againRoute" : false,
+    "lendAgainSubmit" : false,
+    "lendAuditResultNotify" : "/extrisk/distr/t/instCommonCallback",
+    "lendProduct" : "API_ASSET_SELF",
+    "lendResultNotify" : "/extrisk/distr/t/instCommonCallback",
+    "lendSource" : "API_DXM",
+    "stageList" : [ 12 ]
+  },
+  "repayConfig" : {
+    "canPrepay" : 0,
+    "earlyRepay" : false,
+    "exceedRepay" : true,
+    "expireRepay" : true,
+    "repayPlanNotify" : "/extrisk/distr/t/instCommonCallback",
+    "repayResultNotify" : "/extrisk/distr/t/instCommonCallback"
+  }
+}

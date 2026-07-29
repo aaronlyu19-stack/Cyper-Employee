@@ -1,0 +1,134 @@
+@import (reference) '~@/static/css/common.less';
+
+// 按钮基础尺寸变量（基于 375 设计稿）
+@btnWidth: 124px;
+@btnHeight: 46px;
+@btnFontSize: 16px;
+@btnLineHeight: 24px;
+@btnBorderWidth: 1px;
+@btnBorderRadius: 40px;
+@btnLetterSpacing: 0;
+
+// 颜色变量
+@btnPrimaryColor: #1d96e5;
+@btnTextWhite: #fff;
+@btnDisabledGradientStart: #99e1f5;
+@btnDisabledGradientEnd: #afcbf5;
+
+// 角标基础尺寸变量
+@cornermarkContainerTopOffset: -10px;
+@cornermarkContainerHeight: 32px;
+@cornermarkHeight: 22px;
+@cornermarkPaddingHorizontal: 8px;
+@cornermarkBorderRadius: 10.5px;
+@cornermarkTextMinWidth: 49px;
+@cornermarkTextMaxWidth: 109px;
+@cornermarkTextFontSize: 12px;
+@cornermarkTextFontWeight: 500;
+@cornermarkTriangleWidth: 12px;
+@cornermarkTriangleHeight: 10px;
+@cornermarkTriangleMarginTop: -0.5px;
+
+// 角标颜色变量
+@cornermarkTextColor: #fff;
+@cornermarkGradientStart: #ff866b;
+@cornermarkGradientEnd: #ff4e39;
+
+// 按钮公共样式 mixin
+.btn-base() {
+  width: @btnWidth * @ratio;
+  height: @btnHeight * @ratio;
+  font-size: @btnFontSize * @ratio;
+  font-family: @fontFamily;
+  line-height: @btnLineHeight * @ratio;
+  letter-spacing: @btnLetterSpacing;
+  text-align: center;
+  border-radius: @btnBorderRadius * @ratio;
+  // 开启 GPU 加速。减轻使用了背景图时的图片加载抖动问题。
+  transform: translateZ(0);
+}
+
+.btnContainer {
+  position: relative;
+  width: 100%;
+}
+
+// 按钮样式（独立定义，不依赖容器）
+.default-btn {
+  .btn-base();
+
+  color: @btnPrimaryColor;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: @btnBorderWidth * @ratio solid @btnPrimaryColor;
+}
+
+.primary-btn {
+  .btn-base();
+
+  color: @btnTextWhite;
+  background: @btnPrimaryColor;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.disabledType {
+  background: linear-gradient(
+    to right,
+    @btnDisabledGradientStart,
+    @btnDisabledGradientEnd
+  );
+}
+
+.cornerMarkContainer {
+  position: absolute;
+  top: @cornermarkContainerTopOffset * @ratio;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  height: @cornermarkContainerHeight * @ratio;
+}
+
+.cornerMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  height: @cornermarkHeight * @ratio;
+  padding: 0 @cornermarkPaddingHorizontal * @ratio;
+  color: @cornermarkTextColor;
+  font-size: @cornermarkTextFontSize * @ratio;
+  line-height: @cornermarkHeight * @ratio;
+  background: linear-gradient(
+    180deg,
+    @cornermarkGradientStart 0%,
+    @cornermarkGradientEnd 100%
+  );
+  border-radius: @cornermarkBorderRadius * @ratio @cornermarkBorderRadius *
+    @ratio 0;
+
+  > span {
+    min-width: @cornermarkTextMinWidth * @ratio;
+    max-width: @cornermarkTextMaxWidth * @ratio;
+    height: @cornermarkHeight * @ratio;
+    overflow: hidden;
+    font-weight: @cornermarkTextFontWeight;
+    font-size: @cornermarkTextFontSize * @ratio;
+    font-family: @fontFamily;
+    line-height: @cornermarkHeight * @ratio;
+    letter-spacing: @btnLetterSpacing;
+    white-space: nowrap;
+    text-align: center;
+    text-overflow: ellipsis;
+  }
+}
+
+.triangleIcon {
+  width: @cornermarkTriangleWidth * @ratio;
+  height: @cornermarkTriangleHeight * @ratio;
+  margin-top: @cornermarkTriangleMarginTop * @ratio;
+}

@@ -1,0 +1,70 @@
+.dialog2 {
+  .mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  .main {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 610px;
+    padding: 60px 48px 40px;
+    font-family: 'PingFang SC';
+    background-color: #fff;
+    border-radius: 24px;
+    transform: translate(-50%, -50%);
+
+    .title {
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: 500;
+      font-size: 36px;
+      line-height: 48px;
+      text-align: center;
+    }
+
+    .content {
+      color: #666;
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 48px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 60px;
+
+      .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 362px;
+        height: 93px;
+        color: #1d96e5;
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 48px;
+        background-color: #fff;
+        border: 1px solid #1d96e5;
+        border-radius: 80px;
+
+        &:last-child {
+          margin-left: 15px;
+        }
+
+        &.primary {
+          color: #fff;
+          background-color: #1d96e5;
+        }
+      }
+    }
+  }
+}

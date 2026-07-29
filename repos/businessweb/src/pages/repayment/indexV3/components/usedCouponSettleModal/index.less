@@ -1,0 +1,158 @@
+.modalWrapper {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-content: center;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dialogContent {
+  width: 750px;
+  padding-bottom: constant(
+    safe-area-inset-bottom
+  ) !important; // tabBar留出底部安全距离, 兼容 iOS < 11.2
+
+  padding-bottom: env(safe-area-inset-bottom) !important; // 兼容 iOS >= 11.2
+  border-top-left-radius: 24px !important;
+  border-top-right-radius: 24px !important;
+}
+
+.modalHeader {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  padding: 0 32px;
+  text-align: center;
+  background-color: #fafafa;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+
+.modalCloseImage {
+  display: flex;
+  width: 36px;
+  height: 36px;
+}
+
+.modalTitle {
+  color: #000;
+  font-size: 30px;
+  font-family: PingFangSC-Regular;
+}
+
+.modalCloseWrapper {
+  margin-right: -40px;
+  padding: 40px;
+}
+
+.modalContent {
+  padding: 30px 30px 40px;
+}
+
+.headerContent {
+  color: #000;
+  font-weight: 500;
+  font-size: 36px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 56px;
+}
+
+.couponBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 180px;
+  margin-top: 20px;
+  padding: 24px;
+  background-image: url('../../imgs/couponBg.png');
+  background-size: cover;
+  border-radius: 16px;
+}
+
+.couponDescStyl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin-left: 48px;
+  color: #ff673f;
+  font-weight: 500;
+  font-size: 48px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+}
+
+.couponUseStatusStyl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 108px;
+  margin-top: 24px;
+  margin-right: 40px;
+}
+
+.footerContent {
+  padding-top: 20px;
+}
+
+.couponAmountDescStyl {
+  margin-top: 24px;
+  color: #666;
+  font-weight: 400;
+  font-size: 28px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 40px;
+  text-align: justify;
+}
+
+.couponTipsStyl {
+  color: #666;
+  font-weight: 400;
+  font-size: 28px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 40px; /* 142.857% */
+  text-align: justify;
+}
+
+.modaleButtom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+}
+
+.buttomBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 330px;
+  height: 100px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 32px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+  border-radius: 50px;
+}
+
+.buttomBtnPrimary {
+  color: #1d96e5;
+  background-color: #fff;
+  border: 2px solid #1d96e5;
+}
+
+.buttomBtnCancel {
+  color: #fff;
+  background: linear-gradient(124deg, #00b5e4 9.88%, #377be6 96.96%);
+}

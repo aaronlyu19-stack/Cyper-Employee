@@ -1,0 +1,58 @@
+.public-result {
+  margin-bottom: 20px;
+
+  &-content {
+    height: 176px;
+    text-align: center;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    background: #fff;
+
+    &_title {
+      width: 100%;
+      font-size: 42px;
+      color: #333e45;
+      font-weight: bold;
+      margin-top: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 40px;
+        line-height: 40px;
+        margin-right: 8px;
+      }
+
+      &_icon {
+        position: relative;
+        animation-name: iconmove;
+        animation-duration: 0.8s;
+        z-index: 2;
+      }
+    }
+
+    &_desc {
+      font-size: 24px;
+      color: #333e45;
+      margin-top: 30px;
+      margin-bottom: 40px;
+    }
+  }
+
+  .repayment-result-banner {
+    margin-top: 196px;
+  }
+}
+
+/* icon由大缩小动画 */
+@keyframes iconmove {
+  0% {
+    transform: scale(4.5) translate(50%, 8px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,12 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','还款计划','repayPlan','$.method','repayPlan','repayPlan',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM','2023-06-19 10:57:15', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','repayPlan','REQUEST',0,'key','加密后的密钥',NULL,NULL,'$.key','String','data',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',0,'content','加密后的接口参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Integer',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',0,'sign','数据签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',0,'flowNo','请求流水号',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',1,'loanOrderId','借款提现订单号',NULL,NULL,'$.content.loanOrderId','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',1,'xyUserId','小赢用户标识','$.userId','String','$.content.xyUserId','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM'),
+('XYKD','repayPlan','REQUEST',1,'orderNo','合作方提现借据号','$.thirdOrderNo','String','$.content.orderNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-19 10:57:15', 'SYSTEM', '2023-06-19 10:57:15', 'SYSTEM');

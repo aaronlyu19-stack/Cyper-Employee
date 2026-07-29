@@ -1,0 +1,29 @@
+### 授信环节
+POST /channelcore/api_aqy/test/AQY/sceneAgree?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "scene": 1
+}
+
+### 借款环节
+POST /channelcore/api_aqy/test/AQY/sceneAgree?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "scene": 2
+}
+
+### 绑卡环节
+POST /channelcore/api_aqy/test/AQY/sceneAgree?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "scene": 3
+}

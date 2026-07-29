@@ -1,0 +1,42 @@
+@import 'animation';
+
+.dialogRoot {
+}
+
+.dialogMark {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 899; //不要使用z-index
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogWrap {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 899; //不要使用z-index
+  height: 100%;
+}
+
+.dialogContainer {
+  position: relative;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-bottom: 20px;
+  background: #fff;
+}
+
+.dialogBody {
+  overflow-x: hidden;
+  overflow-y: auto;
+}

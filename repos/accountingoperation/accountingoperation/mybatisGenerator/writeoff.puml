@@ -1,0 +1,39 @@
+@startuml
+
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+
+alt 失败订单补建job
+    note over of AO :通过job发起
+    AO -> loan: 获取订单信息
+    return 订单信息
+    AO -> loan: 通过订单信息获取用户账户
+    return 额度
+    AO -> loan: 额度不够：调额
+    AO -> loan: 补建订单
+end
+
+@enduml

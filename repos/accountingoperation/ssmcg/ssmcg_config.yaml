@@ -1,0 +1,11 @@
+dbAddress: jdbc:mysql://localhost:3307/accountingoperation
+dbUser: root
+dbPassword:
+appContext: accountingoperation
+codeFolder: /placeholder
+entityDefinitions:
+- generateType: YAML
+  yamlFile: /placeholder/accountingoperation/ssmcg/my_example.yaml
+  createTable: true
+#- generateType: DB
+#  tableName: another_example

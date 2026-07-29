@@ -1,0 +1,103 @@
+tableName: my_example
+columns:
+  - name: key_string
+    dataType: STRING
+    length: 50
+    defaultValue:
+    allowsNull: false
+    isUniqueKey: true
+    isCriteria: false
+    isResponse: true
+  - name: key_integer
+    dataType: INTEGER
+    length:
+    defaultValue:
+    allowsNull: false
+    isUniqueKey: true
+    isCriteria: false
+    isResponse: true
+  - name: key_date
+    dataType: DATE
+    length:
+    defaultValue:
+    format: yyyy-MM-dd
+    allowsNull: false
+    isUniqueKey: true
+    isCriteria: false
+    isResponse: true
+  - name: value_int
+    dataType: INTEGER
+    length:
+    defaultValue:
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: false
+    isResponse: true
+  - name: value_long
+    dataType: LONG
+    length:
+    defaultValue:
+    allowsNull: true
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true
+  - name: value_string
+    dataType: STRING
+    length: 50
+    defaultValue:
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: true
+    isFuzzy: true
+    isResponse: true
+  - name: value_boolean
+    dataType: BOOLEAN
+    length:
+    defaultValue:
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true
+  - name: value_double
+    dataType: DOUBLE
+    length:
+    defaultValue: 3.3
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: false
+  - name: value_float
+    dataType: FLOAT
+    length:
+    defaultValue: 3.3
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true
+  - name: value_date
+    dataType: DATE
+    length:
+    defaultValue:
+    format: yyyy-MM-dd
+    allowsNull: true
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true
+  - name: value_time
+    dataType: TIME
+    length:
+    defaultValue:
+    format: HH:mm
+    allowsNull: false
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true
+  - name: value_datetime
+    dataType: DATETIME
+    length:
+    defaultValue:
+    format: yyyy-MM-dd HH:mm
+    allowsNull: true
+    isUniqueKey: false
+    isCriteria: true
+    isResponse: true

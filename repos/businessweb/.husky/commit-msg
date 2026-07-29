@@ -1,0 +1,35 @@
+#!/bin/bash
+# @author dengzhi@lattebank.com
+# @date 2023-02-21
+# @description 在提交时预检查备注信息是否符合规范，如不符合规范会被退回
+
+msg_file=$1
+# 获取提交信息的第一行
+msg=$(head -n 1 "$msg_file")
+echo "【commit-msg】开始校验代码提交信息: ${msg}"
+
+## 跳过Merge操作
+merge_regex='^Merge (remote-tracking )?branch(es)? (.+) into (.+)$'
+if [[ $msg =~ $merge_regex ]]; then
+  echo "【commit-msg】代码提交信息校验跳过【Merge branch】"
+  exit 0
+fi
+
+## 找到匹配说明是符合规范的
+regex='^(feat|fix|docs|style|build|refactor|revert|test|perf|ci|chore|hotfix)(\(([A-Za-z0-9]+-[0-9]+)?\))?!?: (.+)$'
+if [[ $msg =~ $regex ]]; then
+  # 代码提交的类型
+  type=${BASH_REMATCH[1]}
+  # 关联的STORY或REQ编号
+  code=${BASH_REMATCH[3]}
+  # 只有hotfix类型可以不关联STORY或REQ
+  if [[ $code == '' && $type != 'hotfix' ]]; then
+    echo -e "【commit-msg】代码提交信息不符合规范: 请关联STORY或REQ, 模板：<type>(<STORY/REQ>): <description>，详情请看: http://wiki.caijj.net/pages/viewpage.action?pageId=227964574"
+    exit 1
+  fi
+  echo "【commit-msg】代码提交信息校验通过"
+  exit 0
+else
+  echo -e "【commit-msg】代码提交信息不符合规范，模板：<type>(<STORY/REQ>): <description>，详情请看: http://wiki.caijj.net/pages/viewpage.action?pageId=227964574"
+  exit 1
+fi

@@ -1,0 +1,14 @@
+// 准入撞库
+POST /channelcore/api_fql/test/FQL/access HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+	"mobileHash": "A7F965AB9346D808F706150C9D5D7EE11",
+	"nameHash": "韩建政001",
+	"creditIdHash": "A705E43D8E42CFDFE192DE3DE8C96D9C6",
+	"method": "user.check.rules"
+}
+
+###
+POST https://mapi.bestpay.com.cn/mapi/pfEntrance

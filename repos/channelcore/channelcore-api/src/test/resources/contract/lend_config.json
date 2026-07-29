@@ -1,0 +1,121 @@
+{
+  "cardConfigModule": {
+    "assetRepayCardConfig": false,
+    "bankCardType": "[debit,credit]",
+    "supportCards": true
+  },
+  "couponConfigModule": {
+    "couponType": "INTEREST,INTEREST_FREE_NEW",
+    "effectiveBalanceMap": {
+      "INTEREST_FREE_NEW": [
+        "WARRANTY_FEE",
+        "FEE"
+      ]
+    }
+  },
+  "creditBasicConfigModule": {
+    "creditQuotaTransmission": {
+      "transmissionType": "CUSTOMER_LOAN_AMOUT"
+    },
+    "creditRules": "signle"
+  },
+  "customerPartModule": {
+    "bankIcon": "123456",
+    "displayNameToGuest": "百信银行",
+    "specialProductFlow": "[]"
+  },
+  "darkPeriodModule": {
+    "fundDarkPeriod": {
+      "darkEndTime": "01:00",
+      "darkPeriod": true,
+      "darkStartTime": "00:00"
+    },
+    "limitingRate": 1,
+    "multiLendFundDarkPeriod": [
+      {
+        "darkPeriod": false
+      }
+    ],
+    "multiRepayFundDarkPeriod": [
+      {
+        "darkEndDate": "",
+        "darkEndTime": "",
+        "darkPeriod": false,
+        "darkStartDate": "",
+        "darkStartTime": ""
+      }
+    ],
+    "repaymentDarkPeriod": {
+      "darkEndTime": "19:00",
+      "darkPeriod": true,
+      "darkStartTime": "14:00"
+    }
+  },
+  "fundBasicConfigModule": {
+    "capitalLendTrial": false,
+    "containWarrantyFee": true,
+    "cooperationState": "online",
+    "defaultFeeRule": 24,
+    "doubleGuaranteeFeePointcut": 1.11,
+    "financialProducts": "[]",
+    "periodAmountMapping": [
+      {
+        "comprehensiveCapitalCost": 1,
+        "maxAmt": 10000,
+        "maxInterestRate": 100,
+        "minAmt": 500,
+        "minInterestRate": 0.1,
+        "period": 3
+      },
+      {
+        "comprehensiveCapitalCost": 1,
+        "maxAmt": 10000,
+        "maxInterestRate": 100,
+        "minAmt": 500,
+        "minInterestRate": 0.1,
+        "period": 6
+      },
+      {
+        "comprehensiveCapitalCost": 1,
+        "maxAmt": 10000,
+        "maxInterestRate": 100,
+        "minAmt": 500,
+        "minInterestRate": 0.1,
+        "period": 12
+      }
+    ],
+    "progressiveUnit": "fiftyYuan",
+    "protocolPaymentConfig": false,
+    "rate": 7.5,
+    "reBorrowing": false,
+    "refund": true,
+    "supportChannels": [
+      "APP",
+      "BAIDUMINI",
+      "API_KY",
+      "HB_DS",
+      "HB_ZHXLOAN",
+      "API_TOUTIAO",
+      "API_NWD",
+      "API_ZAXD",
+      "API_WACAI",
+      "API_PPD"
+    ],
+    "supportPolling": true,
+    "updateBankRepayPlanInRealTime": true,
+    "useDoubleGuarantee": false,
+    "useNewBindCardInterface": false,
+    "valueDate": "2022-09-14"
+  },
+  "lendSparklingModule": {
+    "sparkingStrategyKey": "JC-202112170008"
+  },
+  "repayPlanModule": {
+    "firstStageAdjust": true,
+    "rechargeType": "PRINCIPAL_INTEREST_RECHARGE",
+    "repayDayRelationToGuest": "SAME_DAY",
+    "repayDaySetOfMonthEnd": {
+      "type": "DAY2DAY"
+    }
+  }
+}

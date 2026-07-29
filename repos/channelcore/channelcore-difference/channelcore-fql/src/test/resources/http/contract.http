@@ -1,0 +1,40 @@
+###协议列表
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "amount": 1000.0,
+  "creditFlowId": "fql_openid_003",
+  "openId": "fql_openid_003",
+  "usage": "生活开销",
+  "scenes": [
+    4
+  ],
+  "fqNum": 3,
+  "method": "contract.query.list"
+}
+
+###交易单签章
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "fqlOrderId": "O20230410931523600466",
+  "creditFlowId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "partnerOrderId": "HO20230410931523600466",
+  "openId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "method": "contract.query.orderSign"
+}
+
+###授信签章
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "method": "contract.query.creditSign"
+}

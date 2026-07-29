@@ -1,0 +1,25 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','还款对账文件','repayFile','$.method','repayFile','repayFile',1,'FILE',NULL,NULL,NULL,'2024-07-16 21:21:23', 'SYSTEM','2024-07-16 21:21:23', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','repayFile','FILE',1,'userId','oppo用户ID','$.userId','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'transNo','oppo借款订单号','$.transNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'outOrderNo','合作方借款订单号','$.outOrderNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'repayNo','oppo还款订单号','$.repayNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'outRepayNo','合作方还款订单号','$.outRepayNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'amount','该笔还款总金额','$.amount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termNo','期数','$.termNo','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termAmount','该期总金额','$.termAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termPrincipal','实还本金','$.termPrincipal','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termInterest','实还利息','$.termInterest','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termPrinPenalty','实还本金罚金','$.termPrinPenalty','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termInterPenalty','实还利息罚金','$.termInterPenalty','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termFee','实还服务费','$.termFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termInsuranceAmount','实还担保费用','$.termInsuranceAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termGuaranteeAmount','实还保险费用','$.termGuaranteeAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'repaySource','还款发起来源','$.repaySource','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'repayTime','用户还款时间','$.repayTime','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termOverPayment','实还溢缴款','$.termOverPayment','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'reductionAmount','该笔总优惠金额','$.reductionAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'termReductionAmount','实还优惠金额','$.termReductionAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM'),
+('HTJR','repayFile','FILE',1,'couponNo','优惠劵码','$.couponNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 21:21:23', 'SYSTEM', '2024-07-16 21:21:23', 'SYSTEM');

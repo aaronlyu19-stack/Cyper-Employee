@@ -1,0 +1,56 @@
+SELECT
+	 concat('(\'','DC_HB' ,'\',\'',
+	t2.cuid ,'\',\'',
+	t2.serial,'\',\'',
+	DATE_FORMAT(t2.lend_date, '%Y-%m-%d') ,'\',\'',
+	t2.lent_time ,'\',\'',
+	t1.loan_prin,'\',\'',
+	t1.int_rate,'\',\'',
+	case
+		t1.loan_status
+          when 'R' then '004'
+		when 'S' then '003'
+		when 'A' then '003'
+		when 'O' then '002'
+		when 'T' then '002'
+		else '001'
+	end,'\',\'',
+	t1.loan_term,'\',\'',
+	t1.term_no,'\',\'',
+	( t1.loan_term - t1.term_no ) ,'\',\'',
+	COALESCE(t1.loan_prin , 0) - COALESCE(t1.paid_prin , 0) ,'\',\'',
+	COALESCE(t1.unpaid_amt , 0) ,'\',\'',
+	COALESCE(t1.paid_prin , 0),'\',\'',
+	COALESCE(t1.paid_int , 0) ,'\',\'',
+	COALESCE(t1.paid_pen , 0),'\',\'',
+	COALESCE(t1.paid_loan_serv_fee , 0) ,'\',\'',
+	COALESCE(t1.paid_txn_fee , 0) ,'\',\'',
+	COALESCE(t1.paid_pre_fee , 0),'\',\'',
+	COALESCE(t1.paid_guarantee_fee , 0) ,'\',\'',
+	COALESCE(t1.paid_term_fee , 0) ,'\',\'',
+	COALESCE(t1.over_due_prin , 0) ,'\',\'',
+	COALESCE(t1.over_due_amt , 0),'\',\'',
+	COALESCE(t1.overdue_days , 0),'\',\'',
+	COALESCE(t1.overdue_days , 0),'\',\'',
+	COALESCE(t1.unpaid_amt , 0) ,'\',\'',
+	'20240620','\'),')
+from
+	(
+	SELECT
+		*
+	FROM
+		loancore.cls_loan cl
+	where
+		channel = 'MSXJ'
+		and DATE_FORMAT(created_at, '%Y-%m-%d') = '2024-06-19'
+        ) t1
+INNER JOIN (
+	SELECT
+		*
+	FROM
+		channelcore.bus_lend_order blo
+	where
+		channel = 'MSXJ'
+           ) t2
+on
+	t2.order_no = t1.bill_no;

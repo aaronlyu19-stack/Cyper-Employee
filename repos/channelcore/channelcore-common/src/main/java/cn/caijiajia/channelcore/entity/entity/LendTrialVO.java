@@ -1,0 +1,106 @@
+package cn.caijiajia.channelcore.entity.entity;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * 借款试算响应参数
+ *
+ * @author liuchenglong
+ * @date 2025-02-14 16:34
+ */
+@Getter
+@Setter
+@Accessors(chain = true)
+public class LendTrialVO {
+
+    /**
+     * 总期数
+     */
+    private Integer totalStage;
+
+    /**
+     * 年化利率
+     */
+    private BigDecimal interestRate;
+
+    /**
+     * 应还总金额
+     */
+    private Integer amount;
+
+    /**
+     * 应还本金
+     */
+    private Integer principal;
+
+    /**
+     * 应还利息
+     */
+    private Integer fee;
+
+    /**
+     * 应还担保费
+     */
+    private Integer warrantyFee;
+
+    /**
+     * 资金方
+     */
+    private String bank;
+
+
+    /**
+     * 分期计划列表
+     */
+    private List<RepayPlan> repayPlanList;
+
+
+    /**
+     * 分期计划
+     */
+    @Getter
+    @Setter
+    @ToString
+    public static class RepayPlan implements Serializable {
+
+        private static final long serialVersionUID = 421752212990896309L;
+
+        /**
+         * 期数
+         */
+        private Integer stageNo;
+
+        /**
+         * 应还款日
+         */
+        private Long dueDate;
+
+        /**
+         * 应还总金额
+         */
+        private Integer amount;
+
+        /**
+         * 应还本金
+         */
+        private Integer principal;
+
+        /**
+         * 应还利息
+         */
+        private Integer fee;
+
+        /**
+         * 应还担保费
+         */
+        private Integer warrantyFee;
+    }
+
+}

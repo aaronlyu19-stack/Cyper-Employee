@@ -1,0 +1,60 @@
+.confirm-modal-container {
+  width: 590px;
+  background: #ffffff;
+  background-image: url('imgs/img_bg@2x.png');
+  background-size: 100% 200px;
+  background-position: top;
+  background-repeat: no-repeat;
+  box-shadow: 30px 50px 60px 0 rgba(5, 22, 37, 0.1);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0;
+  font-family: PingFangSC-Regular;
+
+  &__title {
+    font-size: 36px;
+    color: #333e45;
+    line-height: 40px;
+  }
+
+  &__content {
+    width: 452px;
+    font-size: 28px;
+    color: #707681;
+    line-height: 42px;
+    text-align: center;
+    margin: 40px 0;
+  }
+
+  &__btn-area {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+
+    .btn {
+      width: 240px;
+      height: 80px;
+      border-radius: 100px;
+      font-family: PingFangSC-Regular;
+      font-weight: bold;
+      font-size: 28px;
+      text-align: center;
+
+      &.default {
+        color: #1d96e5;
+        border: 2px solid #1d96e5;
+      }
+
+      &.primary {
+        color: #ffffff;
+        background: #1d96e5;
+      }
+    }
+    .one-center {
+      margin: auto;
+    }
+  }
+}

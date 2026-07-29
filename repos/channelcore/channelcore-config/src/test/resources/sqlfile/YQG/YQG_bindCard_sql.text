@@ -1,0 +1,13 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('YQG','绑定银行卡','bindCard','','/yqg/api/v2/bank/bind','bindCard',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM','2023-06-15 11:26:58', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('YQG','bindCard','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',0,'data','请求体',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'user_id','用户编号','$.userId','String','$.data.user_id','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'bank_code','银行代码','$.bankNo','String','$.data.bank_code','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'bank_name','银行名称','$.bankName','String','$.data.bank_name','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'card_number','银行卡号','$.bankCard','String','$.data.card_number','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'name','姓名','$.userName','String','$.data.name','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'mobile_number','预留手机号','$.userMobile','String','$.data.mobile_number','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM'),
+('YQG','bindCard','REQUEST',1,'identity_number','身份证号','$.idNumber','String','$.data.identity_number','string','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-15 11:26:58', 'SYSTEM', '2023-06-15 11:26:58', 'SYSTEM');

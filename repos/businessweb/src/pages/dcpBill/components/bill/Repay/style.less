@@ -1,0 +1,54 @@
+// @border: 1px solid #f6f6f6;
+// @main-color: #333e45;
+// @secondary-color: #9a9da0;
+
+.bill-repay {
+  position: fixed;
+  bottom: 0;
+  z-index: 3;
+  width: 100%;
+  background-color: #fff;
+
+  &-top {
+    height: 80px;
+    color: #9a9da0;
+    font-size: 24px;
+    box-shadow: 0 -8px 20px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  &-btm {
+    height: 120px;
+    box-shadow: 0 -4px 0 0 #f4f4f4;
+
+    &__desc {
+      display: flex;
+      align-items: center;
+      color: #9a9da0;
+      font-size: 24px;
+
+      span {
+        padding-left: 12px;
+      }
+    }
+
+    &__count {
+      padding: 0 30px 0 12px;
+      color: #333e45;
+      font-weight: bold;
+      font-size: 48px;
+    }
+
+    &__btn {
+      width: 280px;
+      height: 100%;
+      margin-left: 30px;
+      color: #fff;
+      font-size: 30px;
+      background: #ff673f;
+    }
+
+    .disable-btn {
+      opacity: 0.5;
+    }
+  }
+}

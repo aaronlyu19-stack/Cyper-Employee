@@ -1,0 +1,44 @@
+@startuml
+
+interface LendService
+
+interface LendTrial {
+lendTrial(LendTrialReq)
+}
+
+interface LendSubmit {
+                    lendSubmit(LendSubmitReq)
+}
+interface LendQuery {
+                   lendQuery(LendQueryReq)
+}
+
+LendService <|-- LendTrial
+LendService <|-- LendSubmit
+LendService <|-- LendQuery
+
+abstract class BaseBizFlowProcess{
+                                 abstract ProcessResult doProcess()
+                                 }
+
+BaseBizFlowProcess <|-- LendTrialImpl
+BaseBizFlowProcess <|-- LendSubmitImpl
+BaseBizFlowProcess <|-- LendQueryImpl
+
+class LendTrialImpl {
+lendTrial(LendTrialReq)
+}
+
+class LendSubmitImpl {
+                    lendSubmit(LendSubmitReq)
+}
+class LendQueryImpl {
+                   lendQuery(LendQueryReq)
+}
+
+LendTrial <|-- LendTrialImpl
+LendSubmit <|-- LendSubmitImpl
+LendQuery <|-- LendQueryImpl
+
+
+@enduml

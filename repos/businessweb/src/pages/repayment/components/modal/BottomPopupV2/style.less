@@ -1,0 +1,45 @@
+.bottom-popup-V2 {
+  position: absolute;
+  bottom: 0;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 24px 24px 0 0;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    color: #000;
+    font-size: 32px;
+    font-family: PingFang SC;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 24px 24px 0 0;
+
+    &__closeBox {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+
+      &__closeImg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  &-content {
+    align-items: center;
+    // padding: 31px 100px 0;
+    overflow: scroll;
+    background-color: #fff;
+  }
+}

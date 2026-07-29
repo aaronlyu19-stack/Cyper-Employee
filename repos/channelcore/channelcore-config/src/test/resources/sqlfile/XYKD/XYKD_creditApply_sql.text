@@ -1,0 +1,163 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','授信申请','creditApply','$.method','creditApply','creditApply',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM','2023-06-14 11:19:06', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','creditApply','REQUEST',0,'referralKey','分配的产品id',NULL,NULL,'$.referralKey','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',0,'content','加密后的接口参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Integer',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',0,'flowNo','请求流水号',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'applyNo','授信订单号','$.applyNo','String','$.content.applyNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'xyUserId','手机号（MD5）','$.cuid','String','$.content.xyUserId','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'userBaseInfoBO','基本信息','$.userBaseInfoBO','Object','$.content.idCardInfo','Object','content',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'name','用户姓名','$.userBaseInfoBO.name','String','$.content.name','String','userBaseInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'identity','身份证号','$.userBaseInfoBO.identificationNo','String','$.content.identity','String','userBaseInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'mobile','手机号码','$.userBaseInfoBO.mobile','String','$.content.mobile','String','userBaseInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'auditMobile','审核手机号码','$.userBaseInfoBO.auditMobile','String','$.content.mobile','String','userBaseInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'companyName','公司名','$.userBaseInfoBO.companyName','String','$.content.companyName','String','userBaseInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'detailAddress','居住详细地址','$.userBaseInfoBO.detailAddress','String','$.content.addressInfo.address','String','userBaseInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'sex','性别（OCR）','$.userBaseInfoBO.sex','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"sexConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'monthlyIncome','月收入','$.userBaseInfoBO.monthlyIncome','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"monthlyIncomeConvert",
+    "handleParam":{
+        "monthlyIncome":"$.content.monthlyIncomeLever"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'workType','职业','$.userBaseInfoBO.workType','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"workTypeConvert",
+    "handleParam":{
+        "workType":"$.content.profession"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'educationEnum','用户学历','$.userBaseInfoBO.educationEnum','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"educationConvert",
+    "handleParam":{
+        "education":"$.content.education"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'marriageEnum','婚姻状况','$.userBaseInfoBO.marriageEnum','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"marriageConvert",
+    "handleParam":{
+        "marriage":"$.content.marryStatus"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'identificationInfoBO','身份证信息','$.identificationInfoBO','Object','$.content.idCardInfo','Object','content',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'identificationNo','身份证号（OCR）','$.identificationInfoBO.identificationNo','String','$.content.identity','String','identificationInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'identificationName','姓名（OCR）','$.identificationInfoBO.name','String','$.content.name','String','identificationInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'identificationAddress','地址（OCR）','$.identificationInfoBO.identificationAddress','String',NULL,NULL,'identificationInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"addressConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'nation','民族（OCR）','$.identificationInfoBO.nation','String',NULL,NULL,'identificationInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"nationConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'issueGroup','签发机构（OCR）','$.identificationInfoBO.issueGroup','String',NULL,NULL,'identificationInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"issueGroupConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'validDate','身份证有效期（OCR）','$.identificationInfoBO.validDate','String',NULL,NULL,'identificationInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"validDateConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'birthDay','生日（OCR）','$.userBaseInfoBO.birthDay','String',NULL,NULL,'userBaseInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"birthdayConvert",
+    "handleParam":{
+        "identityInfo":"$.content.idCardInfo.ocrInfo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'idCardFront','身份证-正面照片','$.identificationInfoBO.idCardFront','Object','$.content.idCardInfo','Object','identificationInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',3,'idFrontUrl','身份证正面照','$.identificationInfoBO.idCardFront.filePath','String','$.content.idCardInfo.idFrontUrl','String','idCardFront',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'idCardBack','身份证-反面照片','$.identificationInfoBO.idCardBack','Object','$.content.idCardInfo','Object','identificationInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',3,'back_image','身份证反面照','$.identificationInfoBO.idCardBack.filePath','String','$.content.idCardInfo.idBackUrl','String','idCardBack',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'faceInfoBO','活体信息','$.faceInfoBO','Object','$.content.faceDetectInfo','Object','content',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'facePhoto','活体信息-活体照片','$.faceInfoBO.facePhoto','Object','$.content.faceDetectInfo','Object','faceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',3,'faceImgUrl','质量最佳的人脸图片','$.faceInfoBO.facePhoto.filePath','String','$.content.faceDetectInfo.picUrl','String','facePhoto',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'lbsInfoBO','定位信息','$.lbsInfoBO','Object','$.content.addressInfo','Object','content',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'addressProvince','居住省份','$.lbsInfoBO.province','String',NULL,NULL,'lbsInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"provinceConvert",
+    "handleParam":{
+        "addressInfo":"$.content.addressInfo.homeCity"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'addressCity','居住城市','$.lbsInfoBO.city','String',NULL,NULL,'lbsInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"cityConvert",
+    "handleParam":{
+        "addressInfo":"$.content.addressInfo.homeCity"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'addressDistrict','居住区','$.lbsInfoBO.countryTown','String',NULL,NULL,'lbsInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"countryConvert",
+    "handleParam":{
+        "addressInfo":"$.content.addressInfo.homeCity"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'addressDetail','居住详细地址','$.lbsInfoBO.detailAddress','String','$.content.addressInfo.address','String','lbsInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'ip','ip地址','$.lbsInfoBO.ip','String','$.content.deviceInfo.ip','string','lbsInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'deviceInfoBO','设备信息','$.deviceInfoBO','Object','$.content.deviceInfo','Object','content',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'clientIp','ip地址','$.deviceInfoBO.clientIp','String','$.content.deviceInfo.ip','string','deviceInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'osType','设备类型','$.deviceInfoBO.osType','String','$.content.deviceInfo.osType','string','deviceInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'deviceId','设备号','$.deviceInfoBO.deviceId','String','$.content.deviceInfo.deviceId','string','deviceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',1,'contactInfoBO','联系人信息','$.contactInfoBO','Object','$.content.emergencyContact','Object','content',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'closeName','紧急联系人1姓名','$.contactInfoBO.closeName','String','$.content.emergencyContact.name','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'closeMobile','紧急联系人1手机号码','$.contactInfoBO.closeMobile','String','$.content.emergencyContact.mobile','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactRelFst','第一联系人关系','$.contactInfoBO.contactRelFst','String',NULL,NULL,'contactInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"contactRelConvert",
+    "handleParam":{
+        "contactRel":"$.content.emergencyContact.contactType"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactNameFst','紧急联系人1姓名','$.contactInfoBO.contactNameFst','String','$.content.emergencyContact.name','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactNbrFst','紧急联系人1手机号码','$.contactInfoBO.contactNbrFst','String','$.content.emergencyContact.mobile','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactRelSec','第二联系人关系','$.contactInfoBO.contactRelSec','String',NULL,NULL,'contactInfoBO','{
+    "handleType":"CREDIT_APPLY",
+    "method":"contactRelConvert",
+    "handleParam":{
+        "contactRel":"$.content.frequentContact.contactType"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'commonName','紧急联系2姓名','$.contactInfoBO.commonName','String','$.content.frequentContact.name','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'commonMobile','紧急联系2手机号码','$.contactInfoBO.commonMobile','String','$.content.frequentContact.mobile','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactNameSec','紧急联系2姓名','$.contactInfoBO.contactNameSec','String','$.content.frequentContact.name','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM'),
+('XYKD','creditApply','REQUEST',2,'contactNbrSec','紧急联系2手机号码','$.contactInfoBO.contactNbrSec','String','$.content.frequentContact.mobile','String','contactInfoBO',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-14 11:19:06', 'SYSTEM', '2023-06-14 11:19:06', 'SYSTEM');

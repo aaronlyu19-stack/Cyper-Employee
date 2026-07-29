@@ -1,0 +1,43 @@
+SELECT
+	CONCAT(
+	'(\'',ct.bill_no ,'\',\'',
+	ct.term_no,'\',\'',
+	'11111111','\',\'',
+	ct.created_at ,'\',\'',
+	ct.schd_total_prin ,'\',\'',
+	ct.schd_total_int,'\',\'',
+	ct.schd_total_guar_fee,'\',\'',
+	ct.schd_total_pre_fee,'\',\'',
+	ct.schd_total_pen,'\',\'',
+	ct.schd_total_late_fee,'\',\'',
+	ct.paid_prin,'\',\'',
+	ct.paid_int,'\',\'',
+	ct.paid_guarantee_fee,'\',\'',
+	ct.paid_pre_fee,'\',\'',
+	ct.paid_pen,'\',\'',
+	ct.paid_late_fee,'\',\'',
+	ct.wav_prin,'\',\'',
+	ct.wav_int ,'\',\'',
+	ct.wav_pen,'\',\'',
+	ct.wav_late_fee,'\',\'',
+	ct.wav_guarantee_fee ,'\',\'',
+	0,'\',\'',
+	blo.serial ,'\',\'',
+	blo.stage ,'\',\'',
+	coalesce(ct.paid_out_date, '') ,'\',\'',
+	ct.pmt_due_date ,'\',\'',
+	(case ct.term_status  WHEN 'S' THEN 'PAY_OFF'
+          ELSE 'LENDING'
+        END),'\',\'',
+	ct.over_due_stage ,'\',\'',
+	'MANUAL_REPAY' ,'\',\'',
+	coalesce(ct.overdue_days, 0) ,'\',\'',
+	'20240521','\'),')
+from
+	loancore.cls_term ct
+left join loancore.cls_loan cl on
+	ct.bill_no = cl.bill_no
+LEFT JOIN channelcore.bus_lend_order blo on
+	cl.bill_no = blo.order_no
+where
+	ct.bill_no = 'AS202405211000027';

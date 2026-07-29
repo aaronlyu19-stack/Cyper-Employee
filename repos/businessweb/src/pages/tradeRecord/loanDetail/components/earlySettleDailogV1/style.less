@@ -1,0 +1,168 @@
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 750px;
+  padding-bottom: constant(
+    safe-area-inset-bottom
+  ) !important; // tabBar留出底部安全距离, 兼容 iOS < 11.2
+
+  padding-bottom: env(safe-area-inset-bottom) !important; // 兼容 iOS >= 11.2
+  background-color: #fff;
+  border-radius: 16px 16px 0 0;
+}
+
+.modalHeader {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  padding: 0 32px;
+  text-align: center;
+  background-color: #fafafa;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.modalCloseImage {
+  display: flex;
+  width: 36px;
+  height: 36px;
+}
+
+.modalTitle {
+  color: #000;
+  font-size: 30px;
+  font-family: PingFangSC-Regular;
+}
+
+.modalCloseWrapper {
+  margin-right: -40px;
+  padding: 40px;
+}
+
+.modalContent {
+  padding: 30px;
+}
+
+.tipsContentHeader {
+  display: flex;
+  font-weight: bold;
+  font-size: 36px;
+}
+
+.tipsContentHeaderIcon {
+  width: 56px;
+  height: 56px;
+}
+
+.tipsContentHeaderDesc {
+  margin-left: 12px;
+  color: #000;
+  font-weight: 500;
+  font-size: 36px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 56px; /* 155.556% */
+}
+
+.tipsContentBody {
+  margin-top: 20px;
+  color: #666;
+  font-weight: 400;
+  font-size: 28px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 42px; /* 21px */
+  text-align: justify;
+}
+
+.cardBox {
+  position: relative;
+  z-index: 0;
+  margin-top: 20px;
+  padding: 24px;
+  background: linear-gradient(99deg, #f6fcff 41.83%, #e9f6ff 100%);
+  border-radius: 16px;
+}
+
+.cardBox:last-child {
+  margin-bottom: 20px;
+}
+
+.cardBgImage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 160px;
+  height: 144px;
+}
+
+.cardTitle {
+  position: relative;
+  color: #000;
+  font-weight: 500;
+  font-size: 32px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+}
+
+.cardTitleBg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 224px;
+  height: 16px;
+  background: linear-gradient(
+      90deg,
+      #c8e7fb 0.12%,
+      rgba(242, 250, 255, 0) 99.67%
+    ),
+    linear-gradient(90deg, #c8e7fb 0.12%, #fafafb 99.67%);
+  border-radius: 12px;
+}
+
+.cardDesc {
+  margin-top: 20px;
+  color: #4f6473;
+  font-weight: 400;
+  font-size: 28px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: 0.5px;
+  text-align: justify;
+}
+
+.modaleButtom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+}
+
+.buttomBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 330px;
+  height: 100px;
+  font-size: 32px;
+  border-radius: 50px;
+}
+
+.buttomBtnPrimary {
+  color: #1d96e5;
+  background-color: #fff;
+  border: 1px solid #1d96e5;
+}
+
+.buttomBtnCancel {
+  color: #fff;
+  background: linear-gradient(124deg, #00b5e4 9.88%, #377be6 96.96%);
+}

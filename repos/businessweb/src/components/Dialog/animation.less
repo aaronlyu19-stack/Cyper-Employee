@@ -1,0 +1,160 @@
+.dialog-hidden {
+  display: none !important;
+}
+
+.dialog-fade {
+  &-enter,
+  &-appear {
+    opacity: 0;
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  &-enter-active,
+  &-appear-active {
+    animation-name: dialogFadeIn;
+    animation-play-state: running;
+  }
+
+  &-leave {
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  &-leave-active {
+    animation-name: dialogFadeOut;
+    animation-play-state: running;
+  }
+
+  @keyframes dialogFadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dialogFadeOut {
+    0% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+.dialog-bottom-slide {
+  &-enter,
+  &-appear {
+    transform: translateY(100%);
+    opacity: 0;
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  &-enter-active,
+  &-appear-active {
+    animation-name: dialogSlideIn;
+    animation-duration: 0.3s;
+    animation-play-state: running;
+  }
+
+  &-leave {
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  &-leave-active {
+    animation-name: dialogSlideOut;
+    animation-duration: 0.3s;
+    animation-play-state: running;
+  }
+
+  @keyframes dialogSlideIn {
+    0% {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes dialogSlideOut {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+  }
+}
+
+.dialog-zoom {
+  &-enter,
+  &-appear {
+    opacity: 0;
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: cubic-bezier(0.08, 0.82, 0.17, 1);
+    animation-fill-mode: both;
+  }
+
+  &-enter-active,
+  &-appear-active {
+    animation-name: dialogZoomIn;
+    animation-duration: 0.3s;
+    animation-play-state: running;
+  }
+
+  &-leave {
+    animation-duration: 0.3s;
+    animation-play-state: paused;
+    animation-timing-function: cubic-bezier(0.6, 0.04, 0.98, 0.34);
+    animation-fill-mode: both;
+  }
+
+  &-leave-active {
+    animation-name: dialogZoomOut;
+    animation-duration: 0.3s;
+    animation-play-state: running;
+  }
+
+  @keyframes dialogZoomIn {
+    0% {
+      transform: scale(0, 0);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1, 1);
+      opacity: 1;
+    }
+  }
+  @keyframes dialogZoomOut {
+    0% {
+      transform: scale(1, 1);
+    }
+
+    100% {
+      transform: scale(0, 0);
+      opacity: 0;
+    }
+  }
+}

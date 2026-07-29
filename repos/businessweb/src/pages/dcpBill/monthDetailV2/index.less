@@ -1,0 +1,321 @@
+.dcpMonthDetailV2 {
+  width: 750px;
+  min-height: 100vh;
+  padding-top: 30px;
+  background: #f8f9fd;
+
+  &-topCard {
+    position: relative;
+    margin: 0 30px 20px;
+    padding: 40px 24px;
+    background: #fff;
+    border-radius: 16px;
+
+    &-overdueImg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 140px;
+      height: 140px;
+    }
+
+    &-title {
+      color: #333;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 48px;
+
+      /* 171.429% */
+    }
+
+    &-value {
+      margin-top: 4px;
+      color: #333;
+      font-weight: 500;
+      font-size: 72px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+    }
+
+    &-descArea {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      height: 34px;
+      margin-top: 8px;
+      color: #666;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+
+      &__pendingRepayTotalAmtStr {
+        margin-right: 8px;
+        color: #666;
+      }
+
+      &__iconBox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      &__icon {
+        width: 24px;
+        min-width: 24px;
+        height: 24px;
+        min-height: 24px;
+        margin-right: 20px;
+      }
+
+      &__repayDate {
+        color: #ff673f;
+      }
+    }
+  }
+
+  &-topCardClear {
+    margin: 0 30px 20px;
+    background: #fff;
+    border-radius: 16px;
+
+    &-imgBox {
+      flex-shrink: 0;
+      width: 690px;
+      height: 260px;
+
+      &__img {
+        flex-shrink: 0;
+        width: 690px;
+        height: 260px;
+      }
+    }
+
+    &-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 690px;
+      height: 124px;
+      color: #2d4d57;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: center;
+    }
+  }
+
+  &-contentList {
+    margin: 0 30px;
+    background: #fff;
+    border-radius: 16px;
+
+    &-listHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 24px;
+      border-bottom: 2px solid #f8f8f8;
+
+      &__left {
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      &__right {
+        color: #666;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+        text-align: right;
+      }
+    }
+
+    &-itm {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+
+      &-cell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 30px 0;
+        border-bottom: 2px solid #f8f8f8;
+
+        &__left {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          width: 400px;
+          max-width: 400px;
+
+          &-desc {
+            color: #333;
+            font-weight: 400;
+            font-size: 28px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: normal;
+          }
+
+          &-repayTime {
+            margin-top: 12px;
+            color: #666;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: 34px;
+          }
+        }
+
+        &__right {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &-amountContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 28px;
+            font-family: PingFang SC;
+            font-style: normal;
+            line-height: normal;
+            text-align: right;
+
+            &__value {
+              color: #333;
+              font-weight: 500;
+            }
+          }
+
+          &-arrowContainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          &-arrowImg {
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+            margin-left: 12px;
+          }
+        }
+      }
+    }
+  }
+
+  &-bottomArea {
+    margin: 60px 30px 0;
+
+    &-btnBox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &__btn {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 240px;
+        height: 80px;
+        border: 1px solid #d1d1d1;
+        border-radius: 50px;
+      }
+    }
+  }
+
+  &-bottomBtn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    width: 750px;
+    padding: 30px;
+    background: #fff;
+
+    &-btn {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 690px;
+      height: 100px;
+      margin-bottom: constant(safe-area-inset-bottom);
+      margin-bottom: env(safe-area-inset-bottom);
+      font-weight: 500;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      text-align: center;
+      background: linear-gradient(271deg, #377be6 3.1%, #00b5e4 100%);
+      border-radius: 80px;
+
+      &__desc {
+        color: #fff;
+      }
+
+      &__btnTag {
+        position: absolute;
+        top: -16px;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+
+        &__desc {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 40px;
+          padding: 10px 12px;
+          color: #ffe4bd;
+          font-weight: 500;
+          font-size: 24px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: 0;
+          text-align: center;
+          background: linear-gradient(180deg, #ff866b 0%, #ff4e39 100%);
+          border-radius: 22px 22px 0;
+        }
+
+        &__img {
+          width: 24px;
+          height: 20px;
+        }
+      }
+    }
+  }
+
+  &-safeArea {
+    width: 100px;
+    height: calc(200px + env(safe-area-inset-bottom));
+    height: calc(200px + constant(safe-area-inset-bottom));
+  }
+}

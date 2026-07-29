@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.LendOrderExtMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.LendOrderExt" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="serial" property="serial" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="inner_serial" property="innerSerial" jdbcType="VARCHAR" />
+    <result column="first_order_no" property="firstOrderNo" jdbcType="VARCHAR" />
+    <result column="business_type" property="businessType" jdbcType="VARCHAR" />
+    <result column="bank" property="bank" jdbcType="VARCHAR" />
+    <result column="asset_id" property="assetId" jdbcType="VARCHAR" />
+    <result column="order_no" property="orderNo" jdbcType="VARCHAR" />
+    <result column="status" property="status" jdbcType="VARCHAR" />
+    <result column="message" property="message" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="coupon_id" property="couponId" jdbcType="VARCHAR" />
+    <result column="channel_equity_order_no" jdbcType="VARCHAR" property="channelEquityOrderNo" />
+    <result column="equity_order_no" jdbcType="VARCHAR" property="equityOrderNo" />
+    <result column="equity_token" jdbcType="VARCHAR" property="equityToken" />
+    <result column="equity_code" jdbcType="VARCHAR" property="equityCode" />
+    <result column="product_code" jdbcType="VARCHAR" property="productCode" />
+    <result column="lend_token" jdbcType="VARCHAR" property="lendToken" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, serial, channel, uid, inner_serial, first_order_no, business_type, bank, asset_id,
+    order_no, status, message, ext_info, created_at, updated_at, coupon_id, channel_equity_order_no, equity_order_no, equity_token, equity_code, lend_token
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select
+    <include refid="Base_Column_List" />
+    from bus_lend_order_ext
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+    <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendOrderExt" >
+    insert into bus_lend_order_ext (id, serial, channel,
+      uid, inner_serial, first_order_no,
+      business_type, bank, asset_id,
+      order_no, status, message,
+      ext_info, created_at, updated_at, coupon_id, channel_equity_order_no, equity_order_no, equity_token, equity_code, product_code, lend_token
+      )
+    values (#{id,jdbcType=BIGINT}, #{serial,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR},
+      #{uid,jdbcType=VARCHAR}, #{innerSerial,jdbcType=VARCHAR}, #{firstOrderNo,jdbcType=VARCHAR},
+      #{businessType,jdbcType=VARCHAR}, #{bank,jdbcType=VARCHAR}, #{assetId,jdbcType=VARCHAR},
+      #{orderNo,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR},
+      #{extInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}, #{couponId,jdbcType=VARCHAR},  #{channelEquityOrderNo,jdbcType=VARCHAR}, #{equityOrderNo,jdbcType=VARCHAR}, #{equityToken,jdbcType=VARCHAR}, #{equityCode,jdbcType=VARCHAR}, #{productCode,jdbcType=VARCHAR}, #{lendToken,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendOrderExt" >
+    insert into bus_lend_order_ext
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="serial != null" >
+        serial,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="innerSerial != null" >
+        inner_serial,
+      </if>
+      <if test="firstOrderNo != null" >
+        first_order_no,
+      </if>
+      <if test="businessType != null" >
+        business_type,
+      </if>
+      <if test="bank != null" >
+        bank,
+      </if>
+      <if test="assetId != null" >
+        asset_id,
+      </if>
+      <if test="orderNo != null" >
+        order_no,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="message != null" >
+        message,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="couponId != null" >
+        coupon_id,
+      </if>
+        <if test="channelEquityOrderNo != null" >
+        channel_equity_order_no,
+      </if>
+        <if test="equityOrderNo != null" >
+            equity_order_no,
+        </if>
+        <if test="equityToken != null" >
+            equity_token,
+        </if>
+        <if test="equityCode != null" >
+            equity_code,
+        </if>
+        <if test="productCode != null" >
+            product_code,
+        </if>
+        <if test="lendToken != null">
+          lend_token,
+        </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="serial != null" >
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="innerSerial != null" >
+        #{innerSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="firstOrderNo != null" >
+        #{firstOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null" >
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="bank != null" >
+        #{bank,jdbcType=VARCHAR},
+      </if>
+      <if test="assetId != null" >
+        #{assetId,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null" >
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null" >
+        #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="couponId != null" >
+        #{couponId,jdbcType=VARCHAR},
+      </if>
+      <if test="channelEquityOrderNo != null" >
+        #{channelEquityOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="equityOrderNo != null" >
+          #{equityOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="equityToken != null" >
+          #{equityToken,jdbcType=VARCHAR},
+      </if>
+      <if test="equityCode != null" >
+          #{equityCode,jdbcType=VARCHAR},
+      </if>
+      <if test="productCode != null" >
+          #{productCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lendToken != null">
+        #{lendToken,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendOrderExt" >
+    update bus_lend_order_ext
+    set serial = #{serial,jdbcType=VARCHAR},
+        channel = #{channel,jdbcType=VARCHAR},
+        uid = #{uid,jdbcType=VARCHAR},
+        inner_serial = #{innerSerial,jdbcType=VARCHAR},
+        first_order_no = #{firstOrderNo,jdbcType=VARCHAR},
+        business_type = #{businessType,jdbcType=VARCHAR},
+        bank = #{bank,jdbcType=VARCHAR},
+        asset_id =  #{assetId,jdbcType=VARCHAR},
+        order_no = #{orderNo,jdbcType=VARCHAR},
+        status = #{status,jdbcType=VARCHAR},
+        message = #{message,jdbcType=VARCHAR},
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+        coupon_id = #{couponId,jdbcType=VARCHAR},
+        channel_equity_order_no = #{channelEquityOrderNo,jdbcType=VARCHAR},
+        equity_order_no = #{equityOrderNo,jdbcType=VARCHAR},
+        equity_token = #{equityToken,jdbcType=VARCHAR},
+        equity_code = #{equityCode,jdbcType=VARCHAR},
+        product_code = #{productCode,jdbcType=VARCHAR},
+        lend_token = #{lendToken,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="queryByOrderNos" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from bus_lend_order_ext
+    where order_no in
+    <foreach close=")" collection="orderNos" item="orderNo" open="(" separator=",">
+      #{orderNo}
+    </foreach>
+  </select>
+  <select id="queryLendOrderExts" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from bus_lend_order_ext
+    where
+    <if test="channel != null" >
+      channel = #{channel,jdbcType=VARCHAR} and
+    </if>
+    <if test="status != null" >
+      status = #{status,jdbcType=VARCHAR} and
+    </if>
+    <if test="startTime != null" >
+      updated_at &gt; #{startTime,jdbcType=TIMESTAMP} and
+    </if>
+    <if test="endTime != null" >
+      updated_at &lt; #{endTime,jdbcType=TIMESTAMP} and
+    </if>
+    <if test="startId != null" >
+      id &gt; #{startId,jdbcType=BIGINT}
+    </if>
+    order by id asc
+    limit #{limits,jdbcType=INTEGER}
+  </select>
+</mapper>

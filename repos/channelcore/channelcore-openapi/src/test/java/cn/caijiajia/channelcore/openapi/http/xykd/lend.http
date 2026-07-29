@@ -1,0 +1,36 @@
+### 借款试算
+POST /channelcore/openapi/test/XYKD/lendTrial HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "applyNo": "1234561234561234",
+    "xyUserId": "12342345dsdd",
+    "loanAmount": 400000,
+    "loanPeriod": 6
+  },
+  "timestamp": 1687692001,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 交易鉴权
+POST /channelcore/openapi/test/XYKD/lendCheck HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "loanOrderId": "1234561234561234",
+    "xyUserId": "12342345dsdd",
+    "bankCardId": "7b00c38f-b59d-411a-9ea7-a15aa00118f2"
+  },
+  "timestamp": 1687692001,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}

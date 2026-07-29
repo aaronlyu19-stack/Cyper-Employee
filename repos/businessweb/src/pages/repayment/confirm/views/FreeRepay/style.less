@@ -1,0 +1,38 @@
+.repayment-confirm-free-repay-view {
+  min-height: 100vh;
+  padding: 30px 30px 40px;
+  background: #f8f9fd;
+
+  &-btn-box {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background-color: #fff;
+  }
+
+  &-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100px;
+    // 底部tabBar只有ios存在问题
+    // tabBar留出底部安全距离, 兼容 iOS < 11.2
+    margin-bottom: constant(safe-area-inset-bottom);
+    margin-bottom: env(safe-area-inset-bottom); // 兼容 iOS >= 11.2
+    color: #fff;
+    font-weight: 500;
+    font-size: 32px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: 32px;
+    background: linear-gradient(91deg, #00b5e4 0.43%, #377be6 100%);
+    border-radius: 50px;
+  }
+
+  &-btn-disabled {
+    opacity: 0.3;
+  }
+}

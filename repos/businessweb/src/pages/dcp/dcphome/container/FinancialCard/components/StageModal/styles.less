@@ -1,0 +1,215 @@
+.modal-box {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.1);
+  font-family: PingFangSC-Regular;
+
+  &__title {
+    height: 100px;
+    font-size: 28px;
+    color: #333e45;
+    text-align: center;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    letter-spacing: 0.17px;
+
+    .close-icon {
+      position: absolute;
+      top: 50%;
+      left: 30px;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      padding: 10px;
+      touch-action: none;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    font-family: PingFangSC-Medium;
+    font-size: 32px;
+    color: #333e45;
+    padding: 0 34px;
+
+    .stage-status {
+      height: 135px;
+      box-sizing: border-box;
+      border-bottom: 1px solid #dfdfdf;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .value {
+        color: #9a9da0;
+      }
+    }
+
+    .stage-method {
+      .stage-method-title {
+        padding-top: 50px;
+      }
+
+      .stage-method-list {
+        padding: 30px 0 29.5px;
+        display: flex;
+        align-items: center;
+        overflow-x: scroll;
+
+        .stage-method-item {
+          min-width: 155px;
+          min-height: 190px;
+          padding: 34px 0 20px;
+          margin-right: 20px;
+          background: #ffffff;
+          box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.05);
+          border: 1px solid #dfdfdf;
+          border-radius: 10px;
+          position: relative;
+          box-sizing: border-box;
+
+          &.selected {
+            background-image: linear-gradient(-135deg, #ff814f 0%, #ff673f 100%);
+            box-shadow: 0 6px 14px 0 rgba(245, 71, 25, 0.32);
+            border: none;
+
+            .stage-desc {
+              color: rgba(255, 255, 255, 0.8);
+            }
+
+            .stage-value > font {
+              color: #1d96e5 !important;
+            }
+          }
+
+          .stage-value {
+            font-weight: bold;
+            white-space: nowrap;
+            text-align: center;
+
+            span:first-child,
+            font:first-child {
+              font-size: 50px !important;
+              line-height: 70px;
+            }
+
+            span:last-child,
+            font:last-child {
+              font-size: 24px !important;
+            }
+
+            span:only-child,
+            font:only-child {
+              font-size: 32px !important;
+            }
+          }
+
+          .stage-desc {
+            font-size: 20px;
+            line-height: 28px;
+            color: #9a9da0;
+            text-align: center;
+
+            div {
+              font-weight: bold;
+            }
+          }
+
+          .subscript {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 80px;
+            height: 80px;
+            background-image: url('img/bj_jiaobiao@2x.png');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 2.5px 0 19.5px 22px;
+
+            div {
+              width: 54px;
+              height: 54px;
+              transform: rotate(45deg);
+              font-weight: bold;
+              font-size: 18px;
+              color: #ff673f;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+          }
+        }
+      }
+    }
+
+    .recommend-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 24px;
+      margin-bottom: 29.5px;
+
+      .recommend-text {
+        color: #707681;
+        height: 50px;
+        display: flex;
+        align-items: center;
+
+        img {
+          width: 36px;
+          height: 36px;
+          margin-right: 4px;
+        }
+
+        span,
+        font {
+          font-size: 24px !important;
+        }
+
+        > div > span,
+        > div > font {
+          color: #333 !important;
+        }
+      }
+
+      .recommend-btn {
+        height: 50px;
+        font-weight: bold;
+        color: #ff673f;
+        padding: 9px 30px;
+        background: #ffffff;
+        border: 2px solid #ff7248;
+        border-radius: 24.5px;
+      }
+    }
+  }
+
+  .tip {
+    font-size: 24px;
+    color: #9a9da0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 34px;
+    border-top: 1px dashed #dfdfdf;
+    padding-top: 29.5px;
+  }
+
+  &__btn-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: bold;
+    background-image: linear-gradient(-135deg, #ff814f 0%, #ff673f 100%);
+    box-shadow: 0 -16px 40px 0 rgba(0, 0, 0, 0.08);
+    margin-top: 50px;
+  }
+}

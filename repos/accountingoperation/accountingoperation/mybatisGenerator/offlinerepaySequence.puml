@@ -1,0 +1,91 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+
+alt 挂账查询
+
+   AOmgr -> AO: 查询挂账信息
+   note left of AO : 登录用户区分智禾、数禾
+   note left of AO : 通过还款渠道区分挂账流水
+   AO -> AOmgr: 带回查询结果页面展示
+end
+
+alt 入账信息查询
+    AOmgr -> AO: 查询入账信息（最终是拿uid查询）
+    AO -> loan:查询分期
+    loan -> AO: 返回查询结果
+    AO -> AOmgr: 带回查询结果页面展示
+end
+
+alt 发起线下还款
+    note right of AOmgr : 挂账金额>=分期金额（部分还款外）
+    AOmgr -> AO: 提交工单
+    AO -> AO : 生成内部工单号（业务使用）
+    AO -> loan : try分期（内部工单号）
+    loan -> AO : 返回try结果
+    AO -> AO : 校验分期与挂账金额等信息
+    AO -> flowplus : 正式发起线下还款
+    flowplus -> AO : 返回任务号及发单状态
+    flowplus ->] : << 发出发单处理结果等信息 >>
+    AO <--] : <<接受工单系统通用发单消息>>
+    AO -> AO: 更新相关表信息
+end
+
+alt 踢退（结案）
+    flowplusMgr -> flowplus: 踢退
+    flowplus ->] : << 发出通用踢退消息 >>
+    AO <--] : <<接受工单系统踢退消息>>
+    AO -> AO: 更新相关表信息
+end
+
+alt 过期（结案）
+    flowplus ->] : << 发出通用过期消息 >>
+    AO <--] : <<接受工单系统通用过期消息>>
+    AO -> AO: 更新相关表信息
+end
+
+alt 最后一步审核通过（结案）
+    note right of flowplus : 线下还款只有一步审核
+    flowplusMgr -> flowplus: 审核通过
+    flowplus ->] : << 发出通用审核通过消息 >>
+    flowplus -> AO : 回调接口/offlineRepay/approved
+    AO -> AO: 更新相关表信息
+end
+
+alt 入账
+    note right of AO : 入账通过pipeline机制
+    AO -> AO : 校验工单是否通知资方
+    AO -> bankgateway : 通知资方：repay
+    bankgateway -> AO : 通知资方：带回repay结果
+    note left of bankgateway : 若结果未知，则不断重试
+    AO -> bankgateway : 查询repay状态：queryrepay
+    bankgateway -> AO : 带回repay结果
+    AO -> loan : 正式发起入账confirm
+    loan -> loan : 入账
+    loan -> AO : 告知入账结果
+    AO -> AO: 更新相关表信息
+end
+
+@enduml

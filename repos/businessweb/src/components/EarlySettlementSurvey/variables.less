@@ -1,0 +1,20 @@
+// 750 设计稿相对 375 的缩放比例
+@scale: 2;
+// 问卷头部固定高度
+@surveyHeaderHeight: 110px;
+// 问卷头部说明文案最多展示两行，行高和最大高度保持同源
+@surveyDescriptionLineHeight: 20px;
+@surveyDescriptionLines: 2;
+@surveyDescriptionMaxHeight: @surveyDescriptionLineHeight *
+  @surveyDescriptionLines;
+
+.textSingleLineClip() {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.textMultiLineClip(@height) {
+  max-height: @height;
+  overflow: hidden;
+  word-break: break-all;
+}

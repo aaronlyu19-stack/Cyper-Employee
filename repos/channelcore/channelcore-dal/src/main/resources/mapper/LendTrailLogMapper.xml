@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.LendTrailLogMapper">
+    <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.LendTrailLog">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="serial" property="serial" jdbcType="VARCHAR"/>
+        <result column="channel" property="channel" jdbcType="VARCHAR"/>
+        <result column="cuid" property="cuid" jdbcType="VARCHAR"/>
+        <result column="uid" property="uid" jdbcType="VARCHAR"/>
+        <result column="amount" property="amount" jdbcType="BIGINT"/>
+        <result column="stage" property="stage" jdbcType="INTEGER"/>
+        <result column="purpose" property="purpose" jdbcType="VARCHAR"/>
+        <result column="bank" property="bank" jdbcType="VARCHAR"/>
+        <result column="asset_id" property="assetId" jdbcType="VARCHAR"/>
+        <result column="ext_info" property="extInfo" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="message" property="message" jdbcType="VARCHAR"/>
+        <result column="lend_route" jdbcType="LONGVARCHAR" property="lendRoute"/>
+        <result column="lend_scene" property="lendScene" jdbcType="VARCHAR" />
+        <result column="equity_code" jdbcType="VARCHAR" property="equityCode" />
+        <result column="equity_token" jdbcType="VARCHAR" property="equityToken" />
+        <result column="product_code" jdbcType="VARCHAR" property="productCode" />
+    </resultMap>
+    <sql id="Base_Column_List">
+        id
+        , serial, channel, cuid, uid, amount, stage, purpose, bank, asset_id, ext_info,
+    created_at, updated_at, status, message,lend_route, lend_scene,equity_code, equity_token, product_code
+    </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        select
+        <include refid="Base_Column_List"/>
+        from bus_lend_trail_log
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+    <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendTrailLog">
+        <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        insert into bus_lend_trail_log (serial, channel, cuid,
+        uid, amount, stage,
+        purpose, bank, asset_id,
+        ext_info, created_at, updated_at,
+        status, message,lend_route, lend_scene, equity_code, equity_token, product_code)
+        values (#{serial,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR},
+        #{uid,jdbcType=VARCHAR}, #{amount,jdbcType=BIGINT}, #{stage,jdbcType=INTEGER},
+        #{purpose,jdbcType=VARCHAR}, #{bank,jdbcType=VARCHAR}, #{assetId,jdbcType=VARCHAR},
+        #{extInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP},
+        #{status,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR},#{lendRoute,jdbcType=VARCHAR},#{lendScene,jdbcType=VARCHAR}, #{equityCode,jdbcType=VARCHAR}, #{equityToken,jdbcType=VARCHAR}, #{productCode,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendTrailLog">
+        <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        insert into bus_lend_trail_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="serial != null">
+                serial,
+            </if>
+            <if test="channel != null">
+                channel,
+            </if>
+            <if test="cuid != null">
+                cuid,
+            </if>
+            <if test="uid != null">
+                uid,
+            </if>
+            <if test="amount != null">
+                amount,
+            </if>
+            <if test="stage != null">
+                stage,
+            </if>
+            <if test="purpose != null">
+                purpose,
+            </if>
+            <if test="bank != null">
+                bank,
+            </if>
+            <if test="assetId != null">
+                asset_id,
+            </if>
+            <if test="extInfo != null">
+                ext_info,
+            </if>
+            <if test="createdAt != null">
+                created_at,
+            </if>
+            <if test="updatedAt != null">
+                updated_at,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="message != null">
+                message,
+            </if>
+            <if test="lendRoute != null">
+                lend_route,
+            </if>
+            <if test="lendScene != null">
+                lend_scene,
+            </if>
+            <if test="equityCode != null">
+                equity_code,
+            </if>
+            <if test="equityToken != null">
+                equity_token,
+            </if>
+            <if test="productCode != null">
+                product_code,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="serial != null">
+                #{serial,jdbcType=VARCHAR},
+            </if>
+            <if test="channel != null">
+                #{channel,jdbcType=VARCHAR},
+            </if>
+            <if test="cuid != null">
+                #{cuid,jdbcType=VARCHAR},
+            </if>
+            <if test="uid != null">
+                #{uid,jdbcType=VARCHAR},
+            </if>
+            <if test="amount != null">
+                #{amount,jdbcType=BIGINT},
+            </if>
+            <if test="stage != null">
+                #{stage,jdbcType=INTEGER},
+            </if>
+            <if test="purpose != null">
+                #{purpose,jdbcType=VARCHAR},
+            </if>
+            <if test="bank != null">
+                #{bank,jdbcType=VARCHAR},
+            </if>
+            <if test="assetId != null">
+                #{assetId,jdbcType=VARCHAR},
+            </if>
+            <if test="extInfo != null">
+                #{extInfo,jdbcType=VARCHAR},
+            </if>
+            <if test="createdAt != null">
+                #{createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updatedAt != null">
+                #{updatedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=VARCHAR},
+            </if>
+            <if test="message != null">
+                #{message,jdbcType=VARCHAR},
+            </if>
+            <if test="lendRoute != null">
+                #{lendRoute,jdbcType=VARCHAR},
+            </if>
+            <if test="lendScene != null">
+                #{lendScene,jdbcType=VARCHAR},
+            </if>
+            <if test="equityCode != null">
+                #{equityCode,jdbcType=VARCHAR},
+            </if>
+            <if test="equityToken != null">
+                #{equityToken,jdbcType=VARCHAR},
+            </if>
+            <if test="productCode != null">
+                #{productCode,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendTrailLog">
+        update bus_lend_trail_log
+        <set>
+            <if test="serial != null">
+                serial = #{serial,jdbcType=VARCHAR},
+            </if>
+            <if test="channel != null">
+                channel = #{channel,jdbcType=VARCHAR},
+            </if>
+            <if test="cuid != null">
+                cuid = #{cuid,jdbcType=VARCHAR},
+            </if>
+            <if test="uid != null">
+                uid = #{uid,jdbcType=VARCHAR},
+            </if>
+            <if test="amount != null">
+                amount = #{amount,jdbcType=BIGINT},
+            </if>
+            <if test="stage != null">
+                stage = #{stage,jdbcType=INTEGER},
+            </if>
+            <if test="purpose != null">
+                purpose = #{purpose,jdbcType=VARCHAR},
+            </if>
+            <if test="bank != null">
+                bank = #{bank,jdbcType=VARCHAR},
+            </if>
+            <if test="assetId != null">
+                asset_id = #{assetId,jdbcType=VARCHAR},
+            </if>
+            <if test="extInfo != null">
+                ext_info = #{extInfo,jdbcType=VARCHAR},
+            </if>
+            <if test="createdAt != null">
+                created_at = #{createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updatedAt != null">
+                updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="status != null">
+                status = #{status,jdbcType=VARCHAR},
+            </if>
+            <if test="message != null">
+                message = #{message,jdbcType=VARCHAR},
+            </if>
+            <if test="lendRoute != null">
+                lend_route = #{lendRoute,jdbcType=VARCHAR},
+            </if>
+            <if test="lendScene != null">
+                lend_scene = #{lendScene,jdbcType=VARCHAR},
+            </if>
+            <if test="equityCode != null">
+                equity_code = #{equityCode,jdbcType=VARCHAR},
+            </if>
+            <if test="equityToken != null">
+                equity_token = #{equityToken,jdbcType=VARCHAR},
+            </if>
+            <if test="productCode != null">
+                product_code = #{productCode,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LendTrailLog">
+        update bus_lend_trail_log
+        set serial     = #{serial,jdbcType=VARCHAR},
+            channel    = #{channel,jdbcType=VARCHAR},
+            cuid       = #{cuid,jdbcType=VARCHAR},
+            uid        = #{uid,jdbcType=VARCHAR},
+            amount     = #{amount,jdbcType=BIGINT},
+            stage      = #{stage,jdbcType=INTEGER},
+            purpose    = #{purpose,jdbcType=VARCHAR},
+            bank       = #{bank,jdbcType=VARCHAR},
+            asset_id   = #{assetId,jdbcType=VARCHAR},
+            ext_info   = #{extInfo,jdbcType=VARCHAR},
+            created_at = #{createdAt,jdbcType=TIMESTAMP},
+            updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+            status     = #{status,jdbcType=VARCHAR},
+            message    = #{message,jdbcType=VARCHAR},
+            lend_route = #{lendRoute,jdbcType=VARCHAR},
+            lend_scene = #{lendScene,jdbcType=VARCHAR},
+            equity_code = #{equityCode,jdbcType=VARCHAR},
+            equity_token = #{equityToken,jdbcType=VARCHAR},
+            product_code = #{productCode,jdbcType=VARCHAR}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>

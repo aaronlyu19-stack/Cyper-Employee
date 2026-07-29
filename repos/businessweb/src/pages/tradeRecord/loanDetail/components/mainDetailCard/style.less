@@ -1,0 +1,293 @@
+.mainDetailContent {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 690px;
+
+  .topBar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 84px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 24px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+
+    .topBarLeft {
+      height: 36px;
+      line-height: 36px;
+    }
+
+    .topBarRight {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      height: 36px;
+      overflow: hidden;
+      line-height: 36px;
+
+      .topBarRightIcon {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+      }
+    }
+  }
+
+  .mainContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 690px;
+    overflow: hidden;
+    background: #fff8ee;
+    border-radius: 16px;
+
+    .mainContainerTop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 40px 0 30px;
+      background-color: #fff;
+      border-radius: 16px;
+
+      .mainClearTitle {
+        height: 100px;
+        color: #333;
+        font-weight: 500;
+        font-size: 72px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 100px;
+        text-align: center;
+      }
+
+      .mainClearSubTitle {
+        height: 40px;
+        margin-top: 8px;
+        margin-bottom: 10px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 40px;
+        text-align: center;
+      }
+
+      .mainClearIcon {
+        position: absolute;
+        top: 0;
+        right: 30px;
+        display: block;
+        width: 111px;
+        min-width: 111px;
+        height: 88px;
+        min-height: 88px;
+      }
+
+      .mainClearIconText {
+        position: absolute;
+        top: 28px;
+        right: 48px;
+        color: #d0d0d0;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'Source Han Sans SC';
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+        transform: rotate(-8.172deg);
+      }
+
+      .mainContTitle {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
+        height: 48px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 48px;
+        text-align: center;
+
+        .mainContTitleTip {
+          box-sizing: border-box;
+          height: 32px;
+          margin: 4px 12px 0;
+          padding: 0 12px;
+          color: #1d96e5;
+          font-weight: 400;
+          font-size: 20px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: 30px;
+          border: 1px solid #1d96e5;
+          border-radius: 18px 12px 12px 0;
+        }
+
+        .mainContTitleTipWarn {
+          color: #e02020;
+          border: 1px solid #e02020;
+        }
+      }
+
+      .mainContAmt {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 8px;
+        color: #333;
+        font-weight: 400;
+        font-size: 96px;
+        font-family: shuhe-regular;
+        font-style: normal;
+        text-align: center;
+
+        .soldDescIcon {
+          position: absolute;
+          right: -48px;
+          width: 36px;
+          height: 36px;
+          padding: 6px;
+          cursor: pointer;
+        }
+      }
+
+      .devideLine {
+        width: 642px;
+        margin-top: 40px;
+        margin-bottom: 30px;
+        border-bottom: 2px dashed #e8e8e8;
+      }
+
+      .subCont {
+        display: flex;
+        flex-direction: row;
+        // align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 642px;
+        height: 40px;
+        margin-bottom: 16px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        text-align: center;
+
+        .subContLeft {
+          flex: 1;
+          overflow: hidden;
+          white-space: nowrap;
+          text-align: left;
+          text-overflow: ellipsis;
+        }
+
+        .subContRight {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-end;
+          // width: 120px;
+          min-width: 120px;
+          height: 36px;
+          overflow: hidden;
+          line-height: 36px;
+
+          .subContRightIcon {
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+          }
+
+          .subContRightLogo {
+            width: 28px;
+            min-width: 28px;
+            height: 28px;
+            min-height: 28px;
+            margin: 4px 8px 0 0;
+          }
+
+          .subContRightCopy {
+            margin-left: 4px;
+            color: #1d96e5;
+          }
+        }
+      }
+    }
+
+    .mainContainerTop > .subCont:last-child {
+      margin-bottom: 0;
+    }
+
+    .messageContainer {
+      width: 642px;
+      padding: 30px 0;
+
+      .messageTitle {
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+      }
+
+      .messageText {
+        margin-bottom: 8px;
+        // display: flex;
+        // flex-direction: row;
+        // align-items: center;
+        color: #666;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 38px;
+        word-wrap: break-word;
+        word-break: break-all;
+
+        .messageTextBtn {
+          margin-left: 4px;
+          color: #e02020;
+          word-wrap: break-word;
+          word-break: break-all;
+        }
+
+        .messageTextBtnIcon {
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+          margin-bottom: -10px;
+          filter: sepia(0.7) saturate(5) hue-rotate(336deg);
+        }
+      }
+
+      .messageText:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.hidden {
+  visibility: hidden;
+}

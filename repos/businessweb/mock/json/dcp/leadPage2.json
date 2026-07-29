@@ -1,0 +1,53 @@
+{
+	"activateTips": "激活享好礼",
+	"backIntercept": {
+		"message": "绑定微信支付宝即可使用额度进行消费，不用不花钱",
+		"negativeInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "暂不需要"
+		},
+		"positiveInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "继续开通"
+		}
+	},
+	"bottomContractList": [{
+		"checked": true,
+		"contractName": "还享花相关协议",
+		"contractSuffix": "",
+		"contractTip": "我已阅读并同意",
+		"contractUrl": "huanbei://protocols?protocolTrigger=ENJOY_PAY_GUIDE&useStep=ENJOY_PAY_GUIDE",
+		"hiddenCheckBox": false,
+		"protocolName": "HXH"
+	}, {
+		"checked": true,
+		"contractName": "支付宝相关协议",
+		"contractSuffix": "并同意该卡绑定您的支付宝账号。若您有多个支付宝账号，则优先绑定与您预留手机号一致的账号",
+		"contractTip": "我已阅读并同意",
+		"contractUrl": "https://render.alipay.com/p/yuyan/180020010001196791/preview.html?agreementId=AG00000121",
+		"hiddenCheckBox": false,
+		"protocolName": "ZFB"
+	}],
+	"contractUncheckedStyle": {
+		"message": "请先阅读并同意相关协议",
+		"negativeInfo": {
+			"openAccount": false,
+			"text": "取消"
+		},
+		"positiveInfo": {
+			"openAccount": false,
+			"text": "同意并领卡",
+			"url": ""
+		},
+		"title": "",
+		"type": "CHECKEDANDSUBMIT"
+	},
+	"forcePopUp": false,
+	"imageUrl": "https://lattehtml.lattebank.com/cms/imageUrl/0koo7r4xuop.png",
+	"pageBaseInfo": {
+		"guidanceButtonDesc": "立即激活",
+		"guidancePageTopDesc": "还享花激活"
+	}
+}

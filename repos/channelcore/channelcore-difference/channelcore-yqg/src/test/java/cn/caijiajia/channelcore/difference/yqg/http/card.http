@@ -1,0 +1,82 @@
+### 银行列表
+POST /channelcore/api_yqg/gateway/yqg/api/v2/bank/support HTTP/1.1
+#Host: localhost:8080
+Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "product_id": "1",
+  "scene": 1
+}
+
+### 银行卡列表
+POST /channelcore/api_yqg/gateway/yqg/api/v2/bank/cardList HTTP/1.1
+#Host: localhost:8080
+Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+B-PROFILE: test
+Content-Type: application/json
+
+{"user_id":"17427932","credit_no":"1012345172501","order_no":"1394016020193","scene":2}
+
+### 借款前首次绑卡(借款试算之前调用)
+POST /channelcore/api_yqg/gateway/yqg/api/v2/bank/bind HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "user_id": "16402474",
+  "bank_code": "ICBC",
+  "bank_name": "工商银行",
+  "card_number": "6212252303562781908",
+  "card_type": 1,
+  "name": "毕益辰",
+  "mobile_number": "13333333333",
+  "identity_number": "420101198707167960",
+  "scene": 1,
+  "remark": ""
+}
+
+### 首次绑卡签约验证
+POST /channelcore/api_yqg/gateway/yqg/api/v2/code/verify HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "user_id": "16402474",
+  "code_verify_no": "PAYMENT_abc7101d-2be5-4d96-9094-6832bd06ffc8",
+  "code": "123456"
+}
+
+### 借款二次绑卡签约验证(发短信在借款提交接口完成,借款提交后会有订单号)
+POST /channelcore/api_yqg/gateway/yqg/api/v2/code/verify HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "user_id": "16402474",
+  "code_verify_no": "PAYMENT_fa718a63-8a34-442d-b14a-55301c27f81a",
+  "code": "123456"
+}
+
+### 还款二次绑卡,还款试算之后调用,查询最新一条还款试算记录获取资方,签约验证逻辑同上首次签约
+POST /channelcore/api_yqg/gateway/yqg/api/v2/bank/bind HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "user_id": "16402474",
+  "bank_code": "ICBC",
+  "bank_name": "工商银行",
+  "card_number": "6212252303562781905",
+  "card_type": 1,
+  "name": "毕益辰",
+  "mobile_number": "13333333333",
+  "identity_number": "420101198707167960",
+  "scene": 2,
+  "remark": ""
+}

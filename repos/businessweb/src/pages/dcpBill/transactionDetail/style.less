@@ -1,0 +1,76 @@
+@import '../style.less';
+
+.transaction-detail {
+  padding: 0 36px 70px;
+  background-color: #fff;
+
+  &-info {
+    padding: 48px 0;
+
+    &__supplier {
+      color: #9a9da0;
+      font-size: 28px;
+    }
+
+    &__mount {
+      margin-top: 20px;
+      color: #333e45;
+      font-size: 72px;
+    }
+  }
+
+  &-list {
+    position: relative;
+    padding: 0 28px;
+    border-right: 1px solid #dfdfdf;
+    border-left: 1px solid #dfdfdf;
+
+    &::before {
+      position: absolute;
+      top: -6px;
+      left: -2%;
+      width: 104%;
+      height: 6px;
+      background-color: #dfdfdf;
+      border-radius: 10px;
+      box-shadow: 1px 3px 6px 0 rgba(0, 0, 0, 0.08);
+      content: '';
+    }
+
+    &-pro-itm {
+      height: 75px;
+      margin: 0;
+      padding: 0;
+      line-height: 75px;
+
+      .list-item-pro-left__name {
+        color: #9a9da0;
+        font-weight: normal;
+        font-size: 28px;
+      }
+
+      .list-item-pro-right__detail .value {
+        font-size: 28px !important;
+      }
+    }
+
+    &-itm {
+      height: 75px;
+
+      .value {
+        color: #333e45;
+        font-size: 30px;
+      }
+    }
+
+    &::after {
+      position: absolute;
+      right: -2px;
+      left: -2px;
+      height: 22px;
+      background: url('./img/edge.png');
+      background-size: 100% 100%;
+      content: '';
+    }
+  }
+}

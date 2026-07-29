@@ -1,0 +1,32 @@
+@startuml
+
+interface Card
+interface IVerifyCardService{
+    boolean verifyCard();
+}
+interface IBindCardService{
+    void bindCard();
+}
+interface ICardSigningService{
+    void sendSigningCode();
+    boolean verifySigningCode();
+}
+abstract BaseBizFlowProcess{
+   abstract ProcessResult doProcess();
+}
+
+Card <|-- IVerifyCardService
+Card <|-- IBindCardService
+Card <|-- ICardSigningService
+
+IBindCardService <|-- BindCardService
+IVerifyCardService <|-- VerifyCardService
+ICardSigningService <|-- CardSigningService
+
+
+BaseBizFlowProcess <|-- BindCardService
+BaseBizFlowProcess <|-- VerifyCardService
+BaseBizFlowProcess <|-- CardSigningService
+
+
+@enduml

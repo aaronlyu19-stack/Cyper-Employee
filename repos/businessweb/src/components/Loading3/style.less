@@ -1,0 +1,46 @@
+.loadingV3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin: 30px 60px;
+  text-align: center;
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    background-image: url('./loadingV3.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    animation: loading3 1.5s linear infinite;
+  }
+
+  .text {
+    margin-left: 5px;
+    color: #999;
+    font-size: 24px;
+  }
+}
+
+@keyframes loading3 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(90deg);
+  }
+
+  50% {
+    transform: rotate(180deg);
+  }
+
+  75% {
+    transform: rotate(270deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

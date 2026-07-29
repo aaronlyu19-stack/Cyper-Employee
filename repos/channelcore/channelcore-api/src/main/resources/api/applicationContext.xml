@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Application context definition. -->
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit" xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans-4.3.xsd http://www.caijiajia.cn/schema/cjjrabbit http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- 授信审核结果消息 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.asset.auditResult"/>
+    <rabbit:fanout-exchange name="applycenter.exchange.auditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.asset.auditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 借款结果消息 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.lendengine.lendResult"/>
+    <rabbit:fanout-exchange name="lendengine.exchange.lendResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.lendengine.lendResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 还款结果消息 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.repayengine.repayResult"/>
+    <rabbit:fanout-exchange name="repayengine.exchange.repayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.repayengine.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 调额消息 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.riskaccountengine.creditlimitchanges"/>
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.creditlimitchanges">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.riskaccountengine.creditlimitchanges"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 重资产账户有效期过期 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.riskaccountengine.accountExpire"/>
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.accountExpire">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.riskaccountengine.accountExpire"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 重资产账户管制码变更 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.riskaccountengine.blockCodeChanges"/>
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.blockCodeChanges">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.riskaccountengine.blockCodeChanges"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 风险调额调价 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.riskbizcore.adjustAuditResult"/>
+    <rabbit:fanout-exchange name="riskbizcore.exchange.adjustAuditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.riskbizcore.adjustAuditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!--  用户注销消息 -->
+    <cjjrabbit:queue name="channelcoreapi.queue.user.closeAccount"/>
+    <rabbit:fanout-exchange name="user.exchange.closeAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcoreapi.queue.user.closeAccount"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--  消费者  -->
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="10" max-concurrency="20"
+                                  prefetch="20" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="repayResultConsumer" queues="channelcoreapi.queue.repayengine.repayResult" method="receiveRepayResult"/>
+        <cjjrabbit:listener ref="lendResultConsumer" queues="channelcoreapi.queue.lendengine.lendResult" method="receiveLendResult"/>
+        <cjjrabbit:listener ref="creditResultConsumer" queues="channelcoreapi.queue.asset.auditResult" method="receiveLendResult"/>
+        <cjjrabbit:listener ref="riskAccountCreditLimitChangeConsumer" queues="channelcoreapi.queue.riskaccountengine.creditlimitchanges" method="receive"/>
+        <cjjrabbit:listener ref="riskAccountExpireConsumer" queues="channelcoreapi.queue.riskaccountengine.accountExpire" method="receive"/>
+        <cjjrabbit:listener ref="riskAccountBlockCodeChangeConsumer" queues="channelcoreapi.queue.riskaccountengine.blockCodeChanges" method="receive"/>
+        <cjjrabbit:listener ref="riskAdjustConsumer" queues="channelcoreapi.queue.riskbizcore.adjustAuditResult" method="receive"/>
+        <cjjrabbit:listener ref="userClosedConsumer" queues="channelcoreapi.queue.user.closeAccount" method="receive"/>
+    </cjjrabbit:listener-container>
+
+
+</beans>

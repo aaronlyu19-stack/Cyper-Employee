@@ -1,0 +1,13 @@
+package cn.caijiajia.channelcore.enums;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public enum LendTrialStatusEnum {
+    FAIL("试算失败"),
+    SUCCESS("试算成功");
+
+    private String describe;
+}

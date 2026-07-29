@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.proce.PipelineTaskInfoWrapMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineTaskInfoPersistence" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="biz_key" property="bizKey" jdbcType="VARCHAR" />
+    <result column="biz_serial" property="bizSerial" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="exec_status" property="execStatus" jdbcType="VARCHAR" />
+    <result column="context_param" property="contextParam" jdbcType="CHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, biz_key, biz_serial, name, exec_status, context_param, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from sy_pipeline_task_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineTaskInfoPersistence" >
+    insert into sy_pipeline_task_info (id, biz_key, biz_serial, 
+      name, exec_status, context_param, 
+      created_at, updated_at)
+    values (#{id,jdbcType=BIGINT}, #{bizKey,jdbcType=VARCHAR}, #{bizSerial,jdbcType=VARCHAR}, 
+      #{name,jdbcType=VARCHAR}, #{execStatus,jdbcType=VARCHAR}, #{contextParam,jdbcType=CHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineTaskInfoPersistence" >
+    insert into sy_pipeline_task_info
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="bizKey != null" >
+        biz_key,
+      </if>
+      <if test="bizSerial != null" >
+        biz_serial,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="execStatus != null" >
+        exec_status,
+      </if>
+      <if test="contextParam != null" >
+        context_param,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="bizKey != null" >
+        #{bizKey,jdbcType=VARCHAR},
+      </if>
+      <if test="bizSerial != null" >
+        #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="execStatus != null" >
+        #{execStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="contextParam != null" >
+        #{contextParam,jdbcType=CHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

@@ -1,0 +1,135 @@
+/**
+ * AmountSection 组件样式
+ * 基于 AmountInputV2 的样式，重构为 750 设计稿标准
+ */
+@import '../../variables.less';
+
+@inputSize: 50px * @scale;
+
+// 输入框容器
+.inputWrapper {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: @inputSize;
+  margin: 0;
+  padding: 0;
+  padding-right: 20px * @scale;
+}
+
+// 输入框本身
+.input {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: @inputSize;
+  margin: 0;
+  padding: 0;
+  font-size: @inputSize;
+  font-family: shuhe-bold;
+  border: none;
+  outline: none;
+  caret-color: #1d96e5;
+
+  &::placeholder {
+    color: #d1d1d1;
+    font-weight: 400;
+    font-size: 26px * @scale;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 40px * @scale;
+  }
+
+  &[readonly] {
+    color: #333;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+// 非激活态：用 CSS 模拟 readOnly，避免浏览器 readOnly 渲染差异导致文字跳动
+.inputReadonly {
+  color: #333;
+  user-select: none;
+  pointer-events: none;
+}
+
+// 清除图标
+.closeIcon {
+  position: absolute;
+  top: 20px * @scale;
+  right: 0;
+  width: (15px * @scale);
+  height: (15px * @scale);
+  background-image: url('../../img/clearIcon.png');
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+// 修改金额按钮
+.editButton {
+  position: absolute;
+  top: 22px * @scale;
+  right: 0;
+  color: #1d96e5;
+  font-size: (12px * @scale);
+  font-family: PingFang SC;
+  line-height: (17px * @scale);
+  cursor: pointer;
+}
+
+// 金额输入区域主容器
+.amountSection {
+  margin: 0 (15px * @scale);
+  padding: (12px * @scale);
+  background-color: #fff;
+  border-radius: (8px * @scale);
+
+  // 标签
+  .label {
+    margin-top: (10px * @scale);
+    color: #333;
+    font-weight: 400;
+    font-size: (14px * @scale);
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+  }
+
+  // 输入字段区域
+  .field {
+    box-sizing: border-box;
+    height: @inputSize;
+    padding: 0;
+    color: #333;
+  }
+
+  // 提示信息容器
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: (12px * @scale);
+    border-top: (1px * @scale) dashed #dfdfdf;
+  }
+
+  // 普通提示
+  .tips {
+    color: #666;
+    font-weight: 400;
+    font-size: (12px * @scale);
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+  }
+
+  // 错误提示
+  .error {
+    color: #fc3b3b;
+    font-weight: 400;
+    font-size: (12px * @scale);
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+  }
+}

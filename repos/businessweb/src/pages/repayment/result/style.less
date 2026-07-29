@@ -1,0 +1,144 @@
+@import '../global.less';
+
+.repayment-result {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+
+  &-info {
+    padding: 40px 30px 60px;
+    background-color: #fff;
+
+    &_title {
+      width: 100%;
+      color: #2d4d57;
+      font-weight: bold;
+      font-size: 42px;
+
+      img {
+        width: 40px;
+        height: 40px;
+        margin-right: 8px;
+      }
+
+      &_icon {
+        position: relative;
+        z-index: 2;
+        animation-name: iconmove;
+        animation-duration: 0.8s;
+      }
+    }
+
+    &_desc {
+      margin-top: 20px;
+      color: #333e45;
+      font-size: 24px;
+    }
+  }
+
+  &-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    margin-top: 60px;
+    margin-bottom: 40px;
+    background-color: #fff;
+
+    button {
+      box-sizing: border-box;
+      width: 240px;
+      font-size: 32px;
+      font-family: PingFangSC-Regular;
+      line-height: 44px;
+      letter-spacing: 0;
+      text-align: center;
+      border: none;
+      border-radius: 50px;
+      outline: none;
+    }
+
+    &_off {
+      height: 80px;
+      padding: 1px;
+      color: #000;
+      background: #fff;
+      box-shadow: 0 0 0 1px #000;
+      opacity: 0.4;
+      mix-blend-mode: normal;
+    }
+
+    &_on {
+      height: 80px;
+      color: #fff;
+      background-image: linear-gradient(
+        135deg,
+        #1d96e5 0%,
+        #1d96e5 54%,
+        #1d96e5 100%
+      );
+    }
+  }
+
+  &_mask {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    animation: fadeOut 0.8s ease-in forwards;
+  }
+
+  &-membershipSlotBarBox {
+    width: 100%;
+    height: 96px;
+  }
+
+  &-bottomPlugV2 {
+    width: 100px;
+    height: 70px;
+    background-color: transparent;
+  }
+
+  &-bottom-safaArea {
+    width: 100px;
+    height: calc(40px + env(safe-area-inset-bottom));
+    height: calc(40px + constant(safe-area-inset-bottom));
+    background-color: transparent;
+  }
+}
+
+button:focus {
+  border: none;
+}
+
+.gap {
+  margin-right: 40px;
+}
+
+/* icon由大缩小动画 */
+@keyframes iconmove {
+  0% {
+    transform: scale(4.5) translate(50%, 8px);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 淡出动画 */
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  99% {
+    opacity: 0;
+  }
+
+  100% {
+    z-index: -9;
+    display: none;
+  }
+}

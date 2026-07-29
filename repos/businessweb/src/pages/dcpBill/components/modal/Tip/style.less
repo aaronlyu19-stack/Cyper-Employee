@@ -1,0 +1,74 @@
+.dcpBill-tip-modal {
+  width: 580px;
+
+  .dcpBill-flex-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-main {
+    position: relative;
+    min-height: 300px;
+    padding: 72px 30px;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 4px;
+    box-shadow: 30px 50px 60px 0 rgba(5, 22, 37, 0.1);
+
+    &_header {
+      color: #333e45;
+      font-weight: bold;
+      font-size: 32px;
+      line-height: 46px;
+    }
+
+    &_content {
+      margin: 44px 0 125px;
+      color: #525252;
+      font-size: 28px;
+      line-height: 46px;
+    }
+
+    &_button {
+      display: flex;
+      justify-content: space-around;
+
+      .button {
+        flex: 1;
+        box-sizing: border-box;
+        height: 72px;
+        font-weight: bold;
+        font-size: 28px;
+        border-radius: 100px;
+      }
+
+      .primary-button {
+        color: #fff;
+        background-image: linear-gradient(
+          -135deg,
+          #ff814f 0%,
+          #ff7346 54%,
+          #ff673f 100%
+        );
+      }
+
+      .default-button {
+        margin-right: 20px;
+        color: #ff673f;
+        background-color: #fff;
+        border: 1px #ff673f solid;
+      }
+
+      .button_1 {
+        width: 428px;
+      }
+
+      .button_2 {
+        width: 240px;
+      }
+    }
+  }
+}

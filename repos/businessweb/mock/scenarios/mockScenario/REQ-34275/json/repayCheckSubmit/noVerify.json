@@ -1,0 +1,117 @@
+{
+  "vcodePostVerify": false,
+  "actualRepayAmount": 10041,
+  "behaviorId": "0fb3450d-1d1a-42b9-8256-e447586ad869",
+  "cards": [
+    {
+      "available": true,
+      "bankLogo": "https://lattehtml.lattebank.com/cms/imageUrl/wql5m4xc4r.png",
+      "bankName": "兴业银行",
+      "cardId": "9f411d16-bcee-47ee-b479-0a9388806146",
+      "cardType": "DEBIT",
+      "endColor": "#6479EC",
+      "isDefault": 1,
+      "isGrey": 0,
+      "maxLimitExplain": "该限额仅供参考，交易限额同时受银行卡限额设置和当日已交易金额影响",
+      "maxLimitMsg": "单笔参考最大限额20000元",
+      "mobile": "173 **** 5658",
+      "shortCardNo": "0711",
+      "startColor": "#70C7EE"
+    }
+  ],
+  "debit": {
+    "assetSupportDesc": "",
+    "cardDescription": "",
+    "cards": [
+      {
+        "$ref": "$.cards[0]"
+      }
+    ],
+    "displayName": "银行卡支付",
+    "unfoldCardNum": 1
+  },
+  "earlySettle": false,
+  "earlySettleFee": 0,
+  "maxRepayAmount": 0,
+  "minRepayAmount": 0,
+  "newProcessGetCoupons": false,
+  "rebateAmount": 0,
+  "registerMobile": "173 **** 5658",
+  "repayAmount": 10041,
+  "repayAmtDetails": {
+    "capitalAmt": "¥85.46",
+    "feeItemList": [
+      {
+        "feeAmountDisplay": "¥85.46",
+        "feeDescription": "本金",
+        "feeFold": true
+      },
+      {
+        "feeAmountDisplay": "¥14.95",
+        "feeDescription": "息费",
+        "feeFold": true
+      }
+    ],
+    "interestFeeAmt": "¥14.95"
+  },
+  "repayBottomTips": "*因费用类型不同，还款金额可能分开扣款，支付成功后您将分别收到对应金额的交易提示，具体内容以短信为准 ",
+  "repayOrderType": "COMMON",
+  "repayToken": "0fb***869",
+  "repayTool": [
+    {
+      "defaultChosen": false,
+      "fold": false,
+      "groupFlag": "",
+      "order": 1,
+      "repayTypeContractInfo": {},
+      "type": "overpayment"
+    },
+    {
+      "defaultChosen": true,
+      "fold": false,
+      "groupFlag": "Recommend_Set",
+      "order": 99,
+      "repayTypeContractInfo": {},
+      "type": "debit"
+    },
+    {
+      "defaultChosen": false,
+      "fold": false,
+      "groupFlag": "Other_Set",
+      "order": 3,
+      "repayTypeContractInfo": {},
+      "type": "ALIPAY"
+    },
+    {
+      "defaultChosen": false,
+      "fold": false,
+      "groupFlag": "Other_Set",
+      "order": 4,
+      "repayTypeContractInfo": {},
+      "type": "WECHAT"
+    },
+    {
+      "defaultChosen": false,
+      "fold": false,
+      "groupFlag": "Other_Set",
+      "order": 5,
+      "repayTypeContractInfo": {},
+      "type": "reverseRepay"
+    }
+  ],
+  "repayToolStyle": {
+    "otherSetFold": false,
+    "recommendSetFold": false
+  },
+  "showDialog": false,
+  "showEarlySettleFee": false,
+  "thirdPayList": [
+    {
+      "description": "使用余额宝支付不限额",
+      "repayWay": "ALIPAY",
+      "repayWayName": "支付宝支付",
+      "tag": ""
+    }
+  ],
+  "thirdPayTypeList": []
+}

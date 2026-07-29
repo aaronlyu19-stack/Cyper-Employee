@@ -1,0 +1,22 @@
+package cn.caijiajia.channelcoreapi.service.repay.predicates.clear;
+
+import cn.caijiajia.channelcoreapi.domain.repay.RepayCheckPlanBO;
+import com.google.common.base.Predicate;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+/**
+ * 不包含逾期的多期提前结清
+ *
+ * @author: wuqingwu
+ * @create: 2025/02/11 16:15
+ */
+@Slf4j
+@Component
+public class MultiNoOverdueClearPredicate implements Predicate<RepayCheckPlanBO> {
+
+    @Override
+    public boolean apply(RepayCheckPlanBO repayCheckPlanBO) {
+        return true;
+    }
+}

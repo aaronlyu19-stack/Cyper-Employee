@@ -1,0 +1,184 @@
+/**
+ * 银行卡区域样式
+ * 对齐设计稿
+ * 750设计稿标准
+ */
+@import '../../variables.less';
+
+.cardSection {
+  margin: 0 (15px * @scale);
+  margin-top: (14px * @scale);
+  padding: 0 (12px * @scale);
+  background: #fff;
+  border-radius: (8px * @scale);
+
+  // 标题栏
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: (50px * @scale);
+    border-bottom: (0.5px * @scale) solid #f8f8f8;
+
+    .title {
+      color: #333;
+      font-weight: 400;
+      font-size: (14px * @scale);
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: (18px * @scale);
+        height: (18px * @scale);
+      }
+
+      &.arrowUp {
+        transform: rotate(180deg);
+      }
+
+      &.arrowDown {
+        transform: rotate(0deg);
+      }
+    }
+  }
+
+  // 展开内容
+  .content {
+    animation: slideDown 0.3s ease;
+  }
+
+  // 银行卡展示项
+  .cardItem {
+    display: flex;
+    align-items: center;
+    height: (72px * @scale);
+    padding: (15px * @scale) 0;
+    border-bottom: (0.5px * @scale) solid #f8f8f8;
+
+    // 左侧内容区域
+    .cardLeft {
+      display: flex;
+      flex: 1;
+      align-items: center;
+
+      // 银行logo - 圆形
+      .bankLogo {
+        width: (30px * @scale);
+        min-width: (30px * @scale);
+        height: (30px * @scale);
+        min-height: (30px * @scale);
+        margin-right: (10px * @scale);
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      // 银行卡信息
+      .cardInfo {
+        // 银行名称和卡号
+        .cardName {
+          color: #333;
+          font-weight: 400;
+          font-size: (14px * @scale);
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+        }
+
+        // 额外信息（限额或不可用提示）
+        .cardExtra {
+          display: flex;
+          align-items: center;
+          color: #666;
+          font-weight: 400;
+          font-size: (12px * @scale);
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: (18px * @scale);
+
+          // 帮助图标
+          .helpIcon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: (8px * @scale);
+            color: #999;
+
+            img {
+              width: (12px * @scale);
+              height: (12px * @scale);
+            }
+          }
+        }
+      }
+    }
+
+    // 右侧选中状态
+    .cardRight {
+      margin-left: (24px * @scale);
+
+      .checkIcon {
+        width: (16px * @scale);
+        height: (16px * @scale);
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+
+    // 不可用状态
+    &.cardDisabled {
+      .cardLeft {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  // 选择其他银行卡入口
+  .addCardEntry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: (50px * @scale);
+    padding: (15px * @scale) 0;
+    color: #1d96e5;
+    font-weight: 400;
+    font-size: (14px * @scale);
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+
+    .arrowRight {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #1677ff;
+
+      img {
+        width: (18px * @scale);
+        height: (18px * @scale);
+      }
+    }
+  }
+}
+
+// 滑入动画
+@keyframes slideDown {
+  from {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  to {
+    max-height: (500px * @scale);
+    opacity: 1;
+  }
+}

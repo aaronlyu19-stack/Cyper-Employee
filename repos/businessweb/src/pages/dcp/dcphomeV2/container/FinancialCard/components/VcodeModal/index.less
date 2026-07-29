@@ -1,0 +1,115 @@
+.vcodeModal {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+
+  &-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    background: #fafafa;
+    border-radius: 16px 16px 0 0;
+
+    &-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 400;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      text-align: center;
+    }
+
+    &-close {
+      position: absolute;
+      top: 50%;
+      right: 30px;
+      width: 30px;
+      height: 30px;
+      transform: translateY(-50%);
+    }
+  }
+
+  &-content {
+    width: 100%;
+    min-height: 340px;
+    padding: 0 60px;
+
+    &-sendVcode {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 30px;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+
+      &__desc {
+        flex-shrink: 1;
+        max-width: 400px;
+        overflow: hidden;
+        color: #333;
+        font-weight: 500;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      &__btn {
+        flex-shrink: 0;
+        color: #1d96e5;
+      }
+    }
+
+    &-inputBox {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      height: 74px;
+      margin-top: 40px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #1d96e5;
+
+      &__inputArea {
+        width: 400px;
+        padding: 0;
+        color: #333;
+        font-size: 64px;
+        font-family: shuhe-regular;
+        background: none;
+        border: none;
+        outline: none;
+        caret-color: #1d96e5;
+      }
+
+      &__cleanIcon {
+        position: absolute;
+        top: 10px;
+        right: 140px;
+        width: 30px;
+        height: 30px;
+      }
+
+      &__btn {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 104px;
+        padding: 10px 30px;
+        color: #fff;
+        font-size: 22px;
+        font-family: PingFang SC;
+        background: #1d96e5;
+        border-radius: 50px;
+      }
+    }
+  }
+}

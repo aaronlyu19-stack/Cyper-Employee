@@ -1,0 +1,360 @@
+@selectIconSize: 40px;
+
+.dialog {
+  background: transparent;
+}
+
+.dialogMask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogWrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-content: center;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.dialogContent {
+  position: relative;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 750px;
+  padding-bottom: constant(
+    safe-area-inset-bottom
+  ) !important; // tabBar留出底部安全距离, 兼容 iOS < 11.2
+
+  padding-bottom: env(safe-area-inset-bottom) !important; // 兼容 iOS >= 11.2
+  background: #fff;
+  border-top-left-radius: 24px !important;
+  border-top-right-radius: 24px !important;
+
+  .modalHeader {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    padding: 0 32px;
+    text-align: center;
+    background-color: #fafafa;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+
+    .modalCloseImage {
+      display: flex;
+      width: 36px;
+      height: 36px;
+    }
+
+    .modalTitle {
+      color: #000;
+      font-size: 30px;
+      font-family: PingFangSC-Regular;
+    }
+
+    .modalCloseWrapper {
+      margin-right: -40px;
+      padding: 40px;
+    }
+  }
+
+  .dialogBody {
+    box-sizing: border-box;
+    background: transparent;
+
+    .billDesc {
+      padding: 30px 30px 20px;
+      color: #666;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: 150%;
+      text-align: justify;
+    }
+
+    .billListViewArea {
+      height: 650px;
+      margin: 0 30px;
+      overflow-y: scroll;
+      border: 2px solid #f9e6de;
+      border-radius: 16px;
+
+      .billBox {
+        background: transparent;
+
+        .billTitleBox {
+          display: flex;
+          align-items: center;
+          box-sizing: border-box;
+          height: 100px;
+          padding: 30px 0 30px 20px;
+          background: linear-gradient(180deg, #fff5f1 0%, #fff 100%);
+          border-bottom: 1px solid #f8f8f8;
+
+          .title {
+            display: flex;
+            align-items: center;
+
+            .noteIcon {
+              width: 28px;
+              min-width: 28px;
+              height: 28px;
+              min-height: 28px;
+              margin-right: 4px;
+            }
+
+            .titleText {
+              margin-right: 8px;
+              color: #666;
+              font-weight: 400;
+              font-size: 28px;
+              font-family: 'PingFang SC';
+              font-style: normal;
+            }
+          }
+
+          .freeTag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            height: 40px;
+            padding: 0 12px;
+            color: #4fb662;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            border: 1px solid #4fb662;
+            border-radius: 8px;
+          }
+        }
+
+        .billStageItmBox {
+          display: flex;
+          align-items: center;
+          margin: 0 20px;
+          padding: 30px 0;
+          border-bottom: 1px solid #f8f8f8;
+
+          .billStageItmLeftBox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .stageSelectIcon {
+              width: @selectIconSize;
+              min-width: @selectIconSize;
+              height: @selectIconSize;
+              min-height: @selectIconSize;
+              margin-right: 24px;
+            }
+          }
+
+          .billStageItmRightBox {
+            .billStageInfo {
+              display: flex;
+              align-items: center;
+
+              .billStageText {
+                margin-right: 8px;
+                color: #333;
+                font-weight: 400;
+                font-size: 28px;
+                font-family: 'PingFang SC';
+                font-style: normal;
+                line-height: normal;
+
+                .date {
+                  margin-right: 4px;
+                  color: #333;
+                }
+
+                .desc {
+                  color: #333;
+                }
+              }
+
+              .billStageTag {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                height: 40px;
+                padding: 0 12px;
+                color: #e02020;
+                font-weight: 400;
+                font-size: 24px;
+                font-family: 'PingFang SC';
+                font-style: normal;
+                border: 1px solid #e02020;
+                border-radius: 8px;
+              }
+            }
+
+            .billStageAmount {
+              margin: 8px 0;
+              color: #333;
+              font-weight: 500;
+              font-family: 'PingFang SC';
+              font-style: normal;
+              line-height: normal;
+
+              .dollar {
+                margin-right: 4px;
+                font-size: 32px;
+              }
+
+              .amt {
+                font-size: 44px;
+              }
+            }
+
+            .billStageRebateDesc {
+              margin-bottom: 16px;
+              color: #333;
+              font-weight: 400;
+              font-size: 28px;
+              font-family: 'PingFang SC';
+              font-style: normal;
+              line-height: normal;
+            }
+
+            .billStageHadRepayAmtBox {
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+
+              .billStageHadRepayAmtText {
+                margin-right: 8px;
+                color: #333;
+                font-weight: 400;
+                font-size: 28px;
+                font-family: 'PingFang SC';
+                font-style: normal;
+                line-height: normal;
+              }
+
+              .billStageHadRepayAmtIcon {
+                width: 28px;
+                min-width: 28px;
+                height: 28px;
+                min-height: 28px;
+              }
+            }
+          }
+        }
+
+        .billStageItmBox:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  .submitBox {
+    background: transparent;
+
+    .countBox {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 30px 0;
+      font-size: 24px;
+
+      .selectStatus {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        .text {
+          color: #333;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+        }
+
+        .selectIcon {
+          width: @selectIconSize;
+          min-width: @selectIconSize;
+          height: @selectIconSize;
+          min-height: @selectIconSize;
+          margin-right: 4px;
+        }
+      }
+
+      .countNum {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+
+        .billNum {
+          color: #1d96e5;
+          font-weight: 500;
+        }
+
+        .amount {
+          color: #1d96e5;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .submitBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 690px;
+      height: 100px;
+      margin: 30px;
+      color: #fff;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      background: linear-gradient(271deg, #377be6 3.1%, #00b5e4 100%);
+      border-radius: 80px;
+    }
+  }
+
+  .safearea {
+    width: 100%;
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom);
+    background: #fff;
+  }
+}
+
+.pageHidden {
+  position: fixed;
+  width: 100%;
+}

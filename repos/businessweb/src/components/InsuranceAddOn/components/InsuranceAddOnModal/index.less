@@ -1,0 +1,32 @@
+@import (reference) '~@/static/css/common.less';
+
+@modalBorderRadius: 8px * @ratio;
+
+// 弹窗容器
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-start;
+  min-height: 31%;
+  max-height: 70%;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top-left-radius: @modalBorderRadius;
+  border-top-right-radius: @modalBorderRadius;
+}
+
+// 弹窗包裹层
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-end;
+}
+
+// 弹窗主体
+.modalBody {
+  z-index: 1;
+  margin-top: -30px * @ratio;
+  padding: 0 24px * @ratio;
+}

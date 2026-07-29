@@ -1,0 +1,88 @@
+### 进件申请
+POST /channelcore/openapi/test/XYKD/creditApply HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "applyNo": "1234561234561234",
+    "xyUserId": "12342345dsdd",
+    "mobile": "13576397628",
+    "name": "史雅涵",
+    "identity": "42010119800724446X",
+    "idCardInfo": {
+      "idFrontUrl": "https://bhimgs.com/i/2023/06/16/sd3cqb.png",
+      "idBackUrl": "https://bhimgs.com/i/2023/06/16/sdalak.png",
+      "ocrInfo": "{\"name\":\"史雅涵\",\"identity\":\"42010119800724446X\",\"address\":\"江苏省宿迁市宿豫区浦东国际花园南33\",\"birthday\":\"1980年7月24日\",\"gender\":\"女\",\"race\":\"汉\",\"issued_by\":\"南京市公安局江宁分局\",\"valid_date\":\"2010.04.05-2030.04.05\",\"ocrTime\":1651823674}"
+    },
+    "faceDetectInfo": {
+      "picUrl": "https://bhimgs.com/i/2023/06/16/sez4m8.png",
+      "faceScore": "100"
+    },
+    "monthlyIncomeLever": 1,
+    "profession": 10000,
+    "addressInfo": {
+      "cityCode": "110101",
+      "homeCity": "江苏省|宿迁市|宿豫区",
+      "address": "江苏省宿迁市宿豫区浦东国际花园南33"
+    },
+    "deviceInfo": {
+      "osType": "android",
+      "ip": "58.39.122.21",
+      "deviceId": "5608738521daeb167f93176e4be28c2b"
+    },
+    "education": 4,
+    "marryStatus": 1,
+    "companyName": "南京苏宁集团",
+    "industry": 1,
+    "emergencyContact": {
+      "contactType": 1,
+      "name": "可爱",
+      "mobile": "13576397625"
+    },
+    "frequentContact": {
+      "contactType": 4,
+      "name": "可可",
+      "mobile": "13576397626"
+    }
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 授信结果查询
+POST /channelcore/openapi/test/XYKD/queryCredit HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "applyNo": "1234561234561234",
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 额度查询
+POST /channelcore/openapi/test/XYKD/creditLimit HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "applyNo": "1234561234561234",
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}

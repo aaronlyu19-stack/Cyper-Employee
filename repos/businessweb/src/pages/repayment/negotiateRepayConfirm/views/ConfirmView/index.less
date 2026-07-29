@@ -1,0 +1,242 @@
+@circleBoxWidth: 46px;
+
+.confirmView {
+  padding-bottom: calc(40px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  background: #f8f9fd;
+
+  &-repayCardBox {
+    padding: 20px 30px 0;
+
+    &__repayCardTitle {
+      padding: 20px 0;
+      color: #666;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+    }
+
+    &__repayCardContent {
+      color: #333;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      background: #fff;
+      border-radius: 24px;
+
+      &__repayCardContentItemBox {
+        box-sizing: border-box;
+        padding: 0 24px;
+
+        &-itm {
+          position: relative;
+          display: flex;
+          align-items: center;
+          box-sizing: border-box;
+          height: 100px;
+          padding: 30px 0;
+          border-bottom: 1px solid #f8f8f8;
+        }
+
+        &-left {
+          width: 192px;
+          margin-right: 24px;
+          text-align: left;
+        }
+
+        &-right {
+          text-align: left;
+        }
+
+        &-rightArrow {
+          position: absolute;
+          top: 50%;
+          right: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transform: translateY(-50%);
+
+          &__img {
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+          }
+        }
+      }
+    }
+  }
+
+  &-btnBox {
+    padding: 60px 30px;
+
+    &-protocolInfo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+
+      &__img {
+        width: 30px;
+        min-width: 30px;
+        height: 30px;
+        min-height: 30px;
+        margin-right: 10px;
+      }
+
+      &__text {
+        color: #5c5c5c;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+
+        span {
+          font-weight: 500;
+          text-decoration-line: underline;
+          text-underline-offset: 4px;
+        }
+      }
+    }
+
+    &-confirmNegotiateRepayBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100px;
+      color: #fff;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      background: linear-gradient(125deg, #99e1f5 11.89%, #afcbf5 100%);
+      border-radius: 80px;
+    }
+
+    &-ableSubmit {
+      background: linear-gradient(271deg, #377be6 3.1%, #00b5e4 100%);
+    }
+  }
+
+  &-repayDesc {
+    padding: 0 30px;
+    color: #666;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: 44px;
+  }
+
+  &-planList {
+    min-height: calc(576px + constant(safe-area-inset-bottom));
+    min-height: calc(576px + env(safe-area-inset-bottom));
+    max-height: 1020px;
+    padding-top: 30px;
+  }
+
+  &-safeArea {
+    width: 200px;
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom);
+  }
+
+  &-planItm {
+    &-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      color: #333e45;
+      font-size: 24px;
+      line-height: 34px;
+    }
+
+    &-item:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    &-left {
+      display: flex;
+      flex: 1 1 calc(@circleBoxWidth + 50%);
+      width: 300px;
+      text-align: right;
+    }
+
+    &-stage {
+      flex: 1;
+    }
+
+    &-stage-date {
+      color: #999;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: right;
+    }
+
+    &-stage-name {
+      color: #000;
+      font-weight: 500;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: right;
+    }
+
+    &-separator {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 15px 28px -40px;
+    }
+
+    &-circle {
+      box-sizing: border-box;
+      width: 20px;
+      height: 20px;
+      border: 4px solid #1d96e5;
+      border-radius: 50%;
+    }
+
+    &-line {
+      position: absolute;
+      top: 26px;
+      width: 0;
+      height: 100%;
+      border-right: 2px solid #b7bfc4;
+    }
+
+    &-amount {
+      color: #333e45;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+    }
+
+    &-particulars {
+      color: #333e45;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      opacity: 0.8;
+    }
+
+    &-right {
+      flex: 1 1 calc(50% - @circleBoxWidth);
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,99 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','2.4 查询借据及还款计划','lendQuery','$.method','loanPlanQuery','lendQueryV2',1,'HTTP_IN',NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM','2025-01-14 18:12:09', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','lendQuery','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','REQUEST',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','REQUEST',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','REQUEST',1,'drawReqNo','平台借款申请号','$.thirdOrderNo',NULL,'$.content.drawReqNo','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','REQUEST',1,'userId','用户id','$.userId',NULL,'$.content.drawReqNo','String','content','{"handleType":"LEND_PLAN","method":"getUserNo","handleParam":{"outOrderNo":"$.content.drawReqNo"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanAmt','放款金额','$.amount',NULL,'$.content.bizData.loanAmt','BigDecimal','bizData','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.amount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanTerm','借款期数','$.orderInfo.totalStage',NULL,'$.content.bizData.loanTerm','Integer','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanYearRate','放款年利率','$.annualFeeRate',NULL,'$.content.bizData.loanYearRate','BigDecimal','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanSuccTime','放款成功时间',NULL,NULL,'$.content.bizData.loanSuccTime','String','bizData','{"handleType":"DATE","method":"long2Str","handleParam":{"longDate":"$.lendSuccessTime","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'interestMethod','计息方式',NULL,NULL,'$.content.bizData.interestMethod','String','bizData',NULL,NULL,NULL,'2',NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'repayMethod','还款方式',NULL,NULL,'$.content.bizData.repayMethod','String','bizData',NULL,NULL,NULL,'2',NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanStatus','借据状态','$.orderInfo.lendStatus',NULL,'$.content.bizData.loanStatus','String','bizData','{"handleType":"LEND_PLAN","method":"loanStatusConvert","handleParam":{"overDueDays":"$.orderInfo.exceedDay","loanStatus":"$.loanStatus","message":"$.message","payFlag":"$.orderInfo.payFlag"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanSettleTime','结清时间',NULL,NULL,'$.content.bizData.loanSettleTime','String','bizData','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.orderInfo.settleDate","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanOverdueDays','逾期天数','$.orderInfo.exceedDay',NULL,'$.content.bizData.loanOverdueDays','Integer','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',2,'loanRepayPlanList','借据还款计划','$.orderInfo.plans','List<Object>','$.content.bizData.loanRepayPlanList','List<Object>','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'periodNo','期次','$.stageNo',NULL,'$.periodNo','Integer','loanRepayPlanList',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'dateDue','应还款日期','$.dueTime',NULL,'$.dateDue','String','loanRepayPlanList','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.repaymentDate","format":"yyyy-MM-dd"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'deserveTotalAmt','本期应还总额','$.amount',NULL,'$.deserveTotalAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.amount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'deservePrinAmt','本期应还本金','$.principal',NULL,'$.deservePrinAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.principal"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'deserveIntAmt','本期应还利息','$.fee',NULL,'$.deserveIntAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.fee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'deserveOintAmt','应还罚息','$.interest',NULL,'$.deserveOintAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.interest"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'deserveOtherFeeAmt','应还其他费用','$.warrantyFee',NULL,'$.deserveOtherFeeAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "LEND_PLAN",
+ "method": "sumAndFen2Yuan",
+ "handleParam": {"sum1": "$.warrantyFee", "sum2": "$.prepaymentFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.NumberFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'actTotalAmt','已还总金额','$.paidAmount',NULL,'$.actTotalAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidAmount"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'actPrinAmt','已还本金','$.paidPrincipal',NULL,'$.actPrinAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidPrincipal"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'actIntAmt','已还利息','$.paidFee',NULL,'$.actIntAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'actOintAmt','已还罚息','$.paidInterest',NULL,'$.actOintAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "AMOUNT",
+ "method": "fen2DecimalYuan",
+ "handleParam": {"integerAmount": "$.paidInterest"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'actOtherFeeAmt','应还其他费用','$.paidWarrantyFee',NULL,'$.actOtherFeeAmt','BigDecimal','loanRepayPlanList','{
+ "handleType": "LEND_PLAN",
+ "method": "sumAndFen2Yuan",
+ "handleParam": {"sum1": "$.paidWarrantyFee", "sum2": "$.paidPrepaymentFee"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.NumberFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'status','当期状态','$.lendStatus',NULL,'$.status','String','loanRepayPlanList','{"handleType":"LEND_PLAN","method":"lendStatusConvert","handleParam":{"overDueDays":"$.overDueDays","loanStatus":"$.lendStatus"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'overdueDays','当期逾期天数','$.overDueDays',NULL,'$.overdueDays','Integer','loanRepayPlanList',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'settleTime','当期结清时间',NULL,NULL,'$.settleTime','String','loanRepayPlanList','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.repaidAt","format":"yyyy-MM-dd HH:mm:ss"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'result','响应码',NULL,NULL,'$.content.bizData.result','Integer','bizData',NULL,NULL,NULL,'1',NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',3,'reasonDesc','失败原因描述','$.reasonMsg',NULL,'$.content.bizData.reasonDesc','String','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',1,'code','响应码',NULL,NULL,'$.content.code','String','content',NULL,NULL,NULL,'200',NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',1,'msg','失败原因描述',NULL,NULL,'$.content.msg','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',1,'bizData','业务参数',NULL,NULL,'$.content.bizData','Object','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM'),
+('LXJ','lendQuery','RESPONSE',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-14 18:12:09', 'SYSTEM', '2025-01-14 18:12:09', 'SYSTEM');

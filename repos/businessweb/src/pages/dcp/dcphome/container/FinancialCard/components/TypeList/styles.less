@@ -1,0 +1,155 @@
+.type-list-wrapper {
+  width: 100%;
+  display: flex;
+
+  .type-list-item {
+    width: 25%;
+    height: 81px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: PingFangSC-Regular;
+    position: relative;
+
+    &::after {
+      content: '';
+      width: 1px;
+      height: 68px;
+      background-color: #eaeaea;
+      position: absolute;
+      top: 6px;
+      right: 0;
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 24px;
+      color: #333e45;
+      text-align: center;
+      line-height: 32px;
+      margin-bottom: 12px;
+
+      span {
+        font-size: 24px !important;
+      }
+    }
+
+    .subscript-container {
+      position: absolute;
+      top: -26px;
+      left: 71%;
+      z-index: 2;
+      height: 32px;
+      width: 2px;
+    }
+
+    .sub-title {
+      font-size: 26px;
+      color: #707681;
+      text-align: center;
+      line-height: 37px;
+
+      font {
+        font-size: 26px !important;
+      }
+    }
+
+    .corner {
+      position: absolute;
+      right: 14px;
+      top: -26px;
+      width: 80px;
+      height: 26px;
+      background-size: 100% 100%;
+      background: #f9552b;
+      border-radius: 13px 13px 13px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .text {
+        line-height: 20px;
+        font-weight: 400;
+        color: #ffffff;
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+// dialog的样式
+.message-box-modal {
+  width: 590px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px 40px 30px;
+  font-family: PingFangSC-Regular;
+
+  &__title {
+    font-size: 36px;
+    color: #333e45;
+    line-height: 40px;
+    text-align: center;
+    font-weight: bold;
+    margin: 20px 0;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 510px;
+    min-height: 88px;
+    font-size: 28px;
+    color: #333e45 !important;
+    line-height: 42px;
+    text-align: left !important;
+    margin-bottom: 50px;
+  }
+
+  &__btn-area {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+    .btn {
+      width: 220px;
+      height: 80px;
+      border-radius: 100px;
+      font-family: PingFangSC-Regular;
+      font-size: 28px;
+      text-align: center;
+
+      &.default {
+        color: #1d96e5;
+        border: 2px solid #1d96e5;
+      }
+
+      &.primary {
+        color: #ffffff;
+        background: #1d96e5;
+      }
+    }
+    .one-center {
+      margin: auto;
+    }
+  }
+}
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+}
+.modalContainer {
+  justify-content: center;
+  align-content: center;
+  background: transparent;
+}

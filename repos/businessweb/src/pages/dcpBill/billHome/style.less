@@ -1,0 +1,159 @@
+@import '../style.less';
+
+.repay-all-bill {
+  background-color: #fff;
+
+  &-row {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 30px;
+    padding: 30px 0;
+    color: #333e45;
+  }
+
+  &-row::before {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background-image: linear-gradient(
+      to right,
+      #dfdfdf,
+      #dfdfdf 50%,
+      transparent 50%
+    );
+    background-repeat: repeat-x;
+    background-size: 12px 12px;
+    content: '';
+  }
+
+  &-amount {
+    margin-right: 15px;
+    color: #333e45;
+    font-weight: bold;
+    font-size: 28px;
+    font-family: PingFangSC-Medium;
+    letter-spacing: 0;
+  }
+
+  &-number {
+    color: #333e45;
+    font-size: 30px;
+    font-family: DINNextRoundedLTPro-Regular;
+    letter-spacing: 0;
+  }
+
+  &-btn {
+    padding: 9px 24px;
+    color: #ff673f;
+    font-size: 24px;
+    font-family: PingFangSC-Regular;
+    letter-spacing: 0;
+    border: 2px solid #ff673f;
+    border-radius: 100px;
+  }
+}
+
+.my-bill {
+  background-image: linear-gradient(250deg, #269dff 0%, #17c1ff 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 270px;
+
+  &-tab {
+    padding: 30px 0;
+
+    &-item {
+      .tab-item-title {
+        color: #fff;
+        font-weight: bold;
+        font-size: 30px;
+      }
+
+      .tab-item-line {
+        width: 40px;
+        height: 4px;
+        margin-top: 12px;
+        border-radius: 2.5px;
+      }
+
+      &.active {
+        .tab-item-line {
+          background: #fff;
+        }
+      }
+    }
+  }
+
+  &-content {
+    margin: 0 30px;
+
+    &__empty {
+      margin-top: 120px;
+    }
+
+    .settle {
+      &-border {
+        width: 100%;
+        height: 2px;
+        background-image: linear-gradient(
+          to right,
+          #dfdfdf,
+          #dfdfdf 50%,
+          transparent 50%
+        );
+        background-repeat: repeat-x;
+        background-size: 12px 12px;
+      }
+
+      &-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 37px 0;
+        background: #fff;
+
+        &-left {
+          margin-left: 30px;
+          color: #333e45;
+          font-size: 28px;
+          font-family: PingFangSC-Medium;
+          letter-spacing: 0;
+
+          &_num {
+            margin-left: 15px;
+            font-size: 30px;
+            font-family: DINNextRoundedLTPro-Regular;
+          }
+        }
+
+        &-btn {
+          margin-right: 30px;
+          padding-right: 24px;
+          padding-left: 24px;
+          color: #ff673f;
+          font-size: 24px;
+          font-family: PingFangSC-Regular;
+          line-height: 51px;
+          letter-spacing: 0;
+          background: #fff;
+          border: 2px solid #ff673f;
+          border-radius: 100px;
+        }
+
+        button {
+          outline: none;
+        }
+
+        .gray {
+          color: #a7a5a5;
+          border-color: #a7a5a5;
+        }
+      }
+    }
+  }
+}

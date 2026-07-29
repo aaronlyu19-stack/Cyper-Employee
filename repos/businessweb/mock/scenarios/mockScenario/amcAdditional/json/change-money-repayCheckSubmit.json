@@ -1,0 +1,130 @@
+{
+	"actualRepayAmount": 17852,
+	"amcPayAmount": 0,
+	"amcPayDesc": "对于本费用包含资产咨询顾问服务费、提前结清服务费\u0028如有）、逾期违约金（如有），将由服务方同时收取。",
+	"behaviorId": "db360b94-b97a-44df-ad9d-8ccce929a405",
+	"cards": [{
+		"available": true,
+		"bankLogo": "http://7xow1j.com1.z0.glb.clouddn.com/icon_bankcard_default@3x.png",
+		"bankName": "建设银行",
+		"cardId": "eaa990cc-2f50-4313-adb0-d4378c056bca",
+		"cardType": "DEBIT",
+		"endColor": "#6479EC",
+		"isDefault": 1,
+		"isGrey": 0,
+		"mobile": "136 **** 1232",
+		"shortCardNo": "6291",
+		"startColor": "#70C7EE"
+	}, {
+		"available": true,
+		"bankLogo": "http://7xow1j.com1.z0.glb.clouddn.com/icon_bankcard_default@3x.png",
+		"bankName": "建设银行",
+		"cardId": "f2853f08-ccc0-4661-b70f-acf3bfc3d6ef",
+		"cardType": "DEBIT",
+		"endColor": "#6479EC",
+		"isDefault": 0,
+		"isGrey": 0,
+		"mobile": "136 **** 1232",
+		"shortCardNo": "2916",
+		"startColor": "#70C7EE"
+	}, {
+		"available": true,
+		"bankLogo": "http://7xow1j.com1.z0.glb.clouddn.com/icon_bankcard_default@3x.png",
+		"bankName": "建设银行",
+		"cardId": "e0aa4ddc-6a6e-43a9-8068-b1903e7cdea1",
+		"cardType": "DEBIT",
+		"endColor": "#6479EC",
+		"isDefault": 0,
+		"isGrey": 0,
+		"mobile": "136 **** 1232",
+		"shortCardNo": "2917",
+		"startColor": "#70C7EE"
+	}, {
+		"available": true,
+		"bankLogo": "https://lattehtml.lattebank.com/cms/imageUrl/mufke4w6eq.png",
+		"bankName": "招商银行",
+		"cardId": "9e8e24f9-421f-443f-a6bb-9054bdc7e936",
+		"cardType": "DEBIT",
+		"endColor": "#7080ee",
+		"isDefault": 0,
+		"isGrey": 0,
+		"maxLimitExplain": "该限额仅供参考，交易限额同时受银行卡侧设置和当日已交易额影响",
+		"maxLimitMsg": "单笔参考最大限额1500元",
+		"mobile": "136 **** 1232",
+		"shortCardNo": "5433",
+		"startColor": "#EE7770"
+	}, {
+		"available": true,
+		"bankLogo": "https://lattehtml.lattebank.com/cms/imageUrl/mufke4w6eq.png",
+		"bankName": "招商银行",
+		"cardId": "91b9cf19-b326-41f2-af7b-7c8e71374a12",
+		"cardType": "DEBIT",
+		"endColor": "#7080ee",
+		"isDefault": 0,
+		"isGrey": 0,
+		"maxLimitExplain": "该限额仅供参考，交易限额同时受银行卡侧设置和当日已交易额影响",
+		"maxLimitMsg": "单笔参考最大限额1500元",
+		"mobile": "136 **** 1232",
+		"shortCardNo": "5439",
+		"startColor": "#EE7770"
+	}],
+	"debit": {
+		"assetSupportDesc": "",
+		"cards": [{
+			"$ref": "$.cards[0]"
+		}, {
+			"$ref": "$.cards[1]"
+		}, {
+			"$ref": "$.cards[2]"
+		}, {
+			"$ref": "$.cards[3]"
+		}, {
+			"$ref": "$.cards[4]"
+		}],
+		"displayName": "银行卡支付",
+		"unfoldCardNum": 1
+	},
+	"earlySettle": false,
+	"earlySettleFee": 0,
+	"maxRepayAmount": 18459,
+	"minRepayAmount": 0,
+	"newProcessGetCoupons": true,
+	"normalRepayAmount": 17852,
+	"rebateAmount": 0,
+	"registerMobile": "136 **** 1232",
+	"repayAmount": 17852,
+	"repayAmtDetails": {
+		"capitalAmt": "¥164.05",
+		"feeItemList": [{
+			"feeAmountDisplay": "¥164.05",
+			"feeDescription": "本金",
+			"feeFold": true
+		}, {
+			"feeAmountDisplay": "¥6.33",
+			"feeDescription": "利息",
+			"feeFold": false
+		}, {
+			"feeAmountDisplay": "¥8.14",
+			"feeDescription": "担保费",
+			"feeFold": true
+		}],
+		"interestFeeAmt": "¥14.47"
+	},
+	"repayBottomTips": "*因费用类型不同，还款金额可能分开扣款，支付成功后您将分别收到对应金额的交易提示，具体内容以短信为准 ",
+	"repayOrderType": "PART_REPAY_DATE_EXCEED",
+	"repayToken": "db360b94-b97a-44df-ad9d-8ccce929a405",
+	"repayTool": [{
+		"defaultChosen": true,
+		"fold": false,
+		"groupFlag": "Recommend_Set",
+		"order": 1,
+		"repayTypeContractInfo": {},
+		"type": "debit"
+	}],
+	"repayToolStyle": {
+		"otherSetFold": true,
+		"recommendSetFold": false
+	},
+	"showDialog": false,
+	"showEarlySettleFee": false
+}

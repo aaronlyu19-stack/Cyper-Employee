@@ -1,0 +1,50 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('NWD','撞库','access','$.method','access','access',1,'HTTP_IN',NULL,NULL,NULL,'2023-08-08 11:21:54', 'SYSTEM','2023-08-08 11:21:54', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('NWD','access','REQUEST',0,'channelCode','分配的产品id',NULL,NULL,'$.channelCode','String',NULL,NULL,NULL,'{"APPID_CHECK":{}}',NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',0,'key','加密后的密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',0,'data','加密后的接口参数',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',0,'timeStamp','请求时间戳',NULL,NULL,'$.timeStamp','Integer',NULL,NULL,NULL,'{"TIMESTAMP_CHECK":{}}',NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',0,'sign','数据签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',1,'mobileMd5','手机号（MD5）','$.mobileMd5','String',NULL,NULL,'data','{
+    "handleType":"ACCESS",
+    "method":"mobileMd5Convert",
+    "handleParam":{
+        "accessType":"$.data.type",
+        "accessValue":"$.data.value"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.AccessFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','REQUEST',1,'identityMd5','身份证号（MD5）','$.idNoMd5','String',NULL,NULL,'data','{
+    "handleType":"ACCESS",
+    "method":"identityMd5Convert",
+    "handleParam":{
+        "accessType":"$.data.type",
+        "accessValue":"$.data.value"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.AccessFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','RESPONSE',0,'code','响应码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','RESPONSE',0,'message','详情',NULL,NULL,'$.message','String',NULL,NULL,NULL,NULL,'success',NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','RESPONSE',0,'payload','业务数据',NULL,NULL,'$.payload','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','RESPONSE',1,'bizCode','是否可以进行授信申请',NULL,NULL,'$.payload.bizCode','Integer','payload','{
+ "handleType": "ACCESS",
+ "method": "bizCodeConvert",
+ "handleParam": {
+  "result": "$.result",
+  "reasonCode": "$.reasonCode",
+  "reasonMsg": "$.reasonMsg"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AccessFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM'),
+('NWD','access','RESPONSE',1,'desc','原因',NULL,NULL,'$.payload.desc','String','payload','{
+ "handleType": "ACCESS",
+ "method": "descConvert",
+ "handleParam": {
+  "result": "$.result",
+  "reasonCode": "$.reasonCode",
+  "reasonMsg": "$.reasonMsg"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AccessFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-08-08 11:21:55', 'SYSTEM', '2023-08-08 11:21:55', 'SYSTEM');

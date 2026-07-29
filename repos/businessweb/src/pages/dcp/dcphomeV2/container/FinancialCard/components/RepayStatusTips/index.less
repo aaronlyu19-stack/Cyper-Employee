@@ -1,0 +1,102 @@
+.repayStatusTips {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 690px;
+  margin: 0 30px 20px;
+  padding: 18px 24px;
+  background: #f3faff;
+  border-radius: 8px;
+
+  .left {
+    background: transparent;
+
+    .leftTop {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      color: #666;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      white-space: nowrap;
+      text-align: right;
+      text-overflow: ellipsis;
+
+      .leftDesc {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        span {
+          margin: 0 8px;
+          color: #333;
+          font-weight: 500;
+          font-size: 28px;
+          font-family: PingFang SC;
+          font-style: normal;
+        }
+      }
+
+      .badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 40px;
+        margin-left: 8px;
+        padding: 8px 12px;
+        color: #1d96e5;
+        border: 2px solid #1d96e5;
+        border-radius: 8px;
+      }
+
+      .overdueBadge {
+        color: #e02020;
+        border: 2px solid #e02020;
+      }
+    }
+
+    .leftBottom {
+      color: #666;
+      font-weight: 400;
+      font-size: 20px;
+      font-family: PingFang SC;
+      font-style: normal;
+    }
+  }
+
+  .right {
+    display: flex;
+    flex-shrink: 0;
+    color: #333;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: 36px;
+    text-align: right;
+
+    .rightDesc {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .imgBox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+        min-height: 20px;
+      }
+    }
+  }
+}

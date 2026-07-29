@@ -1,0 +1,68 @@
+### 还款计划查询
+POST /channelcore/api_aqy/test/AQY/repayPlan?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "61a39088-57e4-499d-8cd3-46e01d3a38c2"
+}
+
+### 还款试算
+POST /channelcore/api_aqy/test/AQY/repayTrial?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "61a39088-57e4-499d-8cd3-46e01d3a38c2",
+  "periodNos": "all"
+}
+
+### 还款提交
+POST /channelcore/api_aqy/test/AQY/repaySubmit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "7f551bd8-9bdf-4eb4-bb8b-6a4595ce16cd",
+  "repaymentId": "{{$uuid}}",
+  "periodNos": "3",
+  "cardNo": "6214850120603640",
+  "userMobile": "15879595017",
+  "idNumber": "420101197107190150",
+  "userName": "廉佳毅"
+}
+
+### 还款提交(验证码)
+POST /channelcore/api_aqy/test/AQY/repaySubmit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "7f551bd8-9bdf-4eb4-bb8b-6a4595ce16cd",
+  "repaymentId": "{{$uuid}}",
+  "periodNos": "3",
+  "cardNo": "6214850120603640",
+  "userMobile": "15879595017",
+  "idNumber": "420101197107190150",
+  "userName": "廉佳毅",
+  "verifyCode": "123456"
+}
+
+### 加载异步提交的还款记录
+POST /channelcore/testJob HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "jobName": "repayResultHandleJob",
+  "params": {
+    "startTimeInterval": 60,
+    "endTimeInterval": 0,
+    "channel": "AQY",
+    "status": "PROCESSING"
+  }
+}

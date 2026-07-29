@@ -1,0 +1,241 @@
+.BillRecord {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  // width: 100%;
+  width: 750px;
+  width: 100vw;
+  height: 100vh;
+  background-color: #f8f9fd;
+
+  .BillRecordTop {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 104px;
+    padding: 40px 30px 24px;
+
+    .MonthSelect {
+      width: 50%;
+      color: #333;
+      font-weight: 500;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+
+      .MonthSelectIcon {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+        min-height: 20px;
+        margin-left: 8px;
+      }
+    }
+
+    .BillAllAmount {
+      width: 50%;
+      padding-top: 6px;
+      color: #666;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: right;
+    }
+  }
+
+  .BillRecordListBox {
+    flex: 1;
+    width: 690px;
+    overflow: scroll;
+    border-radius: 16px;
+
+    .BillRecordList {
+      width: 690px;
+      padding: 0 24px;
+      background-color: #fff;
+      border-radius: 16px;
+
+      .BillRecordItem {
+        display: flex;
+        flex-direction: row;
+        // align-items: center;
+        box-sizing: border-box;
+        width: 642px;
+        min-height: 146px;
+        padding: 28px 0;
+        border-bottom: 2px solid #f8f8f8;
+
+        .BillRecordItemLeft {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          width: 48px;
+          min-height: 86px;
+          margin-right: 12px;
+
+          img {
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            min-height: 48px;
+            // margin-top: 26px;
+          }
+        }
+
+        .BillRecordItemContent {
+          display: flex;
+          flex-direction: column;
+          box-sizing: border-box;
+          width: 582px;
+
+          .BillRecordItemMainText {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            // height: 40px;
+            // min-height: 40px;
+            // max-height: 40px;
+
+            .ItemName {
+              flex: 1;
+              max-width: 420px;
+              // height: 40px;
+              // overflow: hidden;
+              color: #333;
+              font-weight: 400;
+              font-size: 28px;
+              font-family: PingFang SC;
+              font-style: normal;
+              line-height: 40px;
+              white-space: wrap;
+              // text-overflow: ellipsis;
+            }
+
+            .ItemTag {
+              align-items: center;
+              box-sizing: border-box;
+              max-width: 140px;
+              height: 40px;
+              min-height: 40px;
+              max-height: 40px;
+              margin-left: 10px;
+              padding: 0 8px;
+              overflow: hidden;
+              color: #ff673f;
+              font-weight: 400;
+              font-size: 24px;
+              font-family: PingFang SC;
+              font-style: normal;
+              line-height: 36px; /* 100% */
+              white-space: nowrap;
+              text-align: center;
+              text-overflow: ellipsis;
+              border: 2px solid #ff673f;
+              border-radius: 8px;
+            }
+
+            .ItemAmount {
+              width: auto;
+              height: 40px;
+              min-height: 40px;
+              max-height: 40px;
+              margin-left: 8px;
+              overflow: hidden;
+              color: #333;
+              font-weight: 500;
+              font-size: 28px;
+              font-family: PingFang SC;
+              font-style: normal;
+              line-height: 40px;
+              white-space: nowrap;
+              text-align: right;
+              text-overflow: ellipsis;
+            }
+          }
+
+          .BillRecordItemSubText {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 12px;
+
+            .ItemTime {
+              width: 100%;
+              overflow: hidden;
+              color: #666;
+              font-weight: 400;
+              font-size: 24px;
+              font-family: PingFang SC;
+              font-style: normal;
+              line-height: normal;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+
+            .ItemStatus {
+              width: 100%;
+              overflow: hidden;
+              color: #666;
+              font-weight: 400;
+              font-size: 24px;
+              font-family: PingFang SC;
+              font-style: normal;
+              line-height: normal;
+              white-space: nowrap;
+              text-align: right;
+              text-overflow: ellipsis;
+            }
+          }
+        }
+      }
+
+      .BillRecordEmptyImg {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+
+        img {
+          width: 396px;
+          min-width: 396px;
+          height: 340px;
+          min-height: 340px;
+          margin-top: 120px;
+        }
+      }
+
+      .BillRecordEmptyText {
+        width: 100%;
+        margin-top: 40px;
+        padding-bottom: 120px;
+        color: #0c3744;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+        letter-spacing: 0.7px;
+        text-align: center;
+        opacity: 0.6;
+      }
+    }
+
+    .BottomTips {
+      margin-top: 32px;
+      padding-bottom: 32px;
+      color: #999;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: center;
+    }
+  }
+}

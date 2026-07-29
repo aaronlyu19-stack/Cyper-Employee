@@ -1,0 +1,42 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','额度查询接口','creditLimit','$.method','user.credit.info','creditLimit',1,'HTTP_IN',NULL,NULL,NULL,'2024-07-16 20:33:34', 'SYSTEM','2024-07-16 20:33:34', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','creditLimit','REQUEST',0,'appId','合作方对应的 app ID',NULL,NULL,'$.appId','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'method','业务接口标识',NULL,NULL,'$.method','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'version','版本号',NULL,NULL,'$.version','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',0,'params','业务参数',NULL,NULL,'$.params','Object',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',1,'userId','用户id','$.userId',NULL,'$.params.userId','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','REQUEST',1,'extInfo','备用字段',NULL,NULL,'$.params.extInfo','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'status','额度状态',NULL,NULL,'$.data.status','String','data','{"handleType":"CREDIT_APPLY","method":"creditStatus","handleParam":{"businessType":"API_ASSET_HTJR","uid":"$.uid","userStatus":"$.userStatus"},"className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'limitUseErrStatus','额度使用状态',NULL,NULL,'$.data.limitUseErrStatus','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'limitUseErrDesc','不可借款原因',NULL,NULL,'$.data.limitUseErrDesc','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'creditLimit','授信总额度','$.creditAmount',NULL,'$.data.creditLimit','BigDecimal','data','{"handleType":"AMOUNT","method":"decimalYuan2Fen","handleParam":{"decimalAmount":"$.creditAmount"},"className":"cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'limitType','额度类型',NULL,NULL,'$.data.limitType','String','data',NULL,NULL,NULL,'CIRCLE',NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'remainLimit','可用额度','$.availableAmount',NULL,'$.data.remainLimit','BigDecimal','data','{"handleType":"AMOUNT","method":"decimalYuan2Fen","handleParam":{"decimalAmount":"$.availableAmount"},"className":"cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'limitExpireDate','额度失效日期','$.expiryTime',NULL,'$.data.limitExpireDate','String','data','{"handleType":"DATE","method":"date2Str","handleParam":{"date":"$.expiryTime","format":"yyyyMMdd"},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',1,'productInfo','用户自定义产品信息',NULL,NULL,'$.data.productInfo','Object','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'dayRate','日利率',NULL,NULL,'$.data.productInfo.dayRate','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'annualRate','年利率',NULL,NULL,'$.data.productInfo.annualRate','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'repayMethod','还款方式',NULL,NULL,'$.data.productInfo.repayMethod','String','productInfo',NULL,NULL,NULL,'FIXED_INSTALLMENT',NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'overdueDayRate','逾期日利率',NULL,NULL,'$.data.productInfo.overdueDayRate','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'earlyRepay','是否可提前还款',NULL,NULL,'$.data.productInfo.earlyRepay','String','productInfo','{
+    "handleType":"CREDIT_APPLY",
+    "method":"supportEarlyRepay",
+    "handleParam":{
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'termNum','期数',NULL,NULL,'$.data.productInfo.termNum','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'tempAnnualRate','临时年利率',NULL,NULL,'$.data.productInfo.tempAnnualRate','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',2,'tempAnnualRateExpireDate','临时利率到期日',NULL,NULL,'$.data.productInfo.tempAnnualRateExpireDate','String','productInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'success','方法调用是否成功',NULL,NULL,'$.success','Boolean',NULL,NULL,NULL,NULL,'true',NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'code','响应码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'desc','描述',NULL,NULL,'$.desc','String',NULL,NULL,NULL,NULL,'success',NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM'),
+('HTJR','creditLimit','RESPONSE',0,'data','业务参数',NULL,NULL,'$.data','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 20:33:35', 'SYSTEM', '2024-07-16 20:33:35', 'SYSTEM');

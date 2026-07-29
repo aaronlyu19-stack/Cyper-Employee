@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.caijiajia</groupId>
+        <artifactId>channelcore-parent</artifactId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <artifactId>channelcore-common</artifactId>
+    <version>${super.release.version}</version>
+    <name>channelcore-common</name>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>lendengine-common</artifactId>
+        </dependency>
+
+         <dependency>
+             <groupId>cn.caijiajia</groupId>
+             <artifactId>channelcore-utilities</artifactId>
+         </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>ribbon-core</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>mvc-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>ribbon-core</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>kite-rpc-common</artifactId>
+                    <groupId>cn.sunline.kite.rpc</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+         <dependency>
+             <groupId>cn.caijiajia</groupId>
+             <artifactId>ccp-appearance-tool</artifactId>
+         </dependency>
+         
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>applycenter-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>creditcore-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-commonv2</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>biz-event</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish</groupId>
+            <artifactId>jakarta.el</artifactId>
+            <version>3.0.3</version>
+        </dependency>
+    </dependencies>
+
+    <properties>
+        <sonar.skip>true</sonar.skip>
+    </properties>
+
+</project>

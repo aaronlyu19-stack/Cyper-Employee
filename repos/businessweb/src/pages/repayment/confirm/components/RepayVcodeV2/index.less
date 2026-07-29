@@ -1,0 +1,108 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+  background-color: #fff;
+}
+
+.header {
+  width: 630px;
+  margin-top: 10px;
+  color: #333;
+  font-weight: 500;
+  font-size: 24px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+  text-align: left;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 630px;
+  height: 74px;
+  margin-top: 40px;
+  padding-bottom: 24px;
+}
+
+.input {
+  width: 500px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  font-weight: 400;
+  font-size: 64px;
+  font-family: shuhe-regular;
+  font-style: normal;
+  line-height: 46px;
+  border: none;
+
+  &::placeholder {
+    color: #dedede;
+    font-size: 38px;
+  }
+}
+
+.clearIcon {
+  position: absolute;
+  right: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  min-width: 60px;
+  height: 48px;
+  min-height: 48px;
+
+  img {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+}
+
+.submitButton {
+  flex-shrink: 0;
+  width: 104px;
+  height: 48px;
+  color: #fff;
+  font-weight: 400;
+  font-size: 22px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 48px;
+  text-align: center;
+  background: #1d96e5;
+  border-radius: 25px;
+}
+
+.divider {
+  flex-shrink: 0;
+  width: 630px;
+  height: 2px;
+  background: #1d96e5;
+  border-radius: 2px;
+  opacity: 0.8841;
+}
+
+.errorWrapper {
+  width: 630px;
+  margin-top: 42px;
+  color: #5c5c5c;
+  font-weight: 400;
+  font-size: 24px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+}
+
+.errorMessage {
+  color: red;
+}

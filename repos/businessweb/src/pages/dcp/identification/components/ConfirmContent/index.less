@@ -1,0 +1,29 @@
+@import '~@/static/css/common.less';
+@ratio: 2px;
+.container {
+  background-image: linear-gradient(270deg, #f0f8ff 0%, #fef6f7 52%, #f0f8ff 100%);
+  border: 1px solid #1d96e5;
+  border-radius: 8px * @ratio;
+  padding: 15px * @ratio;
+}
+
+.row {
+  .row-align-center();
+  color: #1d96e5;
+  margin-bottom: 15px * @ratio;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-family: @fontFamilyRegular;
+  font-size: 12px * @ratio;
+  width: 83px * @ratio;
+}
+
+.value {
+  .PingFangSC-Medium();
+  font-size: 14px * @ratio;
+}

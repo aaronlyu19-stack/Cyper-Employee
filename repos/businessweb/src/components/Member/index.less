@@ -1,0 +1,134 @@
+// banner + 协议条的外层容器
+.bannerWrapper {
+  margin: 0 30px;
+}
+
+// banner 主卡片
+.membershipSlot {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 690px;
+  min-height: 160px;
+  padding: 24px 34px;
+  background-color: #fff5f5;
+  border-radius: 20px;
+
+  &.withProtocol {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  // 第一行：主文案 + 按钮
+  .topRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .mainText {
+    flex: 1;
+    margin-right: 16px;
+    overflow: hidden;
+    color: #333;
+    font-weight: 500;
+    font-size: 30px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 32px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .btn {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 48px;
+    overflow: hidden;
+    color: #fff;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: 'Source Han Sans CN';
+    font-style: normal;
+    white-space: nowrap;
+    background: rgba(163, 47, 0, 0.8);
+    border-radius: 160px;
+  }
+
+  // 第二行：副文案（在按钮下方）
+  .descText {
+    width: 100%;
+    margin-top: 12px;
+    overflow: hidden;
+    color: #666;
+    font-weight: 400;
+    font-size: 22px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 24px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// 协议条（banner 底部，仅在有 protocolDesc 时显示）
+// border-top: none 与 banner 底部无缝衔接，无需 z-index
+.protocolStrip {
+  position: relative;
+  display: block;
+  box-sizing: content-box;
+  max-height: 88px;
+  padding: 8px 30px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #f0f0f0;
+  border-top: none;
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+// 勾选框图标（绝对定位，不占文档流）
+.protocolCheckbox {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 28px;
+  height: 28px;
+}
+
+// 图片占位（保持文案缩进，宽度 = 图片宽 + 间距）
+.protocolCheckboxPlaceholder {
+  display: inline-block;
+  width: 36px;
+  height: 28px;
+}
+
+// 协议文案
+.protocolText {
+  display: inline;
+  color: #666;
+  font-weight: 400;
+  font-size: 24px;
+  font-family: 'PingFang SC';
+  font-style: normal;
+  line-height: 36px;
+  word-break: break-word;
+
+  a {
+    color: #666;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  span {
+    display: inline;
+  }
+}

@@ -1,0 +1,19 @@
+SELECT
+	CONCAT(
+    	'(\'',blo.serial ,'\',\'',
+    	blo.uid ,'\',\'',
+    	blo.order_no ,'\',\'',
+    	blo.loan_status,'\',\'',
+    	blo.amount,'\',\'',
+    	blo.stage,'\',\'',
+    	cl.loan_prin,'\',\'',
+    	cl.withdraw_date,'\',\'',
+    	cl.int_rate,'\',\'',
+    	'20240521','\'),'
+    	)
+from
+	channelcore.bus_lend_order blo
+left join loancore.cls_loan cl on
+	blo.order_no = cl.bill_no
+where
+	blo.order_no = 'AS202405211000027';

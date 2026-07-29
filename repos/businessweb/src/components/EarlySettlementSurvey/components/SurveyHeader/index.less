@@ -1,0 +1,46 @@
+@import '../../variables.less';
+
+.header {
+  position: relative;
+  flex: 0 0 (@surveyHeaderHeight * @scale);
+  box-sizing: border-box;
+  height: (@surveyHeaderHeight * @scale);
+  padding: (30px * @scale) (24px * @scale) 0;
+  font-family: PingFang SC, sans-serif;
+  background-image: url('../../img/headerBg.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.skipButton {
+  position: absolute;
+  top: (15px * @scale);
+  right: (15px * @scale);
+  padding: 0;
+  color: #999;
+  font-size: (14px * @scale);
+  line-height: (20px * @scale);
+  background: transparent;
+  border: 0;
+}
+
+.title {
+  .textSingleLineClip();
+
+  width: (286px * @scale);
+  height: (31px * @scale);
+  color: #333;
+  font-weight: 500;
+  font-size: (22px * @scale);
+  line-height: (31px * @scale);
+}
+
+.description {
+  .textMultiLineClip(@surveyDescriptionMaxHeight * @scale);
+
+  margin-top: (4px * @scale);
+  color: #666;
+  font-size: (14px * @scale);
+  line-height: (@surveyDescriptionLineHeight * @scale);
+}

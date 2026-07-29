@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+alt 查询试算
+    AOMgr -> AO: 查询用户信息
+    AO -> personas: 获取用户uid
+    AO -> card: 获取用户默认还款卡
+    AO -> docking: 查询海尔订单信息（prerepay）
+    AO -> loan: 试算
+    loan -> AO: 同步带回结果
+    AO -> AOMgr: 页面展示
+end
+
+alt 发起扣款
+    AOMgr -> AO: 选在订单、分期扣
+    AO -> personas: 获取用户uid
+    AO -> card: 获取用户默认还款卡
+    AO -> docking: 查询海尔订单信息（prerepay）
+    AO -> loan: 再次试算并判断与"查询试算"结果是否一致
+    AO -> tradeorder:发起人工扣款
+    AO <--] : <<tradeorder.exchange.tradeResult>>扣款结果消息
+    AO -> AO: 更新人工扣款数据
+end
+
+alt 扣款查询
+    AOMgr -> AO: 查询
+    AO -> personas: 获取用户uid
+    AO -> card: 获取用户默认还款卡
+    AO -> AO: 查询扣款历史数据
+end
+
+@enduml

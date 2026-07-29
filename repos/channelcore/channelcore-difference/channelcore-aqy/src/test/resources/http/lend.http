@@ -1,0 +1,114 @@
+### 借款试算
+POST /channelcore/api_aqy/test/AQY/lendTrial?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "requestNo": "{{$uuid}}",
+  "productId": "2333232",
+  "amount": 100000,
+  "stage": 3,
+  "termUnit": 2
+}
+
+### 借款提交
+POST /channelcore/api_aqy/test/AQY/lendSubmit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "{{$uuid}}",
+  "productId": "2333232",
+  "amount": 100000,
+  "stage": 3,
+  "termUnit": 2,
+  "loanPurpose": "1",
+  "bankCard": "6214850120603639",
+  "idNumber": "420101197107190150",
+  "userName": "廉佳毅",
+  "userMobile": "15879595017"
+}
+
+### 借款提交(验证码)
+POST /channelcore/api_aqy/test/AQY/lendSubmit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "{{$uuid}}",
+  "productId": "2333232",
+  "amount": 100000,
+  "stage": 3,
+  "termUnit": 2,
+  "loanPurpose": "1",
+  "bankCard": "6214850120603639",
+  "idNumber": "420101197107190150",
+  "userName": "廉佳毅",
+  "userMobile": "15879595017",
+  "verifyCode": "123456"
+}
+
+### 借款提交(活体)
+POST /channelcore/api_aqy/test/AQY/lendSubmit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "{{$uuid}}",
+  "productId": "2333232",
+  "amount": 100000,
+  "stage": 3,
+  "termUnit": 2,
+  "loanPurpose": "1",
+  "bankCard": "6214850120603639",
+  "idNumber": "420101197107190150",
+  "userName": "廉佳毅",
+  "userMobile": "15879595017",
+  "faceInfo": {
+    "facePhoto": "1111"
+  }
+}
+
+### 借款结果查询
+POST /channelcore/api_aqy/test/AQY/lendQuery?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "thirdOrderNo": "61a39088-57e4-499d-8cd3-46e01d3a38c2"
+}
+
+### 加载异步提交的借款记录
+POST /channelcore/testJob HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "jobName": "lendResultHandleJob",
+  "params": {
+    "startTimeInterval": 60,
+    "endTimeInterval": 0,
+    "channel": "AQY",
+    "status": "INIT"
+  }
+}
+
+### 加载异步处理中的借款记录
+POST /channelcore/testJob HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "jobName": "lendResultHandleJob",
+  "params": {
+    "startTimeInterval": 60,
+    "endTimeInterval": 0,
+    "channel": "AQY",
+    "status": "PROCESSING"
+  }
+}

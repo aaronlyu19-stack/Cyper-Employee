@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.UserApplyLightMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLight" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="cuid" property="cuid" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="lawid" property="lawid" jdbcType="VARCHAR" />
+    <result column="account_channel" property="accountChannel" jdbcType="VARCHAR" />
+    <result column="asset_id" property="assetId" jdbcType="VARCHAR" />
+    <result column="account_limit" property="accountLimit" jdbcType="INTEGER" />
+    <result column="account_audit_status" property="accountAuditStatus" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, cuid, uid, channel, lawid, account_channel, asset_id, account_limit, account_audit_status, 
+    created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from bus_user_apply_light
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLight" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply_light (cuid, uid, channel, 
+      lawid, account_channel, asset_id, 
+      account_limit, account_audit_status, created_at, 
+      updated_at)
+    values (#{cuid,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, 
+      #{lawid,jdbcType=VARCHAR}, #{accountChannel,jdbcType=VARCHAR}, #{assetId,jdbcType=VARCHAR}, 
+      #{accountLimit,jdbcType=INTEGER}, #{accountAuditStatus,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLight" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply_light
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="cuid != null" >
+        cuid,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="lawid != null" >
+        lawid,
+      </if>
+      <if test="accountChannel != null" >
+        account_channel,
+      </if>
+      <if test="assetId != null" >
+        asset_id,
+      </if>
+      <if test="accountLimit != null" >
+        account_limit,
+      </if>
+      <if test="accountAuditStatus != null" >
+        account_audit_status,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="cuid != null" >
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawid != null" >
+        #{lawid,jdbcType=VARCHAR},
+      </if>
+      <if test="accountChannel != null" >
+        #{accountChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="assetId != null" >
+        #{assetId,jdbcType=VARCHAR},
+      </if>
+      <if test="accountLimit != null" >
+        #{accountLimit,jdbcType=INTEGER},
+      </if>
+      <if test="accountAuditStatus != null" >
+        #{accountAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLight" >
+    update bus_user_apply_light
+    <set >
+      <if test="cuid != null" >
+        cuid = #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawid != null" >
+        lawid = #{lawid,jdbcType=VARCHAR},
+      </if>
+      <if test="accountChannel != null" >
+        account_channel = #{accountChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="assetId != null" >
+        asset_id = #{assetId,jdbcType=VARCHAR},
+      </if>
+      <if test="accountLimit != null" >
+        account_limit = #{accountLimit,jdbcType=INTEGER},
+      </if>
+      <if test="accountAuditStatus != null" >
+        account_audit_status = #{accountAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLight" >
+    update bus_user_apply_light
+    set cuid = #{cuid,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      lawid = #{lawid,jdbcType=VARCHAR},
+      account_channel = #{accountChannel,jdbcType=VARCHAR},
+      asset_id = #{assetId,jdbcType=VARCHAR},
+      account_limit = #{accountLimit,jdbcType=INTEGER},
+      account_audit_status = #{accountAuditStatus,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

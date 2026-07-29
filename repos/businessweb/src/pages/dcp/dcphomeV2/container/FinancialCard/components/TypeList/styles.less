@@ -1,0 +1,73 @@
+.typeListWrapperV2 {
+  display: flex;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 30px;
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 25%;
+
+    &::after {
+      position: absolute;
+      top: 6px;
+      right: 0;
+      flex-shrink: 0;
+      width: 1px;
+      height: 68px;
+      background: #eaeaea;
+      content: '';
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    &-title {
+      color: #333e45;
+      font-weight: 500;
+      font-size: 28px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: center;
+    }
+
+    &-content {
+      height: 34px;
+      color: #666;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+      text-align: center;
+    }
+
+    &-corner {
+      position: absolute;
+      top: -24px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 4px 10px 0;
+      background: #f9552b;
+      border-radius: 13px 13px 13px 0;
+
+      &__text {
+        color: #fff;
+        font-weight: 400;
+        font-size: 20px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: 20px;
+      }
+    }
+  }
+}

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.UserApplyMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.UserApply">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="serial" jdbcType="VARCHAR" property="serial" />
+    <result column="cuid" jdbcType="VARCHAR" property="cuid" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="channel" jdbcType="VARCHAR" property="channel" />
+    <result column="lawid" jdbcType="VARCHAR" property="lawid" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="credit_limit" jdbcType="INTEGER" property="creditLimit" />
+    <result column="message" jdbcType="VARCHAR" property="message" />
+    <result column="source" jdbcType="VARCHAR" property="source" />
+    <result column="ext_info" jdbcType="VARCHAR" property="extInfo" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="asset_limit" jdbcType="INTEGER" property="assetLimit" />
+    <result column="light_limit" jdbcType="INTEGER" property="lightLimit" />
+    <result column="asset_audit_status" jdbcType="VARCHAR" property="assetAuditStatus" />
+    <result column="light_audit_status" jdbcType="VARCHAR" property="lightAuditStatus" />
+    <result column="first_bus_type" jdbcType="VARCHAR" property="firstBusType" />
+    <result column="asset_account_expire_date" jdbcType="TIMESTAMP" property="assetAccountExpireDate" />
+    <result column="outer_risk_code" jdbcType="VARCHAR" property="outerRiskCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, serial, cuid, uid, channel, lawid, status, credit_limit, message, source, ext_info, 
+    created_at, updated_at, asset_limit, light_limit, asset_audit_status, light_audit_status, 
+    first_bus_type, asset_account_expire_date, outer_risk_code
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from bus_user_apply
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApply">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply (serial, cuid, uid, 
+      channel, lawid, status, 
+      credit_limit, message, source, 
+      ext_info, created_at, updated_at, 
+      asset_limit, light_limit, asset_audit_status, 
+      light_audit_status, first_bus_type, asset_account_expire_date, 
+      outer_risk_code)
+    values (#{serial,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, 
+      #{channel,jdbcType=VARCHAR}, #{lawid,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, 
+      #{creditLimit,jdbcType=INTEGER}, #{message,jdbcType=VARCHAR}, #{source,jdbcType=VARCHAR}, 
+      #{extInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{assetLimit,jdbcType=INTEGER}, #{lightLimit,jdbcType=INTEGER}, #{assetAuditStatus,jdbcType=VARCHAR}, 
+      #{lightAuditStatus,jdbcType=VARCHAR}, #{firstBusType,jdbcType=VARCHAR}, #{assetAccountExpireDate,jdbcType=TIMESTAMP}, 
+      #{outerRiskCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApply">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="serial != null">
+        serial,
+      </if>
+      <if test="cuid != null">
+        cuid,
+      </if>
+      <if test="uid != null">
+        uid,
+      </if>
+      <if test="channel != null">
+        channel,
+      </if>
+      <if test="lawid != null">
+        lawid,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="creditLimit != null">
+        credit_limit,
+      </if>
+      <if test="message != null">
+        message,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="extInfo != null">
+        ext_info,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+      <if test="assetLimit != null">
+        asset_limit,
+      </if>
+      <if test="lightLimit != null">
+        light_limit,
+      </if>
+      <if test="assetAuditStatus != null">
+        asset_audit_status,
+      </if>
+      <if test="lightAuditStatus != null">
+        light_audit_status,
+      </if>
+      <if test="firstBusType != null">
+        first_bus_type,
+      </if>
+      <if test="assetAccountExpireDate != null">
+        asset_account_expire_date,
+      </if>
+      <if test="outerRiskCode != null">
+        outer_risk_code,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="serial != null">
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null">
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawid != null">
+        #{lawid,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creditLimit != null">
+        #{creditLimit,jdbcType=INTEGER},
+      </if>
+      <if test="message != null">
+        #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null">
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="assetLimit != null">
+        #{assetLimit,jdbcType=INTEGER},
+      </if>
+      <if test="lightLimit != null">
+        #{lightLimit,jdbcType=INTEGER},
+      </if>
+      <if test="assetAuditStatus != null">
+        #{assetAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="lightAuditStatus != null">
+        #{lightAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="firstBusType != null">
+        #{firstBusType,jdbcType=VARCHAR},
+      </if>
+      <if test="assetAccountExpireDate != null">
+        #{assetAccountExpireDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outerRiskCode != null">
+        #{outerRiskCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApply">
+    update bus_user_apply
+    <set>
+      <if test="serial != null">
+        serial = #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null">
+        cuid = #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawid != null">
+        lawid = #{lawid,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creditLimit != null">
+        credit_limit = #{creditLimit,jdbcType=INTEGER},
+      </if>
+      <if test="message != null">
+        message = #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null">
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="assetLimit != null">
+        asset_limit = #{assetLimit,jdbcType=INTEGER},
+      </if>
+      <if test="lightLimit != null">
+        light_limit = #{lightLimit,jdbcType=INTEGER},
+      </if>
+      <if test="assetAuditStatus != null">
+        asset_audit_status = #{assetAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="lightAuditStatus != null">
+        light_audit_status = #{lightAuditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="firstBusType != null">
+        first_bus_type = #{firstBusType,jdbcType=VARCHAR},
+      </if>
+      <if test="assetAccountExpireDate != null">
+        asset_account_expire_date = #{assetAccountExpireDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outerRiskCode != null">
+        outer_risk_code = #{outerRiskCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApply">
+    update bus_user_apply
+    set serial = #{serial,jdbcType=VARCHAR},
+      cuid = #{cuid,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      lawid = #{lawid,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      credit_limit = #{creditLimit,jdbcType=INTEGER},
+      message = #{message,jdbcType=VARCHAR},
+      source = #{source,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      asset_limit = #{assetLimit,jdbcType=INTEGER},
+      light_limit = #{lightLimit,jdbcType=INTEGER},
+      asset_audit_status = #{assetAuditStatus,jdbcType=VARCHAR},
+      light_audit_status = #{lightAuditStatus,jdbcType=VARCHAR},
+      first_bus_type = #{firstBusType,jdbcType=VARCHAR},
+      asset_account_expire_date = #{assetAccountExpireDate,jdbcType=TIMESTAMP},
+      outer_risk_code = #{outerRiskCode,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

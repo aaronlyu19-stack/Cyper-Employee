@@ -1,0 +1,77 @@
+/**
+ * 银行卡列表项样式
+ */
+@import '../../../variables.less';
+
+.cardSubItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: (345px * @scale);
+  height: (72px * @scale);
+  min-height: (72px * @scale);
+  padding: (15px * @scale) 0;
+  background: #fff;
+  border-bottom: (1px * @scale) solid #f8f8f8;
+}
+
+.cardSubItemLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.subCardItemLogo {
+  width: (30px * @scale);
+  min-width: (30px * @scale);
+  height: (30px * @scale);
+  min-height: (30px * @scale);
+}
+
+.subCardItemText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: (10px * @scale);
+  color: #333;
+  font-weight: 400;
+  font-size: (14px * @scale);
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+}
+
+.subCardItemDesc {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: (4px * @scale);
+  color: #666;
+  font-weight: 400;
+  font-size: (12px * @scale);
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: (18px * @scale);
+}
+
+.descExtraIcon {
+  width: (12px * @scale);
+  min-width: (12px * @scale);
+  height: (12px * @scale);
+  min-height: (12px * @scale);
+  margin-left: (4px * @scale);
+}
+
+.cardSubItemIcon {
+  width: (20px * @scale);
+  min-width: (20px * @scale);
+  height: (20px * @scale);
+  min-height: (20px * @scale);
+}
+
+.cardSubItemDisabled > .cardSubItemLeft {
+  color: #555;
+  opacity: 0.6;
+}

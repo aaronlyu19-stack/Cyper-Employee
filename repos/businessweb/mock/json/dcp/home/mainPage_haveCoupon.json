@@ -1,0 +1,201 @@
+{
+  "dcpCourse": {
+    "courses": [
+      {
+        "message": "还享花在哪用？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/scene.png",
+        "url": "http://c.sit.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=address"
+      },
+      {
+        "message": "还享花怎么付款？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/pay.png",
+        "url": "http://c.sit.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=pay"
+      },
+      {
+        "message": "还享花怎么还款？",
+        "pictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/introduction/repay.png",
+        "url": "http://c.sit.lattebank.com/huanbeiapp/useDirection?useDirectionUrl=billpay"
+      }
+    ],
+    "subTitle": "查看更多教程",
+    "title": "怎么使用还享花",
+    "url": "http://c.sit.lattebank.com/huanbeiapp/useDirection"
+  },
+  "dcpHomeFastEntrance": [
+    {
+      "buttonName": "付款码",
+      "jumpUrl": "huanbei://enjoyPayPaymentCode"
+    },
+    {
+      "buttonName": "自动还款卡",
+      "jumpUrl": "huanbei://lc/myBankCard"
+    },
+    {
+      "buttonName": "提现记录",
+      "jumpUrl": "huanbei://lc/enjoyPayWithDrawHistory"
+    },
+    {
+      "buttonName": "在线客服",
+      "jumpUrl": "huanbei://onlineConsult?enterPageId=enjoyPayHomeNew&moduleName=%E8%BF%98%E4%BA%AB%E8%8A%B1-%E4%B8%BB%E9%A1%B5&enterId=1"
+    }
+  ],
+  "jumpThirdButton": {
+    "bottomBtnMark": "",
+    "bottomTipMark": "绑定成功即可获得免费提额",
+    "leftButton": {
+      "backGroundColor": "#3DB271",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到微信",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=WECHAT"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431666015996110",
+      "encryptionCardNo": "6236431666015996110",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/wx.png",
+      "openAccount": false,
+      "payChannel": "WECHAT",
+      "scene": "HOME_PAGE",
+      "text": "去微信绑定",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=WECHAT&scene=HOME_PAGE&cardNo=6236431666015996110"
+    },
+    "rightButton": {
+      "backGroundColor": "#1577FF",
+      "bindPay": true,
+      "bindThirdPayDialog": {
+        "message": "绑定到支付宝",
+        "negativeInfo": {
+          "openAccount": false,
+          "text": "绑卡遇到问题",
+          "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=ALIPAY"
+        },
+        "positiveInfo": {
+          "openAccount": false,
+          "text": "已绑定成功"
+        }
+      },
+      "cardNo": "6236431666015996110",
+      "encryptionCardNo": "6236431666015996110",
+      "disabled": false,
+      "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/zfb.png",
+      "openAccount": false,
+      "payChannel": "ALIPAY",
+      "scene": "HOME_PAGE",
+      "text": "去支付宝绑定",
+      "url": "huanbei://enjoyPayBindPayHandler?payChannel=ALIPAY&scene=HOME_PAGE&cardNo=6236431666015996110"
+    }
+  },
+  "mainCardInfo": {
+    "dcpServeExplain": {
+      "dcpServeTips": "还享花额度及费率评估结果由以下资金方提供，还享花电子账户由以下资金方提供",
+      "dcpCapitalSource": [
+        "https://static01.huanbeiadall.com/cms/dcqrvu6flam8.png",
+        "https://static01.huanbeiadall.com/cms/dcqsflk4ks8w.png"
+      ],
+      "dcpAccountProvider": [
+        "https://static01.huanbeiadall.com/cms/dcqsflk4ks8w.png",
+        "https://static01.huanbeiadall.com/cms/dcqs4xoqbmdd.png"
+      ]
+    },
+    "availableStr": "9,832.87",
+    "bindDesc": "开卡成功后即可绑定微信/支付宝消费",
+    "cardNo": "6236431666015996110",
+    "guideButtonName": "去提额度",
+    "guideButtonUrl": "http://wwww.baidu.com",
+    "encryptionCardNo": "6236431666015996110",
+    "frozen": false,
+    "limitDetailsJumpUrl": "huanbei://mPaaS/enjoyPayDetail?uid=8f7ca803-f9a3-45b0-b3b1-5e4c00447ca8",
+    "logPictureUrl": "https://lattehtml.lattebank.com/cms/imageUrl/em1w4up2t1s.png",
+    "overpayInfo": {
+      "buttonDesc": "立即提现",
+      "buttonUrl": "",
+      "disable": true,
+      "overpaymentRichTextTips": "溢缴款<span>¥59.57</span>，可用于还款时抵扣",
+      "overpaymentTips": "溢缴款<span>59.57</span>，可用于还款时抵扣"
+    },
+    "bankInfo": {
+      "bankLogoUrl": "http://static01.sit.huanbeiadall.com/cms/d7jvp446msjk.png",
+      "bankName": "亿联银行"
+    },
+    "totalLimitStr": "<span>总额度 120,000</span><span style='opacity:0.7;'>含临时额度5000.00（2023.12.23到期）</span>"
+  },
+  "middleCardInfo": {
+    "couponButton": {
+      "buttonDesc": "优惠券",
+      "disabled": false,
+      "url": "huanbei://lc/wm?relativeUrl=http%3A%2F%2Fc.sit.lattebank.com%2Fhbcoupon%2Fdcp-coupons"
+    },
+    "couponContent": "17张",
+    "couponCount": 17,
+    "couponTag": "待使用",
+    "fastRepayAmount": "\u003Cfont size='14' color='#707681'\u003E477.84\u003C/font\u003E",
+    "fastRepayButton": {
+      "buttonDesc": "\u003Cfont size='15' color='#333E45'\u003E\u003Cstrong\u003E快速还款\u003C/strong\u003E\u003C/font\u003E",
+      "buttonDescH5": "\u003Cspan style='color: #333E45;'\u003E\u003Cstrong\u003E快速还款\u003C/strong\u003E\u003C/span\u003E",
+      "disabled": false,
+      "url": "huanbei://mPaaS/repaymentConfirm?billtype=one&surveyPageId=repayment_confirm&__beginFlow=1"
+    },
+    "iconDesc": "",
+    "myBillButton": {
+      "buttonDesc": "我的账单",
+      "disabled": false,
+      "url": "huanbei://mPaaS/dcpBill?titleBarHidden=1?titleBarHidden=1&billTypeEnum=HISTORY"
+    },
+    "myBillContent": "本期无账单",
+    "stageButton": {
+      "buttonDesc": "分期设置",
+      "disabled": false,
+      "url": ""
+    },
+    "stageContent": "24期",
+    "fastEntryList": [
+      {
+        "contentValue": "6期",
+        "entryItem": "分期设置",
+        "topRightTag": "待使用",
+        "jumpUrl": ""
+      },
+      {
+        "contentValue": "查看",
+        "entryItem": "交易记录",
+        "topRightTag": "待使用",
+        "jumpUrl": "huanbei://mPaaS/dcpBill?titleBarHidden=1&billTypeEnum=REPAY",
+        "queryBillMonth": "230212"
+      },
+      {
+        "contentValue": "查看",
+        "entryItem": "我的账单",
+        "jumpUrl": "huanbei://enjoyPayPaymentCode"
+      },
+      {
+        "contentValue": "2张",
+        "entryItem": "优惠券",
+        "topRightTag": "待使用",
+        "jumpUrl": "huanbei://enjoyPayPaymentCode"
+      }
+    ]
+  },
+  "dcpBillPendingRepayInfo": {
+    "topRightTag": "右上角角标",
+    "itemName": "本期待还",
+    "pendingRepayAmt": "<span>¥15.5</span>",
+    "repayDateTips": "每月28日为还款日信息",
+    "repayStatus": "UN_CLEAR",
+    "billCycle": ""
+  },
+  "topTips": {
+    "openAcctChannel": "TabO_popup_mianxi001",
+    "text": "复制卡号，绑定至微信支付宝即可使用还享花付款复制卡号，绑定至微信支付宝即可使用还享花付款"
+  },
+  "useNewProcess": true,
+  "openAccountBankExplain": "开户银行说明",
+  "accountLimitExplain": "<div class='commonTipsModal__title'>还享花额度说明</div><div style='text-align: left;'>1、使用还呗其他产品借款也会影响还享花额度</div><div style='text-align: left;'>2、每日交易限额10000元，超过限额交易会失败</div>"
+}

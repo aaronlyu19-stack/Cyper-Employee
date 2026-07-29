@@ -1,0 +1,66 @@
+.message-box-modal {
+  width: 590px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px 40px 30px;
+  font-family: PingFangSC-Regular;
+
+  &__title {
+    font-size: 36px;
+    color: #333e45;
+    line-height: 40px;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 510px;
+    min-height: 88px;
+    font-size: 28px;
+    color: #707681;
+    line-height: 42px;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  &__btn-area {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+    .btn {
+      width: 220px;
+      height: 80px;
+      border-radius: 100px;
+      font-family: PingFangSC-Regular;
+      font-size: 28px;
+      text-align: center;
+
+      &.default {
+        color: #1d96e5;
+        border: 2px solid #1d96e5;
+      }
+
+      &.primary {
+        color: #ffffff;
+        background: #1d96e5;
+      }
+    }
+    .one-center {
+      margin: auto;
+    }
+  }
+}
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+}
+.modalContainer {
+  justify-content: center;
+  align-content: center;
+  background: transparent;
+}

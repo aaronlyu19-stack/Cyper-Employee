@@ -1,0 +1,57 @@
+{
+  "contractUncheckedStyle": {
+    "message": "请先阅读并同意相关协议",
+    "negativeInfo": {
+      "text": "取消"
+    },
+    "positiveInfo": {
+      "text": "同意并领卡",
+      "url": ""
+    },
+    "title": "",
+    "type": "CHECKEDANDSUBMIT"
+  },
+  "dcpAgreement": {
+    "popContractBeanList": [
+      {
+        "countDownTimes": 3,
+        "needCountDown": true,
+        "popButtonName": "我已阅读并同意该协议",
+        "protocolUrl": "http://c.sit.lattebank.com/loanweb/contract/staticContract?type=hxhqxy&amp;showMemo=1",
+        "title": "百信协议-协议一号"
+      },
+      {
+        "countDownTimes": 3,
+        "needCountDown": true,
+        "popButtonName": "我已阅读并同意该协议2",
+        "protocolUrl": "https://clientproxy.api.lattebank.com/contract/contract/staticContract?type=yhxy",
+        "title": "百信协议-协议一号2"
+      }
+    ]
+  },
+  "bottomContract": {
+    "contractTip": "您已阅读并同意",
+    "contractNameList": ["亿联协议-协议一号"],
+    "contractUrlList": ["http://c.sit.lattebank.com/loanweb/contract/staticContract?type=hxhqxy&amp;showMemo=1"],
+    "checked": false,
+    "hiddenCheckBox": false
+  },
+  "backIntercept": {
+    "message": "hehe",
+    "negativeInfo": {
+      "text": "拜拜",
+      "url": ""
+    },
+    "positiveInfo": {
+      "text": "再看看",
+      "url": ""
+    }
+  },
+  "forcePopUp": true,
+  "imageUrl": "https://lattehtml.lattebank.com/storemgr/upload//ivemqmbtvoi.png",
+  "activateTips": "新用户专享1",
+  "pageBaseInfo": {
+    "guidanceButtonDesc": "立即激活",
+    "guidancePageTopDesc": "还享花激活"
+  }
+}

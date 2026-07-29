@@ -1,0 +1,156 @@
+.amc-bottom-popup-modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-end;
+}
+
+.amc-bottom-popup-modalContainer {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: flex-end;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.amc-bottom-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 636px;
+  text-align: center;
+  background-image: url('./imgs/lightLine.png'),
+    linear-gradient(0deg, #fff 0%, #f5fbff 50.42%, #dbf0ff 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: top left, top left;
+  background-size: 100% 216px, 100% 216px;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 2px 0 0 #fff inset;
+
+  &-header {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    height: 56px;
+
+    &_close {
+      position: absolute;
+      top: 31.5px;
+      right: 31.5px;
+      width: 27px;
+      height: 27px;
+      filter: grayscale(1);
+    }
+  }
+
+  &-title {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    height: 62px;
+    padding-left: 48px;
+    color: #333;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 44px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 62px;
+  }
+
+  &-subTitle {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    height: 40px;
+    margin-top: 8px;
+    padding-left: 48px;
+    color: #666;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 40px;
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 654px;
+    height: 158px;
+    margin-top: 50px;
+    padding: 0 28px;
+    background-image: linear-gradient(180deg, #f7fcff 0%, #fff 100%);
+    border: 2px solid #dff1fc;
+    border-radius: 8px;
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      max-width: 60%;
+      height: 86px;
+      margin-bottom: 32px;
+
+      &-title {
+        height: 36px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 36px;
+      }
+
+      &-desc {
+        height: 34px;
+        margin-top: 16px;
+        color: #666;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+      }
+    }
+
+    &-right {
+      height: 62px;
+      margin-bottom: 32px;
+      color: #333;
+      font-weight: 500;
+      font-size: 44px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: 62px;
+      line-height: normal;
+    }
+  }
+
+  &-footer {
+    width: 654px;
+    height: 100px;
+    margin-top: 60px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 32px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 100px;
+    text-align: center;
+    background-image: linear-gradient(91deg, #00b5e4 0.43%, #377be6 100%);
+    border-radius: 50px;
+  }
+}

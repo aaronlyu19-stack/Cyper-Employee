@@ -1,0 +1,46 @@
+@startuml
+==查询==
+
+    AOMgr -> AO: 查询用户信息
+    AO -> personas: 获取用户uid
+    AO -> loancore:根据uid或者订单号
+    loancore -> AO: 同步带回结果
+    AO -> AO:根据根据条件多虑订单信息
+    AO -> AOMgr: 页面展示
+==试算==
+    AOMgr -> AO: 用户勾选分期提交
+    alt API 渠道
+    AO->channelcore:调外部查询订单信息
+    AO ->feecalculator:试算
+    else
+      AO -> repayfront: 人工扣款规则校验
+      AO -> loancore:查询分期信息
+      AO -> AO:判断是个拆分试算
+      AO -> feecalculator: 试算
+    end
+    AO -> cardengine: 获取用户默认还款卡
+    AO -> card: 获取用户所有还款卡
+    AO -> 资金配置中心: 订单是否支持部分扣款
+    AO -> AO: 敏感信息脱敏
+    AO -> AOMgr: 页面展示
+==发起扣款==
+
+    AOMgr -> AO: 提交扣款
+    alt API渠道
+    AO ->channelcore:提交扣款
+    else
+      AO -> feecalculator: 试算
+      AO -> AO: 再次试算并判断与"查询试算"结果是否一致
+    end
+    AO -> AO: 扣款卡次数校验
+    AO -> repayengine:发起人工扣款
+    AO <--] : <<repayengine.exchange.repayMsg>>扣款结果消息
+    AO -> AO: 更新人工扣款数据
+
+== 历史扣款查询==
+    AOMgr -> AO: 查询
+    AO -> personas: 获取用户uid
+    AO -> AO: 敏感信息脱敏
+    AO -> AO: 查询扣款历史数据
+
+@enduml

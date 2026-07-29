@@ -1,0 +1,76 @@
+@startuml
+
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+
+alt 下载模板
+    AOMgr -> s3: 下载模板
+    return 模板Excel
+end
+
+alt 批量上传Excel
+    AOMgr -> AO: 输入正确格式的信息
+    AO -> AO: 校验挂账信息
+end
+
+alt 单笔挂账
+    AOMgr -> AO: 输入正确信息
+    AO -> AO: 校验挂账信息
+end
+
+alt 删除记录、取消
+    AOMgr -> AO: 删除、取消
+    AO -> AO: 删除、取消本次选取
+end
+
+alt 确认挂账
+    AOMgr -> AO: 确认
+    AO -> AO: 更新挂账记录信息表
+end
+
+alt 汇总查询
+    AOMgr -> AO: 日期（转账日期、挂账日期、入账日期、退款日期）
+    return 查询结果
+end
+
+alt 明细查询
+    AOMgr -> AO: 查询工单详情
+    return 查询结果
+end
+
+alt 日志查询
+    AOMgr -> AO: 查询挂账记录的入账、销账、修改日志
+    return 查询结果
+end
+
+alt 人工销账
+    AOMgr -> AO: 发起人工销账（销账、退款）
+    AO -> AO : 锁挂账记录
+    AO -> AO : 销金额
+    AO -> AO : 解锁挂账记录
+end
+
+@enduml

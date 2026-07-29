@@ -1,0 +1,44 @@
+{
+  "status": "REPAY_PAYING",
+  "repayLogId": "SR202604300001",
+  "repayResultWaitingTimeInfo": {
+    "waitingTime": 10,
+    "waitingStatusDesc": "还款处理中...",
+    "waitingTimeDesc": "为保证还款成功，请耐心等待"
+  },
+  "buttonInfo": [
+    {
+      "light": false,
+      "text": "回到首页",
+      "url": "huanbei://tab/O"
+    }
+  ],
+  "repayResultInfo": {
+    "repayAmountDetailItemList": [
+      {
+        "itemKey": "<span style='color: #9A9DA0; font-size: 12px'>还款总额</span>",
+        "itemContent": "<span style='color: #333E45; font-size: 12px; padding-right: 14px'>¥100.00</span>"
+      }
+    ],
+    "repayAmountItemList": [
+      {
+        "itemKey": "<span style='color: #9A9DA0; font-size: 12px'>还款金额</span>",
+        "itemContent": "<span style='color: #333E45; font-size: 12px; padding-right: 14px'>¥100.00</span>"
+      }
+    ],
+    "repayOrderInfoList": [
+      {
+        "itemKey": "<span style='color: #9A9DA0; font-size: 12px'>还款订单</span>",
+        "itemContent": "<span style='color: #333E45; font-size: 12px; padding-right: 14px'>本次共提交1笔订单</span>"
+      }
+    ],
+    "repayWayInfoList": [
+      {
+        "itemKey": "<span style='color: #9A9DA0; font-size: 12px'>还款方式</span>",
+        "itemContent": "<span style='color: #333E45; font-size: 12px; padding-right: 14px'>招商银行（6291）</span>",
+        "imageIcon": "https://lattehtml.lattebank.com/cms/imageUrl/mufke4w6eq.png",
+        "description": "最终扣款卡以合作机构操作为准"
+      }
+    ]
+  }
+}

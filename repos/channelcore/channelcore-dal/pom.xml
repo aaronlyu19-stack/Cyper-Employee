@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.caijiajia</groupId>
+        <artifactId>channelcore-parent</artifactId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <artifactId>channelcore-dal</artifactId>
+    <version>${super.release.version}</version>
+    <name>channelcore-dal</name>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <sonar.skip>true</sonar.skip>
+    </properties>
+
+    <dependencies>
+        <!-- mybatis -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>mybatis-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>dal-jdbc-sharding-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>ccp-module</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

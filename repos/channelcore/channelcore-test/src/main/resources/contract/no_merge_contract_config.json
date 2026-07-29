@@ -1,0 +1,26 @@
+{
+  "contractAuthSecret": "4fNaMf4HMfaZdnKH",
+  "contractAuthExpireInterval": 30,
+  "contractMergeMap": {
+    "BIND_CARD": {
+      "templateCode": "contractTemplateCode1",
+      "templateCodeTitle": "contractTemplateTitle1",
+      "mergedTemplateCode": [
+        "contractTemplateCode1",
+        "contractTemplateCode1"
+      ]
+    }
+  },
+  "contractSelectMap": {
+    "contractTemplateCode1": {
+      "defaultChecked": "Y",
+      "showCheckbox": "Y"
+    }
+  },
+  "contractForcePopupMap": {
+    "contractTemplateCode1": {
+      "forcePopup": "Y",
+      "popupTime": 5
+    }
+  }
+}

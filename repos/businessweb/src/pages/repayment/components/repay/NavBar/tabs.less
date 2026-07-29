@@ -1,0 +1,40 @@
+.cus-tab-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: space-between;
+  padding: 12px 0 36px;
+  color: #333e45;
+  font-size: 28px;
+  font-family: PingFangSC-Regular;
+  line-height: 40px;
+  letter-spacing: 0;
+
+  .tab-active {
+    color: #333e45;
+    font-size: 36px;
+    font-family: PingFangSC-Medium;
+    letter-spacing: 0;
+  }
+
+  .tab-underline {
+    position: absolute;
+    bottom: 0;
+    width: 84px;
+    height: 8px;
+    margin: 0 4vw;
+    background: #4e8ce5;
+    border-radius: 4px;
+    transition: width 0.3s, left 0.3s, right 0.3s;
+    pointer-events: none;
+  }
+
+  &-tab {
+    margin-left: 68px;
+  }
+
+  &-tab:first-child {
+    margin-left: 0;
+  }
+}

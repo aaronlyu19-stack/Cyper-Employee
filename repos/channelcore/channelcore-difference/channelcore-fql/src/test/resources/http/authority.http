@@ -1,0 +1,23 @@
+### 查询鉴权方式
+POST /channelcore/api_fql/test/FQL/queryCredit?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+## 借款
+#{
+#  "method": "authority.query.authType",
+#  "creditFlowId": "a1a79f913bd14639927fdf3e01eeb64a",
+#  "openId": "fqlapi202304101116001",
+#  "exRepay": "{\"fq_index\":1,\"repay_type\":\"0\",\"card_index\":\"1680778526529\",\"partner_order_id\":\"AS202304061000057\"}",
+#  "exTrade": "{\"fq_num\":5,\"amount\":1000.0,\"card_index\":\"a1a79f913bd14639927fdf3e01eeb64a\",\"usage\":\"生活开销\",\"discount_id\":\"\"}",
+#  "scene": "1"
+#}
+
+#还款
+{
+"method": "authority.query.authType",
+"creditFlowId": "a1a79f913bd14639927fdf3e01eeb64a",
+"openId": "fqlapi202304101116001",
+"exRepay": "{\"fq_index\":1,\"partner_order_id\":1\"\",\"card_index\":\"a1a79f913bd14639927fdf3e01eeb64a\",\"fql_order_id\":\"O20220916052596509503_tes111t\",\"repay_type\":\"0\"}",
+"scene": "2"
+}

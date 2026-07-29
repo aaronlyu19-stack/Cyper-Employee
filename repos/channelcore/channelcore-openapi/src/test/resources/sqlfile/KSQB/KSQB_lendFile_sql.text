@@ -1,0 +1,20 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('KSQB','借款对账文件','lendFile','$.method','lendFile','lendFile',1,'FILE',NULL,NULL,NULL,'2024-05-22 09:52:02', 'SYSTEM','2024-05-22 09:52:03', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('KSQB','lendFile','FILE',0,'loan_apply_no','loan_apply_no',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'institution_loan_apply_no','institution_loan_apply_no',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_apply_state','loan_apply_state',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_apply_fen','loan_apply_fen',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_period','loan_period',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_fen','loan_fen',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_rate','loan_rate',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',0,'loan_start_time','loan_start_time',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'apply_no','快手侧借款申请单号','$.outOrdNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'outOrdNo','资方借款申请单号','$.outOrdNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'lendStatus','借款申请状态','$.lendStatus','String',NULL,NULL,NULL,'{"handleType":"CODE_MAP","method":"codeMap","handleParam":{"sourceCode":"$.lendStatus","codeMap":{"P":"PROCESSING","S":"SUCCESS","DEFAULT":"FAIL"}},"className":"cn.caijiajia.channelcore.config.service.handle.item.CodeMapFieldHandleVo"}',NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'amount','申请金额','$.amount','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'totalStage','申请期数','$.totalStage','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'loanFen','放款金额','$.amount','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'rate','年化利率','$.rate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','lendFile','FILE',1,'firstInterestDate','起息时间','$.firstInterestDate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM');

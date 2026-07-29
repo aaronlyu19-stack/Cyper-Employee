@@ -1,0 +1,159 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  appearance: none;
+}
+
+p {
+  margin: 0;
+}
+
+a,
+a:hover,
+a:focus,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
+body {
+  font-family: PingFang SC, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+div:focus {
+  outline: none;
+}
+
+@font-face {
+  font-family: 'shuhenormal1';
+  src: url('~@/static/font/shuhenormal1.ttf');
+}
+
+@font-face {
+  font-family: 'shuhebold1';
+  src: url('~@/static/font/shuhebold1.ttf');
+}
+
+@font-face {
+  font-family: 'shuhe-bold';
+  src: url('~@/static/font/shuhe-bold.ttf');
+}
+
+@font-face {
+  font-family: 'shuhe-regular';
+  src: url('~@/static/font/shuhe-regular.ttf');
+}
+
+// 淡入
+@keyframes b_customer_fade_in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+// 淡出
+@keyframes b_customer_fade_out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+// 滑入
+@keyframes b_growMaxHeight {
+  0% {
+    transform: translateY(100%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+// 滑出
+@keyframes b_shrinkMaxHeight {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.businessweb_customer-fade-in {
+  animation: b_customer_fade_in 0.3s linear both;
+}
+
+.businessweb_customer-fade-out {
+  animation: b_customer_fade_out 0.3s linear both;
+}
+
+.businessweb_customer-slide-in {
+  animation: b_growMaxHeight 0.3s linear both;
+}
+
+.businessweb_customer-slide-out {
+  animation: b_shrinkMaxHeight 0.3s linear both;
+}
+
+// 淡入 -- 适用于蒙层和内容非同级的情况
+@keyframes b_customer_fade_bg_in {
+  0% {
+    background-color: rgba(0, 0, 0, 0);
+  }
+
+  100% {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+}
+// 淡出 -- 适用于蒙层和内容非同级的情况
+@keyframes b_customer_fade_bg_out {
+  0% {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  100% {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+.businessweb_customer-fade-bg-in {
+  animation: b_customer_fade_bg_in 0.3s linear both;
+}
+
+.businessweb_customer-fade-bg-out {
+  animation: b_customer_fade_bg_out 0.3s linear both;
+}

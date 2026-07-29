@@ -1,0 +1,61 @@
+// @import '../../../../static/css/common.less';
+@ratio: 2px;
+.container {
+  margin: 20px * @ratio 0 30px * @ratio;
+}
+
+.txtContent {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: PingFangSC-Regular;
+  font-size: 14px * @ratio;
+  color: #333333;
+}
+
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+}
+
+.modalContainer {
+  border-radius: 12px * @ratio;
+  padding: 20px * @ratio;
+  margin: 0 40px * @ratio;
+}
+
+.title-modalContainer {
+  margin: 0 30px * @ratio;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px * @ratio;
+}
+
+.modalTitle {
+  //.PingFangSC-Medium();
+  font-size: 16px * @ratio;
+  color: #333333;
+  text-align: center;
+}
+
+.rowBetween {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rowCenter {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}

@@ -1,0 +1,81 @@
+.pay-bindingBox {
+  font-family: PingFangSC-Medium;
+  position: fixed;
+  z-index: 99;
+  max-width: 750px;
+  padding: 60px 0;
+  bottom: 0px;
+  width: 100%;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 14%);
+  .pay-text {
+    font-size: 24px;
+    color: #5c5c5c;
+    line-height: 30px;
+    text-align: center;
+    padding: 0 30px;
+    margin-bottom: 30px;
+    span {
+      color: #0079ff;
+    }
+    img {
+      width: 30px;
+      vertical-align: middle;
+    }
+  }
+  .pay-btn {
+    display: flex;
+    justify-content: space-between;
+    span {
+      flex: 1;
+      height: 100px;
+      line-height: 100px;
+      border-radius: 50px;
+      display: inline-block;
+      text-align: center;
+      margin: 0 30px;
+      font-size: 32px;
+      color: #ffffff;
+      img {
+        width: 44px;
+        height: 44px;
+        vertical-align: middle;
+        margin-top: -4px;
+        margin-right: 8px;
+      }
+    }
+    .wx-btn {
+      background-color: #00b66f;
+    }
+    .zfb-btn {
+      margin-left: 0;
+      background-color: #0079ff;
+      position: relative;
+      em {
+        position: absolute;
+        display: block;
+        right: 0px;
+        top: -21px;
+        height: 42px;
+        line-height: 42px;
+        padding: 0 12px;
+        font-size: 24px;
+        color: #ffe4bd;
+        background-image: linear-gradient(180deg, #ff866b 0%, #ff4f3a 100%);
+        border-radius: 21px 21px 0 21px;
+        font-style: normal;
+        i {
+          width: 24px;
+          height: 20px;
+          position: absolute;
+          right: 0;
+          background-image: url(../../images/icon-biao.png);
+          background-size: cover;
+          display: block;
+        }
+      }
+    }
+  }
+  .pay-btn span.opacity5 {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.ParamsMapConfigMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.ParamsMapConfig" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="interface_code" property="interfaceCode" jdbcType="VARCHAR" />
+    <result column="param_type" property="paramType" jdbcType="VARCHAR" />
+    <result column="level" property="level" jdbcType="INTEGER" />
+    <result column="field_key" property="fieldKey" jdbcType="VARCHAR" />
+    <result column="field_name" property="fieldName" jdbcType="VARCHAR" />
+    <result column="inner_field_path" property="innerFieldPath" jdbcType="VARCHAR" />
+    <result column="inner_field_type" property="innerFieldType" jdbcType="VARCHAR" />
+    <result column="outer_field_path" property="outerFieldPath" jdbcType="VARCHAR" />
+    <result column="outer_field_type" property="outerFieldType" jdbcType="VARCHAR" />
+    <result column="field_parent" property="fieldParent" jdbcType="VARCHAR" />
+    <result column="field_handle_type" property="fieldHandleType" jdbcType="VARCHAR" />
+    <result column="field_handle_value" property="fieldHandleValue" jdbcType="VARCHAR" />
+    <result column="field_check" property="fieldCheck" jdbcType="VARCHAR" />
+    <result column="config_value" property="configValue" jdbcType="VARCHAR" />
+    <result column="field_split" property="fieldSplit" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="create_by" property="createBy" jdbcType="VARCHAR" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="update_by" property="updateBy" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, channel, interface_code, param_type, level, field_key, field_name, inner_field_path, 
+    inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, 
+    field_handle_value, field_check, config_value, field_split, ext_info, created_at, 
+    create_by, updated_at, update_by
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from params_map_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ParamsMapConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into params_map_config (channel, interface_code, param_type, 
+      level, field_key, field_name, 
+      inner_field_path, inner_field_type, outer_field_path, 
+      outer_field_type, field_parent, field_handle_type, 
+      field_handle_value, field_check, config_value, 
+      field_split, ext_info, created_at, 
+      create_by, updated_at, update_by
+      )
+    values (#{channel,jdbcType=VARCHAR}, #{interfaceCode,jdbcType=VARCHAR}, #{paramType,jdbcType=VARCHAR}, 
+      #{level,jdbcType=INTEGER}, #{fieldKey,jdbcType=VARCHAR}, #{fieldName,jdbcType=VARCHAR}, 
+      #{innerFieldPath,jdbcType=VARCHAR}, #{innerFieldType,jdbcType=VARCHAR}, #{outerFieldPath,jdbcType=VARCHAR}, 
+      #{outerFieldType,jdbcType=VARCHAR}, #{fieldParent,jdbcType=VARCHAR}, #{fieldHandleType,jdbcType=VARCHAR}, 
+      #{fieldHandleValue,jdbcType=VARCHAR}, #{fieldCheck,jdbcType=VARCHAR}, #{configValue,jdbcType=VARCHAR}, 
+      #{fieldSplit,jdbcType=VARCHAR}, #{extInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{createBy,jdbcType=VARCHAR}, #{updatedAt,jdbcType=TIMESTAMP}, #{updateBy,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ParamsMapConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into params_map_config
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="interfaceCode != null" >
+        interface_code,
+      </if>
+      <if test="paramType != null" >
+        param_type,
+      </if>
+      <if test="level != null" >
+        level,
+      </if>
+      <if test="fieldKey != null" >
+        field_key,
+      </if>
+      <if test="fieldName != null" >
+        field_name,
+      </if>
+      <if test="innerFieldPath != null" >
+        inner_field_path,
+      </if>
+      <if test="innerFieldType != null" >
+        inner_field_type,
+      </if>
+      <if test="outerFieldPath != null" >
+        outer_field_path,
+      </if>
+      <if test="outerFieldType != null" >
+        outer_field_type,
+      </if>
+      <if test="fieldParent != null" >
+        field_parent,
+      </if>
+      <if test="fieldHandleType != null" >
+        field_handle_type,
+      </if>
+      <if test="fieldHandleValue != null" >
+        field_handle_value,
+      </if>
+      <if test="fieldCheck != null" >
+        field_check,
+      </if>
+      <if test="configValue != null" >
+        config_value,
+      </if>
+      <if test="fieldSplit != null" >
+        field_split,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="createBy != null" >
+        create_by,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="updateBy != null" >
+        update_by,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceCode != null" >
+        #{interfaceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="paramType != null" >
+        #{paramType,jdbcType=VARCHAR},
+      </if>
+      <if test="level != null" >
+        #{level,jdbcType=INTEGER},
+      </if>
+      <if test="fieldKey != null" >
+        #{fieldKey,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldName != null" >
+        #{fieldName,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFieldPath != null" >
+        #{innerFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFieldType != null" >
+        #{innerFieldType,jdbcType=VARCHAR},
+      </if>
+      <if test="outerFieldPath != null" >
+        #{outerFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="outerFieldType != null" >
+        #{outerFieldType,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldParent != null" >
+        #{fieldParent,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldHandleType != null" >
+        #{fieldHandleType,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldHandleValue != null" >
+        #{fieldHandleValue,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldCheck != null" >
+        #{fieldCheck,jdbcType=VARCHAR},
+      </if>
+      <if test="configValue != null" >
+        #{configValue,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldSplit != null" >
+        #{fieldSplit,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ParamsMapConfig" >
+    update params_map_config
+    <set >
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceCode != null" >
+        interface_code = #{interfaceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="paramType != null" >
+        param_type = #{paramType,jdbcType=VARCHAR},
+      </if>
+      <if test="level != null" >
+        level = #{level,jdbcType=INTEGER},
+      </if>
+      <if test="fieldKey != null" >
+        field_key = #{fieldKey,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldName != null" >
+        field_name = #{fieldName,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFieldPath != null" >
+        inner_field_path = #{innerFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFieldType != null" >
+        inner_field_type = #{innerFieldType,jdbcType=VARCHAR},
+      </if>
+      <if test="outerFieldPath != null" >
+        outer_field_path = #{outerFieldPath,jdbcType=VARCHAR},
+      </if>
+      <if test="outerFieldType != null" >
+        outer_field_type = #{outerFieldType,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldParent != null" >
+        field_parent = #{fieldParent,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldHandleType != null" >
+        field_handle_type = #{fieldHandleType,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldHandleValue != null" >
+        field_handle_value = #{fieldHandleValue,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldCheck != null" >
+        field_check = #{fieldCheck,jdbcType=VARCHAR},
+      </if>
+      <if test="configValue != null" >
+        config_value = #{configValue,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldSplit != null" >
+        field_split = #{fieldSplit,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ParamsMapConfig" >
+    update params_map_config
+    set channel = #{channel,jdbcType=VARCHAR},
+      interface_code = #{interfaceCode,jdbcType=VARCHAR},
+      param_type = #{paramType,jdbcType=VARCHAR},
+      level = #{level,jdbcType=INTEGER},
+      field_key = #{fieldKey,jdbcType=VARCHAR},
+      field_name = #{fieldName,jdbcType=VARCHAR},
+      inner_field_path = #{innerFieldPath,jdbcType=VARCHAR},
+      inner_field_type = #{innerFieldType,jdbcType=VARCHAR},
+      outer_field_path = #{outerFieldPath,jdbcType=VARCHAR},
+      outer_field_type = #{outerFieldType,jdbcType=VARCHAR},
+      field_parent = #{fieldParent,jdbcType=VARCHAR},
+      field_handle_type = #{fieldHandleType,jdbcType=VARCHAR},
+      field_handle_value = #{fieldHandleValue,jdbcType=VARCHAR},
+      field_check = #{fieldCheck,jdbcType=VARCHAR},
+      config_value = #{configValue,jdbcType=VARCHAR},
+      field_split = #{fieldSplit,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

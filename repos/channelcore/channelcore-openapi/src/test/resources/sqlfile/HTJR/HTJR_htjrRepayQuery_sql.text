@@ -1,0 +1,32 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','还款结果查询','htjrRepayQuery','$.method','repay.result','htjrRepayQuery',1,'HTTP_IN',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM','2024-07-16 15:09:39', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','htjrRepayQuery','REQUEST',0,'appId','appId',NULL,NULL,'$.appId','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'flowNo','请求的唯一标识',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'method','调用的接口名',NULL,NULL,'$.method','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'version','接口版本',NULL,NULL,'$.version','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'params','参数',NULL,NULL,'$.params','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'key','key',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'compression','压缩方式',NULL,NULL,'$.compression','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',0,'source','用户来源',NULL,NULL,'$.source','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',1,'userId','用户ID','$.userId','String','$.params.userId','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',1,'transNo','还款交易流水号','$.transNo','String','$.params.transNo','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','REQUEST',1,'outBizNo','还款外部单号','$.outBizNo','String','$.params.outBizNo','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'success','方法调用是否成功',NULL,NULL,'$.success','Boolean',NULL,NULL,NULL,NULL,'true',NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'code','错误码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'desc','错误码对应描述',NULL,NULL,'$.desc','String',NULL,NULL,NULL,NULL,'成功',NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'data','返回数据',NULL,NULL,'$.data','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'key','解密密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'outOrderNo','还款外部单号','$.outOrderNo','String','$.data.outOrderNo','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'repayStatus','还款状态','$.repayStatus','String','$.data.repayStatus','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'repayResult','还款结果','$.repayResult','String','$.data.repayResult','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'failCode','还款失败码','$.failCode','String','$.data.failCode','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'repayAmount','还款总金额','$.repayAmount','Integer','$.data.repayAmount','Long','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'reductionAmount','还款优惠总金额','$.reductionAmount','Integer','$.data.reductionAmount','Long','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'couponNo','优惠劵码','$.couponNo','String','$.data.couponNo','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM'),
+('HTJR','htjrRepayQuery','RESPONSE',1,'repayResultList','还款结果明细','$.repayResultList',NULL,'$.data.repayResultList',NULL,'data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-16 15:09:39', 'SYSTEM', '2024-07-16 15:09:39', 'SYSTEM');

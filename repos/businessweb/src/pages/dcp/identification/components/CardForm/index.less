@@ -1,0 +1,24 @@
+@ratio: 2px;
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px * @ratio;
+}
+
+.header {
+  height: 28px * @ratio;
+  margin-bottom: 10px * @ratio;
+  background: url('./imgs/tips.png') no-repeat center/contain;
+}
+
+.rowSpaceBetween {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.space {
+  height: 15px * @ratio;
+  width: 100%;
+}

@@ -1,0 +1,131 @@
+.repayment-confirm-vcode-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+  background-color: #fff;
+
+  &-line1 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 630px;
+    margin-top: 10px;
+    color: #333;
+    font-weight: 500;
+    font-size: 24px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+
+    &-btn {
+      color: #1d96e5;
+      font-weight: 400;
+    }
+
+    .has-send {
+      color: #9a9da0;
+    }
+
+    .not-send {
+      color: #1d96e5;
+    }
+  }
+
+  &-line2 {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 630px;
+    height: 74px;
+    margin-top: 40px;
+    padding-bottom: 24px;
+
+    &-input {
+      width: 500px;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      font-weight: 400;
+      font-size: 64px;
+      font-family: shuhe-regular;
+      font-style: normal;
+      line-height: 46px;
+
+      /* 56.25% */
+      border: none;
+    }
+
+    &-input::placeholder {
+      color: #dedede;
+      font-size: 38px;
+    }
+
+    &-clearicon {
+      position: absolute;
+      right: 118px;
+      // right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      min-width: 60px;
+      height: 48px;
+      min-height: 48px;
+
+      img {
+        width: 28px;
+        min-width: 28px;
+        height: 28px;
+        min-height: 28px;
+      }
+    }
+
+    &-btn {
+      flex-shrink: 0;
+      width: 104px;
+      height: 48px;
+      color: #fff;
+      font-weight: 400;
+      font-size: 22px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 48px;
+
+      /* 109.091% */
+      text-align: center;
+      background: #1d96e5;
+      border-radius: 25px;
+    }
+  }
+
+  &-line3 {
+    flex-shrink: 0;
+    width: 630px;
+    height: 2px;
+    background: #1d96e5;
+    border-radius: 2px;
+    opacity: 0.8841;
+  }
+
+  &-line4 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 630px;
+    margin-top: 42px;
+    color: #5c5c5c;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: normal;
+
+    &-errormsg {
+      color: red;
+    }
+  }
+}

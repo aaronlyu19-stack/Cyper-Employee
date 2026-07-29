@@ -1,0 +1,22 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','获取照片信息','getImageInfo','$.method','getImageInfo','getImageInfo',1,'HTTP_OUT',NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM','2024-07-12 20:26:09', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','getImageInfo','REQUEST',0,'appId','合作方对应的 app ID',NULL,NULL,'$.appId','String',NULL,NULL,NULL,NULL,'HBJQ',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'method','业务接口标识',NULL,NULL,'$.method','String',NULL,NULL,NULL,NULL,'download.file',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'version','版本号',NULL,NULL,'$.version','String',NULL,NULL,NULL,NULL,'1.0',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'params','业务参数',NULL,NULL,'$.params','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',1,'fileUrls','文件地址列表','$.fileUrls',NULL,'$.params.fileUrls','List','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',1,'userId','用户id','$.userId',NULL,'$.params.userId','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','REQUEST',0,'flowNo','每次请求的唯一标识 ID',NULL,NULL,'$.flowNo','String',NULL,'{"handleType":"STRING","method":"uuid","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.StringFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'success','方法调用是否成功',NULL,NULL,'$.success','Boolean',NULL,NULL,NULL,NULL,'true',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'code','响应码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'desc','描述',NULL,NULL,'$.desc','String',NULL,NULL,NULL,NULL,'success',NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'data','业务参数',NULL,NULL,'$.data','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',1,'fileInfos','文件 列表','$.fileInfos',NULL,'$.data.fileInfos','List','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM'),
+('HTJR','getImageInfo','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-12 20:26:09', 'SYSTEM', '2024-07-12 20:26:09', 'SYSTEM');

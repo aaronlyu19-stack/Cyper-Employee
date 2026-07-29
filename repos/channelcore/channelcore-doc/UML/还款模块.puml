@@ -1,0 +1,62 @@
+@startuml
+
+interface RepayService
+
+abstract class BaseBizFlowProcess{
+                                 abstract ProcessResult doProcess()
+                                 }
+
+interface RepayPlan {
+repayPlan(RepayPlanReq)
+}
+
+interface RepayTrial {
+repayTrial(RepayTrialReq)
+}
+
+interface RepaySubmit {
+                    repaySubmit(RepaySubmitReq)
+}
+interface RepayQuery {
+                   repayQuery(RepayQueryReq)
+}
+
+RepayService <|-- RepayPlan
+RepayService <|-- RepayTrial
+RepayService <|-- RepaySubmit
+RepayService <|-- RepayQuery
+
+
+
+BaseBizFlowProcess <|-- RepayPlanImpl
+BaseBizFlowProcess <|-- RepayTrialImpl
+BaseBizFlowProcess <|-- RepaySubmitImpl
+BaseBizFlowProcess <|-- RepayDeductImpl
+BaseBizFlowProcess <|-- RepayQueryImpl
+
+class RepayPlanImpl {
+repayPlan(RepayPlanReq)
+}
+
+class RepayTrialImpl {
+repayTrial(RepayTrialReq)
+}
+
+class RepaySubmitImpl {
+                    repaySubmit(RepaySubmitReq)
+}
+class RepayDeductImpl {
+                    repayDeduct(RepaySubmitReq)
+}
+class RepayQueryImpl {
+                   repayQuery(RepayQueryReq)
+}
+
+RepayPlan <|-- RepayPlanImpl
+RepayTrial <|-- RepayTrialImpl
+RepaySubmit <|-- RepaySubmitImpl
+RepaySubmit <|-- RepayDeductImpl
+RepayQuery <|-- RepayQueryImpl
+
+
+@enduml

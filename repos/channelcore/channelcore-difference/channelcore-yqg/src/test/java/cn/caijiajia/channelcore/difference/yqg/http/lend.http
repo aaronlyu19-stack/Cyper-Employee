@@ -1,0 +1,18 @@
+POST /channelcore/api_yqg/gateway/yqg/api/v2/loan/confirm HTTP/1.1
+Host: localhost:8080
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "ip": "223.104.44.5",
+  "mobile_number": "13333333333",
+  "credit_no": "166562050117",
+  "order_no": "m1393295170185",
+  "amount": 5000,
+  "period": 12,
+  "loan_use": 7,
+  "bank_card": "6212252303562781908",
+  "udid": "faca3485d0446d83",
+  "industry": "批发和零售业"
+}

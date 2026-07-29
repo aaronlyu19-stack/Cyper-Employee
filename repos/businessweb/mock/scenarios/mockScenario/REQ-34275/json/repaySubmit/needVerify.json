@@ -1,0 +1,55 @@
+{
+  "needPostVcode": true,
+  "postVcodeTimeout": 20,
+  "maskedMobile": "173 **** 6666",
+  "buttonInfo": [
+    {
+      "light": false,
+      "text": "回到首页",
+      "url": "huanbei://tab/O"
+    }
+  ],
+  "describe": "银行处理可能存在延时，请您耐心等待",
+  "earlySettle": false,
+  "payParam": {},
+  "repayApplyNo": "fc9d942e-6d93-4e8a-aefe-70c89ce805f1",
+  "repayLogId": "fc9d942e-6d93-4e8a-aefe-70c89ce805f1",
+  "repayResultInfo": {
+    "repayAmountDetailItemList": [
+      {
+        "itemContent": "\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E¥236.33\u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款金额\u003C/span\u003E"
+      }
+    ],
+    "repayAmountItemList": [
+      {
+        "$ref": "$.repayResultInfo.repayAmountDetailItemList[0]"
+      }
+    ],
+    "repayOrderInfoList": [
+      {
+        "itemContent": "\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E本次共提交1笔订单\u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款订单\u003C/span\u003E"
+      }
+    ],
+    "repayWayInfoList": [
+      {
+        "description": "\u003Cspan style='color: #9A9DA0; font-size: 12px; padding-right: 14px;'\u003E最终扣款卡以合作机构操作为准\u003C/span\u003E",
+        "imageIcon": "https://lattestatic.lattebank.com/ic***a@3x.png",
+        "itemContent": "\u003Cimg src='https://lattestatic.lattebank.com/ic***a@3x.png'/\u003E\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E华夏银行（4005\u0029 \u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款方式\u003C/span\u003E"
+      }
+    ]
+  },
+  "repayResultWaitingTimeInfo": {
+    "waitingStatusDesc": "还款处理中...",
+    "waitingTime": 6,
+    "waitingTimeDesc": "为保证还款成功，请耐心等待"
+  },
+  "repayToken": "fb4***e9d",
+  "showInsuranceTying": true,
+  "showVipTying": true,
+  "status": "REPAY_PAYING",
+  "tyingSerial": "fc9d942e-6d93-4e8a-aefe-70c89ce805f1",
+  "weChatShowTip": false
+}

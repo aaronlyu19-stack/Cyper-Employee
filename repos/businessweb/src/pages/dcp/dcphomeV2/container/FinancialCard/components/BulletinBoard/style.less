@@ -1,0 +1,40 @@
+.bulletinBoardWrapperV2 {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  color: #1d96e5;
+  font-weight: 400;
+  font-size: 24px;
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: 60px;
+  line-height: 24px;
+  background: #edf7fd;
+
+  &-text {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    padding-left: 30px;
+    white-space: nowrap;
+
+    &.scroll {
+      padding-left: 0;
+      animation: paomadeng 4s linear infinite;
+    }
+  }
+
+  &-virtualDom {
+    position: absolute;
+    top: -999999px;
+    z-index: -999;
+    white-space: nowrap;
+  }
+}
+
+@keyframes paomadeng {
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,24 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','资料状态查询','msxjMaterialQuery','$.method','msxf.cash.material.query','msxjMaterialQuery',1,'HTTP_IN',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM','2024-06-20 17:06:21', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','msxjMaterialQuery','REQUEST',0,'appid','合作方标识',NULL,NULL,'$.appid','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'method','业务接口标识',NULL,NULL,'$.method','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'version','版本号',NULL,NULL,'$.version','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'signType','签名方式',NULL,NULL,'$.signType','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'secretKey','加密秘钥',NULL,NULL,'$.secretKey','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'data','业务参数',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',0,'requestId','请求ID',NULL,NULL,'$.requestId','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',1,'applyNo','传入的申请单号','$.applyNo','String','$.data.applyNo','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',1,'partnerApplyNo','资金方申请编号',NULL,NULL,'$.data.partnerApplyNo','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','REQUEST',1,'uniqueId','用户标识','$.uniqueId','String','$.data.uniqueId','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'code','响应码',NULL,NULL,'$.code','String',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'message','描述',NULL,NULL,'$.message','String',NULL,NULL,NULL,NULL,'成功',NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'data','业务参数',NULL,NULL,'$.data','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'secretKey','加密秘钥',NULL,NULL,'$.secretKey','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',0,'requestId','请求ID','$.req.requestId','String','$.requestId','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',1,'materialStatus','需要补传时必传','$.resp.materialStatus',NULL,'$.data.infos',NULL,'data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM'),
+('MSXJ','msxjMaterialQuery','RESPONSE',1,'result','是否需要补传','$.resp.need','Integer','$.data.result','Integer','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 17:06:21', 'SYSTEM', '2024-06-20 17:06:21', 'SYSTEM');

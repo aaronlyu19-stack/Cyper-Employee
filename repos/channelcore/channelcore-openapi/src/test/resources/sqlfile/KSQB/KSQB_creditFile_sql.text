@@ -1,0 +1,18 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('KSQB','授信对账文件','creditFile','$.method','creditFile','creditFile',1,'FILE',NULL,NULL,NULL,'2024-05-22 09:52:03', 'SYSTEM','2024-05-22 09:52:03', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('KSQB','creditFile','FILE',0,'credit_apply_no','credit_apply_no',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'institution_credit_apply_no','institution_credit_apply_no',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'credit_apply_state','credit_apply_state',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'credit_limit_fen','credit_limit_fen',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'remain_limit_fen','remain_limit_fen',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'loan_rate','loan_rate',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',0,'credit_apply_success_time','credit_apply_success_time',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'apply_no','快手侧授信申请单号','$.applyNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'applyNo','机构授信申请单号','$.applyNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'result','授信申请状态','$.result','String',NULL,NULL,NULL,'{"handleType":"CODE_MAP","method":"codeMap","handleParam":{"sourceCode":"$.result","codeMap":{"P":"PROCESSING","S":"SUCCESS","DEFAULT":"FAIL"}},"className":"cn.caijiajia.channelcore.config.service.handle.item.CodeMapFieldHandleVo"}',NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'limit','授信总额度（分）','$.limit','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'maxAmount','剩余可用额度（分）','$.maxAmount','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'loanRate','年化利率','$.loanRate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,',',NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM'),
+('KSQB','creditFile','FILE',1,'approvalTime','授信申请成功时间','$.approvalTime','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-05-22 09:52:03', 'SYSTEM', '2024-05-22 09:52:03', 'SYSTEM');

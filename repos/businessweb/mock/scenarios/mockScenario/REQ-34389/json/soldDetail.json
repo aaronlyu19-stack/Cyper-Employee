@@ -1,0 +1,38 @@
+{
+  "soldTo": "某某资产管理有限公司",
+  "soldToCode": "ABC001",
+  "contactPhone": "400-888-9999",
+  "soldTime": "2026-01-15",
+  "totalRepaidAmount": 100000,
+  "totalRepaidCount": 1,
+  "totalCount": 3,
+  "totalPages": 1,
+  "marqueeText": "通过合作机构还款产生的还款记录及金额变动，原平台借款详情页将不再同步",
+  "institutionTip": "本页还款记录只包含通过APP及小程序还款至合作机构的记录，不包含线下还款。如有疑问，请与合作机构沟通核对。",
+  "repayRecordList": [
+    {
+      "bizSerial": "BS202603150001",
+      "repayAmount": 50000,
+      "repayStatus": "PROCESSING",
+      "statusDesc": "还款处理中",
+      "repayTime": "2026-03-15 10:20:00",
+      "soldToName": "某某资产管理有限公司"
+    },
+    {
+      "bizSerial": "BS202603100001",
+      "repayAmount": 100000,
+      "repayStatus": "SUCCESS",
+      "statusDesc": "还款成功",
+      "repayTime": "2026-03-10 14:30:00",
+      "soldToName": "某某资产管理有限公司"
+    },
+    {
+      "bizSerial": "BS202603050001",
+      "repayAmount": 30000,
+      "repayStatus": "FAILED",
+      "statusDesc": "还款失败",
+      "repayTime": "2026-03-05 09:15:00",
+      "soldToName": "某某资产管理有限公司"
+    }
+  ]
+}

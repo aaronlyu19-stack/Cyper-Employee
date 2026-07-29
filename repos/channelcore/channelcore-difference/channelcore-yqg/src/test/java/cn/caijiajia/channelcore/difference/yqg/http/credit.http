@@ -1,0 +1,125 @@
+### 授信申请
+POST /channelcore/api_yqg/gateway/yqg/api/v2/credit/apply HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "apply_info": {
+    "gps_district": "宿豫区",
+    "career": "店长",
+    "option_info": {
+      "office_address_district": "苏州县",
+      "office_address_detail": "苏州路路一号",
+      "marital_status": 1,
+      "company_name": "王冬股份有限公司",
+      "office_address_province": "江苏省",
+      "office_address_city": "苏州市市"
+    },
+    "user_education": 4,
+    "latitude": "3333.08",
+    "immediate_contact": {
+      "mobile_phone_no": "18765757675",
+      "name": "妈妈",
+      "relationship": "父母"
+    },
+    "industry": "房地产中介服务业",
+    "gps_province": "",
+    "loan_use": 1,
+    "address_city": "宿迁市",
+    "address_detail": "江苏省宿迁市宿豫区浦东国际花园南33",
+    "address_province": "江苏省",
+    "custom_info": {
+      "user_rate": "A"
+    },
+    "gps_address": "浦东国际花园南3",
+    "gps_city": "宿迁市",
+    "second_immediate_contact": {
+      "mobile_phone_no": "13121925755",
+      "name": "姐姐",
+      "relationship": "姐妹"
+    },
+    "address_district": "宿豫区",
+    "longitude": "121.31"
+  },
+  "basic_info": {
+    "credit_no": "1005299682452",
+    "user_id": "yqg1005299682452",
+    "user_name": "贺国贤",
+    "product_id": "2333",
+    "contract_agree": 1,
+    "mobile": "13004711521",
+    "identity_number": "420101197706243736",
+    "credit_time": 1562826883000
+  },
+  "device_info": {
+    "device_model": "iPhone",
+    "ip": "127.11.11.11",
+    "os_type": "iOS",
+    "os_version": "11.3",
+    "idfa": "0F0AF07E-1D27-49EE-AA84-1C196B28CCD7",
+    "imei": "",
+    "sim_card_status": "Y",
+    "udid": "26858606-E87E-4B6C-B681-372F78442FE4",
+    "is_emulator": "N"
+  },
+  "living_info": {
+    "image_best": "token://e577d27c30ffbe139690878a7e3a1453",
+    "image_env": "token://e577d27c30ffbe139690878a7e3a1453",
+    "result_faceid": {
+      "thresholds": {
+        "1e-6": 78.038,
+        "1e-5": 74.399,
+        "1e-4": 69.315,
+        "1e-3": 62.169
+      },
+      "id_exceptions": {
+        "id_photo_monochrome": 0,
+        "id_attacked": 0
+      },
+      "confidence": 83.298,
+      "face_genuineness": {
+        "mask_confidence": 0.32,
+        "screen_replay_threshold": 0.5,
+        "synthetic_face_threshold": 0.5,
+        "mask_threshold": 0.5,
+        "synthetic_face_confidence": 0.88,
+        "screen_replay_confidence": 0.0,
+        "face_replaced": 0
+      }
+    }
+  },
+  "id_info": {
+    "back_image": "token://e577d27c30ffbe139690878a7e3a1453",
+    "id_no": "420101197706243736",
+    "address": "江苏省宿迁市宿豫区浦东国际花园南33",
+    "expire_date": 1803225600000,
+    "issue_date": 1487692800000,
+    "nation": "汉",
+    "sex": "男",
+    "name": "贺国贤",
+    "issue_agency": "南京市公安局江宁分局",
+    "front_image": "token://e577d27c30ffbe139690878a7e3a1453"
+  }
+}
+
+### 授信结果查询
+POST /channelcore/api_yqg/gateway/yqg/api/v2/credit/result HTTP/1.1
+#Host: localhost:8080
+Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+B-PROFILE: test
+Content-Type: application/json
+
+{
+"credit_no": "166562050117"
+}
+
+### 授信额度查询
+POST /channelcore/api_yqg/gateway/yqg/api/v2/credit/limit HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "credit_no": "166562050117"
+}

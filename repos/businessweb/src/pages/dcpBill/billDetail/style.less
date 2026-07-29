@@ -1,0 +1,127 @@
+@import '../style.less';
+
+.bill-detail {
+  margin-bottom: 60px;
+
+  &-card {
+    margin-bottom: 20px;
+    background-color: #fff;
+
+    &__info {
+      margin: 0 30px;
+      padding: 40px 0;
+      border-bottom: 1px solid #dfdfdf;
+
+      .clear {
+        color: #333e45;
+        font-size: 58px;
+      }
+
+      .top {
+        color: #333e45;
+        font-size: 28px;
+      }
+
+      .cent {
+        margin-top: 30px;
+        color: #333e45;
+        font-size: 72px;
+
+        .tag {
+          margin-left: 20px;
+          font-size: 24px;
+
+          span {
+            padding: 0 6px;
+          }
+        }
+      }
+
+      .btm {
+        color: #9a9da0;
+        font-size: 28px;
+        line-height: 2;
+
+        span {
+          color: #ff673f;
+        }
+      }
+    }
+
+    &__explain {
+      .list-item-pro {
+        box-sizing: content-box;
+        padding: 20px 0;
+        color: #707681;
+
+        .trade-full-minus {
+          position: absolute;
+          top: 2px;
+          left: -127px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 224px;
+          height: 72px;
+          color: #fff;
+          font-size: 44px;
+          background: #ff673f;
+          border-radius: 42px;
+          transform: scale(0.5) translate(-50%, -50%);
+        }
+      }
+    }
+  }
+
+  &-tip {
+    height: 90px;
+    padding-left: 30px;
+    color: #408c98;
+    font-size: 24px;
+    background: #eefafe;
+  }
+
+  &-list {
+    background-color: #fff;
+
+    .list-item-pro-name {
+      font-weight: bold;
+
+      span {
+        color: #9a9da0;
+        font-weight: normal;
+      }
+    }
+  }
+
+  &-cashback {
+    margin-top: 20px;
+    padding: 30px;
+
+    .top {
+      font-size: 28px;
+
+      .top-left {
+        .name {
+          color: #333e45;
+          font-weight: 400;
+        }
+
+        img {
+          width: 27px;
+          margin-left: 12px;
+        }
+      }
+
+      .top-right {
+        color: #ff6c42;
+      }
+    }
+
+    .btm {
+      margin-top: 16px;
+      color: #9a9da0;
+      font-size: 22px;
+    }
+  }
+}

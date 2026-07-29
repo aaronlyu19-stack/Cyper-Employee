@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width,user-scalable=no,initial-scale=0.5,maximum-scale=0.5,minimum-scale=0.5" />
+  <script>
+    (function () {
+      window.onerror = function () {
+        console.log(arguments);
+      };
+      var metaTags = document.getElementsByTagName('meta');
+      var viewportTag = metaTags.viewport;
+      if (!viewportTag) {
+        viewportTag = document.createElement('meta');
+        viewportTag.setAttribute('name', 'viewport');
+      }
+      var viewportTagContent =
+        'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no';
+
+      if (/(iPhone|iPod|iPad)/i.test(window.navigator.userAgent)) {
+        // Get iOS major version
+        var iosVersion = parseInt(
+          window.navigator.userAgent.match(
+            /OS (\d+)_(\d+)_?(\d+)? like Mac OS X/i,
+          )[1],
+        );
+        // Detect if device is running >iOS 11
+        // iOS 11's UIWebView and WKWebView changes the viewport behaviour to render viewport without the status bar. Need to override with "viewport-fit: cover" to include the status bar.
+        if (iosVersion >= 11) {
+          viewportTagContent += ',viewport-fit=cover';
+        }
+      }
+      viewportTag.setAttribute('content', viewportTagContent);
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <% if (process.env.UMI_ENV !=='offline' ) { %>
+    <script>
+      function loadJS(src) {
+        var s = document.createElement('script');
+        s.src = src;
+        document.getElementsByTagName('head')[0].appendChild(s);
+      }
+      var ua = (window.navigator.userAgent || '').toLowerCase();
+
+      if (ua.includes('swan-baiduboxapp') || ua.includes('swan-bdlite')) {
+        loadJS(
+          'https://b.bdstatic.com/searchbox/icms/searchbox/js/swan-2.0.31.js',
+        );
+      } else if (ua.includes('toutiaomicroapp')) {
+        loadJS(
+          'https://lf3-cdn-tos.bytegoofy.com/obj/goofy/developer/jssdk/jssdk-1.2.1.js',
+        );
+      }
+    </script>
+    <% } %>
+</body>
+
+</html>

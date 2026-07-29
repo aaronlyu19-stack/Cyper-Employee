@@ -1,0 +1,44 @@
+### 查询支持银行列表
+POST /channelcore/api_aqy/test/AQY/queryBank?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId":"245132241561415"
+}
+
+### 绑卡验证码发送
+POST /channelcore/api_aqy/test/AQY/bindCard?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "bindNo": "{{$uuid}}",
+  "cardNo": "6214850120603639",
+  "bankNo": "ICBC",
+  "userName": "廉佳毅",
+  "idNo": "420101197107190150",
+  "mobile": "15879595017"
+}
+
+### 绑卡签约验证码验证
+POST /channelcore/api_aqy/test/AQY/signingCard?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "bindNo": "90eb900f-9900-4f98-bc95-6e47c37a6042",
+  "cardNo": "6214850120603639",
+  "verifyCode": "123456"
+}
+
+### 查询用户已绑定银行卡列表
+POST /channelcore/api_aqy/test/AQY/queryCard?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"userId": "2211327134266081285555112144"
+}

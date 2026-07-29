@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+alt 发单参数
+    AOMgr -> AO: 查询订单或分期
+    AO -> loan: 透传查询用户分期或订单
+    loan -> AO: 同步带回结果
+    AO -> AOMgr: 页面展示
+    FlowPlus -> loan
+end
+
+alt 发起调账工单
+    AOMgr -> AO: 发起工单
+    AO -> AO: 校验调账金额等信息
+    AO -> loan: 校验分期等信息
+    loan -> AO: 同步带回校验结果
+    AO -> feecalculator : 调整费用分摊到分期
+    feecalculator -> AO: 返回算费结果
+    AO -> AO : 记录算费表
+    AO -> FlowPlus: 正式发起提交工单（锁AO的分期算费记录表）
+    flowplus -> AO: 同步带回工单号、工单状态等
+    AO -> AO: 根据返回更新表
+end
+
+alt 通用审核（中间状态）
+    flowplus ->] : 发消息
+    AOMgr -> flowplus: 审核
+    flowplus ->] : <<flowplus.exchange.workOrder>>审核通过消息
+end
+
+alt 过期（终态）
+    flowplus ->] : <<flowplus.exchange.workOrder>>过期消息
+    flowplus -> AO : 回调接口告知审核通过（结案）
+    AO <--] : <<ccountingoperation.queue.receiveFlowplusMessage>>接受过期消息
+    AO -> AO: 处理消息并更新表
+    note right:解锁调整分期/恢复算费表变化量
+end
+
+alt 审核通过（终结状态）
+    AOMgr -> flowplus: 审核处理
+    flowplus ->] : <<flowplus.exchange.workOrder>>审核通过（结案）
+    flowplus -> AO : 回调接口告知审核通过（结案）
+    AO <--] : <<ccountingoperation.queue.receiveFlowplusMessage>>接受审核通过消息
+    AO -> AO: 处理消息并更新表
+    AO -> loan: 正式调账
+    loan -> loan: 调账
+    loan -> AO: 同步带回调账结果
+    AO -> AO: 更新表
+    note right:调整分期状态done
+end
+
+alt 审核踢退（目前终结状态）
+   flowplus ->] : <<flowplus.exchange.workOrder>>审核踢退（结案）
+   flowplus -> AO : 回调接口告知审核踢退（结案）
+   AO -> AO: 处理消息并更新表
+   note right:解锁调整分期/恢复算费表变化量
+end
+
+@enduml

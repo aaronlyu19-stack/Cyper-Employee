@@ -1,0 +1,126 @@
+.bankInfoModal {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+
+  .modalHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    background: #fafafa;
+    border-radius: 16px 16px 0 0;
+
+    .modalHeaderTitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 400;
+      font-size: 32px;
+      font-family: PingFang SC;
+      font-style: normal;
+      text-align: center;
+    }
+
+    .modalHeaderClose {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+
+      .modalHeaderCloseIcon {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+
+  .modalContent {
+    max-height: 1020px;
+
+    .modalContentServeTips {
+      padding: 30px;
+      color: #666;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: normal;
+    }
+
+    .modalContentCapitalSource {
+      padding: 0 30px;
+
+      .modalContentCapitalSourceTitle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 40px;
+        margin-bottom: 16px;
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .modalContentCapitalSourceList {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .modalContentAccountProvider {
+      padding: 0 30px;
+
+      .modalContentAccountProviderTitle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 40px;
+        margin-bottom: 16px;
+        color: #333;
+        font-weight: 500;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .modalContentAccountProviderList {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .modalContentImgItm {
+      flex-shrink: 0;
+      width: 334px;
+      height: 124px;
+      margin-bottom: 30px;
+      background: #fcfcfc;
+      border-radius: 10px;
+
+      .modalContentImg {
+        width: 334px;
+        height: 124px;
+      }
+    }
+
+    .safeArea {
+      width: 100px;
+      height: calc(40px + env(safe-area-inset-bottom));
+      height: calc(40px + constant(safe-area-inset-bottom));
+    }
+  }
+}

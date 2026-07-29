@@ -1,0 +1,145 @@
+@unit: 1px;
+@ratio: 2px;
+@fontFamilyRegular: PingFangSC-Regular;
+
+span,
+i,
+b,
+em {
+  display: inline-block;
+  font-style: normal;
+}
+
+a,
+input,
+select,
+button {
+  outline: none;
+}
+
+.f-11 {
+  font-size: 11 * @ratio;
+}
+
+.f-12 {
+  font-size: 12 * @ratio;
+}
+
+.f-14 {
+  font-size: 14 * @ratio;
+}
+
+.f-16 {
+  font-size: 16 * @ratio;
+}
+
+.f-18 {
+  font-size: 18 * @ratio;
+}
+
+@fontSize1: 18px * @ratio;
+@fontSize2: 16px * @ratio;
+@fontSize3: 14px * @ratio;
+@fontSize4: 11px * @ratio;
+
+.col-666 {
+  color: #666;
+}
+
+.col-999 {
+  color: #999;
+}
+
+.col-blue {
+  color: #1d96e5;
+}
+
+@color1: #333;
+@color2: #fff;
+@color3: #d1d1d1;
+@color4: #1d96e5;
+@color5: #666666;
+@color6: red;
+
+.t-c {
+  text-align: center;
+}
+
+.v-m {
+  vertical-align: middle;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.row-align-center {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.column-align-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.PingFangSC-Medium {
+  font-family: PingFangSC-Regular;
+  font-weight: bold;
+}
+
+.txt-ellipsis {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.page-hidden {
+  position: fixed;
+  width: 100%;
+}
+
+//--------------mixin---------------
+
+.Height(@h) {
+  height: @h* @unit;
+  line-height: @h* @unit;
+}
+
+/*
+  定位
+  name: 定位类型
+  @z:堆叠顺序 @t:顶部 @r:右边 @b: 底部 @l:左边
+*/
+.Position(@name, @z: 5, @t: auto, @r: auto, @b: auto, @l: auto) {
+  position: @name;
+  z-index: @z;
+  top: @t;
+  right: @r;
+  bottom: @b;
+  left: @l;
+}
+
+/*
+@bg 背景图片
+@type 背景图片平铺方式 cover/contain/数值
+@position 背景图片位置
+*/
+.Background(@bg, @type, @position: center) {
+  background: url(@bg) no-repeat @position;
+  background-size: @type;
+}
+
+// 参考文档 https://zhuanlan.zhihu.com/p/313284552
+// PingFang SC 最低兼容版本：ios9、macOS10.11
+// 在ios和macOS上，system-ui指向的中文字体为苹方，西文字体为San Francisco。
+// android系统下中文通常为Noto Sans (思源黑体)，西文字体为Roboto。
+// windows系统上一般为微软雅黑，但是在部分windows系统上的字体会出现问题，所以windows上不建议使用system-ui。
+// 先适配 ued要求字体族 再匹配系统默认字体
+// 先ios 再android 然后win
+/* stylelint-disable-next-line max-line-length */
+@fontFamily: 'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans',
+  'Noto Sans SC', miui, Droidsansfallback, 'Microsoft Yahei', system-ui,
+  -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;

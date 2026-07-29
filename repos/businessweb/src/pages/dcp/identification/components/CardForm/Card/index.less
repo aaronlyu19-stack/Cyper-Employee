@@ -1,0 +1,45 @@
+// @import '../../../../../static/css/common.less';
+@ratio: 2px;
+
+.container {
+  position: relative;
+  width: 165px * @ratio;
+  border-radius: 8px * @ratio;
+  padding: 30px 0;
+}
+
+.img {
+  width: 100%;
+  height: 114px * @ratio;
+  border-radius: 8px * @ratio;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.reScan {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 33px * @ratio;
+  opacity: 0.6;
+  background: #010e19;
+  border-radius: 0 0 8px * @ratio 8px * @ratio;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.scanIcon {
+  width: 24px * @ratio;
+  height: 33px * @ratio;
+  background: url('../imgs/camera.png') no-repeat center / 17px * @ratio;
+}
+
+.tips {
+  //font-family: @fontFamilyRegular;
+  font-size: 12px * @ratio;
+  color: #ffffff;
+}

@@ -1,0 +1,51 @@
+### 查询支持银行列表
+POST /channelcore/api_fql/test/FQL/queryBank?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "method": "bankcard.query.bankList",
+  "openId":"fql_openid_019"
+}
+
+### 绑卡验证码发送
+POST /channelcore/api_fql/test/FQL/bindCard?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"method": "bankcard.send.sms",
+  "openId": "fql_openid_015",
+  "creditId": "110101199607285400",
+  "name": "分期乐",
+  "cardNo": "6222027067085480426",
+  "mobile": "15130158920",
+  "bank_code": "abc"
+}
+
+### 绑卡签约验证码验证 短信码mock 123456/123
+POST /channelcore/api_fql/test/FQL/signingCard?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "open_id": "fqlapi202304101116001",
+  "credit_id": "420101197407281855",
+  "name": "尹淼",
+  "card_no": "6236691676280294919",
+  "mobile": "13004711516",
+  "bank_code": "CCB",
+  "valid_code": "123456",
+  "token": "7e82f9c56672490e9aaad77a96dbfc72",
+  "method": "bankcard.bind.card"
+}
+
+### 查询用户已绑定银行卡列表
+POST /channelcore/api_fql/test/FQL/queryCard?r_c=FQL HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"method": "bankcard.query.cardList",
+"open_id": "fqlapi202304101116001"
+}

@@ -1,0 +1,50 @@
+.hb-button {
+  font-size: 28px;
+  border-radius: 50px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #fff;
+  font-weight: 400;
+}
+.button-default {
+  border: 2px solid #1d96e5;
+  color: #1d96e5;
+}
+.button-primary {
+  background-color: #1d96e5;
+}
+.button-gradient {
+  background-image: linear-gradient(45deg, #00b5e4 0%, #377be6 100%);
+}
+
+.button-small {
+  width: 220px;
+  height: 80px;
+  line-height: 80px;
+}
+.button-medium {
+  width: 330px;
+  height: 100px;
+  line-height: 100px;
+  font-size: 32px;
+}
+
+.button-large {
+  width: 690px;
+  height: 100px;
+  line-height: 100px;
+  font-size: 32px;
+}
+
+.button-disabled {
+  position: relative;
+  &::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+}

@@ -1,0 +1,83 @@
+@import '../../variables.less';
+
+.card {
+  box-sizing: border-box;
+  width: (327px * @scale);
+  min-height: (360px * @scale);
+  margin-bottom: (15px * @scale);
+  padding: (15px * @scale) (15px * @scale) (15px * @scale);
+  font-family: PingFang SC, sans-serif;
+  background: #fff;
+  border: (1px * @scale) solid #ddf2ff;
+  border-radius: (8px * @scale);
+}
+
+.questionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.questionTitle {
+  .textMultiLineClip(44px * @scale);
+
+  width: (260px * @scale);
+  color: #333;
+  font-weight: 500;
+  font-size: (16px * @scale);
+  line-height: (22px * @scale);
+}
+
+.progress {
+  display: flex;
+  align-items: baseline;
+  line-height: (22px * @scale);
+}
+
+.current {
+  color: #1d96e5;
+  font-weight: 500;
+  font-size: (16px * @scale);
+}
+
+.total {
+  color: #999;
+  font-size: (14px * @scale);
+}
+
+.optionList {
+  margin-top: (15px * @scale);
+}
+
+.optionItem {
+  display: block;
+  box-sizing: border-box;
+  width: (297px * @scale);
+  min-height: (34px * @scale);
+  margin-top: (8px * @scale);
+  padding: (7px * @scale) (15px * @scale);
+  color: #666;
+  font-size: (14px * @scale);
+  line-height: (20px * @scale);
+  text-align: left;
+  background: #fafafa;
+  border: 0;
+  border-radius: (6px * @scale);
+}
+
+.optionText {
+  .textMultiLineClip(40px * @scale);
+
+  display: block;
+  line-height: (20px * @scale);
+}
+
+.optionItem:first-child {
+  margin-top: 0;
+}
+
+.optionSelected {
+  color: #1d96e5;
+  font-weight: 500;
+  background: #e8f5fc;
+}

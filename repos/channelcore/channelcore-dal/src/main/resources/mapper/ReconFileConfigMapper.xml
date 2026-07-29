@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.ReconFileConfigMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.ReconFileConfig" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="file_type" property="fileType" jdbcType="VARCHAR" />
+    <result column="file_name" property="fileName" jdbcType="VARCHAR" />
+    <result column="file_pre_fix" property="filePreFix" jdbcType="VARCHAR" />
+    <result column="upload_type" property="uploadType" jdbcType="VARCHAR" />
+    <result column="user_name" property="userName" jdbcType="VARCHAR" />
+    <result column="user_pws" property="userPws" jdbcType="VARCHAR" />
+    <result column="url" property="url" jdbcType="VARCHAR" />
+    <result column="port" property="port" jdbcType="INTEGER" />
+    <result column="file_directory" property="fileDirectory" jdbcType="VARCHAR" />
+    <result column="inner_file_adress" property="innerFileAdress" jdbcType="VARCHAR" />
+    <result column="inner_oss_bucket_name" property="innerOssBucketName" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="create_by" property="createBy" jdbcType="VARCHAR" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="update_by" property="updateBy" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, channel, file_type, file_name, file_pre_fix, upload_type, user_name, user_pws, 
+    url, port, file_directory, inner_file_adress, inner_oss_bucket_name, created_at, 
+    create_by, updated_at, update_by
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from recon_file_config
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ReconFileConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into recon_file_config (channel, file_type, file_name, 
+      file_pre_fix, upload_type, user_name, 
+      user_pws, url, port, 
+      file_directory, inner_file_adress, inner_oss_bucket_name, 
+      created_at, create_by, updated_at, 
+      update_by)
+    values (#{channel,jdbcType=VARCHAR}, #{fileType,jdbcType=VARCHAR}, #{fileName,jdbcType=VARCHAR}, 
+      #{filePreFix,jdbcType=VARCHAR}, #{uploadType,jdbcType=VARCHAR}, #{userName,jdbcType=VARCHAR}, 
+      #{userPws,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR}, #{port,jdbcType=INTEGER}, 
+      #{fileDirectory,jdbcType=VARCHAR}, #{innerFileAdress,jdbcType=VARCHAR}, #{innerOssBucketName,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{createBy,jdbcType=VARCHAR}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{updateBy,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ReconFileConfig" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into recon_file_config
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="fileType != null" >
+        file_type,
+      </if>
+      <if test="fileName != null" >
+        file_name,
+      </if>
+      <if test="filePreFix != null" >
+        file_pre_fix,
+      </if>
+      <if test="uploadType != null" >
+        upload_type,
+      </if>
+      <if test="userName != null" >
+        user_name,
+      </if>
+      <if test="userPws != null" >
+        user_pws,
+      </if>
+      <if test="url != null" >
+        url,
+      </if>
+      <if test="port != null" >
+        port,
+      </if>
+      <if test="fileDirectory != null" >
+        file_directory,
+      </if>
+      <if test="innerFileAdress != null" >
+        inner_file_adress,
+      </if>
+      <if test="innerOssBucketName != null" >
+        inner_oss_bucket_name,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="createBy != null" >
+        create_by,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="updateBy != null" >
+        update_by,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null" >
+        #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="fileName != null" >
+        #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="filePreFix != null" >
+        #{filePreFix,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadType != null" >
+        #{uploadType,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null" >
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="userPws != null" >
+        #{userPws,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null" >
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null" >
+        #{port,jdbcType=INTEGER},
+      </if>
+      <if test="fileDirectory != null" >
+        #{fileDirectory,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFileAdress != null" >
+        #{innerFileAdress,jdbcType=VARCHAR},
+      </if>
+      <if test="innerOssBucketName != null" >
+        #{innerOssBucketName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ReconFileConfig" >
+    update recon_file_config
+    <set >
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null" >
+        file_type = #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="fileName != null" >
+        file_name = #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="filePreFix != null" >
+        file_pre_fix = #{filePreFix,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadType != null" >
+        upload_type = #{uploadType,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null" >
+        user_name = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="userPws != null" >
+        user_pws = #{userPws,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null" >
+        url = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null" >
+        port = #{port,jdbcType=INTEGER},
+      </if>
+      <if test="fileDirectory != null" >
+        file_directory = #{fileDirectory,jdbcType=VARCHAR},
+      </if>
+      <if test="innerFileAdress != null" >
+        inner_file_adress = #{innerFileAdress,jdbcType=VARCHAR},
+      </if>
+      <if test="innerOssBucketName != null" >
+        inner_oss_bucket_name = #{innerOssBucketName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null" >
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null" >
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.ReconFileConfig" >
+    update recon_file_config
+    set channel = #{channel,jdbcType=VARCHAR},
+      file_type = #{fileType,jdbcType=VARCHAR},
+      file_name = #{fileName,jdbcType=VARCHAR},
+      file_pre_fix = #{filePreFix,jdbcType=VARCHAR},
+      upload_type = #{uploadType,jdbcType=VARCHAR},
+      user_name = #{userName,jdbcType=VARCHAR},
+      user_pws = #{userPws,jdbcType=VARCHAR},
+      url = #{url,jdbcType=VARCHAR},
+      port = #{port,jdbcType=INTEGER},
+      file_directory = #{fileDirectory,jdbcType=VARCHAR},
+      inner_file_adress = #{innerFileAdress,jdbcType=VARCHAR},
+      inner_oss_bucket_name = #{innerOssBucketName,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

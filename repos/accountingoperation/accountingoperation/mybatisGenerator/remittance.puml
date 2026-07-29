@@ -1,0 +1,86 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+alt 退汇工单信息查询
+    AOmgr -> AO: 查询退汇工单信息触发
+    note left of AO : 登录用户区分智禾、数禾
+    AO -> AOmgr: 带回查询结果页面展示
+end
+
+alt 通过合同号查询订单相关信息
+    AOmgr -> AO: 查询退汇订单信息
+    AO -> docking: 查询资方订单
+    docking -> AO: 返回资方订单信息
+    AO -> loan: 通过资方订单查询loan订单、用户信息
+    loan -> AO: 带回查询结果页面展示
+end
+
+alt 通过身份证号查询订单相关信息
+    AOmgr -> AO: 查询退汇订单信息
+    AO -> loan: 查询用户信息、订单信息
+    loan -> AO: 带回查询结果页面展示
+end
+
+alt 发起退汇
+    note right of AOmgr : 上传退汇凭证
+    AOmgr -> AO: 提交退汇
+    AO -> loan : try分期（AO内部工单号）
+    AO -> AO : 校验订单信息（仅LENDING,PAY_OFF允许）
+    AO -> flowplus : 调用工单系统（发起）
+    flowplus -> AO : 返回退回工单号
+    AO -> AO : 更新相关表
+end
+
+alt 审核
+    AOmgr -> AO: 发起审核
+    note right of AO : 提交退汇时的订单分期信息与审核时订单分期信息，须一致。
+    AO -> flowplus : 调用工单系统（审核）
+end
+
+
+alt 踢退
+    AOmgr -> AO: 发起踢退
+    AO -> flowplus : 调用工单系统（踢退）
+end
+
+alt 接受工单通过消息
+    AO <--] : <<接受工单系统通用审核通过消息>>
+    AO -> loan : 正式退汇
+    loan -> AO: 返回退汇结果
+    AO -> AO : 更新相关表
+end
+
+
+alt 接受工单踢退消息
+    AO <--] : <<接受工单系统通用审核踢退消息>>
+    AO -> AO : 更新相关表
+end
+
+alt 接受工单过期消息
+    AO <--] : <<接受工单系统通用审核过期消息>>
+    AO -> AO : 更新相关表
+end
+
+@enduml

@@ -1,0 +1,69 @@
+@import './variables.less';
+
+.modalWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  // 固定弹窗高度，避免题目和选项长短变化导致弹窗抖动
+  height: (607px * @scale);
+  // 后续如需按不同屏幕高度等比缩放，可恢复为设计稿比例 607 / 812
+  // height: 74.75%;
+  overflow: hidden;
+  background: #fff;
+  border-top-left-radius: (8px * @scale);
+  border-top-right-radius: (8px * @scale);
+}
+
+.modalBody {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.surveyWrapper {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cardWrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 (24px * @scale);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollIndicatorTrack {
+  position: absolute;
+  top: (@surveyHeaderHeight * @scale);
+  right: (16px * @scale);
+  bottom: (65px * @scale);
+  width: (4px * @scale);
+  pointer-events: none;
+}
+
+.scrollIndicatorThumb {
+  position: absolute;
+  right: 0;
+  width: (4px * @scale);
+  height: (63px * @scale);
+  background: #dbdbdb;
+  border-radius: (10px * @scale);
+}

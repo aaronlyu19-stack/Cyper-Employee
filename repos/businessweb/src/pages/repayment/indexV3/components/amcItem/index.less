@@ -1,0 +1,294 @@
+.amcOrderItemBox {
+  box-sizing: border-box;
+  margin: 0 30px;
+  background-color: #fff;
+  border-radius: 16px;
+
+  .orderTitleBox {
+    position: relative;
+    padding: 30px 0;
+    border-bottom: 1px solid #f8f8f8;
+
+    .assetInfoBox {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-left: 30px;
+
+      .assetLogo {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+        margin-right: 8px;
+      }
+
+      .assetText {
+        margin-right: 8px;
+        color: #333;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: 36px;
+        text-align: center;
+      }
+
+      .assetIcon {
+        width: 24px;
+        min-width: 24px;
+        height: 24px;
+        min-height: 24px;
+      }
+    }
+
+    .orderTitleDivider {
+      width: 200px;
+      height: 16px;
+      background: transparent;
+    }
+
+    .titleBox {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+
+      .titleLeft {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        .noteIcon {
+          width: 26px;
+          min-width: 26px;
+          height: 26px;
+          min-height: 26px;
+          margin-right: 6px;
+        }
+
+        .leftText {
+          margin-right: 8px;
+          color: #666;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+        }
+
+        .billRepayTypeTag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          height: 40px;
+          padding: 0 12px;
+          color: #4fb662;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          border: 1px solid #4fb662;
+          border-radius: 8px;
+        }
+
+        .arrowIcon {
+          width: 30px;
+          min-width: 30px;
+          height: 30px;
+          min-height: 30px;
+        }
+      }
+
+      .titleRight {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        .rightText {
+          color: #666;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+        }
+
+        .rightIcon {
+          width: 30px;
+          min-width: 30px;
+          height: 30px;
+          min-height: 30px;
+        }
+      }
+    }
+
+    .negotiateRepayIcon {
+      position: absolute;
+      top: 0;
+      right: 180px;
+      width: 128px;
+      height: 70px;
+    }
+  }
+
+  .orderTitleBoxNegotiateRepayBg {
+    background: linear-gradient(180deg, #fff5f1 0%, #fff 100%);
+  }
+
+  .stageBox {
+    position: relative;
+    margin: 0 24px;
+    padding: 30px 0;
+    border-bottom: 1px solid #f8f8f8;
+
+    .stageLeft {
+      .stageInfoBox {
+        display: flex;
+        align-items: center;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+
+        .stageInfo {
+          margin-right: 8px;
+        }
+
+        .stageTag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          height: 40px;
+          padding: 0 12px;
+          color: #1d96e5;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          border: 1px solid #1d96e5;
+          border-radius: 8px;
+        }
+
+        .stageTagOverdue {
+          color: #e02020;
+          border: 1px solid #e02020;
+        }
+      }
+
+      .stageAmount {
+        display: flex;
+        align-items: flex-end;
+        height: 62px;
+        margin-top: 8px;
+        color: #333;
+        font-weight: 500;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+
+        .dollar {
+          margin-right: 6px;
+          margin-bottom: 6px;
+          font-size: 32px;
+        }
+
+        .amount {
+          margin-right: 8px;
+          font-size: 44px;
+        }
+
+        .stageTag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          height: 40px;
+          margin-bottom: 10px;
+          padding: 0 12px;
+          color: #1d96e5;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          border: 1px solid #1d96e5;
+          border-radius: 8px;
+        }
+
+        .stageTagOverdue {
+          color: #e02020;
+          border: 1px solid #e02020;
+        }
+      }
+
+      .stageRebateDesc {
+        margin-top: 8px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .stageHadRepayAmt {
+        display: flex;
+        align-items: center;
+        margin-top: 16px;
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+
+        .stageHadRepayAmtText {
+          margin-right: 8px;
+          font-size: 28px;
+        }
+
+        .stageHadRepayAmtIcon {
+          width: 28px;
+          min-width: 28px;
+          height: 28px;
+          min-height: 28px;
+        }
+      }
+    }
+
+    .stageRight {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 164px;
+      height: 68px;
+      overflow: hidden;
+      color: #fff;
+      font-weight: 400;
+      font-size: 28px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      white-space: nowrap;
+      text-align: center;
+      text-overflow: ellipsis;
+      background: #1d96e5;
+      border-radius: 50px;
+      transform: translateY(-50%);
+    }
+
+    .repayDisable {
+      background: #8ecbf2;
+    }
+  }
+
+  .stageBox:last-child {
+    border-bottom: none;
+  }
+}

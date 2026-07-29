@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.TcfqExtendInfoMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.TcfqExtendInfo" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="biz_serial" property="bizSerial" jdbcType="VARCHAR" />
+    <result column="scene" property="scene" jdbcType="VARCHAR" />
+    <result column="ext_key" property="extKey" jdbcType="VARCHAR" />
+    <result column="ext_value" property="extValue" jdbcType="VARCHAR" />
+    <result column="del_flag" property="delFlag" jdbcType="BIT" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, biz_serial, scene, ext_key, ext_value, del_flag, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from bus_extend_info_tcfq
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.TcfqExtendInfo" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_extend_info_tcfq (biz_serial, scene, ext_key, 
+      ext_value, del_flag, created_at, 
+      updated_at)
+    values (#{bizSerial,jdbcType=VARCHAR}, #{scene,jdbcType=VARCHAR}, #{extKey,jdbcType=VARCHAR}, 
+      #{extValue,jdbcType=VARCHAR}, #{delFlag,jdbcType=BIT}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.TcfqExtendInfo" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_extend_info_tcfq
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="bizSerial != null" >
+        biz_serial,
+      </if>
+      <if test="scene != null" >
+        scene,
+      </if>
+      <if test="extKey != null" >
+        ext_key,
+      </if>
+      <if test="extValue != null" >
+        ext_value,
+      </if>
+      <if test="delFlag != null" >
+        del_flag,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="bizSerial != null" >
+        #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="scene != null" >
+        #{scene,jdbcType=VARCHAR},
+      </if>
+      <if test="extKey != null" >
+        #{extKey,jdbcType=VARCHAR},
+      </if>
+      <if test="extValue != null" >
+        #{extValue,jdbcType=VARCHAR},
+      </if>
+      <if test="delFlag != null" >
+        #{delFlag,jdbcType=BIT},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.TcfqExtendInfo" >
+    update bus_extend_info_tcfq
+    <set >
+      <if test="bizSerial != null" >
+        biz_serial = #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="scene != null" >
+        scene = #{scene,jdbcType=VARCHAR},
+      </if>
+      <if test="extKey != null" >
+        ext_key = #{extKey,jdbcType=VARCHAR},
+      </if>
+      <if test="extValue != null" >
+        ext_value = #{extValue,jdbcType=VARCHAR},
+      </if>
+      <if test="delFlag != null" >
+        del_flag = #{delFlag,jdbcType=BIT},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.TcfqExtendInfo" >
+    update bus_extend_info_tcfq
+    set biz_serial = #{bizSerial,jdbcType=VARCHAR},
+      scene = #{scene,jdbcType=VARCHAR},
+      ext_key = #{extKey,jdbcType=VARCHAR},
+      ext_value = #{extValue,jdbcType=VARCHAR},
+      del_flag = #{delFlag,jdbcType=BIT},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

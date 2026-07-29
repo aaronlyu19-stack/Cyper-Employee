@@ -1,0 +1,199 @@
+.open-account {
+  .top-data {
+    .progress-time {
+      width: 200px;
+      height: 200px;
+      margin: 30px auto;
+      position: relative;
+      .progress-time-bg {
+        width: 200px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        animation: turn 2s linear infinite;
+      }
+      ul {
+        text-align: center;
+        color: #1d96e5;
+        overflow: hidden;
+        .time {
+          margin-top: 40px;
+          span {
+            font-size: 70px;
+            line-height: 70px;
+            font-family: PingFangSC-Medium;
+          }
+          em {
+            font-size: 24px;
+            font-style: normal;
+            font-weight: bold;
+          }
+        }
+        .text {
+          font-size: 20px;
+          margin-top: 12px;
+        }
+      }
+    }
+    .progress-img {
+      margin-bottom: 30px;
+    }
+    .top-p {
+      text-align: center;
+      padding: 0 30px;
+      line-height: 48px;
+      font-size: 28px;
+      color: #333333;
+    }
+    .progress-bar {
+      padding: 50px 0 40px;
+      ul {
+        display: flex;
+      }
+      li {
+        flex: 1;
+        font-size: 24px;
+        color: #666666;
+        padding-top: 30px 0 40px;
+        i {
+          display: block;
+          position: relative;
+          width: 50px;
+          height: 50px;
+          &::after {
+            content: '';
+            height: 2px;
+            display: block;
+            position: absolute;
+            background: #1d96e5;
+            top: 24px;
+            left: 50px;
+          }
+        }
+        .bar1 {
+          background: url(../images/wait-2.png) no-repeat center;
+          background-size: 30px auto;
+          margin: 0 auto;
+        }
+        .bar1-line {
+          &::after {
+            content: '';
+            width: 138px;
+          }
+        }
+        .bar2 {
+          width: 50px;
+          height: 50px;
+          background-image: url(../images/wait-3.png);
+          background-size: cover;
+          margin: 0 auto;
+        }
+        .bar2-line {
+          &::after {
+            content: '';
+            width: 128px;
+          }
+        }
+        .bar3-line {
+          &::after {
+            content: '';
+            width: 126px;
+            background: #d5dbdd;
+            top: 24px;
+            left: 60px;
+          }
+        }
+        .bar3 {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: #d5dbdd;
+          margin: 10px auto;
+        }
+        span {
+          display: block;
+          text-align: center;
+          margin-top: 10px;
+          float: left;
+          width: 100%;
+          color: #666;
+        }
+      }
+    }
+  }
+  .hui-line {
+    width: 100%;
+    height: 20px;
+    background: #fafafb;
+  }
+  .course-box {
+    .course-title {
+      height: 104px;
+      margin-bottom: 20px;
+      em {
+        font-size: 32px;
+        color: #333333;
+        font-weight: bold;
+        line-height: 104px;
+        font-style: normal;
+        margin-left: 30px;
+      }
+      span {
+        float: right;
+        font-size: 24px;
+        color: #2a1f1b;
+        line-height: 102px;
+        i {
+          font-style: normal;
+          margin: 0 30px;
+          line-height: 102px;
+          height: 102px;
+          display: inline-block;
+        }
+        i.on {
+          border-bottom: 4px solid #1d96e5;
+          color: #1d96e5;
+        }
+      }
+    }
+  }
+  img {
+    vertical-align: top;
+  }
+}
+.touchbox {
+  width: 100%;
+  overflow: hidden;
+  .box {
+    width: 200%;
+    i {
+      width: 50%;
+    }
+  }
+  .box1 {
+    margin-left: 0;
+    transition: 0.5s;
+  }
+  .box2 {
+    margin-left: -100%;
+    transition: 0.5s;
+  }
+}
+
+@keyframes turn {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  25% {
+    -webkit-transform: rotate(90deg);
+  }
+  50% {
+    -webkit-transform: rotate(180deg);
+  }
+  75% {
+    -webkit-transform: rotate(270deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}

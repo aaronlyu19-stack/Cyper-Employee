@@ -1,0 +1,25 @@
+###发短信
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "scene": 2,
+  "method": "sms.send.code"
+}
+
+###验短信
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "scene": 1,
+  "validCode": "123456",
+  "token": "1681183801722",
+  "method": "sms.verify.code"
+}

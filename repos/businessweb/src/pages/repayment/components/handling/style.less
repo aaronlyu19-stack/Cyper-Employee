@@ -1,0 +1,160 @@
+.handing-container {
+  .handing-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 426px;
+    font-family: PingFangSC-Regular;
+    letter-spacing: 0;
+    text-align: center;
+    background: #fff;
+
+    &_num_container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    &_gif {
+      position: absolute;
+      top: 60.8px;
+      left: 50%;
+      z-index: 1;
+      width: 181px;
+      height: 181px;
+      border-radius: 50%;
+      box-shadow: 3px 3px 7px #4797df inset;
+      animation: loading 1s linear infinite; // 整体旋转
+
+      /* 左边半圆 */
+      &_left {
+        position: absolute;
+        z-index: 2;
+        width: 90.5px;
+        height: 100%;
+        background: linear-gradient(#4797df, #fff);
+        border-radius: 90.5px 0 0 90.5px;
+      }
+
+      /* 右边半圆 */
+      &_right {
+        position: absolute;
+        left: 50%;
+        z-index: 1;
+        width: 90.5px;
+        height: 100%;
+        background-color: #fff;
+        border-radius: 0 90.5px 50% 0;
+      }
+
+      /* 圆圈中间的白色遮挡形成圆环,圆环边框大小为6px  */
+      &_mask {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        z-index: 2;
+        width: 169px;
+        height: 169px;
+        background-color: #fff;
+        border-radius: 50%;
+      }
+    }
+
+    &_circle {
+      position: absolute;
+      top: 60.8px;
+      z-index: 9;
+      width: 100%;
+      margin: 0 auto;
+      color: #333e45;
+      line-height: 181px;
+      text-align: center;
+
+      &_num {
+        margin-right: 4px;
+        font-size: 64px;
+        font-family: AlibabaPuHuiTiM;
+      }
+
+      &_unit {
+        font-size: 34px;
+        line-height: 34px;
+      }
+    }
+
+    &_describe {
+      position: absolute;
+      top: 260px;
+      width: 100%;
+
+      &_state {
+        height: 42px;
+        margin-top: 8.8px;
+        color: #333e45;
+        font-size: 36px;
+      }
+
+      &_tip {
+        height: 24px;
+        margin: 20px auto 60px;
+        color: #9a9da0;
+        font-size: 28px;
+      }
+    }
+  }
+
+  .hide_handing {
+    animation: fade-out 1s ease-in forwards;
+  }
+
+  .result_icon {
+    position: absolute;
+    top: 60.8px;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+
+    &_img {
+      width: 181px;
+      height: 181px;
+    }
+  }
+
+  .result_icon_show {
+    animation: fade-in 0.5s ease-in forwards;
+  }
+}
+
+/* 淡出动画 */
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 淡入动画 */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 旋转动画 */
+@keyframes loading {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}

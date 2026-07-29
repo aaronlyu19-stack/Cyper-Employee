@@ -1,0 +1,82 @@
+### 借款试算(优惠券)
+POST /channelcore/api_vivo/test/VIVO/lendTrial HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditRefNo": "deea1b9d-ec36-435c-94f5-a5034a5fb032",
+  "openId": "1001011752014651032862720",
+  "installTotalCnt": "3",
+  "repaymentMethod": "PS001",
+  "transAmt": "500.00",
+  "couponNo": "b3f97a0f002a45f-533296285622616064"
+}
+
+### 借款提交(优惠券)
+POST /channelcore/api_vivo/test/VIVO/lendSubmit HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "openId": "1001011752014651032862720",
+  "creditRefNo": "LP9042360273741824",
+  "transRefNo": "loanss2122102610077",
+  "transAmt": "500.00",
+  "installTotalCnt": 3,
+  "loanUse": "01",
+  "bankCardInfo": {
+    "bankCardId": "78d923c5-bc65-414a-8731-2a941edda584",
+    "bankCode": "403",
+    "bankName": "中国建设银行",
+    "cardNo": "4367420110118369249",
+    "isDefaultCard": true,
+    "mobilePhoneNo": "17935175048",
+    "userName": "起局"
+  },
+  "ifSetDefaultBankCard": "1",
+  "repaymentMethod": "PS001",
+  "loanApplyTime": "20221021 101002",
+  "needVcode": true,
+  "extendInfo": {
+    "bankArea": "福建市/泉州市"
+  },
+  "couponNo": "b3f97a0f002a45f-531872093282877440"
+}
+
+### 借款查询(优惠券)
+POST /channelcore/api_vivo/test/VIVO/lendQuery HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditRefNo": "LP9042360273741824",
+  "openId": "1001011752014651032862720",
+  "transRefNo": "loanss2122102610077"
+}
+
+### 借款查询
+POST /channelcore/api_vivo/test/VIVO/lendQuery HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditRefNo": "LP9045412179879936",
+  "openId": "1001011753967322597949443",
+  "transRefNo": "LT9055234483697664"
+}
+
+### 借款查询
+POST /channelcore/api_vivo/test/VIVO/queryCoupon HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "openId": "1001011752014651032862720"
+}
+
+### 借款查询
+GET /channelcore/test/vivo/testCoupon HTTP/1.1
+Host: localhost:8080
+#Content-Type: application/json
+
+{"uid":"b3f97a0f-002a-45f4-864c-f309ef678ec9","templateCode":"YHQ_FEERATE_23_15744ED1","couponId":"b3f97a0f002a45f-531872093282877440","type":"YHQ_FEERATE","applyToApp":"[\"VIVO\",\"SKZX\"]","mq_request_id":"345da7f6-22b4-45de-b995-d23ea821ebb2"}

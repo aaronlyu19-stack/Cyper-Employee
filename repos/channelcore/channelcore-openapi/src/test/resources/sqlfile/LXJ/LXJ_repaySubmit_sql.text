@@ -1,0 +1,37 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','还款提交','repaySubmit','$.method','repaySubmit','repaySubmit',1,'HTTP_IN',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM','2025-01-09 20:32:36', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('LXJ','repaySubmit','REQUEST',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'repayReqNo','平台还款申请号','$.repaymentId',NULL,'$.content.repayReqNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'drawReqNo','平台借款申请号','$.thirdOrderNo',NULL,'$.content.drawReqNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'userId','用户id','$.userId',NULL,'$.content.fundDrawNo','String','content','{"handleType":"LEND_PLAN","method":"getUserNo","handleParam":{"outOrderNo":"$.content.drawReqNo"},"className":"cn.caijiajia.channelcore.config.service.handle.item.LendFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'repayType','试算还款类型',NULL,NULL,'$.content.trialType','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'repayApplyTime','还款申请时间',NULL,NULL,'$.content.repayApplyTime','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'repayApplyAmt','应还总金额',NULL,NULL,'$.content.repayApplyAmt','Long','content','{
+ "handleType": "AMOUNT",
+ "method": "decimalYuan2Fen",
+ "handleParam": {"decimalAmount": "$.content.repayApplyAmt"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'periods','试算还款期数','$.periodNos',NULL,'$.content.periods','Object','content','{
+ "handleType": "COLLECTION",
+ "method": "listToString",
+ "handleParam": {"list": "$.content.periods"},
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.CollectionFieldHandleVo"
+}',NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'cardNo','银行卡号','$.cardNo',NULL,'$.content.cardNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','REQUEST',1,'bankMobile','银行预留手机号','$.mobile',NULL,'$.content.bankMobile','Integer','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',2,'result','受理结果',NULL,NULL,'$.content.bizData.result','Integer','bizData',NULL,NULL,NULL,'1',NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',2,'reasonDesc','失败原因描述',NULL,NULL,'$.content.bizData.reasonDesc','String','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',2,'fundRepayNo','机构还款申请号',NULL,NULL,'$.content.bizData.fundRepayNo','String','bizData',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',0,'sign','数字签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',0,'key','加密秘钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',0,'content','业务参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',1,'code','响应码',NULL,NULL,'$.content.code','String','content',NULL,NULL,NULL,'200',NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',1,'msg','失败原因描述',NULL,NULL,'$.content.msg','String','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM'),
+('LXJ','repaySubmit','RESPONSE',1,'bizData','业务参数',NULL,NULL,'$.content.bizData','Object','content',NULL,NULL,NULL,NULL,NULL,NULL,'2025-01-09 20:32:36', 'SYSTEM', '2025-01-09 20:32:36', 'SYSTEM');

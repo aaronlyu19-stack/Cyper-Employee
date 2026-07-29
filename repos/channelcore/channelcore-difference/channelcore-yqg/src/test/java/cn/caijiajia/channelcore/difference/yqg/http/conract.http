@@ -1,0 +1,46 @@
+### 授信场景(授信前)
+POST /channelcore/api_yqg/gateway/yqg/api/v2/contract HTTP/1.1
+#Host: localhost:8080
+Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+#B-PROFILE: test
+B-SIGNATURE: Ql3I0Kajoz5+AKpr7RRmfj6ArpkklejafSOUX6BaKLZ4E52Hh67mFp17rkK+QsJ9EAOzp8j+kAkpRJkEL5LFkny3RlTi8PRj1AR/3U2tK0sqETWDnt2Yd+hTzH8N6ixEv7Tswik7cIIQouAevfSBUi3YHSicKEIFze8kqjUtbLo=
+Content-Type: application/json
+
+{"product_id":"43457","contract_type":5}
+
+### 授信场景(授信后)
+POST /channelcore/api_yqg/gateway/yqg/api/v2/contract HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "product_id": "111",
+  "contract_type": 5,
+  "credit_no":"166562050117"
+}
+
+### 借款场景
+POST /channelcore/api_yqg/gateway/yqg/api/v2/contract HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "product_id": "111",
+  "contract_type": 3,
+  "credit_no":"166562050117"
+}
+
+### 还款场景
+POST /channelcore/api_yqg/gateway/yqg/api/v2/contract HTTP/1.1
+Host: localhost:8080
+B-PROFILE: test
+Content-Type: application/json
+
+{
+  "product_id": "111",
+  "contract_type": 6,
+  "credit_no":"1005299682452",
+  "order_no":"202306061056001"
+}

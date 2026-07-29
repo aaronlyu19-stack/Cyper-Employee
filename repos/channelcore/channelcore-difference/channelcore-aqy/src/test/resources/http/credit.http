@@ -1,0 +1,74 @@
+### 进件提交
+POST /channelcore/api_aqy/test/AQY/creditApply HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "applyNo": "4d703bb8-ad01-11ed-bfe0-0c42a1a34398",
+  "userBaseInfo": {
+    "mobile": "15879595017",
+    "educationEnum": "PRIMARY_SCHOOL",
+    "marriageEnum": "MARRIAGED",
+    "occupationEnum": "02",
+    "companyName": "中国航天集团"
+  },
+  "identificationInfo": {
+    "identificationNo": "420101197107190150",
+    "name": "廉佳毅",
+    "identificationAddress": "江苏省宿迁市宿豫区浦东国际花园南33",
+    "validDate": "20100405-20300405",
+    "nation": "汉",
+    "issueGroup": "南京市公安局江宁分局",
+    "idcardFront": "http://dummyimage.com/125x125",
+    "idcardBack": "http://dummyimage.com/120x240"
+  },
+  "faceInfo": {
+    "facePhoto": "http://dummyimage.com/88x31"
+  },
+  "contactInfo": {
+    "closeName": "张丹",
+    "closeMobile": "15879595004",
+    "closeRelationship": "05",
+    "commonName": "张亮",
+    "commonMobile": "15879595004",
+    "commonRelationship": "06"
+  },
+  "locationInfo": {
+    "liveAddressPro": "江苏省",
+    "liveAddressCity": "宿迁市",
+    "liveAddressArea": "宿豫区",
+    "liveDetailAddress": "江苏省宿迁市宿豫区浦东国际花园南33",
+    "ip": "254.64.98.95"
+  },
+  "deviceInfo": {
+    "brand": "huawei",
+    "osType": "andrid",
+    "model": "P60",
+    "deviceId": "dwadwadw-dwadaw-dwdw-dwa-dw"
+  }
+}
+
+### 加载提交成功的授信
+POST /channelcore/testUserApplySubmitJob HTTP/1.1
+Host: localhost:8080
+
+### 查询授信审核结果
+POST /channelcore/api_aqy/test/AQY/queryCredit?r_c=AQY HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "userId": "2211327134266081285555112144",
+  "applyNo": "4d703bb8-ad01-11ed-bfe0-0c42a1a34398"
+}
+
+### 账户信息查询
+POST /channelcore/api_aqy/test/AQY/queryUserInfo?r_c=AQY&AQY/queryUserInfo= HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"userId": "2211327134266081285555112144",
+"applyNo": "4d703bb8-ad01-11ed-bfe0-0c42a1a34398"
+}

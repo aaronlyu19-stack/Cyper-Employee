@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.UserApplyLogMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="serial" property="serial" jdbcType="VARCHAR" />
+    <result column="cuid" property="cuid" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="law_id" property="lawId" jdbcType="VARCHAR" />
+    <result column="apply_info" property="applyInfo" jdbcType="VARCHAR" />
+    <result column="status" property="status" jdbcType="VARCHAR" />
+    <result column="message" property="message" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, serial, cuid, uid, channel, law_id, apply_info, status, message, ext_info, created_at, 
+    updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from bus_user_apply_log
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply_log (serial, cuid, uid, 
+      channel, law_id, apply_info, 
+      status, message, ext_info, 
+      created_at, updated_at)
+    values (#{serial,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, 
+      #{channel,jdbcType=VARCHAR}, #{lawId,jdbcType=VARCHAR}, #{applyInfo,jdbcType=VARCHAR}, 
+      #{status,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR}, #{extInfo,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_user_apply_log
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="serial != null" >
+        serial,
+      </if>
+      <if test="cuid != null" >
+        cuid,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="lawId != null" >
+        law_id,
+      </if>
+      <if test="applyInfo != null" >
+        apply_info,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="message != null" >
+        message,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="serial != null" >
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null" >
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawId != null" >
+        #{lawId,jdbcType=VARCHAR},
+      </if>
+      <if test="applyInfo != null" >
+        #{applyInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null" >
+        #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog" >
+    update bus_user_apply_log
+    <set >
+      <if test="serial != null" >
+        serial = #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null" >
+        cuid = #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="lawId != null" >
+        law_id = #{lawId,jdbcType=VARCHAR},
+      </if>
+      <if test="applyInfo != null" >
+        apply_info = #{applyInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null" >
+        message = #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog" >
+    update bus_user_apply_log
+    set serial = #{serial,jdbcType=VARCHAR},
+      cuid = #{cuid,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      law_id = #{lawId,jdbcType=VARCHAR},
+      apply_info = #{applyInfo,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      message = #{message,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="upualogStatusAndMsgAndApplyInfoByChannelAndUidAndLawid">
+    update bus_user_apply_log
+    <set >
+      <if test="status != null and status!='' " >
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null and message!='' " >
+        message = #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="applyInfo != null and applyInfo!='null' and applyInfo!='' " >
+        apply_info = #{applyInfo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where uid=#{uid} and channel=#{channel} and law_id = #{lawid}
+  </update>
+
+  <select id="selectSelective" resultMap="BaseResultMap" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.UserApplyLog">
+    select
+    <include refid="Base_Column_List" />
+    from bus_user_apply_log
+    where uid = #{uid,jdbcType=VARCHAR}
+    <if test="serial != null and serial !='' " >
+      and serial = #{serial,jdbcType=VARCHAR}
+    </if>
+    <if test="cuid != null and cuid !='' " >
+      and cuid = #{cuid,jdbcType=VARCHAR}
+    </if>
+    <if test="channel != null and channel !='' " >
+      and channel = #{channel,jdbcType=VARCHAR}
+    </if>
+    <if test="lawId != null and lawId !='' " >
+      and law_id = #{lawId,jdbcType=VARCHAR}
+    </if>
+    <if test="applyInfo != null and applyInfo !='' " >
+      and apply_info = #{applyInfo,jdbcType=VARCHAR}
+    </if>
+    <if test="status != null and status !='' " >
+      and status = #{status,jdbcType=VARCHAR}
+    </if>
+    <if test="message != null and message !='' " >
+      and message = #{message,jdbcType=VARCHAR}
+    </if>
+    <if test="extInfo != null and extInfo !='' " >
+      and ext_info = #{extInfo,jdbcType=VARCHAR}
+    </if>
+    <if test="createdAt != null and createdAt !='' " >
+      and created_at = #{createdAt,jdbcType=TIMESTAMP}
+    </if>
+    <if test="updatedAt != null and updatedAt !='' " >
+      and updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    </if>
+    order by id desc
+    limit 1
+  </select>
+
+</mapper>

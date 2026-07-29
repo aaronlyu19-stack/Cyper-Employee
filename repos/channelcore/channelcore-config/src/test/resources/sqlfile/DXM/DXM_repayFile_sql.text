@@ -1,0 +1,26 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('DXM','还款对账文件','repayFile','$.method','repayFile','repayFile',1,'FILE',NULL,NULL,NULL,'2024-03-08 16:29:31', 'SYSTEM','2024-03-08 16:29:32', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('DXM','repayFile','FILE',1,'repayNo','还款订单号','$.outRepayNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'outRepayNo','合作机构还款订单号','$.incSerNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'outOrdNo','合作机构借据ID','$.outOrdNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'repayType','还款渠道','$.repayType','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'repayAmount','实际还款总金额','$.repayAmount','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'repayTimeDate','还款日期','$.repayTimeDate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padPri','还款本金','$.padPri','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padInt','还款利息','$.padInt','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padFee','还款费用',NULL,'Long',NULL,NULL,NULL,NULL,NULL,NULL,'0','|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padPen','还款罚息','$.padPen','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padLatFee','还款滞纳金','$.padLatFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padPreFee','还款违约金','$.padPreFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padGuaFee','还款服务费','$.padGuaFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'padAccFee','还款管理费',NULL,'Long',NULL,NULL,NULL,NULL,NULL,NULL,'0','|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redPrin','减免本金','$.wavPrin','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redInt','减免利息','$.wavInt','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redFee','减免费用',NULL,'Long',NULL,NULL,NULL,NULL,NULL,NULL,'0','|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redPen','减免罚息','$.wavPen','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redLatFee','减免滞纳金','$.wavLateFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redPreFee','减免违约金','$.wavPreFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redGuaFee','减免服务费','$.wavGuarFee','Long',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM'),
+('DXM','repayFile','FILE',1,'redAccFee','减免管理费',NULL,'Long',NULL,NULL,NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-03-08 16:29:32', 'SYSTEM', '2024-03-08 16:29:32', 'SYSTEM');

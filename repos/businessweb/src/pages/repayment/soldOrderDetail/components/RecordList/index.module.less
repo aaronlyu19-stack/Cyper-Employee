@@ -1,0 +1,238 @@
+// 空状态
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 120px 0 0;
+
+  .emptyIcon {
+    width: 396px;
+    height: 340px;
+    background-image: url('../../../../../pages/repayment/img/noBillV2.png');
+    background-size: 396px 340px;
+  }
+
+  .emptyText {
+    margin-top: 40px;
+    color: #6d878f;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: 0.35px;
+    text-align: center;
+  }
+}
+
+// 金额统计
+.statistic {
+  display: flex;
+  height: 80px;
+  padding: 40px 30px;
+  color: #333;
+  font-weight: 500;
+  font-size: 28px;
+  font-family: 'PingFang SC';
+  font-style: normal;
+  line-height: normal;
+  white-space: wrap;
+}
+
+// 还款记录
+.records {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 24px 0;
+  padding: 0 30px;
+
+  .monthBill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    margin-bottom: 28px;
+    padding: 30px 0 0;
+    background: #fff;
+    border-radius: 16px;
+
+    .mainTitle {
+      width: 100%;
+      height: 36px;
+      padding: 0 24px;
+      color: #999;
+      font-weight: 400;
+      font-size: 24px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: 36px; /* 128.571% */
+    }
+
+    .item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      width: 100%;
+      height: fit-content;
+      padding: 30px 24px;
+
+      .itemBottom {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        height: fit-content;
+
+        .itemBottomLeft {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          justify-content: flex-start;
+          height: fit-content;
+
+          .title {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            height: 40px;
+            color: #333;
+            font-weight: 500;
+            font-size: 28px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            line-height: 40px;
+          }
+
+          .subDesc {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 12px;
+            color: #666;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            line-height: normal;
+          }
+        }
+
+        .itemBottomRight {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          width: 44px;
+          height: 80px;
+          padding-left: 16px;
+          opacity: 0.7;
+          aspect-ratio: 1/1;
+
+          .icon {
+            width: 28px;
+            height: 28px;
+            background-image: url('../../../../../pages/repayment/img/rightArrowV3.png');
+            background-repeat: no-repeat;
+            background-size: 28px 28px;
+            transform: rotate(90deg);
+          }
+        }
+
+        .itemBottomRightExpend {
+          .icon {
+            transform: rotate(-90deg);
+          }
+        }
+      }
+
+      .detail {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        width: 100%;
+        margin-top: 54px;
+
+        .detailRow {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          width: 100%;
+          height: 44px;
+          margin-bottom: 24px;
+          color: #999;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: 44px; /* 183.333% */
+
+          .detailValue {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            color: #333;
+            line-height: 44px;
+
+            .methodIcon {
+              width: 28px;
+              min-width: 28px;
+              height: 28px;
+              min-height: 28px;
+            }
+          }
+        }
+
+        .detailRow:last-child {
+          margin-bottom: 0;
+        }
+
+        &::after {
+          position: absolute;
+          top: -24px;
+          left: 0;
+          width: 100%;
+          height: 1px;
+          border-bottom: 1px solid #f8f8f8;
+          content: '';
+        }
+      }
+
+      &::after {
+        position: absolute;
+        bottom: 0;
+        left: 24px;
+        width: 642px;
+        height: 1px;
+        border-bottom: 1px solid #f8f8f8;
+        content: '';
+      }
+
+      &:last-child {
+        &::after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .bottomMore {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 30px;
+    color: #666;
+    font-weight: 400;
+    font-size: 24px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 30px;
+    text-align: right;
+    text-align: center;
+  }
+}

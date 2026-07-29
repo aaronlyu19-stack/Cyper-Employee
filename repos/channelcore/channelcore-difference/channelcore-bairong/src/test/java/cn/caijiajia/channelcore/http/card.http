@@ -1,0 +1,139 @@
+### 非新流程二级渠道用户绑卡
+POST /channelcore/api_bryc/test/BRYC/bindCard HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "applyId": 2100040675,
+  "phone": "13277774154",
+  "bankCardNum": "6222024948845484004",
+  "name": "乔玉霞",
+  "cid": "140222199311219044"
+}
+
+### 非新流程二级渠道用户绑卡签约
+POST /channelcore/api_bryc/test/BRYC/signingCard HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"applyId": 2100040675,
+"phone": "13277774154",
+"captcha": "123456",
+"bankCardNum": "6222024948845484004",
+"name": "乔玉霞",
+"cid": "140222199311219044"
+}
+
+### 非新流程二级渠道用户借款二次绑卡
+POST /channelcore/api_bryc/test/BRYC/lendSubmit HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"applyId": "2100040675",
+"loanPeriod": 3,
+"loanAmount": 1000,
+"loanId": 1812142024,
+"loanReason": "70002",
+"bankCardNum": "6222024948845484004",
+"name": "乔玉霞",
+"cid": "140222199311219044",
+"phone": "13277774154",
+"captcha": "",
+"loanArea":"河南省/安阳市"
+}
+
+### 非新流程二级渠道用户借款二次绑卡签约
+POST /channelcore/api_bryc/test/BRYC/lendSubmit HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "applyId": "2100040675",
+  "loanPeriod": 3,
+  "loanAmount": 1000,
+  "loanId": 1812142024,
+  "loanReason": "70002",
+  "bankCardNum": "6222024948845484004",
+  "name": "乔玉霞",
+  "cid": "140222199311219044",
+  "phone": "13277774154",
+  "captcha": "123456",
+  "loanArea":"河南省/安阳市"
+}
+
+
+### 新流程二级渠道用户绑卡
+POST /channelcore/api_bryc/test/BRYC/bindCard HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "applyId": 2100041901,
+  "phone": "18612485086",
+  "bankCardNum": "6222024948845484006",
+  "name": "王凯",
+  "cid": "141124199110150157"
+}
+
+### 新流程二级渠道用户绑卡签约
+//  "stage": 1 传参或者不传参都当做借款处理,查询借款试算记录,有时候用户有历史试算记录,即使不去试算,再调一次也能二次绑卡,然后用户再去试算换了资方,可能又要重新绑卡,这个流程跟渠道约定好了,必须先调试算再二次绑卡
+POST /channelcore/api_bryc/test/BRYC/signingCard HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "applyId": 2100041901,
+  "phone": "18612485086",
+  "captcha": "123456",
+  "bankCardNum": "6222024948845484006",
+  "name": "王凯",
+  "cid": "141124199110150157"
+}
+
+### 新流程二级渠道用户借款试算
+POST /channelcore/api_bryc/test/BRYC/lendTrial HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+"applyId": "2100041901",
+"loanPeriod": "3",
+"loanAmount": 500.00
+}
+
+### 新流程二级渠道用户还款试算
+POST /channelcore/api_bryc/test/BRYC/repayTrial HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "periods": "1",
+  "loanId": 1002021323,
+  "repayType": 2
+}
+
+
+### 新流程二级渠道用户还款二次绑卡
+POST /channelcore/api_bryc/test/BRYC/bindCard HTTP/1.1
+#Host: channelcore.apps01.ali-bj-sit03.shuheo.net
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "applyId": 2100041901,
+  "phone": "18612485086",
+  "bankCardNum": "6222024948845484006",
+  "name": "王凯",
+  "cid": "141124199110150157",
+  "stage": 2
+}

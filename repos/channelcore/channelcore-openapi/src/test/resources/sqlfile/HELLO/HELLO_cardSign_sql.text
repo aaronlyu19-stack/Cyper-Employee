@@ -1,0 +1,22 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HELLO','卡鉴权','cardSign','$.method','cardSign','helloCardSign',1,'HTTP_IN',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM','2024-10-17 11:32:02', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HELLO','cardSign','REQUEST',0,'path','http的路径',NULL,NULL,'$.path','String',NULL,NULL,NULL,NULL,'/v1/loan/check',NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'appid','应用标识',NULL,NULL,'$.appid','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'data','业务数据',NULL,NULL,'$.data','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'key','密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'reqid','唯一标示',NULL,NULL,'$.reqid','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'timestamp','秒级时间戳',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',1,'openId','哈啰用户唯一标识','$.openId','String','$.data.openId','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',1,'checkId','下单检测流水号','$.checkId','String','$.data.checkId','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','REQUEST',1,'smsCode','短信验证码','$.smsCode','String','$.data.smsCode','String','data',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'code','结果代码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'msg','返回描述',NULL,NULL,'$.msg','String',NULL,NULL,NULL,NULL,'ok',NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'data','返回数据',NULL,NULL,'$.data','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'key','密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'timestamp','秒级时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentTime2Second","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',1,'result','受理结果','$.resp.resultCode','Integer','$.data.result','Integer','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM'),
+('HELLO','cardSign','RESPONSE',1,'rmsg','失败原因','$.resp.msg','String','$.data.msg','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-10-17 11:32:02', 'SYSTEM', '2024-10-17 11:32:02', 'SYSTEM');

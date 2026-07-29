@@ -1,0 +1,40 @@
+@footerHeight: 160px;
+@ratio: 2px;
+
+body {
+  background-color: #fff;
+}
+
+.example {
+  width: 345px * @ratio;
+  height: 83px * @ratio;
+  margin: 15px * @ratio;
+  background: url('./imgs/example.png') no-repeat center/contain;
+}
+
+.main {
+  padding-bottom: @footerHeight;
+}
+
+.footerCommon {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 14%);
+  border-radius: 1px;
+  height: @footerHeight;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footerFixed {
+  position: fixed;
+  z-index: 99;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  .footerCommon ();
+}
+
+.footer {
+  .footerCommon();
+  margin: 0 auto;
+}

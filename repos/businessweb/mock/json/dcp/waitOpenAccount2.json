@@ -1,0 +1,161 @@
+{
+	"aliPayBindPictureUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/bangding/zfb.png",
+	"backIntercept": {
+		"message": "卡片马上就要制作好啦",
+		"negativeInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "先不等了",
+			"url": "huanbei://lc/enjoyPayHomeNew"
+		},
+		"positiveInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "我再等等"
+		}
+	},
+	"bindCardTipPupop": {
+		"countDownTimes": 5,
+		"message": "绑定后使用此卡消费，您的交易将按您的设置进行分期并产生分期费用，不使用不收费。相关疑问可咨询400-681-6666",
+		"needCountDown": true,
+		"negativeInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "不再提示"
+		},
+		"positiveInfo": {
+			"disabled": false,
+			"openAccount": false,
+			"text": "去绑定使用"
+		},
+		"title": "温馨提示"
+	},
+	"failBindPageInfo": {
+		"failBindInfos": [{
+			"jumpName": "找回预留手机号",
+			"jumpUrl": "huanbei://mPaaS/enjoyPayUpdateAccountInfo?payChannel=DEFAULT",
+			"message": "为保证成功绑定，请确定您所填写的手机号为还享花卡的预留手机号",
+			"title": "预留手机号不匹配"
+		}, {
+			"jumpName": "客服入口",
+			"jumpUrl": "huanbei://onlineConsult?enterPageId=enjoyPayHomeNew&moduleName=%E8%BF%98%E4%BA%AB%E8%8A%B1-%E5%BC%95%E5%AF%BC%E7%BB%91%E5%8D%A1-%E7%BB%91%E5%8D%A1%E5%A4%B1%E8%B4%A5%E8%AF%B4%E6%98%8E%E9%A1%B5&enterId=1",
+			"message": "其余绑定失败问题，请联系在线客服",
+			"title": "其他问题"
+		}]
+	},
+	"failOpenInfo": {
+		"bottomButton": {
+			"negativeInfo": {
+				"disabled": false,
+				"openAccount": false,
+				"text": "返回首页",
+				"url": "huanbei://lc/enjoyPayHomeNew"
+			},
+			"positiveInfo": {
+				"disabled": false,
+				"openAccount": true,
+				"stepName": "ACCOUNT_OPEN_FAIL",
+				"text": "重新申请",
+				"url": "huanbei://lc/enjoyPayPreOpenHandler?stepName=ACCOUNT_OPEN_FAIL"
+			}
+		},
+		"status": "failure",
+		"statusDesc": "请清晰完整拍摄本人身份证、绑定本人名下银行卡号、并确认预留手机号无误",
+		"statusTitle": "开卡失败，请更新信息后重试"
+	},
+	"jumpThirdButton": {
+		"bxBankBindFlag": "1",
+		"bxBankOpenFlag": "1",
+		"leftButton": {
+			"backGroundColor": "#3DB271",
+			"bindPay": true,
+			"bindThirdPayDialog": {
+				"message": "绑定到微信",
+				"negativeInfo": {
+					"openAccount": false,
+					"text": "绑卡遇到问题",
+					"url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=WECHAT"
+				},
+				"positiveInfo": {
+					"openAccount": false,
+					"text": "已绑定成功"
+				}
+			},
+			"cardNo": "6236431666015976492",
+			"disabled": false,
+			"iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/wx.png",
+			"openAccount": false,
+			"payChannel": "WECHAT",
+			"scene": "ACCOUNT_OPEN",
+			"text": "去微信绑定",
+			"url": "huanbei://enjoyPayBindPayHandler?payChannel=WECHAT&scene=ACCOUNT_OPEN&cardNo=6236431666015976492"
+		},
+		"rightButton": {
+			"backGroundColor": "#1577FF",
+			"bindPay": false,
+			"bindThirdPayDialog": {
+				"message": "绑定到支付宝",
+				"negativeInfo": {
+					"openAccount": false,
+					"text": "绑卡遇到问题",
+					"url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=ALIPAY"
+				},
+				"positiveInfo": {
+					"openAccount": false,
+					"text": "已绑定成功"
+				}
+			},
+			"cardNo": "6236431666015976492",
+			"disabled": false,
+			"iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/zfb.png",
+			"openAccount": false,
+			"payChannel": "ALIPAY",
+			"scene": "ACCOUNT_OPEN",
+			"text": "去支付宝使用",
+			"url": "alipays://platformapi/startapp"
+		}
+	},
+	"mainCardInfo": {
+		"availableStr": "50,000.00",
+		"bindDesc": "开卡成功后即可绑定微信/支付宝消费",
+		"cardNo": "6236431666015976492",
+		"limitDescribe": "获得额度",
+		"logPictureUrl": "https://lattehtml.lattebank.com/cms/imageUrl/em1w4up2t1s.png"
+	},
+	"middleResourceNichePicUrl": "https://lattehtml.lattebank.com/cms/imageUrl/md8bqsbonzo.png",
+	"openStatus": "SUCCESS",
+	"payChannel": "DEFAULT",
+	"resultPageJumpUrl": "huanbei://enjoyPayOpenAccountResult",
+	"stepInfo": {
+		"countdownIntervalTime": 3,
+		"countdownTotalTime": 30,
+		"firstStepText": "\u003Cfont size='12' color='333E45'\u003E申请激活\u003C/font\u003E",
+		"fourthStepProcessingText": "\u003Cfont size='12' color='333E45'\u003E去绑定\u003C/font\u003E",
+		"fourthStepSuccessText": "\u003Cfont size='12' color='333E45'\u003E去微信/支付宝绑定\u003C/font\u003E",
+		"secondStepText": "\u003Cfont size='12' color='333E45'\u003E激活信息确认\u003C/font\u003E",
+		"thirdStepProcessingText": "\u003Cfont size='12' color='333E45'\u003E请留意短信通知\u003C/font\u003E",
+		"thirdStepSuccessText": "\u003Cfont size='12' color='333E45'\u003E开户成功\u003C/font\u003E"
+	},
+	"successOpenPopUpInfo": {
+		"message": "您已成功开通还享花，现在绑定至微信/支付宝，即可消费。",
+		"negativeInfo": {
+			"openAccount": false,
+			"text": "去微信绑定"
+		},
+		"positiveInfo": {
+			"bindPay": false,
+			"openAccount": false,
+			"text": "去支付宝使用",
+			"url": "alipays://platformapi/startapp"
+		},
+		"subMessage": "绑定后使用此卡消费，您的交易将按您的设置进行分期并产生分期费用，不使用不收费。相关疑问可咨询400-681-6666",
+		"title": "开卡成功"
+	},
+	"tips": {
+		"currentTip": "开卡成功，绑定微信/支付宝即可使用",
+		"processingTip": "卡片制作中，预计需要30秒，请不要离开~",
+		"successTip": "开卡成功，绑定微信/支付宝即可使用",
+		"unknownTip": "合作银行确认中，开卡成功后将通过短信通知您"
+	},
+	"weChatBindPictureUrl": "https://lattehtml.lattebank.com/cms/imageUrl/m084rh6db3.png"
+}

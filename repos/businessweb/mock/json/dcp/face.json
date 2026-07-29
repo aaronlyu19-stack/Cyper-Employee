@@ -1,0 +1,107 @@
+{
+  "code": "200",
+  "data": {
+    "planExecStatus": "SUCCESS",
+    "returnObject": {
+      "lawId": "46e95a78-76e1-4ff8-8b71-b27f3ad6f022",
+      "hasBeenExecuted": false,
+      "currCmsPageCode": "fe410f7c-63ba-46ab-877f-e4679ca391c0",
+      "totalStep": 4,
+      "mainFlowExecuteNodes": [
+        {
+          "end": true,
+          "executedNodeKeys": [],
+          "nodeKey": "nodeKey97921371",
+          "flowKey": "PF-20210528112210-copy1",
+          "nodeType": "PAGE"
+        }
+      ],
+      "legoList": [
+        {
+          "componentData": {
+            "menuItems": [
+              {
+                "icon": "",
+                "jumpUrl": "",
+                "menuStyle": "TEXT_MENU",
+                "text": "按钮名称"
+              }
+            ],
+            "showBackIcon": true,
+            "title": "人脸识别-挽留-zrz",
+            "trackName": "默认"
+          },
+          "componentOrder": "1",
+          "componentType": "NAVIGATION_BAR"
+        },
+        {
+          "componentData": {
+            "richText": "\u003Cp\u003E\u003Cstrong\u003E\u003Cspan style=\"font-size:18px\"\u003E\u003Cspan style=\"color:#1d96e5\"\u003E\u003Cspan style=\"line-height:27px\"\u003E富文本标题\u003C/span\u003E\u003C/span\u003E\u003C/span\u003E\u003C/strong\u003E\u003C/p\u003E\u003Cp\u003E富文本内容，富文本内容，富文本内容，富文本内容，富文本内容，富文本内容。\u003C/p\u003E"
+          },
+          "componentOrder": "2",
+          "componentType": "RICH_TEXT"
+        },
+        {
+          "componentData": {
+            "imgSrc": "https://lattehtml.sit.lattebank.com/cms/imageUrl/wsvfcuvhg6.png",
+            "trackName": "默认"
+          },
+          "componentOrder": "3",
+          "componentStyle": "SINGLE_COLUMN_BIG",
+          "componentType": "PICTURE"
+        },
+        {
+          "componentBizKey": "FACE_DETECT",
+          "componentData": {
+            "editable": true,
+            "mainButton": {
+              "buttonIcon": "",
+              "buttonText": "开始人脸认证",
+              "buttonUrl": "/hbapplycollector/trigger/v1/api/06a8374b-5b86-4f24-b521-f5b44ccd58f0",
+              "cornerMarkerIcon": "",
+              "cornerMarkerText": "10s倒计时",
+              "countdown": {
+                "countdownSeconds": 10,
+                "needCountdown": true
+              },
+              "faceDetectStrategy": {
+                "detectionSequence": ["BLINK"],
+                "retryCount": 1,
+                "successMsg": "恭喜您，人脸识别成功",
+                "supplierOrder": ["TC", "ST", "MEGVII"]
+              },
+              "permission": {
+                "detainMessage": "为身份核验，同时方便您识别个人信息、使用上传头像功能等功能，请开启您的相机权限",
+                "guideToSettingMessage": "为身份核验，同时方便您识别个人信息、使用上传头像功能等功能，请开启您的相机权限",
+                "isDetain": true,
+                "isRequired": false
+              },
+              "trackName": "倒计时按钮点击埋点"
+            },
+            "secondaryButton": {
+              "buttonIcon": "",
+              "buttonText": "上一步",
+              "buttonUrl": "/hbapplycollector/trigger/v1/api/b378df76-8cb2-44df-a69d-73f93e66bfd6",
+              "cornerMarkerIcon": "",
+              "cornerMarkerText": "",
+              "trackName": "默认"
+            }
+          },
+          "componentOrder": "4",
+          "componentStyle": "FACE_DETECT_BUTTON",
+          "componentType": "BUTTON"
+        }
+      ],
+      "agreementCode": [],
+      "currCmsVersion": "20",
+      "pageName": "人脸识别-挽留-张荣芝",
+      "currentStep": 1,
+      "stepName": "LIVENESS",
+      "auditStatus": "CREATED",
+      "pageFlowVersion": "18",
+      "pageFlowCode": "PF-20210528112210-copy1",
+      "applyReqId": "2FE36007-4308-417F-871E-5B46F4ADC9E5.M"
+    }
+  },
+  "message": "成功"
+}

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Application context definition. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans-4.3.xsd http://www.caijiajia.cn/schema/cjjrabbit http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- 接收tradengine消息-->
+    <cjjrabbit:queue name="xdchannelcore.queue.auditingApply"/>
+    <rabbit:fanout-exchange name="xdtradengine.exchange.auditingApply">
+        <rabbit:bindings>
+            <rabbit:binding queue="xdchannelcore.queue.auditingApply"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!-- 接收tradengine消息-->
+    <cjjrabbit:queue name="xdchannelcore.queue.lendResult"/>
+    <rabbit:fanout-exchange name="xdtradengine.exchange.lendResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="xdchannelcore.queue.lendResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!-- 接收tradengine消息-->
+    <cjjrabbit:queue name="xdchannelcore.queue.lendAuditing"/>
+    <rabbit:fanout-exchange name="xdtradengine.exchange.lendAuditing">
+        <rabbit:bindings>
+            <rabbit:binding queue="xdchannelcore.queue.lendAuditing"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 接收repayengineapi消息-->
+    <cjjrabbit:queue name="xdchannelcore.queue.repayResult"/>
+    <rabbit:fanout-exchange name="repayengineapi.exchange.repayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="xdchannelcore.queue.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="tradeEngineConsumer" queues="xdchannelcore.queue.auditingApply"
+                            method="receiveAuditingMsg"/>
+
+        <cjjrabbit:listener ref="tradeEngineConsumer" queues="xdchannelcore.queue.lendResult"
+                            method="receiveLendResultMsg"/>
+        <cjjrabbit:listener ref="tradeEngineConsumer" queues="xdchannelcore.queue.lendAuditing"
+                            method="receiveLendAuditingMsg"/>
+
+        <cjjrabbit:listener ref="repayEngineConsumer" queues="xdchannelcore.queue.repayResult"
+                            method="receiveRepayResultMsg"/>
+    </cjjrabbit:listener-container>
+
+
+    <!-- 主业务异常处理线程池
+      ** CallerRunsPolicy 当线程池被打满会触发主线程去处理任务（主流程超时会发送故障）
+      ** 核心业务在使用，请问随意调整 ，长任务单独定义线程池
+     -->
+    <bean id="threadPoolTaskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="50"/>
+        <property name="maxPoolSize" value="500"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <!-- 进件异步处理线程池
+        ** CallerRunsPolicy 当线程池被打满会触发主线程去处理任务（主流程超时会发送故障）   
+     -->
+    <bean id="threadPoolTaskExecutorForApply" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="10"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <!-- 边缘化的异步处理线程池
+        ** AbortPolicy 线程池队列满了丢掉这个任务并且抛出异常
+        ** 非核心异步处理任务可以使用，任务存在丢弃，提交任务时请try catch
+     -->
+    <bean id="threadPoolTaskExecutorForMarginal" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="10"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$AbortPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="xdchannelcore"/>
+    </bean>
+
+</beans>

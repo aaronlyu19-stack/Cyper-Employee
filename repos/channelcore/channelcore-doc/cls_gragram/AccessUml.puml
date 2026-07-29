@@ -1,0 +1,38 @@
+@startuml
+interface Access
+interface IAccessService
+abstract BaseBizFlowProcess
+
+
+Access <|-- IAccessService
+IAccessService <|-- MobileAccessServiceImpl
+IAccessService <|-- MobileMd5AccessServiceImpl
+IAccessService <|-- IdnoMd5AccessServiceImpl
+IAccessService <|-- MobileIdnoMd5AccessServiceImpl
+IAccessService <|-- CloseAccessServiceImpl
+
+BaseBizFlowProcess <|-- MobileAccessServiceImpl
+BaseBizFlowProcess <|-- MobileMd5AccessServiceImpl
+BaseBizFlowProcess <|-- IdnoMd5AccessServiceImpl
+BaseBizFlowProcess <|-- MobileIdnoMd5AccessServiceImpl
+BaseBizFlowProcess <|-- CloseAccessServiceImpl
+
+
+abstract BaseBizFlowProcess{
+abstract ProcessResult doProcess
+}
+
+
+interface IAccessService {
+boolean access();
+AccessType accessType();
+}
+enum AccessType{
+ Mobile
+ MobileMd5
+ IdnoMd5
+ MobileIdnoMd5
+ Close
+}
+
+@enduml

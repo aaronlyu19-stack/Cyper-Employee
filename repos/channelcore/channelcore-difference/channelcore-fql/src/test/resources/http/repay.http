@@ -1,0 +1,76 @@
+###当前还款金额
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "openId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "method": "repayment.query.today"
+}
+
+###月账单
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fqlapi202304101116001",
+  "openId": "fqlapi202304101116001",
+  "method": "repayment.query.month",
+  "year": 2023,
+  "month": 4
+}
+
+###按月还款
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "fqlTransId": "123456989",
+  "method": "repayment.repay.month",
+  "repayList": "[\"AS2023040610000691201\",\"AS2023041210000560300\"]",
+  "cardIndex": "1680778526529",
+  "year": 2023,
+  "month": 4
+}
+
+###查询还款结果
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "openId": "fql_openid_019",
+  "fqlTransId": "123456987",
+  "partnerTransId": "123456986",
+  "method": "repayment.query.result"
+}
+
+###提前结清试算
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "openId": "7e6b4a0c1b5978f84a880cb7e8f92b8437aa9539",
+  "partnerOrderId": "HO20230410931523600466",
+  "method": "repayment.query.preRepayDetail"
+}
+
+###提前结清提交
+POST /channelcore/api_fql/test/FQL/gateway HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "creditFlowId": "fql_openid_019",
+  "openId": "fql_openid_019",
+  "fqlTransId": "123456986",
+  "method": "repayment.repay.order",
+  "repayList": "[\"AS2023040610000691201\",\"AS2023040610000691202\",\"AS2023040610000691203\",\"AS2023040610000691204\",\"AS2023040610000691205\",\"AS2023040610000691206\",\"AS2023040610000691207\",\"AS2023040610000691208\",\"AS2023040610000691209\",\"AS2023040610000691210\",\"AS2023040610000691211\",\"AS2023040610000691212\"]",
+  "cardIndex": "1680778526529"
+}

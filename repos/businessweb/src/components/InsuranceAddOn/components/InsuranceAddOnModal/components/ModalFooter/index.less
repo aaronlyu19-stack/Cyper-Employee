@@ -1,0 +1,140 @@
+@import (reference) '~@/static/css/common.less';
+
+.footerWrapper {
+  margin: 24px * @ratio 24px * @ratio;
+}
+// 底部按钮容器基础样式
+.footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+// 按钮基础样式变量
+@btnHeight: 50px * @ratio;
+@btnFontSize: 16px * @ratio;
+@btnLineHeight: 24px * @ratio;
+@btnBorderRadius: 25px * @ratio;
+@btnFontWeight: 500;
+@btnFontFamily: @fontFamily;
+@btnLetterSpacing: 0;
+@btnTextAlign: center;
+
+// 按钮渐变背景
+@btnPrimaryGradient: linear-gradient(90.85deg, #00b5e4 0.43%, #377be6 100%);
+
+// 按钮基础样式 mixin
+.btn-base-style() {
+  height: @btnHeight;
+  font-weight: @btnFontWeight;
+  font-size: @btnFontSize;
+  font-family: @btnFontFamily;
+  line-height: @btnLineHeight;
+  letter-spacing: @btnLetterSpacing;
+  text-align: @btnTextAlign;
+}
+
+// 布局类型1: 右上关闭 (YSGB)
+.footer-ysgb {
+  .footer-ysgb-submit {
+    .btn-base-style();
+
+    width: 100%;
+    background: @btnPrimaryGradient;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: @btnBorderRadius;
+  }
+
+  .footer-ysgb-submitSuffix {
+    display: inline-block;
+    width: 50px * @ratio;
+    text-align: left;
+  }
+}
+
+// 布局类型2: 上开下关 (SKXG)
+.footer-skxg {
+  flex-direction: column;
+
+  .footer-skxg-submit {
+    .btn-base-style();
+
+    width: 100%;
+    margin-bottom: 12px * @ratio;
+    background: @btnPrimaryGradient;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: @btnBorderRadius;
+  }
+
+  .footer-skxg-submitSuffix {
+    display: inline-block;
+    width: 50px * @ratio;
+    text-align: left;
+  }
+
+  .footer-skxg-cancel {
+    min-width: 80px * @ratio;
+    height: 24px * @ratio;
+    color: #1d96e5;
+    font-weight: 400;
+    font-size: 14px * @ratio;
+    font-family: @btnFontFamily;
+    line-height: 24px * @ratio;
+    letter-spacing: @btnLetterSpacing;
+    text-align: @btnTextAlign;
+    border: 0;
+  }
+}
+
+// 协议容器
+.protocolContainer {
+  margin-bottom: 15px * @ratio;
+}
+
+// 协议wrapper
+.protocolWrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+}
+
+// 绝对定位的勾选框图片
+.protocolCheckbox {
+  position: absolute;
+  top: 5px * @ratio;
+  left: 0;
+  z-index: 1;
+  width: 14px * @ratio;
+  height: 14px * @ratio;
+}
+
+// 图片占位 span
+.protocolIconPlaceholder {
+  display: inline-block;
+  width: 20px * @ratio; // 14px 图片 + 6px 间距
+  height: 14px * @ratio;
+}
+
+// 协议文案
+.protocolText {
+  display: inline;
+  color: #666;
+  font-size: 12px * @ratio;
+  font-family: @fontFamily;
+  line-height: 18px * @ratio;
+  word-break: break-word;
+
+  a {
+    color: #666;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  span {
+    display: inline;
+  }
+}

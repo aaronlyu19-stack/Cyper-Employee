@@ -1,0 +1,493 @@
+.loanInfoPage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #f8f9fd;
+
+  .divider {
+    width: 750px;
+    height: 30px;
+  }
+
+  .cardItemBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 30px;
+    // height: 100px;
+    // max-height: 140px;
+    padding: 30px 0;
+    color: #333;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: normal;
+    border-bottom: 2px solid #f8f8f8;
+
+    .cardItemLeftBox {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 220px;
+    }
+
+    .cardItemRightBox {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 380px;
+      max-height: 140px;
+      text-align: right;
+
+      .copyTextValOverflow {
+        padding: 6px 0;
+
+        .divItm {
+          line-height: 1;
+          text-align: right;
+        }
+
+        .divItm:last-child {
+          margin-top: 10px;
+        }
+      }
+
+      .copyTextVal {
+        flex: 1;
+      }
+
+      .copyText {
+        width: 60px;
+        min-width: 60px;
+        margin-left: 4px;
+        color: #1d96e5;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+        text-align: right;
+      }
+
+      .bankLogo {
+        width: 28px;
+        min-width: 28px;
+        height: 28px;
+        min-height: 28px;
+      }
+
+      .bankName {
+        margin-left: 8px;
+      }
+
+      .loanProofText {
+        margin: 0;
+      }
+
+      .loanProofIcon {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+      }
+    }
+  }
+
+  .cardItemBox:last-child {
+    border-bottom: none;
+  }
+
+  .loanInfoCardBox {
+    width: 690px;
+    margin: 0 30px;
+    background: #fff;
+    border-radius: 16px;
+
+    .loanInfoCardTitle {
+      height: 100px;
+      margin: 0 30px;
+      padding: 30px 0;
+      color: #333;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+      border-bottom: 2px solid #f8f8f8;
+    }
+  }
+
+  .repayInfoCardBox {
+    width: 690px;
+    margin: 0 30px;
+    background: #fff;
+    border-radius: 16px;
+
+    .repayInfoCardTitle {
+      height: 100px;
+      margin: 0 30px;
+      padding: 30px 0;
+      color: #333;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+      border-bottom: 2px solid #f8f8f8;
+    }
+  }
+
+  .repayRemindBarBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 690px;
+    height: 100px;
+    margin: 0 30px;
+    padding: 0 30px;
+    background: #fff;
+    border-radius: 16px;
+
+    .repayRemindBarLeftBox {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+
+      .repayRemindIcon {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        min-height: 40px;
+        margin-right: 8px;
+      }
+
+      .repayRemindText {
+        color: #333;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+      }
+    }
+
+    .repayRemindBarRightBox {
+      .repayRemindBtn {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 128px;
+        height: 48px;
+        color: #1d96e5;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        text-align: center;
+        border: 2px solid #1d96e5;
+        border-radius: 25px;
+      }
+    }
+  }
+
+  .bottomTipsBox {
+    padding: 20px 30px;
+
+    .bottomTipsText {
+      margin-right: 8px;
+      color: #666;
+      font-size: 24px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: 34px;
+      word-wrap: break-word;
+      word-break: break-all;
+
+      .bottomTipsTextInline {
+        display: inline;
+      }
+    }
+
+    .bottomTipsIcon {
+      width: 24px;
+      min-width: 24px;
+      height: 24px;
+      min-height: 24px;
+      margin-bottom: -3px;
+      margin-left: 4px;
+    }
+  }
+
+  .modalWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .modalTitle {
+      color: #333;
+      font-weight: 500;
+      font-size: 32px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      line-height: normal;
+      text-align: center;
+    }
+
+    .modalCommonContent {
+      display: flex;
+      flex-direction: column;
+      align-content: center;
+      width: 77%;
+      max-height: 80%;
+      background-color: rgba(255, 255, 255, 1) !important;
+      border-radius: 24px;
+    }
+
+    .itemListBox {
+      margin-top: 30px;
+
+      .itemBox {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        padding: 0 24px;
+
+        .itemLeft {
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+          text-align: right;
+        }
+
+        .itemRight {
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+          text-align: right;
+        }
+      }
+    }
+
+    .bottom {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      margin: 30px;
+      text-align: center;
+
+      .button {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 690px;
+        height: 100px;
+        margin: auto;
+        color: #fff;
+        font-size: 32px;
+        font-family: PingFangSC-Regular;
+        letter-spacing: 0;
+        text-align: center;
+        background-color: #1d96e5;
+        border-radius: 80px;
+      }
+    }
+  }
+
+  .infoModalBox {
+    width: 750px;
+    background-color: #fff;
+    border-radius: 24px 24px 0 0;
+
+    .modalHeader {
+      display: flex;
+      align-content: center;
+      align-items: center;
+      justify-content: space-between;
+      height: 96px;
+      padding: 0 32px;
+      text-align: center;
+      background-color: #fafafa;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+
+      .modalCloseImage {
+        display: flex;
+        width: 36px;
+        height: 36px;
+      }
+
+      .modalTitle {
+        color: #000;
+        font-size: 30px;
+        font-family: PingFangSC-Regular;
+      }
+
+      .modalCloseWrapper {
+        margin-right: -40px;
+        padding: 40px;
+      }
+    }
+
+    .modalContent {
+      max-height: 800px;
+      padding: 30px 30px 40px;
+      overflow: auto;
+
+      .contentLine1 {
+        margin-bottom: 24px;
+        color: #000;
+        font-weight: 500;
+        font-size: 32px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: 56px;
+
+        /* 175% */
+      }
+
+      .contentLine2 {
+        box-sizing: border-box;
+        padding: 30px 24px;
+        background: #fafafb;
+        border-radius: 16px;
+
+        .contentLine2Item {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 16px;
+          color: #333;
+          font-weight: 400;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+        }
+
+        .contentLine2Item:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      .contentLine3 {
+        margin: 24px 0 30px;
+        color: #666;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+      }
+
+      .cardBox {
+        position: relative;
+        z-index: 0;
+        margin-top: 20px;
+        padding: 24px;
+        background: linear-gradient(99deg, #f6fcff 41.83%, #e9f6ff 100%);
+        border-radius: 16px;
+      }
+
+      .cardBoxBgImg {
+        position: absolute;
+        right: 40px;
+        bottom: 0;
+        z-index: -1;
+        width: 194px;
+        height: 192px;
+      }
+
+      .cardTitle {
+        position: relative;
+        margin-bottom: 20px;
+        color: #000;
+        font-weight: 500;
+        font-size: 32px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .cardTitleBg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        width: 128px;
+        height: 16px;
+        background: linear-gradient(
+          90deg,
+          #c8e7fb 0.12%,
+          rgba(242, 250, 255, 0) 99.67%
+        ),
+          linear-gradient(90deg, #c8e7fb 0.12%, #fafafb 99.67%);
+        border-radius: 12px;
+      }
+
+      .cardList {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .cardListItem {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        margin-bottom: 4px;
+      }
+
+      .cardListItemCycle {
+        width: 8px;
+        height: 8px;
+        background-color: #1d96e5;
+        border-radius: 4px;
+      }
+
+      .cardListItemText {
+        margin-left: 8px;
+        color: #4f6473;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: normal;
+        text-align: justify;
+      }
+    }
+
+    .modaleFooter {
+      padding: 30px;
+
+      .buttomBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 100px;
+        color: #fff;
+        font-size: 32px;
+        background: linear-gradient(271deg, #377be6 3.1%, #00b5e4 100%);
+        border-radius: 80px;
+      }
+
+      .bottomSpace {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+      }
+    }
+  }
+}

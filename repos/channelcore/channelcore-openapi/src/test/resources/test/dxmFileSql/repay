@@ -1,0 +1,41 @@
+SELECT
+CONCAT(
+	'(\'',ctl.bill_no,'\',\'',
+	ctl.term_no,'\',\'',
+	ra.biz_serial ,'\',\'',
+	ctl.created_at,'\',\'',
+	coalesce(ctl.post_paid_prin , 0) - coalesce(ctl.pre_paid_prin , 0),'\',\'',
+	coalesce(ctl.post_paid_int , 0) - coalesce(ctl.pre_paid_int , 0) ,'\',\'',
+	coalesce(ctl.post_paid_guarantee_fee , 0) - coalesce(ctl.pre_paid_guar_fee , 0),'\',\'',
+	coalesce(ctl.post_paid_pre_fee , 0) - coalesce(ctl.pre_paid_pre_fee , 0),'\',\'',
+	coalesce(ctl.post_paid_pen , 0) - coalesce(ctl.pre_paid_pen , 0),'\',\'',
+	coalesce(ctl.post_paid_late_fee , 0) - coalesce(ctl.pre_paid_late_fee , 0),'\',\'',
+	coalesce(ctl.post_schd_total_prin , 0),'\',\'',
+	coalesce(ctl.post_schd_total_int , 0),'\',\'',
+	coalesce(ctl.post_schd_total_guar_fee , 0),'\',\'',
+	coalesce(ctl.post_schd_total_pre_fee , 0),'\',\'',
+	coalesce(ctl.post_schd_total_pen , 0),'\',\'',
+	coalesce(ctl.post_schd_total_late_fee , 0),'\',\'',
+	coalesce(ctl.post_paid_prin , 0) ,'\',\'',
+	coalesce(ctl.post_paid_int , 0) ,'\',\'',
+	coalesce(ctl.post_paid_guarantee_fee , 0),'\',\'',
+	coalesce(ctl.post_paid_pre_fee , 0),'\',\'',
+	coalesce(ctl.post_paid_pen , 0) ,'\',\'',
+	coalesce(ctl.post_paid_late_fee , 0),'\',\'',
+	co.order_type,'\',\'',
+	coalesce(ctl.post_wav_prin , 0) - coalesce(ctl.pre_wav_prin , 0),'\',\'',
+	coalesce(ctl.post_wav_int , 0) - coalesce(ctl.pre_wav_int , 0),'\',\'',
+	coalesce(ctl.post_wav_pen , 0) - coalesce(ctl.pre_wav_pen , 0) ,'\',\'',
+	coalesce(ctl.post_wav_late_fee , 0) - coalesce(ctl.pre_wav_late_fee , 0),'\',\'',
+	coalesce(ctl.post_wav_guar_fee , 0) - coalesce(ctl.pre_wav_guar_fee , 0),'\',\'',
+	coalesce(ctl.post_wav_pre_fee , 0) - coalesce(ctl.pre_wav_pre_fee , 0),'\',\'',
+	'20240320','\'),')
+from
+	loancore.cls_term_log ctl
+left join loancore.cls_order co on
+	ctl.adjust_id = co.ext_biz_order_id
+left JOIN repayengine.repay_apply ra on
+    co.orig_order_id = ra.repay_apply_no
+where
+	ctl.adjust_type in ('REPAY')
+	and ctl.bill_no in ('AS202403201000058');

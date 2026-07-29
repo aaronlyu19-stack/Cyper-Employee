@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+
+skinparam sequence {
+	skinparam backgroundColor #EEEBDC
+    skinparam handwritten true
+    skinparam sequence {
+    	ArrowColor DeepSkyBlue
+    	ActorBorderColor DeepSkyBlue
+    	LifeLineBorderColor blue
+    	LifeLineBackgroundColor #A9DCDF
+
+    	ParticipantBorderColor DeepSkyBlue
+    	ParticipantBackgroundColor DodgerBlue
+    	ParticipantFontName Impact
+    	ParticipantFontSize 17
+    	ParticipantFontColor #A9DCDF
+
+    	ActorBackgroundColor aqua
+    	ActorFontColor DeepSkyBlue
+    	ActorFontSize 17
+    	ActorFontName Aapex
+    }
+}
+alt 通过线下还款工单号或分期号
+
+    AOmgr -> AO: incomeTrade（查询交易信息）
+    AO -> loan: 查询交易信息
+    loan --> AO: 返回交易信息
+    AO --> AOmgr: 返回交易信息
+end
+
+alt 发单
+    AOmgr -> AO: 发起还款冲销工单
+    AO -> AO:校验TC记录是否正在处理中
+    AO -> flowplus: 正式提起发单
+    flowplus --> AO: 返回工单号及状态
+    AO -> AO: 更新相关表信息
+end
+
+alt 多级审核
+    note left of flowplusMgr : 冲销>=200流程有所变化
+    flowplusMgr -> flowplus: 下一步审核
+    flowplus ->] : << 发出通用审核消息 >>
+end
+
+alt 踢退（结案）
+    flowplusMgr -> flowplus: 踢退
+    flowplus ->] : << 发出通用踢退消息 >>
+    AO <--] : <<接受工单系统踢退消息>>
+    AO -> AO: 更新相关表信息
+end
+
+alt 过期（结案）
+    flowplus ->] : << 发出通用过期消息 >>
+    AO <--] : <<接受工单系统通用过期消息>>
+    AO -> AO: 更新相关表信息
+end
+
+alt 最后一步审核通过（结案）
+    flowplusMgr -> flowplus: 审核通过
+    flowplus ->] : << loan.exchange.accountingAdjustDone >>
+    flowplus -> AO : 回调接口/repayreverse/approved
+    AO -> AO:校验信息
+    AO ->] : <<发出loan冲销请求消息accountingoperation.exchange.rebuildAdjus>>
+    loan <--] : 接受AO的 冲销消息
+    loan -> loan : 冲销
+    AO <--] : <<接受loan冲销消息loan.exchange.accountingAdjustDone>>
+    note left:冲销失败在消息中提体现
+    AO -> AO: 更新相关表信息
+end
+
+@enduml

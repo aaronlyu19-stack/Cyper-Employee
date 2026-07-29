@@ -1,0 +1,145 @@
+.half-modal-coupon-not-coupon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 690px;
+  height: 120px;
+  min-height: 120px;
+  margin-top: 32px;
+  padding: 0 36px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #c2daf1;
+  border-radius: 16px;
+
+  &-name {
+    color: #000;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: 32px; /* 114.286% */
+  }
+
+  &-icon {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+    min-height: 60px;
+  }
+}
+
+.half-modal-coupon-content-coupon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 690px;
+  height: 260px;
+  min-height: 260px;
+  margin-top: 32px;
+  padding: 28px 24px 0;
+  overflow: hidden;
+  background: linear-gradient(
+    96deg,
+    #eef7ff 1.98%,
+    #fff 49.52%,
+    #f2f9ff 103.24%
+  );
+  background-size: 690px 260px;
+  // border: 2px solid #c2daf1;
+  border-radius: 16px;
+
+  &-text {
+    color: #666;
+    font-weight: 400;
+    font-size: 22px;
+    font-family: PingFang SC;
+    font-style: normal;
+    line-height: 32px;
+
+    .line1 {
+      color: #000;
+      font-weight: 600;
+      font-size: 36px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 32px; /* 88.889% */
+    }
+
+    .line2 {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 16px;
+
+      .line2-time {
+      }
+
+      .line2-value {
+        margin-top: -8px;
+        margin-right: 20px;
+        color: #000;
+        font-weight: 400;
+        font-size: 32px;
+        font-family: PingFang SC;
+        font-style: normal;
+        line-height: 32px; /* 100% */
+        text-align: right;
+
+        .line2-value-number {
+          color: #377be6;
+          font-weight: 500;
+          font-size: 32px;
+          font-family: PingFang SC;
+          font-style: normal;
+          line-height: 32px;
+        }
+      }
+    }
+
+    .line3 {
+      position: relative;
+      width: 630px;
+      height: 2px;
+      margin-top: 32px;
+      // border-bottom: 2px dashed #c2daf1;
+      border-bottom: 2px dashed #0000;
+    }
+
+    .line4 {
+      margin-top: 28px;
+      color: #666;
+      font-weight: 400;
+      font-size: 22px;
+      font-family: PingFang SC;
+      font-style: normal;
+      line-height: 32px; /* 145.455% */
+    }
+  }
+
+  &-icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+    min-height: 60px;
+  }
+}
+
+.half-modal-coupon-content-coupon-selected {
+  border: 2px solid #1d96e5;
+}
+
+.half-modal-coupon-content-coupon-disabled {
+  opacity: 0.6;
+  filter: grayscale();
+}

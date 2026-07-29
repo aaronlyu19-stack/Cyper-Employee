@@ -1,0 +1,51 @@
+{
+  "buttonInfo": [
+    {
+      "light": false,
+      "text": "回到首页",
+      "url": "huanbei://tab/O"
+    },
+    {
+      "light": true,
+      "text": "再借一笔",
+      "url": "huanbei://borrow?bizType=CASH"
+    }
+  ],
+  "describe": "\u003Cspan style='font-family: PingFangSC-Medium;'\u003E当前额度为3,062.31元\u003C/span\u003E&nbsp;&nbsp;\u003Cspan style='font-family: PingFangSC-Regular;'\u003E您可再次发起借款\u003C/span\u003E",
+  "repayResultSuccessBannerInfo": {
+    "deductBackgroundImageUrl": "https://lattehtml.sit.lattebank.com/storemgr/upload//78paftnb8pm.png",
+    "deductContentMarkDown": "\u003Cspan style='color:#FF5A2B;font-weight:bold;font-size:14px;text-shadow:0 2px 4px #FCEAEB;'\u003E优质用户享返现抽奖！\u003C/span\u003E\u003Cbr /\u003E\u003Cspan style='color:#FF6C42;font-size:12px;'\u003E还款成功后有机会赢返现奖励，信用越好概率越高\u003C/span\u003E"
+  },
+  "repayResultSuccessInfo": {
+    "repayAmountDetailItemList": [
+      {
+        "itemContent": "\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E¥1920.18\u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款总额\u003C/span\u003E"
+      }
+    ],
+    "repayAmountItemList": [
+      {
+        "itemContent": "\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E¥1920.18\u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款金额\u003C/span\u003E"
+      },
+      {
+        "itemContent": "\u003Cspan style='color: #9A9DA0; font-size: 12px; padding-right: 14px'\u003E\u003Cspan style='color: #FE6338'\u003E返现金额\u003C/span\u003E以最终还款结果为准\u003C/span\u003E",
+        "itemKey": ""
+      }
+    ],
+    "repayOrderInfoList": [
+      {
+        "itemContent": "\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E本次共提交1笔订单\u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款订单\u003C/span\u003E"
+      }
+    ],
+    "repayWayInfoList": [
+      {
+        "imageIcon": "https://lattestatic.lattebank.com/icon_gongshang@3x.png",
+        "itemContent": "\u003Cimg src='https://lattestatic.lattebank.com/icon_gongshang@3x.png'/\u003E\u003Cspan style='color: #333E45; font-size: 12px; padding-right: 14px'\u003E工商银行（9944\u0029 \u003C/span\u003E",
+        "itemKey": "\u003Cspan style='color: #9A9DA0; font-size: 12px'\u003E还款方式\u003C/span\u003E"
+      }
+    ]
+  },
+  "status": "REPAY_SUCCESS"
+}

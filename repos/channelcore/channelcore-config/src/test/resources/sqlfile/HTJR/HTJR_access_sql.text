@@ -1,0 +1,9 @@
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','access','RESPONSE',0,'success','方法调用是否成功',NULL,NULL,'$.success','Boolean',NULL,NULL,NULL,NULL,'true',NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'code','错误码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'desc','错误码对应描述',NULL,NULL,'$.desc','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'data','返回数据',NULL,NULL,'$.data','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'key','解密密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM'),
+('HTJR','access','RESPONSE',1,'outOrderNo','授信外部单号',NULL,'String','$.data.outOrderNo','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:26:53', 'SYSTEM', '2024-07-04 20:26:53', 'SYSTEM');

@@ -1,0 +1,64 @@
+{
+  "assetId": "FOCUS_LOAN",
+  "bank": "FOCUS_LOAN",
+  "buttomButton": {
+    "buttonName": "提前结清",
+    "buttonType": "EARLY_REPAY",
+    "sticky": true
+  },
+  "cusOrderNo": "REQ-34783-cus-order",
+  "mainCardPendingRepayInfoItem": {
+    "mainTitle": "剩余总待还(元)",
+    "orderStatusDesc": "还款中",
+    "totalPendingRepayAmt": "1,205.47"
+  },
+  "middleRepayButtonInfoItem": {
+    "buttonName": "去还款",
+    "itemGuideIconUrl": "https://img.lrlz.com/mobile/hxj/billDetail/tips_icon.png",
+    "itemGuideTips": "您有待还款账单，请按时还款",
+    "pendingRepayPlanNoList": ["REQ-34783-stage-1", "REQ-34783-stage-2"]
+  },
+  "negotiateOrder": false,
+  "orderNo": "REQ-34783-order",
+  "orderStatus": "REPAYING_REMIND",
+  "orderStatusDesc": "还款中",
+  "productCd": "CASH",
+  "repayPlanInfoItem": [
+    {
+      "discountTag": "",
+      "feeDetailsDesc": "本金¥70.47+息费¥29.99",
+      "feeExplanation": "其他费用包括资产管理公司收取的资产咨询顾问服务费",
+      "planRepayStatus": "EXCEED",
+      "rebateAmtDesc": "",
+      "repayAmt": 10046,
+      "repayAmtStr": "¥100.46",
+      "repayDate": "2026.02.12",
+      "repayDateTag": "",
+      "stageNo": 1,
+      "stagePlanNo": "REQ-34783-stage-1",
+      "stageStr": "第1期"
+    },
+    {
+      "discountTag": "",
+      "feeDetailsDesc": "本金¥72.58+息费¥27.88",
+      "feeExplanation": "其他费用包括资产管理公司收取的资产咨询顾问服务费",
+      "planRepayStatus": "LENDING",
+      "rebateAmtDesc": "",
+      "repayAmt": 10046,
+      "repayAmtStr": "¥100.46",
+      "repayDate": "2026.03.12",
+      "repayDateTag": "",
+      "stageNo": 2,
+      "stagePlanNo": "REQ-34783-stage-2",
+      "stageStr": "第2期"
+    }
+  ],
+  "repayRemindItem": {
+    "repayRemindAddTips": "为避免忘记还款，请添加提醒",
+    "repayRemindIconUrl": "",
+    "repayRemindMainTips": "还款日前，请确保默认还款卡资金充足，系统会在7：00、18：00这两个时间段进行自动扣款，扣款结果将以短信形式发送"
+  },
+  "topLendInfoStr": "2026-01-12 ｜ 借款1,000.00 元 ｜共12期",
+  "totalStage": 2,
+  "uncooperativeAsset": false
+}

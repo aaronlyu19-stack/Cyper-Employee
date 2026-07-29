@@ -1,0 +1,150 @@
+/**
+ * 验证码输入内容样式
+ */
+@import '../../../../variables.less';
+
+.cooperationRepayVcodeContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: (12px * @scale);
+  background-color: #fff;
+}
+
+.cooperationRepayVcodeContentLine1 {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: (315px * @scale);
+  margin-top: (5px * @scale);
+  color: #333;
+  font-weight: 500;
+  font-size: (12px * @scale);
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: normal;
+}
+
+.cooperationRepayVcodeContentLine1Btn {
+  color: #1d96e5;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.hasSend {
+  color: #9a9da0;
+}
+
+.notSend {
+  color: #1d96e5;
+}
+
+.cooperationRepayVcodeContentLine2 {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: (315px * @scale);
+  height: (40px * @scale);
+  margin-top: (16px * @scale);
+}
+
+.cooperationRepayVcodeContentLine2Input {
+  width: (250px * @scale);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  font-weight: 400;
+  font-size: (32px * @scale);
+  font-family: shuhe-regular;
+  font-style: normal;
+  line-height: normal;
+  border: none;
+  outline: none;
+  appearance: none;
+}
+
+.cooperationRepayVcodeContentLine2Input::placeholder {
+  color: #dedede;
+  font-size: (19px * @scale);
+}
+
+.cooperationRepayVcodeContentLine2Clearicon {
+  position: absolute;
+  right: (59px * @scale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: (30px * @scale);
+  min-width: (30px * @scale);
+  height: (24px * @scale);
+  min-height: (24px * @scale);
+}
+
+.clearIcon {
+  width: (14px * @scale);
+  min-width: (14px * @scale);
+  height: (14px * @scale);
+  min-height: (14px * @scale);
+  background-image: url('../../../../img/clearIcon.png');
+  background-size: cover;
+}
+
+.cooperationRepayVcodeContentLine2Btn {
+  flex-shrink: 0;
+  width: (52px * @scale);
+  height: (24px * @scale);
+  color: #fff;
+  font-weight: 400;
+  font-size: (11px * @scale);
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: (24px * @scale);
+  text-align: center;
+  background: #1d96e5;
+  border-radius: (12.5px * @scale);
+  cursor: pointer;
+}
+
+.cooperationRepayVcodeContentLine3 {
+  flex-shrink: 0;
+  width: (315px * @scale);
+  height: (1px * @scale);
+  background: #1d96e5;
+  border-radius: (1px * @scale);
+  opacity: 0.8841;
+}
+
+.cooperationRepayVcodeContentLine4 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: (315px * @scale);
+  height: (18px * @scale);
+  margin-top: (14px * @scale);
+  color: #5c5c5c;
+  font-weight: 400;
+  font-size: (12px * @scale);
+  font-family: PingFang SC;
+  font-style: normal;
+  line-height: (18px * @scale);
+}
+
+.cooperationRepayVcodeContentLine4Errormsg {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: red;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cooperationRepayVcodeContentLine4ChangeMobile {
+  flex-shrink: 0;
+  margin-left: (8px * @scale);
+  cursor: pointer;
+}

@@ -1,0 +1,58 @@
+@startuml
+alt 还款冲销附件上传下载功能
+    AOmgr -> AO: 上传（包括pdf,jpg等文件）
+    AO->acountentry: 上传
+    return 文件id，下载路径等
+    AOmgr -> AO: 储存文件id，下载路径等信息
+    |||
+    AOmgr -> AO: 获取目标文件下载信息
+    AOmgr -> acountentry: 下载文件
+end
+
+alt 冲销与挂销账联
+    AO-> loan: 正式冲销
+    return 冲销成功
+    AO-> loan: 根据还款流水号获取（repay_trans_log）还款方式
+
+    alt 主动、批扣、催收全额扣款（数禾扣）
+        AO-> payment: 获取该还款流水的转账信息
+        return 转账信息
+        note over AO : 工单号：还款冲销工单号
+        note over AO : 入账金额：转换成负数
+        note over AO : 发单人：冲销工单发单人员
+        note over AO : 备注：线下还款冲销入账
+        AO -> AO: 新增挂账记录（溢缴款表）
+        AO -> AO: 新增销账记录
+        |||
+    else 催收部分扣款（资方扣）
+        AO-> docking: 获取该还款流水的转账信息
+        return 转账信息
+        AO -> AO: 新增挂账记录（溢缴款表）
+        AO -> AO: 新增销账记录
+    else 线下缴款（数禾账户）
+        note over AO: 从销账记录中获取流水号对应金额
+        note over AO: 工单号：还款冲销工单号
+        AO -> AO: 更新溢缴款表
+        AO -> AO: 新增销账记录
+    end
+end
+
+@enduml
+
+@startuml
+start
+repeat
+  :冲销;
+repeat while (成功?)
+
+start
+if (代偿or回购？) then (yes)
+elseif (未代偿且还款未通知资金方？) then (yes)
+  :删除还款成功的标志
+  无需通知资金方还款成功;
+elseif (未代偿且还款已通知资金方？) then (yes)
+  :将分润标志修改为代偿标志;
+endif
+stop
+@enduml
+

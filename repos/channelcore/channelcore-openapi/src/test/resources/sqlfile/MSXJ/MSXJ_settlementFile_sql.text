@@ -1,0 +1,13 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','结算对账文件','settlementFile','$.method','settlementFile','settlementFile',1,'FILE',NULL,NULL,NULL,'2024-06-20 21:07:57', 'SYSTEM','2024-06-20 21:07:57', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','settlementFile','FILE',1,'partnerCode','合作方编码','$.partnerCode','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'uniqueId','用户标识','$.uniqueId','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'applyNo','申请单号','$.applyNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'loanNo','提现流水号','$.loanNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'loanAmt','放款金额','$.loanAmt','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'loanDate','放款时间','$.loanDate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'firstLoan','是否首贷','$.firstLoan','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'settlementRatio','结算比例','$.settlementRatio','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM'),
+('MSXJ','settlementFile','FILE',1,'settlementAmt','结算金额','$.settlementAmt','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 21:07:57', 'SYSTEM', '2024-06-20 21:07:57', 'SYSTEM');

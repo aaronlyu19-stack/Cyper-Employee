@@ -1,0 +1,273 @@
+{
+  "reqNumber": "REQ-34783",
+  "generatedAt": "2026-06-05 10:29:47",
+  "status": "completed",
+  "currentPhase": "completed",
+  "timing": {
+    "c-fe-design-req-analysis": {
+      "startedAt": "2026-06-05 10:29:47",
+      "completedAt": "2026-06-05 10:34:01",
+      "durationMs": 254000
+    },
+    "c-fe-design-codebase-exploration": {
+      "startedAt": "2026-06-05 10:34:01",
+      "completedAt": "2026-06-05 11:04:57",
+      "durationMs": 1856000
+    },
+    "c-fe-design-tech-clarify": {
+      "startedAt": "2026-06-05 11:05:16",
+      "completedAt": "2026-06-05 11:06:10",
+      "durationMs": 54000
+    },
+    "c-fe-design-arch-design": {
+      "startedAt": "2026-06-05 11:06:10",
+      "completedAt": "2026-06-05 16:38:56",
+      "durationMs": 19966000
+    },
+    "c-code-gen-plan": {
+      "startedAt": "2026-06-05 16:39:52",
+      "completedAt": "2026-06-05 16:50:47",
+      "durationMs": 655000
+    },
+    "c-code-gen-code-gen": {
+      "startedAt": "2026-06-05 16:50:47",
+      "completedAt": "2026-06-07 16:42:55",
+      "durationMs": 172328000
+    },
+    "c-code-gen-review-commit": {
+      "startedAt": "2026-06-07 16:43:37",
+      "completedAt": "2026-06-07 17:11:07",
+      "durationMs": 1650000
+    },
+    "c-code-gen-mock-gen": {
+      "startedAt": "2026-06-08 09:36:28",
+      "completedAt": "2026-06-08 09:49:51",
+      "durationMs": 803000
+    },
+    "c-test-test-report": {
+      "startedAt": "2026-06-08 09:58:51",
+      "completedAt": "2026-06-08 12:05:32",
+      "durationMs": 7601000
+    },
+    "c-test-final-commit": {
+      "startedAt": "2026-06-08 12:06:25",
+      "completedAt": "2026-06-08 12:10:24",
+      "durationMs": 239000
+    }
+  },
+  "tasks": [
+    {
+      "id": "task-001",
+      "phase": "code-gen",
+      "type": "service",
+      "name": "生成提前结清问卷 service 与接口类型",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-05 16:59:15",
+      "completedAt": "2026-06-05 17:00:26"
+    },
+    {
+      "id": "task-002",
+      "phase": "code-gen",
+      "type": "molecule",
+      "name": "生成 SurveyHeader 头部组件",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-05 17:00:55",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-003",
+      "phase": "code-gen",
+      "type": "molecule",
+      "name": "生成 SurveyQuestionCard 题目卡片组件",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-004",
+      "phase": "code-gen",
+      "type": "molecule",
+      "name": "生成 SurveyFooter 底部操作组件",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-005",
+      "phase": "code-gen",
+      "type": "hook",
+      "name": "生成 useSurveyAnswerState 答案状态 Hook",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-006",
+      "phase": "code-gen",
+      "type": "hook",
+      "name": "生成 useSurveyNavigation 题目导航 Hook",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-007",
+      "phase": "code-gen",
+      "type": "hook",
+      "name": "生成 useSurveyStateReset 状态清理 Hook",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-008",
+      "phase": "code-gen",
+      "type": "organism",
+      "name": "生成 EarlySettlementSurvey 弹窗组件",
+      "status": "completed",
+      "dependsOn": [
+        "task-002",
+        "task-003",
+        "task-004",
+        "task-005",
+        "task-006",
+        "task-007"
+      ],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-009",
+      "phase": "code-gen",
+      "type": "track",
+      "name": "生成提前结清问卷一代埋点",
+      "status": "completed",
+      "dependsOn": [],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-010",
+      "phase": "code-gen",
+      "type": "hook",
+      "name": "生成 useEarlySettlementSurveySubmit 提交流程 Hook",
+      "status": "completed",
+      "dependsOn": [
+        "task-001",
+        "task-009"
+      ],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-011",
+      "phase": "code-gen",
+      "type": "hook",
+      "name": "生成 useEarlySettlementSurvey 问卷流程 Hook",
+      "status": "completed",
+      "dependsOn": [
+        "task-001",
+        "task-009",
+        "task-010"
+      ],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-012",
+      "phase": "code-gen",
+      "type": "page",
+      "name": "接入借还详情页提前结清问卷流程",
+      "status": "completed",
+      "dependsOn": [
+        "task-001",
+        "task-008",
+        "task-009",
+        "task-010",
+        "task-011"
+      ],
+      "startedAt": "2026-06-07 16:41:26",
+      "completedAt": "2026-06-07 16:41:26"
+    },
+    {
+      "id": "task-013",
+      "phase": "review-commit",
+      "type": "review",
+      "name": "代码评审",
+      "status": "completed",
+      "dependsOn": [
+        "task-001",
+        "task-002",
+        "task-003",
+        "task-004",
+        "task-005",
+        "task-006",
+        "task-007",
+        "task-008",
+        "task-009",
+        "task-010",
+        "task-011",
+        "task-012"
+      ],
+      "startedAt": "2026-06-07 17:04:36",
+      "completedAt": "2026-06-07 17:04:36"
+    },
+    {
+      "id": "task-014",
+      "phase": "review-commit",
+      "type": "commit",
+      "name": "创建业务源码 Git commit",
+      "status": "completed",
+      "dependsOn": [
+        "task-013"
+      ],
+      "startedAt": "2026-06-07 17:10:43",
+      "completedAt": "2026-06-07 17:10:43"
+    },
+    {
+      "id": "task-015",
+      "phase": "test-report",
+      "type": "test",
+      "name": "功能测试",
+      "status": "completed",
+      "dependsOn": [
+        "task-014"
+      ],
+      "startedAt": null,
+      "completedAt": "2026-06-08 12:05:32"
+    },
+    {
+      "id": "task-016",
+      "phase": "test-report",
+      "type": "visual",
+      "name": "视觉对比",
+      "status": "completed",
+      "dependsOn": [
+        "task-015"
+      ],
+      "startedAt": null,
+      "completedAt": "2026-06-08 12:05:32"
+    },
+    {
+      "id": "task-017",
+      "phase": "test-report",
+      "type": "report",
+      "name": "生成测试报告",
+      "status": "completed",
+      "dependsOn": [
+        "task-015",
+        "task-016"
+      ],
+      "startedAt": null,
+      "completedAt": "2026-06-08 12:05:32"
+    }
+  ],
+  "visualBaselines": {}
+}

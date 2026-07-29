@@ -1,0 +1,133 @@
+.navigation-bar-container {
+  width: 100%;
+  box-sizing: border-box;
+  user-select: none;
+
+  .navigation-bar-wrapper {
+    position: fixed;
+    top: 0;
+    z-index: 99;
+    width: 100%;
+    background-color: #fff;
+
+    &:after {
+      content: '';
+      height: 2px;
+      width: 100%;
+      background: #f4f4f4;
+      position: absolute;
+      bottom: 0;
+    }
+  }
+
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .title-bar-wrapper {
+    position: relative;
+    width: 100%;
+
+    .title-info {
+      height: 100%;
+      color: #333e45;
+      .flex-center();
+
+      &.bold-title {
+        font-weight: 500;
+      }
+    }
+
+    .other-info {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .icon {
+        width: 96px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.icon-hidden {
+          opacity: 0;
+        }
+
+        img {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      .menu {
+        width: 100%;
+        white-space: nowrap;
+        height: 100%;
+        margin-right: 30px;
+        font-size: 24px;
+        letter-spacing: 0;
+        color: #232a2e;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        &-more {
+          font-size: 30px;
+          display: block;
+          color: #707681;
+          font-weight: bold;
+          right: 30px;
+
+          &_list {
+            color: #fff;
+            width: 234px;
+            position: absolute;
+            background-color: #333e45;
+            text-align: left;
+            padding-left: 30px;
+            right: 0;
+
+            &_triangle {
+              position: absolute;
+              width: 0;
+              height: 0;
+              border: 15px solid transparent;
+              border-bottom: 16px solid rgba(0, 0, 0, 0.64);
+              top: -30px;
+              right: 50px;
+            }
+
+            &_span {
+              display: block;
+              line-height: 90px;
+              cursor: pointer;
+            }
+          }
+        }
+
+        img {
+          width: 36px;
+        }
+      }
+
+      .span-line {
+        border-bottom: 1px solid #283137;
+        width: 204px;
+        margin: 0 auto;
+      }
+
+      .menu-item-single {
+        font-size: 24px;
+        display: block;
+        color: #232a2e;
+        margin-right: 30px;
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+.networkErrorView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 120px;
+  background: transparent;
+  border-radius: 0 0 16px 16px;
+
+  &__image {
+    width: 396px;
+    height: 340px;
+    margin-top: 120px;
+    background-image: url('~@/images/common/networkError.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  &__title {
+    margin-top: 40px;
+    color: #0c3744;
+    font-size: 28px;
+    opacity: 0.6;
+  }
+
+  &__button {
+    width: 240px;
+    height: 80px;
+    margin-top: 40px;
+    color: #fff;
+    font-size: 32px;
+    line-height: 80px;
+    text-align: center;
+    background: #1d96e5;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

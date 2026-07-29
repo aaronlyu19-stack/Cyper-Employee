@@ -1,0 +1,246 @@
+{
+  "loanCount": 0,
+  "loanList": [
+    {
+      "uid": "",
+      "billNo": "",
+      "cusOrderNo": "",
+      "exBizOrderId": "",
+      "productGroupCd": "",
+      "productCd": "",
+      "productName": "",
+      "productSubCd": "",
+      "bank": "",
+      "lendFundCode": "",
+      "assetId": "",
+      "businessType": "",
+      "bankCardId": "",
+      "loanTerm": 0,
+      "loanPrin": 0,
+      "xfrOutPrin": 0,
+      "repayMethod": "",
+      "withdrawAmt": 0,
+      "withdrawDate": "",
+      "termNo": 0,
+      "loanStatus": "",
+      "exceedStatus": "",
+      "currBal": 0,
+      "unpaidAmt": 100,
+      "depositBal": 0,
+      "settleReduceAmount": 0,
+      "nextCycleDate": "",
+      "lastPaidDate": "",
+      "paidOutDate": "",
+      "cutOverDueStage": "",
+      "overDueDate": "",
+      "overDueTerm": 0,
+      "overDueDays": 0,
+      "overDuePrin": 0,
+      "overDueInt": 0,
+      "overDueGuranteeFee": 0,
+      "overDuePen": 0,
+      "overDueMulctFee": 0,
+      "overDueLateFee": 0,
+      "overDueTxnFee": 0,
+      "overDueServFee": 0,
+      "riskIntRate": 0.0,
+      "overDueAmt": 0,
+      "guaranteeFee": 0,
+      "upaidGuarnteeFee": 0,
+      "expireDate": "",
+      "returnAmt": 0,
+      "returnCnt": 0,
+      "schRefundAmt": 0,
+      "totRefundAmt": 0,
+      "totCompensateRefund": 0,
+      "refund": false,
+      "couponId": "",
+      "interestRatePeriod": "",
+      "interestRate": 0.0,
+      "fundDepIntRate": 0.0,
+      "penRate": 0.0,
+      "fundCostIntRate": 0.0,
+      "loanType": "",
+      "channel": "",
+      "calculationMethod": "",
+      "extOrderType": "",
+      "processTagType": "",
+      "processTagTime": "",
+      "processSoldTo": "",
+      "processTagContent": "",
+      "handleTagType": "",
+      "handleTagTime": "",
+      "handleSoldTo": "",
+      "handleTagContent": "",
+      "fullRefundInd": "",
+      "createdAt": "",
+      "updatedAt": "",
+      "orderRespDesc": "",
+      "termList": [
+        {
+          "termId": "",
+          "termNo": "",
+          "stmtNo": "",
+          "pmtDueDate": "",
+          "deductType": "",
+          "schdAmt": 0,
+          "paidAmt": 0,
+          "overDueAmt": 0,
+          "wavAmt": 0,
+          "coupInt": 0,
+          "coupGuarFee": 0,
+          "ageCd": "",
+          "processTagType": "",
+          "processTagTime": "",
+          "processSoldTo": "",
+          "processTagContent": "",
+          "handleTagType": "",
+          "handleTagTime": "",
+          "handleSoldTo": "",
+          "handleTagContent": "",
+          "paidOutDate": "",
+          "paidOutTime": "",
+          "termStatus": "",
+          "exceedStatus": "",
+          "overDueDays": 0,
+          "returnDepositBal": 0,
+          "payFlag": "",
+          "createdAt": "",
+          "updatedAt": "",
+          "bnpList": [
+            {
+              "bnpType": "",
+              "bnpName": "",
+              "overDueAmt": 0,
+              "schdAmt": 0,
+              "schdTotAmt": 0,
+              "refundAmt": 0,
+              "paidAmt": 0,
+              "unpaidAmt": 0,
+              "adjAmt": 0,
+              "couponAmt": 0,
+              "wavAmt": 0,
+              "schdTotRebateAmt": 0,
+              "leftRebateAmt": 0,
+              "rebatedAmt": 0,
+              "origSchdAmt": 0,
+              "origRebateAmt": 0
+            }
+          ],
+          "schdTotRebateAmt": 0,
+          "leftRebateAmt": 0,
+          "rebatedAmt": 0,
+          "termReduceAdjust": "",
+          "subBnpList": [
+            {
+              "bnpType": "",
+              "bnpName": "",
+              "schdAmt": 0,
+              "schdTotAmt": 0,
+              "paidAmt": 0,
+              "unpaidAmt": 0,
+              "adjAmt": 0,
+              "couponAmt": 0,
+              "origSchdAmt": 0
+            }
+          ],
+          "soldPayoff": "",
+          "soldPayoffTime": ""
+        }
+      ],
+      "lendConfigs": {
+        "configProductLimitOfRate": 0.0,
+        "productLimitOfRate": 0.0,
+        "rateCalculationStandard": "",
+        "warrantyFeeLimitOfRate": 0.0,
+        "fundLimitOfRate": 0.0,
+        "fundRate": 0.0,
+        "realAnnualFeeRate": 0.0,
+        "realRateWithRebateAmount": 0.0,
+        "realFundRate": 0.0
+      },
+      "settleConfigs": {
+        "settlementCalculationMethod": "",
+        "costBaffleType": "",
+        "configCostBaffleRate": 0.0,
+        "costBaffleRate": 0.0,
+        "earlySettleJudgeType": "",
+        "incomeOrder": [
+          {
+            "element": "",
+            "order": 0
+          }
+        ],
+        "allowCouponComponents": [
+          ""
+        ],
+        "overchargeRefund": false,
+        "minRefundAmount": 0.0,
+        "freeFeeBo": {
+          "stageCycle": "",
+          "val": 0,
+          "componentsEnumList": [
+            ""
+          ],
+          "valType": ""
+        },
+        "couponEffectiveType": ""
+      },
+      "penaltyConfigs": {
+        "penaltyRate": 0.0,
+        "penaltyComponents": "",
+        "rollBackFeeBo": {
+          "stageCycle": "",
+          "val": 0,
+          "componentsEnumList": [
+            ""
+          ],
+          "valType": ""
+        }
+      },
+      "lpr": 0.0,
+      "upperLimitOfRate": 0.0,
+      "interestAprRate": 0.0,
+      "calculatorVersion": "",
+      "lendStatus": "",
+      "applyTime": "",
+      "totalRefundableAmt": 0,
+      "repayRefundableAmt": 0,
+      "rebateRefundableAmt": 0,
+      "lastSettleDate": "",
+      "lastSettlePaidInt": 0,
+      "lastSettlePaidGuarFee": 0,
+      "paidAmt": 0,
+      "subComponentType": [
+        ""
+      ],
+      "isHbaseSource": false,
+      "guaranteeCompany": "",
+      "guaranteeCreditCode": "",
+      "negotiateStatus": "",
+      "negotiateDate": "",
+      "negotiateInvalidDate": "",
+      "negotiateStagePlanList": [
+        {
+          "termNo": 0,
+          "termStatus": "",
+          "pmtDueDate": "",
+          "schdTotalAmt": 0,
+          "paidAmt": 0,
+          "unPaidAmt": 0,
+          "paidOutTime": "",
+          "payFlag": ""
+        }
+      ],
+      "isLending": "",
+      "fundTag": "",
+      "collaborativeEntity": "",
+      "hbaseSource": false
+    }
+  ],
+  "respCode": "",
+  "respDesc": ""
+}
+
+
+

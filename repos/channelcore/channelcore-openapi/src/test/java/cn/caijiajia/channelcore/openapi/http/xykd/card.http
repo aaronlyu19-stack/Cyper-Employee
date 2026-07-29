@@ -1,0 +1,126 @@
+### 查询支持银行列表
+POST /channelcore/openapi/test/XYKD/queryBank HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 查询已绑卡列表
+POST /channelcore/openapi/test/XYKD/queryCard HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 绑卡(首次)
+POST /channelcore/openapi/test/XYKD/bindCard HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd",
+    "name": "史雅涵",
+    "identity": "42010119800724446X",
+    "cardNo": "6222023605477741776",
+    "bankCode": "ICBC",
+    "cardMobile": "13576397628"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 绑卡验证(首次)
+POST /channelcore/openapi/test/XYKD/signingCard HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd",
+    "bindCardNo": "PAYMENT_b401a16d-64a4-41dd-b75c-3127622546f5",
+    "smsCode": "123456"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 借款二次绑卡(交易鉴权接口之后调用,当交易鉴权接口返回需要短验)
+POST /channelcore/openapi/test/XYKD/tradeSms HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd",
+    "loanOrderId": "1234561234561234",
+    "bankCardId": "7b00c38f-b59d-411a-9ea7-a15aa00118f2",
+    "smsScene": "VERIFY"
+  },
+  "timestamp": 1687746922,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}
+
+### 还款二次绑卡(再还款试算之后调用,没次都会调用)
+POST /channelcore/openapi/test/XYKD/tradeSms HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "HUANBEI",
+  "sign": "48789c6607be6191e040021b3ac95b8d",
+  "flowNo": "161306ca-352c-4df6-9969-79e6a40a1f99",
+  "key": "pjjgpbAKLJjDILW58f8Kn3IrQ90w1vrBGk/9sAaFJxCN0IT+7CctRR4jJs+KuP12N4mUq/IThf7NOp6dyKDTzGEJcruIbiWX4uJBIEDdagQhHot/lvJ/HdXM7Wv7wf249MwMAvNmwthQy+42CuSYZyfqyPy9LAe9qNSkEYVGWz0=",
+  "content": {
+    "loanOrderId": "307224765942202405",
+    "xyUserId": "07a803750ec849dabf2f2e5c59d33fe0",
+    "smsScene": "REPAY"
+  },
+  "timestamp": 1687692001
+}
+
+### 借还款短信验证
+POST /channelcore/openapi/test/XYKD/tradeSmsVerify HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "referralKey": "hb",
+  "key": "dwdwdadwada",
+  "content": {
+    "xyUserId": "12342345dsdd",
+    "loanOrderId": "1234561234561234",
+    "bankCardId": "7b00c38f-b59d-411a-9ea7-a15aa00118f2",
+    "smsCode": "123456"
+  },
+  "timestamp": 1687692001,
+  "sign": "dwadwdkkkkdwakdkwakdkwakda",
+  "flowNo": "{% mock 'guid' %}"
+}

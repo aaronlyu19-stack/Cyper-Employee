@@ -1,0 +1,149 @@
+.dcp-detail {
+  position: relative;
+  color: #333e45;
+  font-size: 28px;
+  font-family: PingFangSC-Regular;
+  letter-spacing: 0;
+
+  &-main-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 480px;
+  }
+
+  &-main {
+    width: 100%;
+    font-size: 28px;
+    text-align: center;
+    border-radius: 200px;
+
+    &_total {
+      margin-top: 12px;
+      font-size: 80px;
+      font-family: shuhe-bold;
+      line-height: 72px;
+
+      &_line {
+        width: 280px;
+        height: 2px;
+        margin: 7.5px auto 19.5px;
+        line-height: 40px;
+        border-bottom: 1px solid #4e8ce5;
+      }
+    }
+
+    span {
+      display: block;
+    }
+
+    .text-bot {
+      margin-top: 20px;
+
+      &-limit {
+        color: #fc3b3b;
+      }
+    }
+  }
+
+  &-btn-box {
+    margin: 0 auto;
+    line-height: 80px;
+    text-align: center;
+
+    &_limit {
+      height: 80px;
+      margin: 20px auto 80px;
+      padding: 0 72px;
+      color: #fff;
+      font-weight: 400;
+      font-size: 32px;
+      font-family: PingFangSC-Regular;
+      line-height: 32px;
+      letter-spacing: 0;
+      text-align: center;
+      background: #1d96e5;
+      border-radius: 50px;
+    }
+  }
+
+  &-body {
+    margin: 0 30px 30px;
+
+    &_title {
+      margin: 30px auto 20px;
+      color: #333e45;
+      font-weight: bold;
+      font-size: 30px;
+    }
+
+    &_box {
+      font-size: 24px;
+      background-color: rgba(187, 224, 249, 0.1);
+      border-radius: 16px;
+    }
+
+    &_available {
+      display: flex;
+      flex-direction: column;
+      padding-left: 30px;
+
+      &_label {
+        margin: 20px auto 4px 0;
+
+        &_title {
+          opacity: 0.8;
+        }
+
+        &_tip {
+          margin-left: 16px;
+        }
+      }
+
+      &_val {
+        margin: 12px auto 12px 0;
+        font-size: 60px;
+        font-family: shuhe-bold;
+        line-height: 40px;
+      }
+
+      span {
+        display: inline-block;
+      }
+    }
+
+    &_detail {
+      display: flex;
+      flex-direction: row;
+      border-top: 1px solid #f0f0f0;
+
+      &_box {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding-left: 30px;
+
+        &_label {
+          margin: 20px auto 10px 0;
+        }
+
+        &_val {
+          margin: 0 auto 20px 0;
+          font-weight: bold;
+        }
+      }
+    }
+
+    &_last {
+      padding-bottom: 71px;
+    }
+  }
+
+  .line-right {
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .red {
+    color: #ff673f;
+  }
+}

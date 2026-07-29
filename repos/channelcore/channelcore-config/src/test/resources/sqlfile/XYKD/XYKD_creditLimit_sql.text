@@ -1,0 +1,77 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','额度信息查询','creditLimit','$.method','creditLimit','creditLimit',1,'HTTP_IN',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM','2023-06-21 11:34:01', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('XYKD','creditLimit','REQUEST',0,'referralKey','分配的产品id',NULL,NULL,'$.referralKey','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',0,'key','加密后的密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',0,'content','加密后的接口参数',NULL,NULL,'$.content','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Integer',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',0,'sign','数据签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',0,'flowNo','请求流水号',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',1,'applyNo','申请请求流水号','$.applyNo','String','$.content.applyNo','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','REQUEST',1,'xyUserId','用户id','$.userId','String','$.content.xyUserId','String','content',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',0,'content','加密后的返回数据',NULL,NULL,'$.content','Object',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Integer',NULL,'{"handleType":"DATE","method":"date2SecondInteger","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',0,'referralKey','分配的产品id',NULL,NULL,'$.referralKey','String',NULL,NULL,NULL,NULL,'LEXIANGJIE',NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',1,'errCode','错误码',NULL,NULL,'$.content.errCode','String','content',NULL,NULL,NULL,'0',NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',1,'errStr','错误信息',NULL,NULL,'$.content.errStr','String','content',NULL,NULL,NULL,'ok',NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',1,'data','返回数据',NULL,NULL,'$.content.data','Object','content',NULL,NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'status','额度状态',NULL,NULL,'$.content.data.status','String','data','{
+    "handleType":"CREDIT_LIMIT",
+    "method":"statusConvert",
+    "handleParam":{
+        "applyNo":"$.applyNo"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditLimitFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'limitUseErrStatus','额度不可用状态',NULL,NULL,'$.content.data.limitUseErrStatus','String','data','{
+ "handleType": "CREDIT_LIMIT",
+ "method": "limitUseErrStatusConvert",
+ "handleParam": {
+  "applyNo": "$.applyNo",
+  "availableAmount": "$.availableAmount",
+  "startLoanAmount": "$.startLoanAmount",
+  "userStatus": "$.userStatus"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.CreditLimitFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'yearRate','年化利率',NULL,NULL,'$.content.data.yearRate','BigDecimal','data','{
+ "handleType": "CREDIT_LIMIT",
+ "method": "yearRateConvert",
+ "handleParam": {
+  "feeRateInfoList": "$.feeRateInfoList"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.CreditLimitFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'loanPeriods','可借款期限',NULL,NULL,'$.content.data.loanPeriods','String','data','{
+ "handleType": "COLLECTION",
+ "method": "listToString",
+ "handleParam": {
+  "list": "$.supportPeriods"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.CollectionFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'creditLimit','授信总额度',NULL,NULL,'$.content.data.creditLimit','Integer','data','{
+ "handleType": "AMOUNT",
+ "method": "decimalYuan2Fen",
+ "handleParam": {
+  "decimalAmount": "$.creditAmount"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'remainLimit','可用额度',NULL,NULL,'$.content.data.remainLimit','Integer','data','{
+ "handleType": "AMOUNT",
+ "method": "decimalYuan2Fen",
+ "handleParam": {
+  "decimalAmount": "$.availableAmount"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.AmountFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM'),
+('XYKD','creditLimit','RESPONSE',2,'expireDate','额度失效日期',NULL,NULL,'$.content.data.expireDate','Long','data','{
+ "handleType": "DATE",
+ "method": "date2SecondInteger",
+ "handleParam": {
+  "date": "$.expireDate"
+ },
+ "className": "cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2023-06-21 11:34:01', 'SYSTEM', '2023-06-21 11:34:01', 'SYSTEM');

@@ -1,0 +1,27 @@
+SELECT
+	CONCAT('(\'',t2.cuid,'\',\'',
+	t2.serial,'\',\'',
+	t2.serial,'\',\'',
+	t1.loan_term,'\',\'',
+	t1.loan_prin,'\',\'',
+	t1.int_rate,'\',\'',
+	DATE_FORMAT(t2.created_at,'%Y%m%d%h%i%s'),'\',\'',
+	'20240725','\'),')
+FROM
+	(
+	SELECT
+		*
+	from
+		loancore.cls_loan cl
+	WHERE
+		channel = 'HTJR'
+) t1 left join (
+	SELECT
+		*
+	FROM
+		channelcore.bus_lend_order blo
+	where
+		channel = 'HTJR'
+) t2 on
+	t2.order_no = t1.bill_no
+WHERE t2.order_no in ('AS202407191000003','AS202407191000004');

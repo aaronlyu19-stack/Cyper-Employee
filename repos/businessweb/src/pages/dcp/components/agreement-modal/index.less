@@ -1,0 +1,19 @@
+@import '~@/static/css/common.less';
+@ratio: 2px;
+.modalWrap {
+  .column-align-center();
+  justify-content: center;
+}
+
+.modalContainer {
+  max-height: 475px * @ratio;
+  background-color: @color2;
+  border-radius: 12px * @ratio;
+  margin: 0 40px * @ratio;
+  padding: 10px * @ratio 0 20px * @ratio;
+  .column-align-center();
+}
+
+.modalBody {
+  overflow: hidden;
+}

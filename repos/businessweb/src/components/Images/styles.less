@@ -1,0 +1,24 @@
+.img-adaptive-component-container {
+  width: 100%;
+  background: #ffffff;
+  padding: 0 20px;
+
+  &.scroll-imgs {
+    white-space: nowrap;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    line-height: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &.wrap-imgs {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

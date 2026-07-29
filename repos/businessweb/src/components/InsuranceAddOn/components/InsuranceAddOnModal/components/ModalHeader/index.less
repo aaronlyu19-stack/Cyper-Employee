@@ -1,0 +1,47 @@
+@import (reference) '~@/static/css/common.less';
+
+.header {
+  position: relative;
+  display: inline-flex;
+  justify-content: space-between;
+  min-height: 110px * @ratio;
+  color: #333;
+  font-weight: 500;
+  font-size: 22px * @ratio;
+  font-family: @fontFamily;
+  line-height: 34px * @ratio;
+  background: url('../../img/headerBg.svg') no-repeat center top;
+  background-size: contain;
+
+  .headerTitle {
+    height: 34px * @ratio;
+    margin: 32px * @ratio 0 0 24px * @ratio;
+    overflow: hidden;
+    color: #333;
+    font-weight: 500;
+    font-size: 22px * @ratio;
+    font-family: @fontFamily;
+    font-style: normal;
+    line-height: 34px * @ratio;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .headerBack {
+    display: none;
+  }
+
+  .headerClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px * @ratio;
+    padding: 15px * @ratio;
+
+    img {
+      width: 16px * @ratio;
+      height: 16px * @ratio;
+      cursor: pointer;
+    }
+  }
+}

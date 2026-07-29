@@ -1,0 +1,99 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','授信申请','creditApply','$.method','limit.apply','creditApply',1,'HTTP_IN',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM','2024-07-04 20:28:40', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('HTJR','creditApply','REQUEST',0,'appId','合作方对应的 app ID',NULL,NULL,'$.appId','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',0,'key','加密后的密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',0,'sign','数据签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',0,'params','加密后的接口参数',NULL,NULL,'$.params','Object',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',0,'timestamp','请求时间戳（秒）',NULL,NULL,'$.timestamp','Long',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',0,'flowNo','每次请求的唯一标识 ID',NULL,NULL,'$.flowNo','String',NULL,NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'applyNo','授信订单号','$.applyNo','String','$.params.applyNo','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'userId','用户 ID','$.cuid','String','$.params.userId','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'name','用户姓名','$.userBaseInfoBO.name','String','$.params.name','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'idNo','身份证号','$.userBaseInfoBO.identificationNo','String','$.params.idNo','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'mobileNo','手机号码','$.userBaseInfoBO.mobile','String','$.params.mobileNo','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'auditMobile','审核手机号码','$.userBaseInfoBO.auditMobile','String','$.params.mobileNo','String','params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'address','居住详细地址','$.userBaseInfoBO.residenceAddress','String','$.params.address','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'ocrResult','身份证OCR结果',NULL,NULL,'$.params.ocrResult','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'sex','性别','$.userBaseInfoBO.sex','String','$.params.ocrResult.gender','String','ocrResult',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'monthlyIncome','月收入','$.userBaseInfoBO.monthlyIncome','String','$.params.incomeMonth',NULL,'params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'workType','职业','$.userBaseInfoBO.workType','String',NULL,NULL,'params','{
+    "handleType":"CREDIT_APPLY",
+    "method":"workTypeConvert",
+    "handleParam":{
+        "workType":"$.params.job"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'educationEnum','用户学历','$.userBaseInfoBO.educationEnum','String',NULL,NULL,'params','{
+    "handleType":"CREDIT_APPLY",
+    "method":"educationConvert",
+    "handleParam":{
+        "education":"$.params.education"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'marriageEnum','婚姻状况','$.userBaseInfoBO.marriageEnum','String',NULL,NULL,'params','{
+    "handleType":"CREDIT_APPLY",
+    "method":"marriageConvert",
+    "handleParam":{
+        "marriage":"$.params.maritalStatus"
+    },
+    "className":"cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'ocrResult','身份证信息','$.identificationInfoBO','Object','$.params.ocrResult','Object','params',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'ocrIdNo','身份证号（OCR）','$.identificationInfoBO.identificationNo','String','$.params.ocrResult.ocrIdNo','String','ocrResult',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'ocrName','姓名（OCR）','$.identificationInfoBO.name','String','$.params.ocrResult.ocrName','String','ocrResult',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'identificationAddress','地址（OCR）','$.identificationInfoBO.identificationAddress','String','$.params.ocrResult.ocrAddress','String','ocrResult',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'ethnic','民族','$.identificationInfoBO.nation','String','$.params.ocrResult.ethnic','String','ocrResult',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'signOrg','签发机构（OCR）','$.identificationInfoBO.issueGroup','String','$.params.ocrResult.signOrg','String','ocrResult',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'validDate','身份证有效期（OCR）','$.identificationInfoBO.validDate','String',NULL,NULL,'ocrResult','{
+	"handleType": "CREDIT_APPLY",
+	"method": "validDateConvert",
+	"handleParam": {
+		"startDate": "$.params.ocrResult.cardEffectiveDate",
+		"endDate": "$.params.ocrResult.cardInvalidDate"
+	},
+	"className": "cn.caijiajia.channelcore.config.service.handle.item.CreditApplyFieldHandleVo"
+}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'fileInfos','照片等文件信息',NULL,'List','$.params.fileInfos',NULL,'params',NULL,NULL,'{"NOT_EMPTY":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'idCardFront','身份证-正面照片','$.identificationInfoBO.idCardFront','Object',NULL,'Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'idFrontUrl','身份证正面照','$.identificationInfoBO.idCardFront.filePath','String',NULL,'String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'idCardBack','身份证-反面照片','$.identificationInfoBO.idCardBack','Object',NULL,'Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'back_image','身份证反面照','$.identificationInfoBO.idCardBack.filePath','String',NULL,'String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'faceInfoBO','活体信息','$.faceInfoBO','Object',NULL,'Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'facePhoto','活体信息-活体照片','$.faceInfoBO.facePhoto','Object',NULL,'Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'faceImgUrl','质量最佳的人脸图片','$.faceInfoBO.facePhoto.filePath','String',NULL,'String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'lbsInfoBO','定位信息','$.lbsInfoBO','Object',NULL,'Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'addressProvince','居住省份','$.lbsInfoBO.province','String','$.params.provinceName','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'addressCity','居住城市','$.lbsInfoBO.city','String','$.params.cityName','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'addressDistrict','居住区','$.lbsInfoBO.countryTown','String',NULL,'String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'addressDetail','居住详细地址','$.lbsInfoBO.detailAddress','String','$.params.address','String','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'ip','ip地址','$.lbsInfoBO.ip','String','$.params.deviceInfo.ip','string','deviceInfo',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'deviceInfo','设备信息','$.deviceInfoBO','Object','$.params.deviceInfo','Object','params',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'clientIp','ip地址','$.deviceInfoBO.clientIp','String','$.params.deviceInfo.ip','string','deviceInfoBO',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'osType','设备类型','$.deviceInfoBO.osType','String','$.params.deviceInfo.os','string','deviceInfoBO',NULL,NULL,'{"NOTNULL":{}}',NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'deviceId','设备号','$.deviceInfoBO.deviceId','String','$.params.deviceInfo.oaid','string','deviceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'Imei','移动设备识别码','$.deviceInfoBO.imei','String','$.params.deviceInfo.Imei','string','deviceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',1,'relationInfos','联系人信息','$.contactInfoBO','Object','$.params.relationInfos','Object','params',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'closeName','紧急联系人1姓名','$.contactInfoBO.closeName','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'closeMobile','紧急联系人1手机号码','$.contactInfoBO.closeMobile','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactRelFst','第一联系人关系','$.contactInfoBO.contactRelFst','String',NULL,NULL,'relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactNameFst','紧急联系人1姓名','$.contactInfoBO.contactNameFst','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactNbrFst','紧急联系人1手机号码','$.contactInfoBO.contactNbrFst','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactRelSec','第二联系人关系','$.contactInfoBO.contactRelSec','String',NULL,NULL,'relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'commonName','紧急联系2姓名','$.contactInfoBO.commonName','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'commonMobile','紧急联系2手机号码','$.contactInfoBO.commonMobile','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactNameSec','紧急联系2姓名','$.contactInfoBO.contactNameSec','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'contactNbrSec','紧急联系2手机号码','$.contactInfoBO.contactNbrSec','String',NULL,'String','relationInfos',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'longitude','经度','$.lbsInfoBO.meridian','String','$.params.deviceInfo.longitude','String','deviceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','REQUEST',2,'latitude','纬度','$.lbsInfoBO.parallel','String','$.params.deviceInfo.latitude','String','deviceInfoBO',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'success','方法调用是否成功',NULL,NULL,'$.success','Boolean',NULL,NULL,NULL,NULL,'true',NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'code','错误码',NULL,NULL,'$.code','Integer',NULL,NULL,NULL,NULL,'0',NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'desc','错误码对应描述',NULL,NULL,'$.desc','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'data','返回数据',NULL,NULL,'$.data','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'sign','签名',NULL,NULL,'$.sign','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'key','解密密钥',NULL,NULL,'$.key','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',0,'timestamp','时间戳',NULL,NULL,'$.timestamp','Long',NULL,'{"handleType":"DATE","method":"currentDate2Long","handleParam":{},"className":"cn.caijiajia.channelcore.config.service.handle.item.DateFieldHandleVo"}',NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM'),
+('HTJR','creditApply','RESPONSE',1,'outOrderNo','授信外部单号',NULL,'String','$.data.outOrderNo','String','data',NULL,NULL,NULL,NULL,NULL,NULL,'2024-07-04 20:28:40', 'SYSTEM', '2024-07-04 20:28:40', 'SYSTEM');

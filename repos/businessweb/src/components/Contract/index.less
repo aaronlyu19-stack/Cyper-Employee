@@ -1,0 +1,47 @@
+.contract {
+  display: flex;
+  flex-direction: column;
+
+  .container {
+    position: relative;
+    display: flex;
+    flex: auto;
+    flex-direction: column;
+    padding: 40px 30px;
+    background-image: url(./bg.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    .content {
+      flex: auto;
+      width: 100%;
+      height: 1px;
+      border: none;
+    }
+
+    .loading {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+  }
+
+  .btn {
+    flex: none;
+    height: 100px;
+    margin-top: 60px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 100px;
+    text-align: center;
+    background: linear-gradient(91deg, #00b5e4 0.43%, #377be6 100%);
+    border-radius: 50px;
+
+    &.disabled {
+      background: linear-gradient(125deg, #99e1f5 11.89%, #afcbf5 100%);
+    }
+  }
+}

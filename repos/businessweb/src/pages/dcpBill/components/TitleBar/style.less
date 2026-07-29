@@ -1,0 +1,66 @@
+.dcpBill-title-bar-container {
+  top: 0;
+  z-index: 999;
+  box-sizing: content-box;
+  width: 100%;
+  background-image: linear-gradient(-45deg, #269dff 0%, #17c1ff 100%);
+
+  .dcpBill-status-bar {
+    width: 100%;
+  }
+
+  .black {
+    color: #000;
+  }
+
+  .white {
+    color: #fff;
+  }
+
+  .dcpBill-title-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    .cover {
+      position: absolute;
+      box-sizing: content-box;
+      width: 100%;
+      height: 100%;
+      background-color: #fff;
+      border-bottom: 1px solid #ededed;
+      opacity: 0;
+    }
+
+    .title {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      color: #fff;
+      font-weight: 500;
+      font-size: 36px;
+    }
+
+    .left {
+      z-index: 999;
+      padding-left: 30px;
+
+      img {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    .right {
+      z-index: 999;
+      padding-right: 30px;
+      color: #fff;
+      font-size: 28px;
+    }
+  }
+}

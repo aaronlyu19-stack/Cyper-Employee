@@ -1,0 +1,62 @@
+.picker-modal {
+  width: 100%;
+  background-color: #fff;
+
+  &.show {
+    max-height: 500px;
+    transition: max-height 3s ease-in;
+  }
+
+  &-title {
+    box-sizing: content-box;
+    height: 100px;
+    padding: 0 30px;
+    color: #333e45;
+    font-size: 28px;
+
+    .ok {
+      color: #ff673f;
+    }
+  }
+
+  &-content {
+    padding: 0 30px;
+
+    .rmc-picker {
+      height: 476px !important;
+    }
+
+    .rmc-picker-mask {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0)
+      ),
+        linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0)
+      );
+    }
+
+    .rmc-picker-indicator {
+      height: 68px;
+      border-top: 1px solid #d8d8d8;
+      border-bottom: 1px solid #d8d8d8;
+    }
+
+    .rmc-picker-item {
+      height: 68px;
+      color: #333e45;
+      font-size: 38px;
+      line-height: 68px;
+      opacity: 0.4;
+    }
+
+    .rmc-picker-item-selected {
+      color: #ff673f;
+      font-size: 44px;
+      opacity: 1;
+    }
+  }
+}

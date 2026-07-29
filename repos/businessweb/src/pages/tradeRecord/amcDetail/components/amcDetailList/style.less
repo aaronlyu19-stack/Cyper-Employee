@@ -1,0 +1,288 @@
+.repayTabBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 690px;
+  margin-top: 28px;
+  margin-bottom: 28px;
+  // padding: 0 30px;
+  // background: #fff;
+  border-radius: 24px;
+
+  .repayExpandBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 690px;
+    min-width: 690px;
+    background: #fff;
+  }
+
+  .repayExpand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 350px;
+    height: 70px;
+    margin: 30px 0;
+    color: #333;
+    font-weight: 400;
+    font-size: 28px;
+    font-family: 'PingFang SC';
+    font-style: normal;
+    line-height: 70px;
+    text-align: center;
+    background: #fafafb;
+    border-radius: 36px;
+
+    .repayExpandIcon {
+      display: block;
+      width: 36px;
+      min-width: 36px;
+      height: 36px;
+      min-height: 36px;
+      transform: rotate(90deg);
+    }
+
+    .repayExpandIconReverse {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .repayExpandEmpty {
+    height: 0;
+    margin: 15px;
+    background-color: #fff;
+  }
+
+  .repayDetailListContainer {
+    display: flex;
+    flex-direction: row;
+    width: 690px;
+    max-width: 690px;
+    overflow: hidden;
+    background: #f8f9fd;
+    border-radius: 0 0 16px 16px !important;
+  }
+
+  .repayDetailList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    // padding: 0 0 30px;
+
+    .emptySpace {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 0 0 16px 16px;
+
+      img {
+        flex-shrink: 0;
+        width: 396px;
+        height: 340px;
+        margin-top: 120px;
+      }
+
+      span {
+        margin-top: 40px;
+        margin-bottom: 120px;
+        color: #0c3744;
+        font-weight: 400;
+        font-size: 28px;
+        font-family: 'PingFang SC';
+        font-style: normal;
+        line-height: normal;
+        text-align: center;
+        opacity: 0.6;
+      }
+    }
+
+    .repayPlanItem {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      width: 690px;
+      min-width: 690px;
+      padding: 0 48px;
+      background: #fff;
+
+      .left {
+        width: 128px;
+        min-width: 128px;
+        text-align: right;
+
+        .leftMain {
+          color: #333;
+          font-weight: 500;
+          font-size: 28px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          text-align: right;
+        }
+
+        .leftSub {
+          margin-top: 6px;
+          color: #999;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          text-align: right;
+        }
+      }
+
+      .center {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: 77px;
+        min-width: 77px;
+
+        .centerLine {
+          width: 2px;
+          height: 100%;
+          background-color: #b7bfc4;
+        }
+
+        .centerLineLast {
+          width: 0;
+          height: 100%;
+          background-color: #fff;
+        }
+
+        .centerCircle {
+          position: absolute;
+          top: 0;
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          width: 32px;
+          height: 32px;
+          background-color: #fff;
+
+          .centerCircleInner {
+            width: 20px;
+            height: 20px;
+            margin-top: 6px;
+            border: 5px solid #1d96e5;
+            border-radius: 50%;
+          }
+        }
+      }
+
+      .right {
+        display: flex;
+        flex-direction: column;
+
+        .rightMain {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: flex-start;
+
+          .rightMainAmt {
+            height: 44px;
+            color: #333;
+            font-weight: 500;
+            font-size: 32px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            line-height: 44px;
+          }
+
+          .rightMainTag {
+            box-sizing: border-box;
+            width: fit-content;
+            height: 40px;
+            margin-left: 8px;
+            padding: 0 12px;
+            color: #ff673f;
+            font-weight: 400;
+            font-size: 24px;
+            font-family: 'PingFang SC';
+            font-style: normal;
+            line-height: 38px;
+            background: #fff0ec;
+            border: 1px solid #ff673f;
+            border-radius: 8px;
+          }
+
+          .rightMainTagWarn {
+            color: #e02020;
+            background: #fff;
+            border: 1px solid #e02020;
+          }
+
+          .rightMainTagIgnore {
+            color: #999;
+            background: #fff;
+            border: 1px solid #d1d1d1;
+          }
+
+          .rightMainTagSolid {
+            color: #fff;
+            background: linear-gradient(180deg, #ff8768 0%, #ff673f 100%);
+          }
+        }
+
+        .rightDesc {
+          margin-top: 6px;
+          // margin-bottom: 48px;
+          color: #666;
+          font-weight: 400;
+          font-size: 24px;
+          font-family: 'PingFang SC';
+          font-style: normal;
+          line-height: normal;
+
+          .rightDescText {
+            display: inline;
+          }
+
+          .rightDescTipIcon {
+            width: 26px;
+            min-width: 26px;
+            height: 26px;
+            min-height: 26px;
+            margin-right: 4px;
+            margin-bottom: -4px;
+            margin-left: 4px;
+          }
+        }
+
+        .rightDescBottomSpace {
+          margin-bottom: 48px;
+        }
+      }
+    }
+
+    .repayPlanItem:last-child {
+      border-radius: 0 0 16px 16px !important;
+    }
+  }
+}
+
+.networkErrorCls {
+  margin-top: 0 !important;
+}
+
+.networkErrorImgCls {
+  margin-top: 0 !important;
+}
+
+.endMessage {
+  width: 100%;
+  height: 30px;
+}

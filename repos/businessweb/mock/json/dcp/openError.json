@@ -1,0 +1,23 @@
+{
+  "failOpenInfo": {
+    "bottomButton": {
+      "negativeInfo": {
+        "disabled": false,
+        "openAccount": false,
+        "text": "返回首页",
+        "url": "huanbei://lc/enjoyPayHomeNew"
+      },
+      "positiveInfo": {
+        "disabled": false,
+        "openAccount": true,
+        "stepName": "ACCOUNT_OPEN_FAIL",
+        "text": "重新申请",
+        "url": "huanbei://lc/enjoyPayPreOpenHandler?stepName=ACCOUNT_OPEN_FAIL"
+      }
+    },
+    "failedReason": ["原因1", "原因2"],
+    "status": "failure",
+    "statusDesc": "请清晰完整拍摄本人身份证、绑定本人名下银行卡号、并确认预留手机号无误",
+    "statusTitle": "开卡失败，请更新信息后重试"
+  }
+}

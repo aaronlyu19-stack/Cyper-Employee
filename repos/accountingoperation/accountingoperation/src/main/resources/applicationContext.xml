@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit" xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.caijiajia.cn/schema/cjjrabbit
+                           http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+                           http://www.springframework.org/schema/rabbit
+                           http://www.springframework.org/schema/rabbit/spring-rabbit.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <rabbit:fanout-exchange name="accountingoperation.exchange.invoiceCheckNotify"/>
+
+    <rabbit:fanout-exchange name="accountingoperation.exchange.rebuildAdjust"/>
+    <rabbit:fanout-exchange name="accountingoperation.exchange.batchChargeUp"/>
+    <!--<rabbit:fanout-exchange name="accountingoperation.exchange.manualDeductionTriggerResult"/>-->
+    <rabbit:fanout-exchange name="loan.exchange.accountingAdjustDone"/>
+    <rabbit:fanout-exchange name="flowengine.exchange.syncEventStatus"/>
+    <rabbit:fanout-exchange name="tradeorder.exchange.tradeResult"/>
+    <rabbit:fanout-exchange name="cncharge.exchange.keFuLoanFeePayResult"/>
+    <rabbit:fanout-exchange name="aresplus.exchange.reductionSignResult"/>
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+    <!-- 结清返现退款结果消费 -->
+    <cjjrabbit:queue name="accountingoperation.queue.refundResult"/>
+    <rabbit:fanout-exchange name="repayengine.exchange.refundResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.refundResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="account_offline_repay.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="account_adjust.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="account_adjust_config.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="acount_repay_reverse.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="remittance.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="order_tag.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="order_tag_new.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="ao_point_adjust.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveFlowplusMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveFlowplusMessage" pattern="customer_adjust.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveRefundMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveRefundMessage"
+                            pattern="accountingoperation_refund_work_flow.#"/>
+            <rabbit:binding queue="accountingoperation.queue.receiveRefundMessage"
+                            pattern="accountingoperation_refund_compensation_work_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveAccountingAdjustDone"/>
+    <rabbit:fanout-exchange name="loan.exchange.accountingAdjustDone">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveAccountingAdjustDone"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveOfflineDone"/>
+    <rabbit:fanout-exchange name="flowengine.exchange.syncEventStatus">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveOfflineDone"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.repayResult"/>
+    <rabbit:fanout-exchange name="tradeorder.exchange.tradeResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.loanFeeRepayResult"/>
+    <rabbit:fanout-exchange name="cncharge.exchange.keFuLoanFeePayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.loanFeeRepayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--老人工扣款消费RE消息-->
+    <cjjrabbit:queue name="repayengine.queue.repayResult"/>
+    <rabbit:fanout-exchange name="repayengine.exchange.repayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayengine.queue.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.reexChangeSuccessInfo"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.reexChangeSuccessInfo">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.reexChangeSuccessInfo"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveRecreateOrderMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveRecreateOrderMessage"
+                            pattern="accountingoperation_recreate_order_work_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveOfflineRepayMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveOfflineRepayMessage"
+                            pattern="accountingoperation_offline_repay_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveChargeUpMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveChargeUpMessage"
+                            pattern="accountingoperation_charge_up_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveChargeUpUpdateMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveChargeUpUpdateMessage"
+                            pattern="accountingoperation_charge_up_info_update.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveChargeOffMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveChargeOffMessage"
+                            pattern="accountingoperation_charge_off_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveRepayReverseMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveRepayReverseMessage"
+                            pattern="accountingoperation_repay_reverse_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveRemittanceMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveRemittanceMessage"
+                            pattern="accountingoperation_remittance_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveAccountAdjustMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveAccountAdjustMessage"
+                            pattern="accountingoperation_account_adjust_flow.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!--修改冲帐顺序MQ MpmAddHierarchyRepaymentConsumer-->
+
+
+    <cjjrabbit:queue name="accountingoperation.queue.updateReceiveHierarchyRepaymentMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.updateReceiveHierarchyRepaymentMessage"
+                            pattern="hierarchy_rule_update.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!--添加冲帐顺序MQ MpmAddHierarchyRepaymentConsumer-->
+    <cjjrabbit:queue name="accountingoperation.queue.addReceiveHierarchyRepaymentMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.addReceiveHierarchyRepaymentMessage"
+                            pattern="hierarchy_rule_add.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!--启用或停用 冲帐顺序MQ MpmAddHierarchyRepaymentConsumer-->
+    <cjjrabbit:queue name="accountingoperation.queue.disableOrEnableReceiveHierarchyRepaymentMessage"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.disableOrEnableReceiveHierarchyRepaymentMessage"
+                            pattern="hierarchy_rule_change.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="accountingoperation.queue.reductionSignResult"/>
+    <rabbit:fanout-exchange name="aresplus.exchange.reductionSignResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.reductionSignResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <!-- ListenerContainer，使用jsonMessageConverter -->
+    <!-- 重要参数包含 -->
+    <!-- acknowledge: ACK方式，none为不需要ack，manual为显式ack，auto为正常时自动ack，抛异常时nack，默认auto -->
+    <!-- concurrency: 并发consumer数 -->
+    <!-- prefetch: 每次接收的消息条数 -->
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter"
+                                  advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+
+        <!--富强公证外部确认-->
+        <cjjrabbit:listener ref="reductionSignResultConsumer"
+                            queues="accountingoperation.queue.reductionSignResult"
+                            method="handleReductionSignResultMsg"/>
+
+        <!--修改冲帐顺序-->
+        <cjjrabbit:listener ref="bpmUpdateHierarchyRepaymentConsumer"
+                            queues="accountingoperation.queue.updateReceiveHierarchyRepaymentMessage"
+                            method="updateReceiveHierarchyRepaymentMessage"/>
+
+        <!--添加冲帐顺序-->
+        <cjjrabbit:listener ref="bpmAddHierarchyRepaymentConsumer"
+                            queues="accountingoperation.queue.addReceiveHierarchyRepaymentMessage"
+                            method="addReceiveHierarchyRepaymentMessage"/>
+        <!--启用或停用冲帐顺序-->
+        <cjjrabbit:listener ref="bpmDisableOrEnableHierarchyRepaymentConsumer"
+                            queues="accountingoperation.queue.disableOrEnableReceiveHierarchyRepaymentMessage"
+                            method="disableOrEnableReceiveHierarchyRepaymentMessage"/>
+
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveAccountingAdjustDone"
+                            method="receiveAccountingAdjustDone"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer" queues="accountingoperation.queue.receiveOfflineDone"
+                            method="receiveFlowEngineSyncEventStatus"/>
+
+        <cjjrabbit:listener ref="manualDeductionConsumer"
+                            queues="accountingoperation.queue.repayResult"
+                            method="receiveManualDeductionMessage"/>
+        <cjjrabbit:listener ref="manualDeductionConsumer"
+                            queues="accountingoperation.queue.loanFeeRepayResult"
+                            method="receiveLoanFeeManualDeductionMsg"/>
+
+        <!--老人工扣款，接收RE的消息-->
+        <cjjrabbit:listener ref="manualDeductionConsumer"
+                            queues="repayengine.queue.repayResult"
+                            method="receiveRepayengineManualDeductionMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveFlowplusMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.reexChangeSuccessInfo"
+                            method="receiveBankgatewatOrderReexChangeResult"/>
+
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveRefundMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveRecreateOrderMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveOfflineRepayMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveChargeUpMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveChargeOffMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveRepayReverseMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveRemittanceMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveAccountAdjustMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <cjjrabbit:listener ref="accountingoperationConsumer"
+                            queues="accountingoperation.queue.receiveChargeUpUpdateMessage"
+                            method="receiveFlowplusMessage"/>
+
+        <!--结清返现退款结果-->
+        <cjjrabbit:listener ref="refundResultConsumer"
+                            queues="accountingoperation.queue.refundResult"
+                            method="receiveRefundResult"/>
+    </cjjrabbit:listener-container>
+
+    <cjjrabbit:listener-container connection-factory="cluster3ConnectionFactory"
+                                  concurrency="3"
+                                  prefetch="5"
+                                  message-converter="jsonConverter"
+                                  advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="manualDeductionConsumer"
+                            queues="accountingoperation.queue.repayResult"
+                            method="receiveManualDeductionMessage"
+                            admin="cluster3RabbitAdmin"/>
+    </cjjrabbit:listener-container>
+
+    <cjjrabbit:queue name="accountingoperation.queue.receiveReconciliationRecreateOrderMessage"/>
+    <rabbit:direct-exchange name="reconciliation.exchange.direct.repair.step">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveReconciliationRecreateOrderMessage" key="ao_rebuild_order_bpm"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+    <cjjrabbit:queue name="accountingoperation.queue.receiveReconciliationRefundOrderMessage"/>
+    <rabbit:direct-exchange name="reconciliation.exchange.direct.repair.step">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveReconciliationRefundOrderMessage" key="pyment_vas_recon_refund"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3" prefetch="1"
+                                  message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="autoRecreateOrderConsumer" queues="accountingoperation.queue.receiveReconciliationRecreateOrderMessage" method="receiveReconciliationRecreateOrderMessage"/>
+        <cjjrabbit:listener ref="autoRecreateOrderConsumer" queues="accountingoperation.queue.receiveReconciliationRefundOrderMessage" method="receiveReconciliationRefundOrderMessage"/>
+    </cjjrabbit:listener-container>
+
+    <bean id="taskExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="15"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="20000"/>
+        <property name="keepAliveSeconds" value="600"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor.AbortPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="commonExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="15"/>
+        <property name="maxPoolSize" value="20"/>
+        <property name="queueCapacity" value="2000"/>
+        <property name="keepAliveSeconds" value="600"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="aresDeductExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="10"/>
+        <property name="maxPoolSize" value="15"/>
+        <property name="queueCapacity" value="2000"/>
+        <property name="keepAliveSeconds" value="600"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="manualDeductExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="10"/>
+        <property name="maxPoolSize" value="15"/>
+        <property name="queueCapacity" value="2000"/>
+        <property name="keepAliveSeconds" value="600"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="manualDeductBatchExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="10"/>
+        <property name="maxPoolSize" value="15"/>
+        <property name="queueCapacity" value="2000"/>
+        <property name="keepAliveSeconds" value="600"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <!-- 执行或重试线程池 需要应用方根据自己实际业务数量灵活配置-->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="accountingoperation"/>
+    </bean>
+</beans>

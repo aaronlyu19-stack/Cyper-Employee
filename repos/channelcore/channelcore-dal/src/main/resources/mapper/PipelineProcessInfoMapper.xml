@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.proce.PipelineProcessInfoWrapMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineProcessInfoPersistence" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="biz_key" property="bizKey" jdbcType="VARCHAR" />
+    <result column="biz_serial" property="bizSerial" jdbcType="VARCHAR" />
+    <result column="exec_status" property="execStatus" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="bean_name" property="beanName" jdbcType="VARCHAR" />
+    <result column="facts" property="facts" jdbcType="CHAR" />
+    <result column="order_number" property="orderNumber" jdbcType="INTEGER" />
+    <result column="handled_times" property="handledTimes" jdbcType="INTEGER" />
+    <result column="max_times" property="maxTimes" jdbcType="INTEGER" />
+    <result column="trigger_time" property="triggerTime" jdbcType="TIMESTAMP" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, biz_key, biz_serial, exec_status, name, bean_name, facts, order_number, handled_times, 
+    max_times, trigger_time, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from sy_pipeline_process_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineProcessInfoPersistence" >
+    insert into sy_pipeline_process_info (id, biz_key, biz_serial, 
+      exec_status, name, bean_name, 
+      facts, order_number, handled_times, 
+      max_times, trigger_time, created_at, 
+      updated_at)
+    values (#{id,jdbcType=BIGINT}, #{bizKey,jdbcType=VARCHAR}, #{bizSerial,jdbcType=VARCHAR}, 
+      #{execStatus,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{beanName,jdbcType=VARCHAR}, 
+      #{facts,jdbcType=CHAR}, #{orderNumber,jdbcType=INTEGER}, #{handledTimes,jdbcType=INTEGER}, 
+      #{maxTimes,jdbcType=INTEGER}, #{triggerTime,jdbcType=TIMESTAMP}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" parameterType="cn.caijiajia.channelcore.module.remoting.rpc.job.pipeline.PipelineProcessInfoPersistence" >
+    insert into sy_pipeline_process_info
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="bizKey != null" >
+        biz_key,
+      </if>
+      <if test="bizSerial != null" >
+        biz_serial,
+      </if>
+      <if test="execStatus != null" >
+        exec_status,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="beanName != null" >
+        bean_name,
+      </if>
+      <if test="facts != null" >
+        facts,
+      </if>
+      <if test="orderNumber != null" >
+        order_number,
+      </if>
+      <if test="handledTimes != null" >
+        handled_times,
+      </if>
+      <if test="maxTimes != null" >
+        max_times,
+      </if>
+      <if test="triggerTime != null" >
+        trigger_time,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="bizKey != null" >
+        #{bizKey,jdbcType=VARCHAR},
+      </if>
+      <if test="bizSerial != null" >
+        #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="execStatus != null" >
+        #{execStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="beanName != null" >
+        #{beanName,jdbcType=VARCHAR},
+      </if>
+      <if test="facts != null" >
+        #{facts,jdbcType=CHAR},
+      </if>
+      <if test="orderNumber != null" >
+        #{orderNumber,jdbcType=INTEGER},
+      </if>
+      <if test="handledTimes != null" >
+        #{handledTimes,jdbcType=INTEGER},
+      </if>
+      <if test="maxTimes != null" >
+        #{maxTimes,jdbcType=INTEGER},
+      </if>
+      <if test="triggerTime != null" >
+        #{triggerTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

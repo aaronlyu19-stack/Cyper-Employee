@@ -1,0 +1,6 @@
+### 对账文件
+POST /channelcore/test/config/testJob HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{"channel":"FQL","batchNo":"20230516"}

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Application context definition. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+            http://www.caijiajia.cn/schema/cjjrabbit
+            http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+            http://www.springframework.org/schema/rabbit
+            http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- 主动还款短信消息 -->
+    <rabbit:fanout-exchange name="channelcore.exchange.repayMsgWithScene" />
+
+    <!-- 准入撞库记录消息 -->
+    <rabbit:fanout-exchange name="channelcore.exchange.accessRecord" />
+
+    <cjjrabbit:queue name="channelcore.queue.auditResultMsg"/>
+<!--    <cjjrabbit:queue name="channelcore.queue.tradeMsg"/>-->
+    <cjjrabbit:queue name="channelcore.queue.repayengine.repayResult"/>
+    <cjjrabbit:queue name="channelcore.queue.lendResult"/>
+    <cjjrabbit:queue name="channelcore.queue.userExceed"/>
+    <cjjrabbit:queue name="channelcoreDefault.queue.routerEvent"/>
+    <cjjrabbit:queue name="channelcore.queue.adjustlimitResult"/>
+    <cjjrabbit:queue name="channelcore.queue.remittanceBack"/>
+    <cjjrabbit:queue name="channelcore.queue.riskFeeAdjustSms"/>
+    <cjjrabbit:queue name="channelcore.queue.h5api.userUidCreate"/>
+    <cjjrabbit:queue name="channelcore.queue.h5api.applySubmit"/>
+    <cjjrabbit:queue name="channelcore.queue.h5api.lendSubmit"/>
+    <cjjrabbit:queue name="channelcore.queue.h5api.repaySubmit"/>
+    <cjjrabbit:queue name="channelcore.queue.adjustlimitAndFee"/>
+    <cjjrabbit:queue name="channelcore.queue.asset.auditResult"/>
+    <cjjrabbit:queue name="channelcore.queue.fundcore.light.orderPayOff"/>
+    <cjjrabbit:queue name="channelcore.queue.blockCode"/>
+    <cjjrabbit:queue name="channelcore.queue.createCoupon"/>
+    <cjjrabbit:queue name="channelcore.exchange.accountExpire"/>
+    <cjjrabbit:queue name="channelcore.queue.closeAccount"/>
+    <cjjrabbit:queue name="channelcore.queue.equityOrderStatusChanged"/>
+
+    <!-- 退汇消息 -->
+    <rabbit:fanout-exchange name="accountingoperation.exchange.remittanceBack">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.remittanceBack"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 授信结果消息 -->
+    <rabbit:fanout-exchange name="raisecredit.exchange.auditResultMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.auditResultMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 系统代扣,还款消息 -->
+<!--    <rabbit:fanout-exchange name="loan.exchange.tradeMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.tradeMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>-->
+    <!-- 入账结果消息 -->
+    <rabbit:fanout-exchange name="repayengine.exchange.repayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.repayengine.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 借款结果消息 -->
+    <rabbit:fanout-exchange name="lendengine.exchange.lendResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.lendResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="vipship.exchange.equityOrderStatusChanged">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.equityOrderStatusChanged"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+   <!--  逾期消息 -->
+     <rabbit:fanout-exchange name="${loan.exchange.userExceed}">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.userExceed"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!--  用户注销消息 -->
+    <rabbit:fanout-exchange name="user.exchange.closeAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.closeAccount"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!-- 调额消息 -->
+<!--    <rabbit:fanout-exchange name="riskbizcore.exchange.adjustlimit.result">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.adjustlimitResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>-->
+    <!-- 调价消息 -->
+<!--    <rabbit:fanout-exchange name="pricing.exchange.riskFeeAdjustSms">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.riskFeeAdjustSms"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>-->
+    <!-- 新调额调价消息 -->
+    <rabbit:fanout-exchange name="riskbizcore.exchange.adjustAuditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.adjustlimitAndFee"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- H5注册消息 -->
+    <rabbit:fanout-exchange name="hbapplycollector.exchange.h5api.userUidCreate">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.h5api.userUidCreate"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- H5授信提交消息 -->
+    <rabbit:fanout-exchange name="applycenter.exchange.h5api.applySubmit">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.h5api.applySubmit"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- H5借款提交成功消息 -->
+    <rabbit:fanout-exchange name="hbloandeal.exchange.h5LendSubmitSuccess">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.h5api.lendSubmit"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- H5还款提交成功消息 -->
+    <rabbit:fanout-exchange name="hbloandeal.exchange.h5RepaySubmitSuccess">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.h5api.repaySubmit"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 资方审核结果消息 -->
+    <rabbit:fanout-exchange name="applycenter.exchange.auditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.asset.auditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 资方结清结果消息 -->
+    <rabbit:fanout-exchange name="fundcore.exchange.orderPayOff">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.fundcore.light.orderPayOff"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 用户管制码变更消息 -->
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.blockCodeChanges">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.blockCode"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- API渠道发放优惠券消息 -->
+    <rabbit:fanout-exchange name="channelcore.exchange.createCoupon">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.queue.createCoupon"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <!-- 重资产账户有效期过期 -->
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.accountExpire">
+        <rabbit:bindings>
+            <rabbit:binding queue="channelcore.exchange.accountExpire"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <rabbit:direct-exchange name="channelcore.exchange.routerEvent">
+        <rabbit:bindings>
+            <rabbit:binding key="default_Groupling" queue="channelcoreDefault.queue.routerEvent"/>
+            <!--  key：分组 , queue: channelcore****(分组).queue.routerEvent -->
+            <!--  rabbit:binding key="default_Groupling_HELLO" queue="channelcoreHello.queue.routerEvent"/ -->
+            <rabbit:binding key="default_Groupling_HELLO" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_PPD" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_TCJR" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_VIVO" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_BRYC" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_WYD" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_DDJR" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_ELMAPI" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_ZAXD" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_JDJQ" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_TCKJ" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_TCFQ" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_SKZX" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_AQY" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_FQL" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_YQG" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_XYKD" queue="channelcoreDefault.queue.routerEvent"/>
+            <rabbit:binding key="default_Groupling_DXM" queue="channelcoreDefault.queue.routerEvent"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!--   中台业务mq消息容器    -->
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="10" max-concurrency="20"
+                                  prefetch="20" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+         <cjjrabbit:listener ref="auditResultRouterRabbitTriggerWarp" queues="channelcore.queue.auditResultMsg" />
+<!--         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.tradeMsg" />-->
+         <cjjrabbit:listener ref="repayengineRepayResultRouterRabbitTriggerWarp" queues="channelcore.queue.repayengine.repayResult" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.lendResult" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.equityOrderStatusChanged" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.userExceed" />
+         <cjjrabbit:listener ref="closeAccountRabbitMqHandler" queues="channelcore.queue.closeAccount" method="closeAccountHandle"/>
+         <cjjrabbit:listener ref="remittanceBackRouterRabbitTriggerWarp" queues="channelcore.queue.remittanceBack" />
+<!--         <cjjrabbit:listener ref="adjustlimitRouterRabbitTriggerWarp" queues="channelcore.queue.adjustlimitResult" />-->
+<!--         <cjjrabbit:listener ref="riskFeeAdjustSmsRouterRabbitTriggerWarp" queues="channelcore.queue.riskFeeAdjustSms" />-->
+         <cjjrabbit:listener ref="routerEventRabbitMqTrigger" queues="channelcoreDefault.queue.routerEvent" />
+         <cjjrabbit:listener ref="h5RouterRabbitTriggerWarp" queues="channelcore.queue.h5api.userUidCreate" />
+         <cjjrabbit:listener ref="h5RouterRabbitTriggerWarp" queues="channelcore.queue.h5api.applySubmit" />
+         <cjjrabbit:listener ref="h5RouterRabbitTriggerWarp" queues="channelcore.queue.h5api.lendSubmit" />
+         <cjjrabbit:listener ref="h5RouterRabbitTriggerWarp" queues="channelcore.queue.h5api.repaySubmit" />
+         <cjjrabbit:listener ref="adjustlimitAndFeeRouterRabbitTriggerWarp" queues="channelcore.queue.adjustlimitAndFee" />
+         <cjjrabbit:listener ref="auditResultRouterRabbitTriggerWarp" queues="channelcore.queue.asset.auditResult" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.fundcore.light.orderPayOff" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.blockCode" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.createCoupon" />
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.exchange.accountExpire" />
+    </cjjrabbit:listener-container>
+    <!-- 中台业务mq_消息逾期 消息容器 -->
+    <cjjrabbit:listener-container connection-factory="cluster3ConnectionFactory" concurrency="10" max-concurrency="20"
+                                  prefetch="20"  message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+         <cjjrabbit:listener ref="getwayRouterRabbitTrigger" queues="channelcore.queue.userExceed" />
+    </cjjrabbit:listener-container>
+</beans>

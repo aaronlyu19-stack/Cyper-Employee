@@ -1,0 +1,62 @@
+@import '~@/static/css/common';
+.dialog-bg {
+  .Position(fixed,99,0,0,0,0);
+  background: rgba(0, 0, 0, 0.5);
+  .dialog-box {
+    .Position(fixed,9,50%,'','',0);
+    width: 590px;
+    margin: auto 80px;
+    padding: 40px;
+    background: #fff;
+    transform: translate(0, -50%);
+    border-radius: 16px;
+    .close-img {
+      width: 30px;
+      position: absolute;
+      top: 30px;
+      right: 30px;
+    }
+    .title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: bold;
+      line-height: 80px;
+    }
+    .content {
+      text-align: center;
+      font-size: 28px;
+      line-height: 44px;
+    }
+    .btn-box-verify {
+      margin-top: 40px;
+      button {
+        width: 230px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 40px;
+        font-size: 28px;
+        border: 2px solid #1d96e5;
+        color: #1d96e5;
+        &:last-child {
+          float: right;
+          color: #fff;
+          background: #1d96e5;
+        }
+      }
+    }
+    .btn-box-hint {
+      margin-top: 40px;
+      button {
+        width: 510px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 40px;
+        font-size: 28px;
+        border: 2px solid #1d96e5;
+        float: right;
+        color: #fff;
+        background: #1d96e5;
+      }
+    }
+  }
+}

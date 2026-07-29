@@ -1,0 +1,35 @@
+@import '../../variables.less';
+
+.footer {
+  display: flex;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: (15px * @scale) (24px * @scale)
+    calc((15px * @scale) + constant(safe-area-inset-bottom));
+  padding: (15px * @scale) (24px * @scale)
+    calc((15px * @scale) + env(safe-area-inset-bottom, 0px));
+  font-family: PingFang SC, sans-serif;
+  background: #fff;
+}
+
+.cancelButton,
+.primaryButton {
+  width: (156px * @scale);
+  height: (50px * @scale);
+  font-size: (16px * @scale);
+  line-height: (22px * @scale);
+  border-radius: (40px * @scale);
+}
+
+.cancelButton {
+  color: #1d96e5;
+  background: #fff;
+  border: (1px * @scale) solid #1d96e5;
+}
+
+.primaryButton {
+  margin-left: (15px * @scale);
+  color: #fff;
+  background: #1d96e5;
+  border: 0;
+}

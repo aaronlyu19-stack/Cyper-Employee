@@ -1,0 +1,28 @@
+INSERT INTO channelcore.interface_config (channel, interface_name, interface_code, method_field, method_value, service_type, use_config, interface_type, gateway, url, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','还款对账文件','repayFile','$.method','repayFile','repayFile',1,'FILE',NULL,NULL,NULL,'2024-06-20 21:07:54', 'SYSTEM','2024-06-20 21:07:55', 'SYSTEM');
+
+INSERT INTO channelcore.params_map_config( channel, interface_code, param_type, `level`, field_key, field_name, inner_field_path, inner_field_type, outer_field_path, outer_field_type, field_parent, field_handle_type, field_handle_value, field_check, config_value, field_split, ext_info, created_at, create_by, updated_at, update_by) VALUES
+('MSXJ','repayFile','FILE',1,'partnerCode','合作方编码','$.partnerCode','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayNo','还款流水号','$.repayNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'partnerRepayNo','合作方还款流水号','$.partnerRepayNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'uniqueId','用户标识','$.uniqueId','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'applyNo','申请单号','$.applyNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'loanNo','提现流水号','$.loanNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayDate','还款日期','$.repayDate','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayNoticeTime','入账时间','$.repayNoticeTime','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayMode','还款方式','$.repayMode','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayType','还款type','$.repayType','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'cardType','还款卡type','$.cardType','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'cardNo','还款卡号','$.cardNo','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'bankName','还款银行卡名称','$.bankName','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'bankCode','还款银行卡编码','$.bankCode','String',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayCapital','还款总本金','$.repayCapital','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayInterest','还款总利息','$.repayInterest','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repaySvcFee','还款服务费','$.repaySvcFee','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayCashFee','还款手续费','$.repayCashFee','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repaySettleFee','还款结清手续费','$.repaySettleFee','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayInsuFee','还款保费','$.repayInsuFee','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayPenaltyInt','还款总罚息','$.repayPenaltyInt','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'repayOtherFee','其他费项','$.repayOtherFee','BigDecimal',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'overduePay','是否逾期还款','$.overduePay','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'|',NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM'),
+('MSXJ','repayFile','FILE',1,'fullRepay','是否全额还款','$.fullRepay','Integer',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2024-06-20 21:07:55', 'SYSTEM', '2024-06-20 21:07:55', 'SYSTEM');

@@ -1,0 +1,14 @@
+SELECT
+	CONCAT(
+	'(\'',bual.serial ,'\',\'',
+	bual.uid ,'\',\'',
+	bual.channel ,'\',\'',
+	bual.status,'\',\'',
+	bua.status,'\',\'',
+	'20240521','\'),'
+	)
+from
+	 channelcore.bus_user_apply_log bual
+left join channelcore.bus_user_apply bua on
+	bual.serial = bua.serial
+where bual.id in (7021);

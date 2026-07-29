@@ -1,0 +1,71 @@
+{
+    "explainInfo": [
+        {
+            "value": "*仙云",
+            "key": "姓名"
+        },
+        {
+            "jumpName": "复制",
+            "value": "6216 6962 0002 7805",
+            "key": "还享花卡号",
+            "jumpUrl": "huanbei://pasteBoardAndJump?toastText=%E5%8D%A1%E5%8F%B7%E5%B7%B2%E5%A4%8D%E5%88%B6&pasteText=621***32"
+        },
+        {
+            "value": "158 7095 8581",
+            "key": "预留手机号"
+        }
+    ],
+    "jumpThirdButton": {
+        "leftButton": {
+            "backGroundColor": "#3DB271",
+            "bindPay": true,
+            "bindThirdPayDialog": {
+                "message": "绑定到微信",
+                "negativeInfo": {
+                    "openAccount": false,
+                    "text": "绑卡遇到问题",
+                    "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=WECHAT"
+                },
+                "positiveInfo": {
+                    "openAccount": false,
+                    "text": "已绑定成功"
+                }
+            },
+            "cardNo": "621***32",
+            "disabled": false,
+            "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/wx.png",
+            "openAccount": false,
+            "payChannel": "WECHAT",
+            "scene": "MODIFY_USER_INFO_SUCCESS_RESULT",
+            "text": "去微信绑定",
+            "url": "huanbei://enjoyPayBindPayHandler?payChannel=WECHAT&scene=MODIFY_USER_INFO_SUCCESS_RESULT&cardNo=621***32"
+        },
+        "rightButton": {
+            "backGroundColor": "#1577FF",
+            "bindPay": true,
+            "bindThirdPayDialog": {
+                "message": "绑定到支付宝",
+                "negativeInfo": {
+                    "openAccount": false,
+                    "text": "绑卡遇到问题",
+                    "url": "huanbei://mPaaS/enjoyPayBindPayFailReason?payChannel=ALIPAY"
+                },
+                "positiveInfo": {
+                    "openAccount": false,
+                    "text": "已绑定成功"
+                }
+            },
+            "cardNo": "621***32",
+            "disabled": false,
+            "iconUrl": "https://lattehtml.lattebank.com/adlink/haixianghua/logo/zfb.png",
+            "openAccount": false,
+            "payChannel": "ALIPAY",
+            "scene": "MODIFY_USER_INFO_SUCCESS_RESULT",
+            "text": "去支付宝绑定",
+            "url": "huanbei://enjoyPayBindPayHandler?payChannel=ALIPAY&scene=MODIFY_USER_INFO_SUCCESS_RESULT&cardNo=621***32"
+        }
+    },
+    "status": "success",
+    "statusDesc": "为保证绑定成功，仅支持更新手机号与实名认证卡的预留手机号保持一致",
+    "statusTitle": "信息更新成功，请妥善保管"
+}

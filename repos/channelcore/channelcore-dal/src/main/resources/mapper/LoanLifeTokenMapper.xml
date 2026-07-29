@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.LoanLifeTokenMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="loan_life_token" property="loanLifeToken" jdbcType="VARCHAR" />
+    <result column="biz_serial" property="bizSerial" jdbcType="VARCHAR" />
+    <result column="biz_code" property="bizCode" jdbcType="VARCHAR" />
+    <result column="start_node" property="startNode" jdbcType="VARCHAR" />
+    <result column="start_time" property="startTime" jdbcType="TIMESTAMP" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <resultMap id="ResultMapWithBLOBs" type="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" extends="BaseResultMap" >
+    <result column="ext_info" property="extInfo" jdbcType="LONGVARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, channel, uid, loan_life_token, biz_serial, biz_code, start_node, start_time, 
+    created_at, updated_at
+  </sql>
+  <sql id="Blob_Column_List" >
+    ext_info
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from loan_life_token
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into loan_life_token (channel, uid, loan_life_token, 
+      biz_serial, biz_code, start_node, 
+      start_time, created_at, updated_at, 
+      ext_info)
+    values (#{channel,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, #{loanLifeToken,jdbcType=VARCHAR}, 
+      #{bizSerial,jdbcType=VARCHAR}, #{bizCode,jdbcType=VARCHAR}, #{startNode,jdbcType=VARCHAR}, 
+      #{startTime,jdbcType=TIMESTAMP}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{extInfo,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into loan_life_token
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="loanLifeToken != null" >
+        loan_life_token,
+      </if>
+      <if test="bizSerial != null" >
+        biz_serial,
+      </if>
+      <if test="bizCode != null" >
+        biz_code,
+      </if>
+      <if test="startNode != null" >
+        start_node,
+      </if>
+      <if test="startTime != null" >
+        start_time,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="loanLifeToken != null" >
+        #{loanLifeToken,jdbcType=VARCHAR},
+      </if>
+      <if test="bizSerial != null" >
+        #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null" >
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="startNode != null" >
+        #{startNode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null" >
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    update loan_life_token
+    <set >
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="loanLifeToken != null" >
+        loan_life_token = #{loanLifeToken,jdbcType=VARCHAR},
+      </if>
+      <if test="bizSerial != null" >
+        biz_serial = #{bizSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null" >
+        biz_code = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="startNode != null" >
+        start_node = #{startNode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null" >
+        start_time = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    update loan_life_token
+    set channel = #{channel,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      loan_life_token = #{loanLifeToken,jdbcType=VARCHAR},
+      biz_serial = #{bizSerial,jdbcType=VARCHAR},
+      biz_code = #{bizCode,jdbcType=VARCHAR},
+      start_node = #{startNode,jdbcType=VARCHAR},
+      start_time = #{startTime,jdbcType=TIMESTAMP},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      ext_info = #{extInfo,jdbcType=LONGVARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.LoanLifeToken" >
+    update loan_life_token
+    set channel = #{channel,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      loan_life_token = #{loanLifeToken,jdbcType=VARCHAR},
+      biz_serial = #{bizSerial,jdbcType=VARCHAR},
+      biz_code = #{bizCode,jdbcType=VARCHAR},
+      start_node = #{startNode,jdbcType=VARCHAR},
+      start_time = #{startTime,jdbcType=TIMESTAMP},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

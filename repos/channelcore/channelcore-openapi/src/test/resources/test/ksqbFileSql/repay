@@ -1,0 +1,11 @@
+SELECT
+	CONCAT(
+    	'(\'',bro.serial ,'\',\'',
+    	bro.uid ,'\',\'',
+    	bro.channel ,'\',\'',
+    	bro.status,'\',\'',
+    	'20240521','\'),'
+    	)
+from
+	 channelcore.bus_repay_order bro
+	 where channel  = 'KSQB' and serial  = '621829677581078529';

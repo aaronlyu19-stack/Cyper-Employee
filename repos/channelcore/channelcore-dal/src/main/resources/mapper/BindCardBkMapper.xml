@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.channelcore.dal.mybatis.dao.BindCardBkMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.channelcore.dal.mybatis.model.BindCardBk" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="serial" property="serial" jdbcType="VARCHAR" />
+    <result column="channel" property="channel" jdbcType="VARCHAR" />
+    <result column="cuid" property="cuid" jdbcType="VARCHAR" />
+    <result column="uid" property="uid" jdbcType="VARCHAR" />
+    <result column="id_no" property="idNo" jdbcType="VARCHAR" />
+    <result column="mobile" property="mobile" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="bank_card_no" property="bankCardNo" jdbcType="VARCHAR" />
+    <result column="card_id" property="cardId" jdbcType="VARCHAR" />
+    <result column="card_use" property="cardUse" jdbcType="VARCHAR" />
+    <result column="card_type" property="cardType" jdbcType="VARCHAR" />
+    <result column="bank_code" property="bankCode" jdbcType="VARCHAR" />
+    <result column="bank_name" property="bankName" jdbcType="VARCHAR" />
+    <result column="bank_address" property="bankAddress" jdbcType="VARCHAR" />
+    <result column="sign_status" property="signStatus" jdbcType="VARCHAR" />
+    <result column="ext_info" property="extInfo" jdbcType="VARCHAR" />
+    <result column="created_at" property="createdAt" jdbcType="TIMESTAMP" />
+    <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP" />
+    <result column="asset_bank" property="assetBank" jdbcType="VARCHAR" />
+    <result column="sign_num" property="signNum" jdbcType="INTEGER" />
+    <result column="bus_type" property="busType" jdbcType="VARCHAR" />
+    <result column="trans_serial" property="transSerial" jdbcType="VARCHAR" />
+    <result column="verify_serial" property="verifySerial" jdbcType="VARCHAR" />
+    <result column="verify_token" property="verifyToken" jdbcType="VARCHAR" />
+    <result column="third_order_no" property="thirdOrderNo" jdbcType="VARCHAR" />
+    <result column="repay_serial" property="repaySerial" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, serial, channel, cuid, uid, id_no, mobile, name, bank_card_no, card_id, card_use, 
+    card_type, bank_code, bank_name, bank_address, sign_status, ext_info, created_at, 
+    updated_at, asset_bank, sign_num, bus_type, trans_serial, verify_serial, verify_token, 
+    third_order_no, repay_serial
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from bus_bind_card_bk
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <insert id="insert" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.BindCardBk" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_bind_card_bk (serial, channel, cuid, 
+      uid, id_no, mobile, 
+      name, bank_card_no, card_id, 
+      card_use, card_type, bank_code, 
+      bank_name, bank_address, sign_status, 
+      ext_info, created_at, updated_at, 
+      asset_bank, sign_num, bus_type, 
+      trans_serial, verify_serial, verify_token, 
+      third_order_no, repay_serial)
+    values (#{serial,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{cuid,jdbcType=VARCHAR}, 
+      #{uid,jdbcType=VARCHAR}, #{idNo,jdbcType=VARCHAR}, #{mobile,jdbcType=VARCHAR}, 
+      #{name,jdbcType=VARCHAR}, #{bankCardNo,jdbcType=VARCHAR}, #{cardId,jdbcType=VARCHAR}, 
+      #{cardUse,jdbcType=VARCHAR}, #{cardType,jdbcType=VARCHAR}, #{bankCode,jdbcType=VARCHAR}, 
+      #{bankName,jdbcType=VARCHAR}, #{bankAddress,jdbcType=VARCHAR}, #{signStatus,jdbcType=VARCHAR}, 
+      #{extInfo,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{assetBank,jdbcType=VARCHAR}, #{signNum,jdbcType=INTEGER}, #{busType,jdbcType=VARCHAR}, 
+      #{transSerial,jdbcType=VARCHAR}, #{verifySerial,jdbcType=VARCHAR}, #{verifyToken,jdbcType=VARCHAR}, 
+      #{thirdOrderNo,jdbcType=VARCHAR}, #{repaySerial,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.BindCardBk" >
+    <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into bus_bind_card_bk
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="serial != null" >
+        serial,
+      </if>
+      <if test="channel != null" >
+        channel,
+      </if>
+      <if test="cuid != null" >
+        cuid,
+      </if>
+      <if test="uid != null" >
+        uid,
+      </if>
+      <if test="idNo != null" >
+        id_no,
+      </if>
+      <if test="mobile != null" >
+        mobile,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="bankCardNo != null" >
+        bank_card_no,
+      </if>
+      <if test="cardId != null" >
+        card_id,
+      </if>
+      <if test="cardUse != null" >
+        card_use,
+      </if>
+      <if test="cardType != null" >
+        card_type,
+      </if>
+      <if test="bankCode != null" >
+        bank_code,
+      </if>
+      <if test="bankName != null" >
+        bank_name,
+      </if>
+      <if test="bankAddress != null" >
+        bank_address,
+      </if>
+      <if test="signStatus != null" >
+        sign_status,
+      </if>
+      <if test="extInfo != null" >
+        ext_info,
+      </if>
+      <if test="createdAt != null" >
+        created_at,
+      </if>
+      <if test="updatedAt != null" >
+        updated_at,
+      </if>
+      <if test="assetBank != null" >
+        asset_bank,
+      </if>
+      <if test="signNum != null" >
+        sign_num,
+      </if>
+      <if test="busType != null" >
+        bus_type,
+      </if>
+      <if test="transSerial != null" >
+        trans_serial,
+      </if>
+      <if test="verifySerial != null" >
+        verify_serial,
+      </if>
+      <if test="verifyToken != null" >
+        verify_token,
+      </if>
+      <if test="thirdOrderNo != null" >
+        third_order_no,
+      </if>
+      <if test="repaySerial != null" >
+        repay_serial,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="serial != null" >
+        #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null" >
+        #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="idNo != null" >
+        #{idNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null" >
+        #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="bankCardNo != null" >
+        #{bankCardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cardId != null" >
+        #{cardId,jdbcType=VARCHAR},
+      </if>
+      <if test="cardUse != null" >
+        #{cardUse,jdbcType=VARCHAR},
+      </if>
+      <if test="cardType != null" >
+        #{cardType,jdbcType=VARCHAR},
+      </if>
+      <if test="bankCode != null" >
+        #{bankCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bankName != null" >
+        #{bankName,jdbcType=VARCHAR},
+      </if>
+      <if test="bankAddress != null" >
+        #{bankAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="signStatus != null" >
+        #{signStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="assetBank != null" >
+        #{assetBank,jdbcType=VARCHAR},
+      </if>
+      <if test="signNum != null" >
+        #{signNum,jdbcType=INTEGER},
+      </if>
+      <if test="busType != null" >
+        #{busType,jdbcType=VARCHAR},
+      </if>
+      <if test="transSerial != null" >
+        #{transSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="verifySerial != null" >
+        #{verifySerial,jdbcType=VARCHAR},
+      </if>
+      <if test="verifyToken != null" >
+        #{verifyToken,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdOrderNo != null" >
+        #{thirdOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="repaySerial != null" >
+        #{repaySerial,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.BindCardBk" >
+    update bus_bind_card_bk
+    <set >
+      <if test="serial != null" >
+        serial = #{serial,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null" >
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="cuid != null" >
+        cuid = #{cuid,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null" >
+        uid = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="idNo != null" >
+        id_no = #{idNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null" >
+        mobile = #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="bankCardNo != null" >
+        bank_card_no = #{bankCardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cardId != null" >
+        card_id = #{cardId,jdbcType=VARCHAR},
+      </if>
+      <if test="cardUse != null" >
+        card_use = #{cardUse,jdbcType=VARCHAR},
+      </if>
+      <if test="cardType != null" >
+        card_type = #{cardType,jdbcType=VARCHAR},
+      </if>
+      <if test="bankCode != null" >
+        bank_code = #{bankCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bankName != null" >
+        bank_name = #{bankName,jdbcType=VARCHAR},
+      </if>
+      <if test="bankAddress != null" >
+        bank_address = #{bankAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="signStatus != null" >
+        sign_status = #{signStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="extInfo != null" >
+        ext_info = #{extInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null" >
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="assetBank != null" >
+        asset_bank = #{assetBank,jdbcType=VARCHAR},
+      </if>
+      <if test="signNum != null" >
+        sign_num = #{signNum,jdbcType=INTEGER},
+      </if>
+      <if test="busType != null" >
+        bus_type = #{busType,jdbcType=VARCHAR},
+      </if>
+      <if test="transSerial != null" >
+        trans_serial = #{transSerial,jdbcType=VARCHAR},
+      </if>
+      <if test="verifySerial != null" >
+        verify_serial = #{verifySerial,jdbcType=VARCHAR},
+      </if>
+      <if test="verifyToken != null" >
+        verify_token = #{verifyToken,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdOrderNo != null" >
+        third_order_no = #{thirdOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="repaySerial != null" >
+        repay_serial = #{repaySerial,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.channelcore.dal.mybatis.model.BindCardBk" >
+    update bus_bind_card_bk
+    set serial = #{serial,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      cuid = #{cuid,jdbcType=VARCHAR},
+      uid = #{uid,jdbcType=VARCHAR},
+      id_no = #{idNo,jdbcType=VARCHAR},
+      mobile = #{mobile,jdbcType=VARCHAR},
+      name = #{name,jdbcType=VARCHAR},
+      bank_card_no = #{bankCardNo,jdbcType=VARCHAR},
+      card_id = #{cardId,jdbcType=VARCHAR},
+      card_use = #{cardUse,jdbcType=VARCHAR},
+      card_type = #{cardType,jdbcType=VARCHAR},
+      bank_code = #{bankCode,jdbcType=VARCHAR},
+      bank_name = #{bankName,jdbcType=VARCHAR},
+      bank_address = #{bankAddress,jdbcType=VARCHAR},
+      sign_status = #{signStatus,jdbcType=VARCHAR},
+      ext_info = #{extInfo,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      asset_bank = #{assetBank,jdbcType=VARCHAR},
+      sign_num = #{signNum,jdbcType=INTEGER},
+      bus_type = #{busType,jdbcType=VARCHAR},
+      trans_serial = #{transSerial,jdbcType=VARCHAR},
+      verify_serial = #{verifySerial,jdbcType=VARCHAR},
+      verify_token = #{verifyToken,jdbcType=VARCHAR},
+      third_order_no = #{thirdOrderNo,jdbcType=VARCHAR},
+      repay_serial = #{repaySerial,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>
