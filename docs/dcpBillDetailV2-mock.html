@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>账单详情 - 还享花</title>
+<style>
+  /* ===== Global Reset (from businessweb CDN) ===== */
+  *,:after,:before{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  li,ol,ul{margin:0;padding:0;list-style:none}
+  button{margin:0;padding:0;background-color:transparent;border:0;outline:0;-webkit-appearance:none;appearance:none}
+  p{margin:0}
+  a,a:active,a:focus,a:hover,a:visited{text-decoration:none}
+  body{font-family:PingFang SC,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:none}
+  body,html{width:100%;height:100%;margin:0;padding:0}
+  div:focus{outline:none}
+
+  /* ===== Page Wrapper (simulate mobile view) ===== */
+  .page-frame {
+    max-width: 430px;
+    margin: 0 auto;
+    height: 100vh;
+    overflow-y: auto;
+    background: #f5f5f5;
+    position: relative;
+  }
+
+  /* ===== dcpBillDetailV2 (from LESS, 750px design → rem/px) ===== */
+  /* Using 1rem = 100px at 375px viewport, scale at 2x for 750 design */
+  html { font-size: calc(100vw / 7.5); }
+  .page-frame { font-size: 0.28rem; }
+
+  .dcpBillDetailV2 {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 0.3rem;
+    background: #f8f9fd;
+  }
+
+  .dcpBillDetailV2-topCard {
+    margin: 0 0.3rem 0.2rem;
+    padding: 0.4rem 0.24rem;
+    background: #fff;
+    border-radius: 0.16rem;
+  }
+  .dcpBillDetailV2-topCard-title {
+    color: #333;
+    font-weight: 400;
+    font-size: 0.28rem;
+    line-height: 0.48rem;
+  }
+  .dcpBillDetailV2-topCard-value {
+    margin-top: 0.04rem;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.72rem;
+    line-height: normal;
+  }
+  .dcpBillDetailV2-topCard-descArea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0.08rem;
+    color: #666;
+    font-weight: 400;
+    font-size: 0.24rem;
+    line-height: normal;
+  }
+  .dcpBillDetailV2-topCard-descArea__repayTip {
+    margin-right: 0.2rem;
+    color: #666;
+  }
+  .dcpBillDetailV2-topCard-descArea__discountDesc {
+    margin-right: 0.2rem;
+    color: #ff673f;
+  }
+  .dcpBillDetailV2-topCard-descArea__billClearDesc {
+    margin-right: 0.2rem;
+    color: #666;
+  }
+  .dcpBillDetailV2-topCard-topupInfo {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+    border-top: 2px dashed #dfdfdf;
+  }
+  .dcpBillDetailV2-topCard-topupInfo__title {
+    margin-right: 0.08rem;
+    color: #333;
+    font-weight: 400;
+    font-size: 0.28rem;
+    line-height: normal;
+  }
+  .dcpBillDetailV2-topCard-topupInfo__desc {
+    color: #999;
+    font-weight: 400;
+    font-size: 0.24rem;
+    line-height: normal;
+  }
+  .dcpBillDetailV2-topCard-topupInfo__btn {
+    position: absolute;
+    top: 0.3rem;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 0.52rem;
+    padding: 0 0.2rem;
+    color: #1d96e5;
+    font-weight: 400;
+    font-size: 0.24rem;
+    text-align: center;
+    border: 1px solid #1d96e5;
+    border-radius: 0.25rem;
+  }
+
+  .dcpBillDetailV2-contentList {
+    margin: 0 0.3rem;
+    background: #fff;
+    border-radius: 0.16rem;
+  }
+  .dcpBillDetailV2-contentList-itm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.24rem;
+  }
+  .dcpBillDetailV2-contentList-itm-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #f8f8f8;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__left-desc {
+    color: #333;
+    font-weight: 400;
+    font-size: 0.28rem;
+    line-height: normal;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right-amountContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    color: #333;
+    font-size: 0.28rem;
+    line-height: normal;
+    text-align: right;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right-amountContainer__value {
+    color: #333;
+    font-weight: 500;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right-amountContainer__status {
+    color: #666;
+    font-size: 0.24rem;
+    text-align: right;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right-arrowContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dcpBillDetailV2-contentList-itm-cell__right-arrowImg {
+    width: 0.36rem;
+    min-width: 0.36rem;
+    height: 0.36rem;
+    min-height: 0.36rem;
+    margin-left: 0.12rem;
+  }
+
+  .dcpBillDetailV2-bottomArea {
+    margin: 0.6rem 0.3rem 0;
+  }
+  .dcpBillDetailV2-bottomArea-btnBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dcpBillDetailV2-bottomArea-btnBox__btn {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 0.8rem;
+    border: 1px solid #d1d1d1;
+    border-radius: 0.5rem;
+  }
+
+  .dcpBillDetailV2-safeArea {
+    width: 100%;
+    height: 0.4rem;
+  }
+</style>
+</head>
+<body>
+<div class="page-frame">
+  <div class="dcpBillDetailV2">
+
+    <!-- 顶部还款信息卡片 -->
+    <div class="dcpBillDetailV2-topCard">
+      <div class="dcpBillDetailV2-topCard-title">还款金额（元）</div>
+      <div class="dcpBillDetailV2-topCard-value">1,256.80</div>
+      <div class="dcpBillDetailV2-topCard-descArea">
+        <span class="dcpBillDetailV2-topCard-descArea__repayTip">剩余应还本金：12,000.00元</span>
+        <span class="dcpBillDetailV2-topCard-descArea__discountDesc">含提前还款手续费：18.50元</span>
+        <span class="dcpBillDetailV2-topCard-descArea__billClearDesc">结清后可释放额度</span>
+      </div>
+      <div class="dcpBillDetailV2-topCard-topupInfo">
+        <span class="dcpBillDetailV2-topCard-topupInfo__title">还享花消费-京东商城</span>
+        <span class="dcpBillDetailV2-topCard-topupInfo__desc">2026-05-15 14:30:25</span>
+        <span class="dcpBillDetailV2-topCard-topupInfo__btn">订单详情</span>
+      </div>
+    </div>
+
+    <!-- 期数列表 -->
+    <div class="dcpBillDetailV2-contentList">
+      <div class="dcpBillDetailV2-contentList-itm">
+        <div class="dcpBillDetailV2-contentList-itm-cell">
+          <div class="dcpBillDetailV2-contentList-itm-cell__left">
+            <div class="dcpBillDetailV2-contentList-itm-cell__left-desc">第1期（2026-06-15）</div>
+          </div>
+          <div class="dcpBillDetailV2-contentList-itm-cell__right">
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer">
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__value">1,256.80</div>
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__status">待还</div>
+            </div>
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-arrowContainer">
+              <svg class="dcpBillDetailV2-contentList-itm-cell__right-arrowImg" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dcpBillDetailV2-contentList-itm">
+        <div class="dcpBillDetailV2-contentList-itm-cell">
+          <div class="dcpBillDetailV2-contentList-itm-cell__left">
+            <div class="dcpBillDetailV2-contentList-itm-cell__left-desc">第2期（2026-07-15）</div>
+          </div>
+          <div class="dcpBillDetailV2-contentList-itm-cell__right">
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer">
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__value">1,256.80</div>
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__status">待还</div>
+            </div>
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-arrowContainer">
+              <svg class="dcpBillDetailV2-contentList-itm-cell__right-arrowImg" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dcpBillDetailV2-contentList-itm">
+        <div class="dcpBillDetailV2-contentList-itm-cell">
+          <div class="dcpBillDetailV2-contentList-itm-cell__left">
+            <div class="dcpBillDetailV2-contentList-itm-cell__left-desc">第3期（2026-08-15）</div>
+          </div>
+          <div class="dcpBillDetailV2-contentList-itm-cell__right">
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer">
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__value">1,256.80</div>
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__status" style="color:#E02020">逾期</div>
+            </div>
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-arrowContainer">
+              <svg class="dcpBillDetailV2-contentList-itm-cell__right-arrowImg" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dcpBillDetailV2-contentList-itm">
+        <div class="dcpBillDetailV2-contentList-itm-cell" style="border-bottom:none">
+          <div class="dcpBillDetailV2-contentList-itm-cell__left">
+            <div class="dcpBillDetailV2-contentList-itm-cell__left-desc">第4-12期（已结清）</div>
+          </div>
+          <div class="dcpBillDetailV2-contentList-itm-cell__right">
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer">
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__value">11,311.20</div>
+              <div class="dcpBillDetailV2-contentList-itm-cell__right-amountContainer__status">已还</div>
+            </div>
+            <div class="dcpBillDetailV2-contentList-itm-cell__right-arrowContainer">
+              <svg class="dcpBillDetailV2-contentList-itm-cell__right-arrowImg" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部还款按钮 -->
+    <div class="dcpBillDetailV2-bottomArea">
+      <div class="dcpBillDetailV2-bottomArea-btnBox">
+        <div class="dcpBillDetailV2-bottomArea-btnBox__btn">立即还款</div>
+      </div>
+    </div>
+
+    <div class="dcpBillDetailV2-safeArea"></div>
+  </div>
+</div>
+</body>
+</html>

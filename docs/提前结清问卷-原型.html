@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提前结清问卷流程 - 原型</title>
+<style>
+/* ============================================================
+   CSS Reset & Global
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: #E8E8E8;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ============================================================
+   Phone Frame
+   ============================================================ */
+.phone-frame {
+  width: 390px; height: 844px;
+  background: #F5F5F5;
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 0 0 2px #1a1a1a,
+    0 0 0 4px #2d2d2d, 0 0 0 6px #1a1a1a;
+}
+/* Notch */
+.phone-frame::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 30px;
+  background: #1a1a1a;
+  border-radius: 0 0 18px 18px;
+  z-index: 1000;
+}
+
+/* ============================================================
+   Screen Container
+   ============================================================ */
+.screen {
+  width: 390px; height: 844px;
+  position: absolute; top: 0; left: 0;
+  background: #F5F5F5;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  padding-top: 48px; /* status bar height */
+}
+
+/* ============================================================
+   Status Bar
+   ============================================================ */
+.status-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 48px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 28px 8px;
+  z-index: 999;
+}
+.status-bar .time {
+  font-size: 14px; font-weight: 600; color: #333;
+  letter-spacing: 0.5px;
+}
+.status-bar .icons {
+  display: flex; align-items: center; gap: 6px;
+}
+.status-bar .icons svg { display: block; }
+
+/* ============================================================
+   Navigation Bar
+   ============================================================ */
+.nav-bar {
+  height: 44px; display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; position: relative;
+  border-bottom: 0.5px solid #E8E8E8;
+}
+.nav-bar .back {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-bar .back svg { width: 12px; height: 20px; }
+.nav-bar .title {
+  font-size: 17px; font-weight: 600; color: #333;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Loan Detail Page
+   ============================================================ */
+.loan-detail-page {
+  flex: 1; display: flex; flex-direction: column;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.loan-detail-page::-webkit-scrollbar { display: none; }
+
+/* Loan Card */
+.loan-card {
+  margin: 16px 16px 0;
+  background: linear-gradient(135deg, #1677FF 0%, #3A8BFF 100%);
+  border-radius: 16px; padding: 20px;
+  color: #FFFFFF;
+}
+.loan-card .card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.loan-card .card-header .label {
+  font-size: 13px; opacity: 0.8;
+}
+.loan-card .card-header .status {
+  font-size: 12px; background: rgba(255,255,255,0.2);
+  padding: 2px 10px; border-radius: 10px;
+}
+.loan-card .amount-row {
+  display: flex; align-items: baseline; margin-bottom: 20px;
+}
+.loan-card .amount-row .currency {
+  font-size: 20px; font-weight: 500; margin-right: 4px;
+}
+.loan-card .amount-row .amount {
+  font-size: 36px; font-weight: 700; letter-spacing: -1px;
+}
+.loan-card .info-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+}
+.loan-card .info-item .info-label {
+  font-size: 12px; opacity: 0.7; margin-bottom: 4px;
+}
+.loan-card .info-item .info-value {
+  font-size: 15px; font-weight: 500;
+}
+
+/* Info Section */
+.info-section {
+  margin: 12px 16px;
+  background: #FFFFFF; border-radius: 12px;
+  padding: 0;
+}
+.info-section .info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px; border-bottom: 0.5px solid #F0F0F0;
+}
+.info-section .info-row:last-child { border-bottom: none; }
+.info-section .info-row .info-row-label {
+  font-size: 14px; color: #666;
+}
+.info-section .info-row .info-row-value {
+  font-size: 14px; color: #333; font-weight: 500;
+}
+
+/* Button Area */
+.button-area {
+  padding: 24px 16px 34px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.btn {
+  width: 100%; height: 48px; border-radius: 24px;
+  font-size: 16px; font-weight: 600; cursor: pointer;
+  border: none; outline: none; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: 0.5px;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.98); opacity: 0.9; }
+.btn-primary {
+  background: #1677FF; color: #FFFFFF;
+}
+.btn-outline {
+  background: #FFFFFF; color: #1677FF;
+  border: 1.5px solid #1677FF;
+}
+
+/* ============================================================
+   Fullscreen Loading Overlay
+   ============================================================ */
+.loading-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center;
+  z-index: 500; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.loading-overlay.active { opacity: 1; pointer-events: all; }
+
+/* Spinner */
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid #E8E8E8;
+  border-top-color: #1677FF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  margin-top: 20px; font-size: 15px; color: #666;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Modal Backdrop
+   ============================================================ */
+.modal-backdrop {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 600; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-backdrop.active { opacity: 1; pointer-events: all; }
+
+/* ============================================================
+   Survey Modal Card
+   ============================================================ */
+.survey-modal {
+  width: 390px;
+  max-height: 80%;
+  background: #FFFFFF;
+  border-radius: 20px 20px 0 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.modal-backdrop.active .survey-modal {
+  transform: translateY(0);
+}
+
+/* Modal Header */
+.modal-header {
+  padding: 20px 24px 0;
+  position: relative;
+}
+.modal-header .header-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.modal-header .progress {
+  font-size: 12px; color: #1677FF; font-weight: 600;
+  margin-bottom: 8px; letter-spacing: 1px;
+}
+.modal-header .modal-title {
+  font-size: 20px; font-weight: 700; color: #333;
+  margin-bottom: 4px;
+}
+.modal-header .modal-desc {
+  font-size: 13px; color: #999;
+}
+/* Skip Button - top right, light text, always visible */
+.btn-skip {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 14px; color: #999; cursor: pointer;
+  background: none; border: none; outline: none;
+  font-family: inherit; padding: 4px 8px;
+  z-index: 10; letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.btn-skip:hover { color: #666; }
+.btn-skip:active { color: #333; }
+
+/* Modal Body - Question Area */
+.modal-body {
+  flex: 1; overflow-y: auto; padding: 20px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-body::-webkit-scrollbar { display: none; }
+.question-slides {
+  position: relative; overflow: hidden;
+}
+.question-slide {
+  display: none;
+}
+.question-slide.active {
+  display: block;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.question-text {
+  font-size: 16px; font-weight: 600; color: #333;
+  margin-bottom: 16px; line-height: 1.5;
+}
+
+/* Option Cards */
+.option-list { display: flex; flex-direction: column; gap: 10px; }
+.option-card {
+  width: 100%; padding: 14px 16px;
+  background: #F8F9FA; border-radius: 10px;
+  border: 1.5px solid transparent;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+}
+.option-card:hover { background: #F0F3FF; }
+.option-card.selected {
+  background: #F0F3FF; border-color: #1677FF;
+}
+.option-card .radio-circle {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #CCC; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.option-card.selected .radio-circle {
+  border-color: #1677FF; background: #1677FF;
+}
+.option-card .radio-circle::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: #FFFFFF; transform: scale(0); transition: transform 0.2s;
+}
+.option-card.selected .radio-circle::after { transform: scale(1); }
+.option-card .option-label {
+  font-size: 15px; color: #333; flex: 1;
+}
+
+/* Modal Footer */
+.modal-footer {
+  padding: 16px 24px 34px; /* extra bottom for safe area */
+}
+.modal-footer .btn-next {
+  width: 100%; height: 48px; border-radius: 24px;
+  font-size: 16px; font-weight: 600; cursor: pointer;
+  border: none; outline: none; font-family: inherit;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.modal-footer .btn-next:disabled {
+  background: #D9E6FF; color: #A8C8FF; cursor: not-allowed;
+}
+.modal-footer .btn-next:disabled:active { transform: none; }
+.modal-footer .btn-next:not(:disabled) {
+  background: #1677FF; color: #FFFFFF;
+}
+.modal-footer .btn-next:not(:disabled):active { transform: scale(0.98); }
+
+/* ============================================================
+   Submit Loading (inside modal)
+   ============================================================ */
+.submit-loading {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(255,255,255,0.96);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center;
+  z-index: 700; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.submit-loading.active { opacity: 1; pointer-events: all; }
+
+/* ============================================================
+   Result Page
+   ============================================================ */
+.result-page {
+  position: absolute; top: 0; left: 0; width: 390px; height: 844px;
+  background: #F5F5F5; z-index: 800;
+  display: flex; flex-direction: column;
+  padding-top: 48px;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.result-page.active { transform: translateX(0); }
+.result-page .result-nav {
+  height: 44px; display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; position: relative;
+  border-bottom: 0.5px solid #E8E8E8;
+}
+.result-page .result-nav .back {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  cursor: pointer;
+}
+.result-page .result-nav .back svg { display: block; }
+.result-page .result-nav .result-nav-title {
+  font-size: 17px; font-weight: 600; color: #333;
+}
+
+/* Result Content */
+.result-content {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 40px 24px;
+  overflow-y: auto;
+}
+.result-content::-webkit-scrollbar { display: none; }
+
+/* Success Checkmark */
+.success-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: #52C41A; display: flex; align-items: center;
+  justify-content: center; margin-bottom: 16px;
+  animation: popIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.success-icon svg { width: 36px; height: 36px; }
+.result-title {
+  font-size: 20px; font-weight: 700; color: #333;
+  margin-bottom: 6px;
+}
+.result-subtitle {
+  font-size: 13px; color: #999; margin-bottom: 28px;
+}
+
+/* Result Breakdown Card */
+.result-card {
+  width: 100%; background: #FFFFFF; border-radius: 12px;
+  padding: 20px; margin-bottom: 16px;
+}
+.result-card .breakdown-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 0.5px solid #F0F0F0;
+}
+.result-card .breakdown-row:last-child { border-bottom: none; }
+.result-card .breakdown-row .bd-label {
+  font-size: 14px; color: #666;
+}
+.result-card .breakdown-row .bd-value {
+  font-size: 15px; color: #333; font-weight: 500;
+}
+.result-card .breakdown-row.total .bd-label {
+  font-size: 16px; color: #333; font-weight: 600;
+}
+.result-card .breakdown-row.total .bd-value {
+  font-size: 20px; color: #1677FF; font-weight: 700;
+}
+
+/* Tip text */
+.result-tip {
+  font-size: 12px; color: #999; text-align: center;
+  margin-bottom: 32px; line-height: 1.6;
+}
+
+/* Result Button */
+.result-btn-area {
+  width: 100%; padding-bottom: 34px;
+}
+.result-btn-area .btn { width: 100%; }
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.toast {
+  position: absolute; top: 100px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.78); color: #FFFFFF;
+  padding: 10px 20px; border-radius: 20px;
+  font-size: 14px; z-index: 2000; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ============================================================
+   Scrollbar hide globally
+   ============================================================ */
+*::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame" id="phoneFrame">
+
+  <!-- =========== STATUS BAR =========== -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <span class="icons">
+      <!-- Signal -->
+      <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="6" width="3" height="5" rx="0.75" fill="#333"/><rect x="5" y="3.5" width="3" height="7.5" rx="0.75" fill="#333"/><rect x="10" y="0" width="3" height="11" rx="0.75" fill="#333"/><rect x="15" y="0" width="3" height="11" rx="0.75" fill="#CCC"/></svg>
+      <!-- WiFi -->
+      <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 1C5.1 1 2.9 1.8 1.2 3.3L2.5 4.8C3.9 3.5 5.7 2.7 7.5 2.7s3.6.8 5 2.1L13.8 3.3C12.1 1.8 9.9 1 7.5 1z" fill="#333"/><path d="M7.5 4.6c-1.4 0-2.8.5-3.8 1.5l1.3 1.5c.7-.6 1.6-.9 2.5-.9s1.8.3 2.5.9l1.3-1.5c-1-1-2.4-1.5-3.8-1.5z" fill="#333"/><circle cx="7.5" cy="8.8" r="1.5" fill="#333"/></svg>
+      <!-- Battery -->
+      <svg width="25" height="11.5" viewBox="0 0 25 11.5"><rect x="0" y="0" width="21" height="11.5" rx="2.5" ry="2.5" fill="none" stroke="#333" stroke-width="1"/><rect x="2" y="2" width="17" height="7.5" rx="1" ry="1" fill="#333"/><rect x="21" y="3.25" width="2.5" height="5" rx="1" ry="1" fill="#333"/></svg>
+    </span>
+  </div>
+
+  <!-- =========== SCREEN: Loan Detail Page =========== -->
+  <div class="screen" id="loanDetailScreen">
+    <!-- Nav -->
+    <div class="nav-bar">
+      <div class="back">
+        <svg viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10l8 8" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="title">借款详情</span>
+    </div>
+
+    <!-- Content -->
+    <div class="loan-detail-page">
+      <!-- Loan Card -->
+      <div class="loan-card">
+        <div class="card-header">
+          <span class="label">剩余应还本金</span>
+          <span class="status">还款中</span>
+        </div>
+        <div class="amount-row">
+          <span class="currency">¥</span>
+          <span class="amount">50,000.00</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">还款进度</div>
+            <div class="info-value">6 / 12 期</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">下期还款</div>
+            <div class="info-value">2026-06-15</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Section -->
+      <div class="info-section">
+        <div class="info-row">
+          <span class="info-row-label">借款编号</span>
+          <span class="info-row-value">LN202603150001</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">借款金额</span>
+          <span class="info-row-value">¥100,000.00</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">借款期限</span>
+          <span class="info-row-value">12期</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">年化利率</span>
+          <span class="info-row-value">7.2%</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-area">
+        <button class="btn btn-primary" onclick="handleEarlySettle()">提前结清</button>
+        <button class="btn btn-outline" onclick="showToast('当前无待还账单')">立即还款</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== LOADING OVERLAY =========== -->
+  <div class="loading-overlay" id="trialLoading">
+    <div class="spinner"></div>
+    <div class="loading-text">正在计算结清金额…</div>
+  </div>
+
+  <!-- =========== SURVEY MODAL =========== -->
+  <div class="modal-backdrop" id="surveyBackdrop">
+    <div class="survey-modal" id="surveyModal">
+      <!-- Header -->
+      <div class="modal-header">
+        <button class="btn-skip" id="btnSkip" onclick="handleSkip()">跳过</button>
+        <div class="progress" id="progressText">1 / 3</div>
+        <div class="modal-title">提前结清确认</div>
+        <div class="modal-desc">为了更好为您服务，请完成以下问题</div>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <div class="question-slides" id="questionSlides">
+
+          <!-- Q1 -->
+          <div class="question-slide active" data-q="1">
+            <div class="question-text">1. 您提前结清的主要原因是什么？</div>
+            <div class="option-list" data-q="1">
+              <div class="option-card" onclick="selectOption(this, 'q1')">
+                <div class="radio-circle"></div>
+                <span class="option-label">资金充裕，不需要继续借贷</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q1')">
+                <div class="radio-circle"></div>
+                <span class="option-label">对利率不满意</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q1')">
+                <div class="radio-circle"></div>
+                <span class="option-label">找到了更合适的借贷产品</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q1')">
+                <div class="radio-circle"></div>
+                <span class="option-label">其他原因</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-slide" data-q="2">
+            <div class="question-text">2. 您对我们的还款服务满意吗？</div>
+            <div class="option-list" data-q="2">
+              <div class="option-card" onclick="selectOption(this, 'q2')">
+                <div class="radio-circle"></div>
+                <span class="option-label">非常满意</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q2')">
+                <div class="radio-circle"></div>
+                <span class="option-label">一般</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q2')">
+                <div class="radio-circle"></div>
+                <span class="option-label">不满意</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-slide" data-q="3">
+            <div class="question-text">3. 是否有其他金融服务需求？</div>
+            <div class="option-list" data-q="3">
+              <div class="option-card" onclick="selectOption(this, 'q3')">
+                <div class="radio-circle"></div>
+                <span class="option-label">需要更大额度</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q3')">
+                <div class="radio-circle"></div>
+                <span class="option-label">需要更长周期</span>
+              </div>
+              <div class="option-card" onclick="selectOption(this, 'q3')">
+                <div class="radio-circle"></div>
+                <span class="option-label">暂不需要</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button class="btn-next" id="btnNext" disabled onclick="handleNext()">下一题</button>
+      </div>
+    </div>
+
+    <!-- Submit Loading (inside modal backdrop) -->
+    <div class="submit-loading" id="submitLoading">
+      <div class="spinner"></div>
+      <div class="loading-text">正在提交…</div>
+    </div>
+  </div>
+
+  <!-- =========== RESULT PAGE =========== -->
+  <div class="result-page" id="resultPage">
+    <!-- Nav -->
+    <div class="result-nav">
+      <div class="back" onclick="goBackToDetail()">
+        <svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10l8 8" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="result-nav-title">提前结清</span>
+    </div>
+
+    <!-- Content -->
+    <div class="result-content">
+      <div class="success-icon">
+        <svg viewBox="0 0 36 36" fill="none"><path d="M8 18l7 7L28 11" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="result-title">计算完成</div>
+      <div class="result-subtitle">问卷已提交，以下是结清明细</div>
+
+      <!-- Breakdown Card -->
+      <div class="result-card">
+        <div class="breakdown-row">
+          <span class="bd-label">剩余本金</span>
+          <span class="bd-value">¥50,000.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="bd-label">应还利息</span>
+          <span class="bd-value">¥125.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="bd-label">违约金</span>
+          <span class="bd-value">¥0.00</span>
+        </div>
+        <div class="breakdown-row total">
+          <span class="bd-label">合计应还</span>
+          <span class="bd-value">¥50,125.00</span>
+        </div>
+      </div>
+
+      <div class="result-tip">
+        确认后将提交预审，预审通过后即时从绑定银行卡扣款
+      </div>
+
+      <div class="result-btn-area">
+        <button class="btn btn-primary" onclick="showToast('已进入预审流程')">确认结清</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== TOAST =========== -->
+  <div class="toast" id="toast"></div>
+
+</div><!-- /phone-frame -->
+
+<script>
+// ============================================================
+// State
+// ============================================================
+let currentQuestion = 1;
+const totalQuestions = 3;
+const selections = { q1: null, q2: null, q3: null };
+
+// ============================================================
+// DOM Refs
+// ============================================================
+const trialLoading  = document.getElementById('trialLoading');
+const surveyBackdrop = document.getElementById('surveyBackdrop');
+const submitLoading = document.getElementById('submitLoading');
+const resultPage    = document.getElementById('resultPage');
+const btnNext       = document.getElementById('btnNext');
+const progressText  = document.getElementById('progressText');
+const toastEl       = document.getElementById('toast');
+
+// ============================================================
+// Toast
+// ============================================================
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+}
+
+// ============================================================
+// Early Settle Flow
+// ============================================================
+function handleEarlySettle() {
+  // Step 1: Show trial loading
+  trialLoading.classList.add('active');
+
+  // Step 2: After 1.5s, hide loading, show survey modal
+  setTimeout(() => {
+    trialLoading.classList.remove('active');
+    openSurveyModal();
+  }, 1500);
+}
+
+// ============================================================
+// Survey Modal
+// ============================================================
+function openSurveyModal() {
+  // Reset state
+  currentQuestion = 1;
+  selections.q1 = null;
+  selections.q2 = null;
+  selections.q3 = null;
+
+  // Reset UI
+  updateProgress();
+  btnNext.textContent = '下一题';
+  btnNext.disabled = true;
+  document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.question-slide').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.question-slide[data-q="1"]`).classList.add('active');
+
+  // Show backdrop
+  surveyBackdrop.classList.add('active');
+  submitLoading.classList.remove('active');
+}
+
+function selectOption(optionEl, qKey) {
+  // Deselect all in same question
+  const list = optionEl.parentElement;
+  list.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+
+  // Select this
+  optionEl.classList.add('selected');
+
+  // Store selection
+  const label = optionEl.querySelector('.option-label').textContent;
+  selections[qKey] = label;
+
+  // Enable next button
+  btnNext.disabled = false;
+}
+
+function handleNext() {
+  if (currentQuestion < totalQuestions) {
+    // Move to next question
+    currentQuestion++;
+    updateProgress();
+
+    // Hide all slides, show current
+    document.querySelectorAll('.question-slide').forEach(s => s.classList.remove('active'));
+    const nextSlide = document.querySelector(`.question-slide[data-q="${currentQuestion}"]`);
+    if (nextSlide) {
+      // Force re-trigger animation
+      nextSlide.classList.remove('active');
+      void nextSlide.offsetWidth;
+      nextSlide.classList.add('active');
+    }
+
+    // Update button for last question
+    if (currentQuestion === totalQuestions) {
+      btnNext.textContent = '提交问卷';
+    }
+
+    // Disable next until new selection
+    btnNext.disabled = true;
+  } else {
+    // Submit survey
+    handleSubmit();
+  }
+}
+
+function updateProgress() {
+  progressText.textContent = `${currentQuestion} / ${totalQuestions}`;
+}
+
+// ============================================================
+// Submit Flow
+// ============================================================
+function handleSkip() {
+  // Show skip loading
+  submitLoading.querySelector('.loading-text').textContent = '正在处理…';
+  submitLoading.classList.add('active');
+
+  // After 1.2s, go to result
+  setTimeout(() => {
+    submitLoading.classList.remove('active');
+    surveyBackdrop.classList.remove('active');
+    // Reset loading text
+    submitLoading.querySelector('.loading-text').textContent = '正在提交…';
+    showResultPage();
+  }, 1200);
+}
+
+function handleSubmit() {
+  // Show submit loading
+  submitLoading.classList.add('active');
+
+  // After 2s, show result
+  setTimeout(() => {
+    submitLoading.classList.remove('active');
+    surveyBackdrop.classList.remove('active');
+    showResultPage();
+  }, 2000);
+}
+
+// ============================================================
+// Result Page
+// ============================================================
+function showResultPage() {
+  resultPage.classList.add('active');
+}
+
+function goBackToDetail() {
+  resultPage.classList.remove('active');
+  // Reset the flow
+  currentQuestion = 1;
+  selections.q1 = null;
+  selections.q2 = null;
+  selections.q3 = null;
+  btnNext.textContent = '下一题';
+  btnNext.disabled = true;
+  document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.question-slide').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.question-slide[data-q="1"]`).classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+# 模板配置文件
+#
+# 使用说明：
+# 1. 将你的 .pen 模板文件放到 assets/templates/ 目录
+# 2. 打开每个模板文件，获取根节点 ID
+# 3. 在下面填写对应的根节点 ID
+# 4. Skill 将使用这些 ID 来引用你的模板
+
+templates:
+  # ==================== 反馈组件模板 ====================
+  # 文件：feekback.pen
+
+  feedback_toast_min:
+    file: "assets/templates/feekback.pen"
+    root_node_id: "dZlfW"
+    description: "Toast提示-最小宽度"
+    use_for: ["短文字提示", "操作反馈", "错误提示"]
+
+  feedback_toast_single:
+    file: "assets/templates/feekback.pen"
+    root_node_id: "DzGto"
+    description: "Toast提示-单行最大宽度"
+    use_for: ["单行文字提示", "操作成功提示"]
+
+  feedback_toast_multi:
+    file: "assets/templates/feekback.pen"
+    root_node_id: "YA0uq"
+    description: "Toast提示-最多两行"
+    use_for: ["多行文字提示", "详细提示信息"]
+
+  feedback_loading_global:
+    file: "assets/templates/feekback.pen"
+    root_node_id: "3S7jB"
+    description: "全局Loading加载"
+    use_for: ["页面加载", "数据提交", "全局等待"]
+
+  feedback_loading_inline:
+    file: "assets/templates/feekback.pen"
+    root_node_id: "67iHH"
+    description: "页面内Loading加载"
+    use_for: ["内容加载", "局部刷新", "列表加载"]
+
+  # ==================== 弹窗模块模板 ====================
+  # 文件：modals.pen
+
+  modal_coupon:
+    file: "assets/templates/modals.pen"
+    root_node_id: "QmW9U"
+    description: "领券弹窗"
+    use_for: ["营销活动", "优惠券领取", "促销弹窗"]
+
+  modal_protocol:
+    file: "assets/templates/modals.pen"
+    root_node_id: "5nPJl"
+    description: "协议确认弹窗"
+    use_for: ["用户协议", "隐私政策", "借款协议"]
+
+  modal_protocol_variant:
+    file: "assets/templates/modals.pen"
+    root_node_id: "dVCPx"
+    description: "协议确认弹窗（变体）"
+    use_for: ["用户协议", "隐私政策"]
+
+  modal_sms_default:
+    file: "assets/templates/modals.pen"
+    root_node_id: "wd3wJ"
+    description: "短信验证码弹窗（默认）"
+    use_for: ["手机验证", "安全验证", "登录验证"]
+
+  modal_sms_filled:
+    file: "assets/templates/modals.pen"
+    root_node_id: "Imfag"
+    description: "短信验证码弹窗（已输入）"
+    use_for: ["验证码已输入状态"]
+
+  modal_retention:
+    file: "assets/templates/modals.pen"
+    root_node_id: "fQesL"
+    description: "协议挽留弹窗"
+    use_for: ["用户挽留", "退出提醒", "协议确认"]
+
+  modal_dialog_simple:
+    file: "assets/templates/modals.pen"
+    root_node_id: "6mKR4"
+    description: "简单对话框（单行无标题）"
+    use_for: ["确认操作", "提示信息", "简单提醒"]
+
+  modal_dialog_title:
+    file: "assets/templates/modals.pen"
+    root_node_id: "VVhy1"
+    description: "对话框（带标题）"
+    use_for: ["重要提示", "操作确认", "带关闭按钮的弹窗"]
+
+  modal_dialog_multiline:
+    file: "assets/templates/modals.pen"
+    root_node_id: "CB1fN"
+    description: "对话框（三行文字）"
+    use_for: ["多行提示", "详细说明"]
+
+  modal_dialog_scroll:
+    file: "assets/templates/modals.pen"
+    root_node_id: "7k6gu"
+    description: "对话框（最大高度滚动）"
+    use_for: ["长文本提示", "规则说明", "用户须知"]
+
+  # ==================== 标准页面模板 ====================
+  # 文件：page.pen
+
+  page_card:
+    file: "assets/templates/page.pen"
+    root_node_id: "UfZUJ"
+    description: "卡片页面"
+    use_for: ["首页", "功能模块展示", "信息卡片", "仪表盘"]
+
+  page_list:
+    file: "assets/templates/page.pen"
+    root_node_id: "NhKq5"
+    description: "列表页面"
+    use_for: ["商品列表", "订单列表", "设置列表", "消息列表"]
+
+  page_form_input:
+    file: "assets/templates/page.pen"
+    root_node_id: "J7b6b"
+    description: "表单输入页"
+    use_for: ["信息填写", "资料提交", "基础表单"]
+
+  page_form_section:
+    file: "assets/templates/page.pen"
+    root_node_id: "ESTFx"
+    description: "分组表单页"
+    use_for: ["复杂表单", "多步骤表单", "分组信息录入"]
+
+  page_form_picker:
+    file: "assets/templates/page.pen"
+    root_node_id: "jPbPE"
+    description: "选择器表单页"
+    use_for: ["底部选择器", "日期选择", "地区选择"]
+
+  page_form_textarea_init:
+    file: "assets/templates/page.pen"
+    root_node_id: "5ueUU"
+    description: "文本域表单页（初始态）"
+    use_for: ["意见反馈", "详细描述", "备注填写"]
+
+  page_form_textarea_typing:
+    file: "assets/templates/page.pen"
+    root_node_id: "WU3pI"
+    description: "文��域表单页（输入中）"
+    use_for: ["文本输入中状态"]
+
+  page_form_textarea_error:
+    file: "assets/templates/page.pen"
+    root_node_id: "lGiET"
+    description: "文本域表单页（报错）"
+    use_for: ["表单验证错误", "输入错误提示"]
+
+  page_status_empty:
+    file: "assets/templates/page.pen"
+    root_node_id: "kSyQA"
+    description: "空状态页"
+    use_for: ["无数据", "搜索结果为空", "列表为空"]
+
+  page_status_error:
+    file: "assets/templates/page.pen"
+    root_node_id: "Rk9aM"
+    description: "错误状态页"
+    use_for: ["网络异常", "加载失败", "服务器错误"]
+
+  # ==================== 业务流程模板 ====================
+  # 文件：借款流程.pen
+
+  loan_loading:
+    file: "assets/templates/借款流程.pen"
+    root_node_id: "6hWCQ"
+    description: "借款加载页（T0页）"
+    use_for: ["借款流程", "申请加载中"]
+
+  loan_step1:
+    file: "assets/templates/借款流程.pen"
+    root_node_id: "5P7zx"
+    description: "借款申请第一步"
+    use_for: ["借款流程", "借款信息填写", "金额期限选择"]
+
+  loan_sms:
+    file: "assets/templates/借款流程.pen"
+    root_node_id: "zKl3O"
+    description: "借款短信验证"
+    use_for: ["借款流程", "还款计划确认", "验证码验证"]
+
+  loan_calculator:
+    file: "assets/templates/借款流程.pen"
+    root_node_id: "VjbbZ"
+    description: "借款试算页"
+    use_for: ["借款流程", "借款试算", "补件信息填写"]
+
+  loan_protocol:
+    file: "assets/templates/借款流程.pen"
+    root_node_id: "tTown"
+    description: "借款协议确认"
+    use_for: ["借款流程", "协议阅读", "借款合同"]
+
+  # ==================== 组件库 ====================
+  # 文件：components.pen（当前为空，预留）
+
+  # components:
+  #   file: "assets/templates/components.pen"
+  #   root_node_id: ""
+  #   description: "可复用组件库"
+  #   use_for: ["按钮", "输入框", "卡片", "列表项"]
+
+# ==================== 使用方法 ====================
+#
+# 在代码中引用模板：
+# 1. 读取 config.yaml 获取模板配置
+# 2. 根据 root_node_id 复制对应的模板节点
+# 3. 修改模板内容适配具体需求
+#
+# 如何获取根节点 ID：
+# 1. 运行 open_document("assets/templates/xxx.pen")
+# 2. 运行 batch_get(filePath="xxx.pen", readDepth=1)
+# 3. 查看返回的节点列表中的 id 字段
+#
+# ==================== 更新记录 ====================
+#
+# v2.0 (2026-03-24)
+# - 更新为实际模板文件结构
+# - 新增 feekback.pen 的 5 个反馈组件模板
+# - 新增 modals.pen 的 11 个弹窗模板
+# - 新增 page.pen 的 11 个页面模板
+# - 新增 借款流程.pen 的 5 个业务流程模板
+# - 所有节点 ID 已验证确认
+# - 删除旧的不存在的模板配置
+#
+# v1.1 (2026-02-05)
+# - 初始版本（已废弃）

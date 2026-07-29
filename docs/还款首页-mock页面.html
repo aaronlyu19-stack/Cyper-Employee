@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>我的账单 - 还呗</title>
+<style>
+  :root {
+    --blue: #1d96e5;
+    --red: #e02020;
+    --grey-bg: #f8f9fd;
+    --white: #fff;
+    --text-primary: #333;
+    --text-secondary: #666;
+    --border-color: #f8f8f8;
+    --card-bg-dark: #0686d9;
+    --card-bg-light: #34aaf7;
+    --notice-bg: #edf7fd;
+    --green: #4fb662;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+    background: var(--grey-bg);
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { outline: none; }
+  img[src=''] { opacity: 0; }
+
+  /* ====== NavBar ====== */
+  .navbar {
+    position: sticky; top: 0; z-index: 999;
+    background: var(--white);
+    border-bottom: 1px solid #f4f4f4;
+  }
+  .navbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; height: 44px;
+  }
+  .navbar-back { width: 20px; height: 20px; cursor: pointer; }
+  .navbar-title {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 17px; font-weight: 500; color: #333;
+  }
+
+  /* ====== Notice Bar ====== */
+  .notice-bar {
+    display: flex; align-items: center; height: 36px;
+    padding: 0 16px;
+    background: var(--notice-bg);
+  }
+  .notice-bar .icon { width: 16px; height: 16px; margin-right: 6px; flex-shrink: 0; }
+  .notice-bar .text {
+    font-size: 13px; color: var(--blue);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 1;
+  }
+  .notice-bar .close { width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+
+  /* Divider */
+  .divider { width: 100%; height: 18px; }
+
+  /* ====== Tab Bar ====== */
+  .tab-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 16px 10px;
+    background: var(--grey-bg);
+  }
+  .tab-item {
+    height: 34px; padding: 0 18px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 24px;
+    background: var(--white);
+    font-size: 14px; color: #333;
+    cursor: pointer; user-select: none;
+  }
+  .tab-item.active {
+    color: var(--blue);
+    border: 1px solid var(--blue);
+  }
+
+  /* ====== Card V6 ====== */
+  .card-v6 {
+    margin: 0 16px;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+  }
+  .card-info {
+    padding: 18px 18px 12px;
+    background: linear-gradient(180deg, #0686d9 0%, #1d96e5 100%);
+    border-radius: 16px;
+    position: relative;
+  }
+  .card-count {
+    font-size: 15px; color: rgba(255,255,255,0.9);
+    display: flex; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card-count .tip-box {
+    display: flex; align-items: center;
+    margin-left: 6px;
+    height: 22px; padding: 0 8px;
+    font-size: 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    color: #fff; cursor: pointer;
+  }
+  .card-count .tip-box .tip-icon {
+    width: 12px; height: 12px; margin-left: 4px;
+  }
+  .card-amount {
+    color: #fff; margin-bottom: 14px;
+  }
+  .card-amount .yen {
+    font-size: 20px; margin-right: 2px;
+  }
+  .card-amount .num {
+    font-size: 34px; font-weight: 500; letter-spacing: -1px;
+  }
+  .card-desc {
+    display: flex; align-items: center; justify-content: space-between;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255,255,255,0.25);
+  }
+  .card-desc .edit {
+    display: flex; align-items: center; gap: 2px; cursor: pointer;
+  }
+  .card-desc .edit img { width: 16px; height: 16px; }
+  .card-borrow-record {
+    position: absolute; top: 14px; right: 16px;
+    display: flex; align-items: center; gap: 4px;
+    height: 28px; padding: 0 12px;
+    background: linear-gradient(91deg, #fbfdff 37.7%, #ebf7ff 98.97%);
+    border-radius: 24px;
+    font-size: 13px; color: var(--blue); cursor: pointer;
+  }
+  .card-borrow-record img { width: 14px; height: 14px; }
+
+  /* ====== OrderItem ====== */
+  .order-item {
+    margin: 0 16px;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  /* title bar */
+  .order-title {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+  .order-title.negotiate {
+    background: linear-gradient(180deg, #fff5f1 0%, #fff 100%);
+  }
+  .order-asset {
+    display: flex; align-items: center; gap: 4px; margin-bottom: 6px;
+  }
+  .order-asset img { width: 20px; height: 20px; }
+  .order-asset .asset-name {
+    font-size: 13px; color: #333;
+  }
+  .order-asset .asset-info { width: 14px; height: 14px; cursor: pointer; }
+  .order-title-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .order-title-left {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .order-title-left img { width: 14px; height: 14px; }
+  .order-title-left .title-text {
+    font-size: 15px; color: #666;
+  }
+  .order-title-left .flex-tag {
+    height: 22px; padding: 0 8px;
+    font-size: 13px; color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    display: flex; align-items: center;
+  }
+  .order-title-right {
+    display: flex; align-items: center; gap: 2px;
+    font-size: 15px; color: #666; cursor: pointer;
+  }
+  .order-title-right img { width: 16px; height: 16px; }
+
+  /* stage item */
+  .stage-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+  .stage-item:last-child { border-bottom: none; }
+  .stage-info {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 15px; color: #333;
+  }
+  .stage-amount {
+    display: flex; align-items: flex-end;
+    height: 36px; margin-top: 4px;
+    font-size: 24px; font-weight: 500; color: #333;
+  }
+  .stage-amount .yen { font-size: 17px; margin-right: 3px; margin-bottom: 3px; }
+  .stage-tag {
+    display: inline-flex; align-items: center;
+    height: 22px; padding: 0 8px;
+    margin-left: 8px; margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+  }
+  .stage-tag.overdue {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  .stage-extra {
+    margin-top: 4px;
+    font-size: 15px; color: #333;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .stage-extra img { width: 16px; height: 16px; }
+  .repay-btn {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    width: 94px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--blue);
+    color: #fff; font-size: 15px;
+    border-radius: 24px;
+    cursor: pointer; user-select: none;
+    border: none;
+  }
+  .repay-btn.disabled {
+    background: #8ecbf2; cursor: not-allowed;
+  }
+  .repay-btn.free {
+    background: #ff673f;
+  }
+
+  /* ====== Bottom Plug ====== */
+  .bottom-plug {
+    height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #ccc;
+  }
+
+  /* ====== Modal ====== */
+  .modal-overlay {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5); z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; padding: 24px 20px;
+    width: 86%; max-width: 360px; text-align: center;
+  }
+  .modal-box .modal-title { font-size: 17px; font-weight: 600; color: #333; margin-bottom: 8px; }
+  .modal-box .modal-amount { font-size: 28px; font-weight: 700; color: #333; margin: 12px 0; }
+  .modal-box .modal-amount .yen { font-size: 18px; }
+  .modal-box .modal-info { font-size: 13px; color: #999; margin-bottom: 20px; line-height: 1.6; }
+  .modal-box .btn-primary {
+    width: 100%; height: 44px;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 24px;
+    font-size: 16px; font-weight: 500; cursor: pointer;
+  }
+  .modal-box .btn-cancel {
+    width: 100%; height: 44px;
+    background: none; border: none;
+    color: #999; font-size: 14px; cursor: pointer;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NavBar -->
+<div class="navbar">
+  <div class="navbar-inner">
+    <svg class="navbar-back" viewBox="0 0 1024 1024"><path d="M691.2 860.16L384 519.68q-10.24-10.24 0-20.48l307.2-340.48q10.24-10.24 20.48 0l40.96 40.96q10.24 10.24 0 20.48L450.56 512l296.96 296.96q10.24 10.24 0 20.48l-40.96 40.96q-5.12 5.12-15.36 5.12t-15.36-5.12z"/></svg>
+    <span class="navbar-title">我的账单</span>
+  </div>
+</div>
+
+<!-- Notice Bar -->
+<div class="notice-bar" id="noticeBar">
+  <svg class="icon" viewBox="0 0 1024 1024"><path fill="#1d96e5" d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372zm46.2-186.2H465.8V568h92.4v129.8zm0-499.6H465.8v407.4h92.4V198.2z"/></svg>
+  <span class="text" id="noticeText">你有222笔账单已逾期，请尽快处理</span>
+  <svg class="close" id="noticeClose" viewBox="0 0 1024 1024" onclick="closeNotice()"><path fill="#8cc4ef" d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"/></svg>
+</div>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <div class="tab-item active" data-tab="RECENT_DAY">近31天</div>
+  <div class="tab-item" data-tab="THIS_MONTH">本月</div>
+  <div class="tab-item" data-tab="NEXT_MONTH">下月</div>
+  <div class="tab-item" data-tab="TOTAL">全部账单</div>
+</div>
+
+<!-- Card V6 -->
+<div class="card-v6">
+  <div class="card-info">
+    <div class="card-borrow-record" id="borrowRecord">
+      <span>全部账单</span>
+      <svg width="14" height="14" viewBox="0 0 1024 1024"><path fill="#1d96e5" d="M332.8 904.192l-60.3392-60.3392L573.44 542.72H119.808V460.8H573.44L272.4608 159.744l60.3392-60.3392L759.7056 526.336 737.28 548.7616 332.8 904.192z"/></svg>
+    </div>
+    <div class="card-count">
+      共44笔
+    </div>
+    <div class="card-amount">
+      <span class="yen">¥</span><span class="num">41,103.64</span>
+    </div>
+    <div class="card-desc">
+      <span>系统将在还款日自动从您的还款卡扣款</span>
+      <span class="edit">修改<svg width="16" height="16" viewBox="0 0 1024 1024"><path fill="rgba(255,255,255,0.85)" d="M332.8 904.192l-60.3392-60.3392L573.44 542.72H119.808V460.8H573.44L272.4608 159.744l60.3392-60.3392L759.7056 526.336 737.28 548.7616 332.8 904.192z"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Order List -->
+<div id="orderList">
+  <!-- dynamically rendered -->
+</div>
+
+<div style="height: 40px;"></div>
+
+<!-- Bottom -->
+<div class="bottom-plug">—— 没有更多了 ——</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <div class="modal-title">确认还款</div>
+    <div class="modal-amount"><span class="yen">¥</span><span id="modalAmount">0.00</span></div>
+    <div class="modal-info" id="modalInfo"></div>
+    <button class="btn-primary" onclick="closeModal()">确认还款</button>
+    <button class="btn-cancel" onclick="closeModal()">取消</button>
+  </div>
+</div>
+
+<script>
+// ====== Mock Data (adapted from repaymentIndex.json to V3 format) ======
+const mockData = {
+  pendingRepayCntStr: '共44笔',
+  pendingRepayTotalAmtStr: '41,103.64',
+  deductTips: '系统将在还款日自动从您的还款卡扣款',
+  billInfoList: [
+    {
+      billTitle: '借现金 ￥1,000.00',
+      billType: 'LOAN',
+      apiChannelName: '小赢快贷',
+      apiIcon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#FF6B35"/><text x="18" y="24" font-size="16" fill="white" text-anchor="middle" font-weight="bold">赢</text></svg>'),
+      apiDesc: '该笔借款系您从小赢快贷平台申请，由还呗及合作方提供放款服务',
+      orderNo: 'CH202206291000058',
+      isFreeRepay: false,
+      billRepayInfoList: [
+        {
+          currentBillRepayInfo: '第1期 2022.07.27 应还',
+          repayAmtStr: '176.52',
+          repayDateTag: '还款日 2022.07.27',
+          exceedDaysTag: '已逾期244天',
+          planStatus: 'EXCEED',
+          supportRepay: true,
+          rebateDesc: '还款返现',
+          orderNo: 'CH202206291000058',
+          pendingNo: 'CH2022062910000580600',
+          negotiateRepay: false,
+          isFreeRepay: false,
+        }
+      ]
+    },
+    {
+      billTitle: '借现金 ￥1,000.00',
+      billType: 'LOAN',
+      apiChannelName: '洋钱罐',
+      apiIcon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#1577FF"/><text x="18" y="24" font-size="16" fill="white" text-anchor="middle" font-weight="bold">罐</text></svg>'),
+      apiDesc: '该笔借款系您从洋钱罐平台申请，由还呗及合作方提供放款服务',
+      orderNo: 'CH202206291000060',
+      isFreeRepay: false,
+      billRepayInfoList: [
+        {
+          currentBillRepayInfo: '第1期 2022.07.27 应还',
+          repayAmtStr: '176.52',
+          repayDateTag: '还款日 2022.07.27',
+          exceedDaysTag: '已逾期244天',
+          planStatus: 'EXCEED',
+          supportRepay: true,
+          orderNo: 'CH202206291000060',
+          pendingNo: 'CH2022062910000600600',
+          negotiateRepay: false,
+        },
+        {
+          currentBillRepayInfo: '第2期 2022.08.27 应还',
+          repayAmtStr: '176.52',
+          repayDateTag: '还款日 2022.08.27',
+          exceedDaysTag: '已逾期213天',
+          planStatus: 'EXCEED',
+          supportRepay: true,
+          orderNo: 'CH202206291000060',
+          pendingNo: 'CH2022062910000600601',
+          negotiateRepay: false,
+        },
+        {
+          currentBillRepayInfo: '第3期 2022.09.27 应还',
+          repayAmtStr: '176.52',
+          repayDateTag: '还款日 2022.09.27',
+          exceedDaysTag: '已逾期182天',
+          planStatus: 'EXCEED',
+          supportRepay: true,
+          orderNo: 'CH202206291000060',
+          pendingNo: 'CH2022062910000600602',
+          negotiateRepay: false,
+        }
+      ]
+    },
+    {
+      billTitle: '借现金 ￥1,500.00',
+      billType: 'LOAN',
+      apiChannelName: '洋钱罐',
+      apiIcon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#1577FF"/><text x="18" y="24" font-size="16" fill="white" text-anchor="middle" font-weight="bold">罐</text></svg>'),
+      apiDesc: '',
+      orderNo: 'CH202206291000069',
+      isFreeRepay: true,
+      freeRepayTagDesc: '免息还款',
+      billRepayInfoList: [
+        {
+          currentBillRepayInfo: '第1期 2022.07.27 应还',
+          repayAmtStr: '138.83',
+          repayDateTag: '还款日 2022.07.27',
+          exceedDaysTag: '已逾期244天',
+          planStatus: 'EXCEED',
+          supportRepay: true,
+          rebateDesc: '返现¥5.00',
+          hadRepayAmtStr: '¥0.00',
+          orderNo: 'CH202206291000069',
+          pendingNo: 'CH2022062910000691200',
+          negotiateRepay: false,
+          isFreeRepay: true,
+        }
+      ]
+    },
+    {
+      billTitle: '借现金 ￥1,500.00',
+      billType: 'LOAN',
+      apiChannelName: '紫金农商银行',
+      apiIcon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#8B4513"/><text x="18" y="24" font-size="16" fill="white" text-anchor="middle" font-weight="bold">紫</text></svg>'),
+      apiDesc: '',
+      orderNo: 'CH202206291000074',
+      isFreeRepay: false,
+      billRepayInfoList: [
+        {
+          currentBillRepayInfo: '第1期 2022.07.27 应还',
+          repayAmtStr: '138.83',
+          repayDateTag: '还款日 2022.07.27',
+          exceedDaysTag: '已逾期244天',
+          planStatus: 'EXCEED',
+          supportRepay: false,
+          repayButtonUnSupportExplain: '该笔借款因资方系统维护暂不支持还款',
+          orderNo: 'CH202206291000074',
+          pendingNo: 'CH2022062910000741200',
+          negotiateRepay: false,
+        }
+      ]
+    },
+    {
+      billTitle: '消费 ￥9,832.87',
+      billType: 'ENJOY_PAY',
+      apiChannelName: '还享花',
+      apiIcon: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#FF4E39"/><text x="18" y="24" font-size="14" fill="white" text-anchor="middle" font-weight="bold">花</text></svg>'),
+      apiDesc: '还享花消费账单',
+      orderNo: 'DC202307011000123',
+      isFreeRepay: false,
+      billRepayInfoList: [
+        {
+          currentBillRepayInfo: '第1期 2023.08.28 应还',
+          repayAmtStr: '477.84',
+          repayDateTag: '还款日 2023.08.28',
+          exceedDaysTag: '',
+          planStatus: '',
+          supportRepay: true,
+          orderNo: 'DC202307011000123',
+          pendingNo: 'DC2023070110001230600',
+          negotiateRepay: false,
+        }
+      ]
+    }
+  ]
+};
+
+// ====== Render ======
+function renderOrderList() {
+  const list = mockData.billInfoList;
+  const container = document.getElementById('orderList');
+  let html = '';
+
+  list.forEach((orderItem, oi) => {
+    const {
+      billTitle, billType, apiChannelName, apiIcon, apiDesc,
+      orderNo, isFreeRepay, freeRepayTagDesc, billRepayInfoList,
+    } = orderItem;
+
+    const isEnjoyPay = billType === 'ENJOY_PAY';
+    const hasNegotiate = billRepayInfoList?.some(s => s.negotiateRepay);
+
+    html += `<div class="order-item" style="margin-bottom:18px;">`;
+
+    // Title section
+    html += `<div class="order-title${hasNegotiate ? ' negotiate' : ''}">`;
+    if (apiChannelName) {
+      html += `<div class="order-asset">
+        <span class="asset-name">${apiChannelName}</span>
+        ${apiDesc ? '<svg class="asset-info" viewBox="0 0 1024 1024" style="cursor:pointer" onclick="alert(\'' + apiDesc.replace(/'/g, "\\'") + '\')"><path fill="#ccc" d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372zm46.2-186.2H465.8V568h92.4v129.8zm0-499.6H465.8v407.4h92.4V198.2z"/></svg>' : ''}
+      </div>`;
+    }
+    html += `<div class="order-title-row">
+      <div class="order-title-left">
+        <svg width="14" height="14" viewBox="0 0 1024 1024"><path fill="#ccc" d="M512 128c212.1 0 384 171.9 384 384S724.1 896 512 896 128 724.1 128 512 299.9 128 512 128zm0 64c-176.7 0-320 143.3-320 320s143.3 320 320 320 320-143.3 320-320-143.3-320-320-320zm-32 160h64v64h-64v-64zm0 128h64v256h-64V480z"/></svg>
+        <span class="title-text">${billTitle}</span>
+        ${isFreeRepay ? `<span class="flex-tag">${freeRepayTagDesc || '灵活还款'}</span>` : ''}
+      </div>
+      <div class="order-title-right">
+        <span>${isEnjoyPay ? '账单详情' : '还款计划'}</span>
+        <svg width="16" height="16" viewBox="0 0 1024 1024"><path fill="#ccc" d="M332.8 904.192l-60.3392-60.3392L573.44 542.72H119.808V460.8H573.44L272.4608 159.744l60.3392-60.3392L759.7056 526.336 737.28 548.7616 332.8 904.192z"/></svg>
+      </div>
+    </div>`;
+    html += `</div>`;
+
+    // Stage items
+    (billRepayInfoList || []).forEach((stage, si) => {
+      const isOverdue = stage.planStatus === 'EXCEED';
+      const canRepay = stage.supportRepay !== false;
+      const isFree = isFreeRepay || stage.isFreeRepay;
+
+      html += `<div class="stage-item">
+        <div class="stage-info">
+          ${stage.currentBillRepayInfo}
+        </div>
+        <div class="stage-amount">
+          <span class="yen">¥</span>${stage.repayAmtStr}
+          ${stage.exceedDaysTag ? `<span class="stage-tag overdue">${stage.exceedDaysTag}</span>` : ''}
+          ${!stage.exceedDaysTag && stage.repayDateTag ? `<span class="stage-tag">${stage.repayDateTag}</span>` : ''}
+        </div>`;
+
+      if (stage.rebateDesc) {
+        html += `<div class="stage-extra" style="color:#1d96e5;">${stage.rebateDesc}</div>`;
+      }
+      if (stage.hadRepayAmtStr) {
+        html += `<div class="stage-extra">
+          <span>${stage.hadRepayAmtStr}</span>
+          ${stage.hadRepayAmtExplain ? '<svg class="stage-extra-icon" viewBox="0 0 1024 1024"><path fill="#ccc" d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372zm46.2-186.2H465.8V568h92.4v129.8zm0-499.6H465.8v407.4h92.4V198.2z"/></svg>' : ''}
+        </div>`;
+      }
+
+      html += canRepay
+        ? `<button class="repay-btn${isFree ? ' free' : ''}" onclick="showConfirm('${orderNo}', '${stage.repayAmtStr}', '${apiChannelName}', '${stage.currentBillRepayInfo}')">${isFree ? '免息还款' : '去还款'}</button>`
+        : `<button class="repay-btn disabled" disabled title="${stage.repayButtonUnSupportExplain || ''}">暂不支持</button>`;
+
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function showConfirm(orderNo, amount, channel, stageInfo) {
+  document.getElementById('modalAmount').textContent = amount;
+  document.getElementById('modalInfo').innerHTML = `订单号：${orderNo}<br>渠道：${channel}<br>${stageInfo}`;
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+function closeNotice() {
+  document.getElementById('noticeBar').style.display = 'none';
+}
+
+// Init
+renderOrderList();
+</script>
+
+</body>
+</html>
