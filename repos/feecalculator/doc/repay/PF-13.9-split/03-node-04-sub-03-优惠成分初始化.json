@@ -1,0 +1,28 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_uupifxur",
+  "nodeName": "优惠成分初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_uupifxur",
+      "ruleList": [
+        {
+          "action": "//没有优惠成分配置，默认利息，保费\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Append(CONSTANTS.REPAY.componentType.FEE);\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Append(CONSTANTS.REPAY.componentType.WARRANTY_FEE);",
+          "condition": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Count() == 0",
+          "ruleKey": "rule_eemrolzx",
+          "ruleName": "优惠成分初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_qhperwje",
+      "rulesetName": "优惠成分初始化",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ztxhnics",
+  "nodeName": "优惠券处理 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_jmwjjgrq",
+    "lineList": [
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.YHQ_FEERATE",
+        "lineKey": "line_ydbtqsvz",
+        "order": 1,
+        "sourceNodeKey": "node_fdejvdfd",
+        "targetNodeKey": "node_sxtknhtb"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType != null &&\n( \nINPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.TRADE_FULL_MINUS\n    || \nINPUT.LEND.coupon.useConditions.effectiveComponentList.Count() > 0\n)",
+        "lineKey": "line_rznoufic",
+        "order": 2,
+        "sourceNodeKey": "node_fdejvdfd",
+        "targetNodeKey": "node_ifrpeabg"
+      },
+      {
+        "condition": "!(INPUT.LEND.coupon.couponType != null &&\n( \nINPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.TRADE_FULL_MINUS\n    || \nINPUT.LEND.coupon.useConditions.effectiveComponentList.Count() > 0\n)\n)",
+        "lineKey": "line_renaukxl",
+        "order": 3,
+        "sourceNodeKey": "node_fdejvdfd",
+        "targetNodeKey": "node_lensggck"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.FIXED_RATE_COUPON",
+        "lineKey": "line_hseftfbn",
+        "order": 1,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_pndokvzc"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.TRADE_FULL_MINUS",
+        "lineKey": "line_tynztjzl",
+        "order": 2,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_lxmepqwa"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT_COUPON ||\nINPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_RATE_DISCOUNT",
+        "lineKey": "line_sebqzzrn",
+        "order": 3,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_zuwcpvqw"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT",
+        "lineKey": "line_lubjicap",
+        "order": 4,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_jdiittvg"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_FREE_NEW",
+        "lineKey": "line_sotoweku",
+        "order": 5,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_yqzwwxpn"
+      },
+      {
+        "lineKey": "line_otbwjmsf",
+        "order": 1,
+        "sourceNodeKey": "node_yqzwwxpn",
+        "targetNodeKey": "node_auurjjhf"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST",
+        "lineKey": "line_mfbtiknp",
+        "order": 6,
+        "sourceNodeKey": "node_ifrpeabg",
+        "targetNodeKey": "node_zqmrodkt"
+      }
+    ],
+    "nodeList": "[拆分为 11 个子文件]"
+  }
+}

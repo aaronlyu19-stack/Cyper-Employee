@@ -1,0 +1,60 @@
+{
+  "uid": "test_user_20260120_002",
+  "billNo": "XDCH202601200002",
+  "adjustId": "lend_20260120_002",
+  "loanLog": {
+    "uid": "test_user_20260120_002",
+    "billNo": "XDCH202601200002",
+    "adjustId": "lend_20260120_002",
+    "assetId": "FOCUS_LOAN",
+    "channel": "SHHB",
+    "productCd": "CASH",
+    "bank": "FOCUS_LOAN",
+    "loanPrin": 1200000,
+    "loanTerm": 3,
+    "intRate": 0.10,
+    "riskIntRate": 0.10,
+    "lendingDate": "2026-01-20 00:00:00",
+    "orderCreateTime": "2026-01-20 10:00:00",
+    "transDate": "2026-01-20 10:00:00",
+    "bankCardId": "test-card-002",
+    "lendPurpose": "消费",
+    "penRate": 0.000655,
+    "adjustType": "CREATION"
+  },
+  "termLog": [
+    {
+      "termNo": 1,
+      "postOrigSchdPrin": 400000,
+      "postOrigSchdInt": 12000,
+      "postSchdTotalPrin": 400000,
+      "postSchdTotalInt": 12000,
+      "postUnpaidPrin": 400000,
+      "postUnpaidInt": 12000,
+      "pmtDueDate": "2026-02-20",
+      "graceDate": "2026-02-23"
+    },
+    {
+      "termNo": 2,
+      "postOrigSchdPrin": 400000,
+      "postOrigSchdInt": 12000,
+      "postSchdTotalPrin": 400000,
+      "postSchdTotalInt": 12000,
+      "postUnpaidPrin": 400000,
+      "postUnpaidInt": 12000,
+      "pmtDueDate": "2026-03-20",
+      "graceDate": "2026-03-23"
+    },
+    {
+      "termNo": 3,
+      "postOrigSchdPrin": 400000,
+      "postOrigSchdInt": 12000,
+      "postSchdTotalPrin": 400000,
+      "postSchdTotalInt": 12000,
+      "postUnpaidPrin": 400000,
+      "postUnpaidInt": 12000,
+      "pmtDueDate": "2026-04-20",
+      "graceDate": "2026-04-23"
+    }
+  ]
+}

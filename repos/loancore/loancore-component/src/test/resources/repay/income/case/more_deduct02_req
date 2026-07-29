@@ -1,0 +1,38 @@
+{
+    "repaySerialNo": "yjq_12342456",
+    "uid": "uid333",
+    "repayIncomeLoanList": [
+        {
+            "billNo": "CASH20237883322122",
+            "repayIncomeTermList": [
+                {
+                    "termId": "CASH202378833221220301",
+                    "repaySceneEnum":"EARLY_SETTLE"
+                },
+                {
+                    "termId": "CASH202378833221220302",
+                    "repaySceneEnum":"EARLY_SETTLE"
+                },
+                {
+                    "termId": "CASH202378833221220303",
+                    "repaySceneEnum":"EARLY_SETTLE"
+                }
+            ]
+        }
+    ],"deductDetailList":[
+        {
+            "deductWayEnum":"THIRD_PAY_DEDUCT",
+            "deductChannel":"ALLINPAY",
+            "deductBizSerialNo":"yjq_deduct01",
+            "deductAmount":33330,
+            "order":1
+        },
+        {
+            "deductWayEnum":"THIRD_PAY_DEDUCT",
+            "deductChannel":"ALLINPAY",
+            "deductBizSerialNo":"yjq_deduct02",
+            "deductAmount":321321,
+            "order":2
+        }
+    ]
+}

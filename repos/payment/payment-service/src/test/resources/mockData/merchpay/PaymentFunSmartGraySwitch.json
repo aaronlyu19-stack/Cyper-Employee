@@ -1,0 +1,404 @@
+{
+  "switchMap": {
+    "validationCardItfFunc": {
+      "signal": true
+    },
+    "validationCardStopReadOldTable": {
+      "signal": true
+    },
+    "validationCardStopWriteOldTable": {
+      "signal": false
+    },
+    "signContractNoLogItfFunc": {
+      "signal": true
+    },
+    "signContractNoLogStopReadPaymentTrans": {
+      "signal": true
+    },
+    "signContractNoLogStopWriteOldTable": {
+      "signal": false
+    },
+    "signItfFunc": {
+      "signal": true
+    },
+    "signStopReadOldTable": {
+      "signal": true
+    },
+    "signStopWriteOldTable": {
+      "signal": false
+    },
+    "creditRepayItfFunc": {
+      "signal": true
+    },
+    "creditRepayStopReadOldTable": {
+      "signal": true
+    },
+    "creditRepayStopWriteOldTable": {
+      "signal": false
+    },
+    "corporateMerchPayItfFunc": {
+      "signal": true
+    },
+    "corporateMerchPayStopReadOldTable": {
+      "signal": true
+    },
+    "corporateMerchPayStopWriteOldTable": {
+      "signal": false
+    },
+    "corporateWithdrawItfFunc": {
+      "signal": true
+    },
+    "corporateWithdrawStopReadOldTable": {
+      "signal": true
+    },
+    "corporateWithdrawStopWriteOldTable": {
+      "signal": false
+    },
+    "merchPayItfFunc": {
+      "signal": true
+    },
+    "merchPayStopReadOldTable": {
+      "signal": true
+    },
+    "merchPayStopWriteOldTable": {
+      "signal": false
+    },
+    "userPayItfFunc": {
+      "signal": true
+    },
+    "userPayStopReadOldTable": {
+      "signal": true
+    },
+    "userPayStopWriteOldTable": {
+      "signal": false
+    },
+    "asyncUserPayItfFunc": {
+      "signal": true
+    },
+    "asyncUserPayStopReadOldTable": {
+      "signal": true
+    },
+    "asyncUserPayStopWriteOldTable": {
+      "signal": false
+    },
+    "userPaySearchLogItfFunc": {
+      "signal": true
+    },
+    "preLedgerUserPayItfFunc": {
+      "signal": true
+    },
+    "preUserPayItfFunc": {
+      "signal": true
+    },
+    "validationDataMoveSwitch": {
+      "signal": true
+    },
+    "signContractNoLogDataMoveSwitch": {
+      "signal": true
+    },
+    "signLogDataMoveSwitch": {
+      "signal": true
+    },
+    "creditRepayDataMoveSwitch": {
+      "signal": true
+    },
+    "transLogDataMoveSwitch": {
+      "signal": true
+    },
+    "checkDataValidationSwitch": {
+      "signal": true
+    },
+    "checkDataSignLogSwitch": {
+      "signal": true
+    },
+    "checkDataSignContractLogSwitch": {
+      "signal": true
+    },
+    "checkDataCreditRepayLogSwitch": {
+      "signal": true
+    },
+    "checkDataCorporateMerchPaySwitch": {
+      "signal": true
+    },
+    "checkDataMerchPaySwitch": {
+      "signal": true
+    },
+    "useKmsCertSwitch": {
+      "signal": true,
+      "keyStartWithsIn": "100000276,100000749,200604000004800,200604000006882,110600315002,1000132454,104110045112012,201908300002584009"
+    },
+    "loadKmsCertSwitch": {
+      "signal": true,
+      "keyStartWithsIn": "100000276,200604000004800,100000749,200604000006882,110081855010,104110045112012"
+    },
+    "kmsUseOldCertSwitch": {
+      "signal": true,
+      "keyStartWithsIn": "200604000006882"
+    },
+    "apiOfflinePayQuerySwitch": {
+      "signal": true
+    },
+    "apiOfflineGetDeductionCountSwitch": {
+      "signal": true
+    },
+    "apiOfflineGetDeductionInfoSwitch": {
+      "signal": true
+    },
+    "bankCardAuthChannelRouterSwitch": {
+      "signal": true
+    },
+    "contractSignChannelRouterSwitch": {
+      "signal": true
+    },
+    "signContractNoLogStopReadPaymentTransV2": {
+      "signal": true
+    },
+    "payChannelRouterSwitch": {
+      "signal": false
+    },
+    "contractSignChannelPollingSwitch": {
+      "signal": true
+    },
+    "channelSupportBankNameListSwitch": {
+      "signal": false
+    },
+    "useSuccessfulVerificationCardCacheSwitch": {
+      "signal": true
+    },
+    "cpcnPaySwitch": {
+      "signal": true
+    },
+    "cpcnContractPaySwitch": {
+      "signal": true
+    },
+    "baidupayContractFunction": {
+      "signal": true
+    },
+    "channelPollingRespCodeLimitSwitch": {
+      "signal": true
+    },
+    "cmbcQueryResultDealSwitch": {
+      "signal": true
+    },
+    "cmbcApplyLgNameRateLimitSwitch": {
+      "signal": true
+    },
+    "cmbcQueryLgNameRateLimitSwitch": {
+      "signal": true
+    },
+    "cmbcMerchPayApplyOpenRatelimit": {
+      "signal": true
+    },
+    "cmbcMerchPayQueryOpenRatelimit": {
+      "signal": true
+    },
+    "cmbcMerchPayOpenRatelimit": {
+      "signal": true
+    },
+    "cmbcPayResultQueryResultDealSwitch": {
+      "signal": true
+    },
+    "apiGetValidationInfoSwitch": {
+      "signal": true
+    },
+    "repayApplyBizflowV2Channel": {
+      "signal": true
+    },
+    "repayApplyBizflowV2BizSerial": {
+      "signal": true
+    },
+    "getTransLogListStopReadOldTable": {
+      "signal": false
+    },
+    "cardValidationNotException": {
+      "signal": true,
+      "keyStartWithsIn": "7e0dc959"
+    },
+    "getAppPayParamsSwitch": {
+      "signal": true
+    },
+    "getAppPayParamsV2Switch": {
+      "signal": true
+    },
+    "appPayUserPayStopSearchTransLogSwitch": {
+      "signal": false
+    },
+    "wechatAppPayUserPayStopSearchTransLogSwitch": {
+      "signal": false
+    },
+    "appPayRefundSwitch": {
+      "signal": true
+    },
+    "appPayRefundStopSearchTransLogSwitch": {
+      "signal": true
+    },
+    "wechatTransfersSwitch": {
+      "signal": true
+    },
+    "syncPaymentTransResultJobV2Switch": {
+      "signal": true
+    },
+    "getAppPayParamsByUidSwitch": {
+      "signal": true
+    },
+    "getAppPayParamsByBizSerialSwitch": {
+      "signal": true
+    },
+    "jdContractPaySwitch": {
+      "signal": true
+    },
+    "repayMessageHbCodeMetricSwitch": {
+      "signal": true
+    },
+    "merchPayResult": {
+      "signal": true
+    },
+    "yeeContractPaySwitch": {
+      "signal": true
+    },
+    "bizflowSparkingParseRule": {
+      "signal": true
+    },
+    "bestPaySwitch": {
+      "signal": true
+    },
+    "queryPaymentTransSlave": {
+      "signal": true
+    },
+    "getCardBinValidateCardLengthSwitch": {
+      "signal": true
+    },
+    "mechPayUseBaidufullcardpay": {
+      "signal": true,
+      "keyStartWithsIn": "0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f"
+    },
+    "merchPayEnjoyMergePayAccountNo": {
+      "signal": true,
+      "keyStartWithsIn": "2000191639904171000001"
+    },
+    "userPayNewBizFlow": {
+      "signal": true
+    },
+    "userPayNewBizFlowRealChannelUid": {
+      "signal": true,
+      "keyStartWithsIn": "DXMCONTRACTPAY,CPCNPAY,CPCNCONTRACTPAY,BESTPAY,WYZXCONTRACTPAY,ALIPAY_API,ALLINPAY,ALLINCONTRACTPAY,BAOFOOPAY,BAOFOOCONTRACTPAY,BAIDUFULLCARDCONTRACTPAY,BAIDUFULLCARDPAY,LIANLIANPAYCONTRACTPAY,YEECONTRACTPAY,JDPAY,JDCONTRACTPAY"
+    },
+    "userPaySendResultMessageUid": {
+      "signal": true
+    },
+    "alipaySdkPaySignContract": {
+      "signal": true
+    },
+    "merchPayV3InterfaceId": {
+      "signal": true,
+      "keyStartWithsIn": "merchPay,wechatTransfers"
+    },
+    "merchPayV3BizCodeUid": {
+      "signal": true
+    },
+    "merchPaySendResultMessageBizCode": {
+      "signal": true
+    },
+    "userPaySendResultMessageAsync": {
+      "signal": true,
+      "keyStartWithsIn": "ASYNC"
+    },
+    "userPaySendResultMessageAsyncUid": {
+      "signal": false,
+      "keyStartWithsIn": "5"
+    },
+    "weixinpayInsertTransLogDetail": {
+      "signal": true
+    },
+    "thirdPartyChannel": {
+      "signal": true
+    },
+    "reconFileDownloadInfo": {
+      "signal": true
+    },
+    "reDownloadReconFile": {
+      "signal": true
+    },
+    "userPayFlow400101PaymentTransResult": {
+      "signal": true
+    },
+    "merchPayEnjoyMergeRealBizCode": {
+      "signal": true,
+      "keyStartWithsIn": "CMBC_BXBANK"
+    },
+    "searchLogAddShareMerchInfo": {
+      "signal": true
+    },
+    "userPayAddShareMerchInfo": {
+      "signal": true
+    },
+    "aliPaySdkSignContractUserPayUid": {
+      "signal": true
+    },
+    "aliPaySdkSignContractUid": {
+      "signal": true
+    },
+    "tradeBizPaymentUserPay": {
+      "signal": true
+    },
+    "tradeBizPaymentMerchPay": {
+      "signal": true
+    },
+    "tradeBizPaymentLedgerAccount": {
+      "signal": true
+    },
+    "tradeBizChannelSupportBank": {
+      "signal": true
+    },
+    "tradeBizPaymentContractSignChannel": {
+      "signal": true
+    },
+    "tradeBizPaymentBankCardAuthenticationChannel": {
+      "signal": true
+    },
+    "tradeBizPaymentPayChannel": {
+      "signal": true
+    },
+    "merchIdInfoNoCheck": {
+      "signal": false
+    },
+    "getCmbcyzlPayTransInfo": {
+      "signal": true
+    },
+    "merchPayMergePayResultSyncHisTrans": {
+      "signal": true
+    },
+    "repeatSignContractChangeMobile": {
+      "signal": true
+    },
+    "userPayCollectionWithdrawChannelMerchId": {
+      "signal": true,
+      "keyStartWithsIn": "ALLINPAY-200604000006882"
+    },
+    "clearingUserPayFactParam": {
+      "signal": true
+    },
+    "clearingMerchPayFactParam": {
+      "signal": true
+    },
+    "jdUserPaySyncSignContractInfoSwitch": {
+      "signal": true
+    },
+    "clientInterfaceUpgradeSwitchCardCard_CardNo": {
+      "signal": true
+    },
+    "clientInterfaceUpgradeSwitchCardCardBin_CardNo": {
+      "signal": true
+    },
+    "clientInterfaceUpgradeSwitchCardGetCardsByCardIds_CardId": {
+      "signal": true
+    },
+    "clientInterfaceUpgradeSwitchPersonasGetUserApplyInfo_Uid": {
+      "signal": true
+    },
+    "useXdDataTableApplyGray_BizSerial": {
+      "signal": true,
+      "keyStartWithsIn": "0"
+    }
+  }
+}

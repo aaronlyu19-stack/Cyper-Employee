@@ -1,0 +1,1356 @@
+{
+  "couponRepaymentTrialResps": [
+    {
+      "coupon": {
+        "couponId": "b722da1319ee436-321041842113163264",
+        "couponType": "REPAY_INTEREST_DISCOUNT",
+        "leftValue": 1000,
+        "maxValue": 1000,
+        "rate": "50"
+      },
+      "repaymentTrialRespV3": {
+        "orderResultMap": {
+          "EP202107251092903": {
+            "couponReduceValue": 105,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107251092903",
+            "rebateValue": 0,
+            "repayAmount": 10080,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -10000,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 10000,
+                    "preLeftValue": 10000,
+                    "preRebateValue": 0,
+                    "preValue": 10000,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 10000
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -168,
+                    "changeRebateValue": 0,
+                    "changeValue": -104,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 64,
+                    "preLeftValue": 168,
+                    "preRebateValue": 0,
+                    "preValue": 168,
+                    "reduceValue": 20,
+                    "repayCouponDownValue": 84,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 64
+                  },
+                  "FEE": {
+                    "changeLeftValue": -42,
+                    "changeRebateValue": 0,
+                    "changeValue": -26,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 16,
+                    "preLeftValue": 42,
+                    "preRebateValue": 0,
+                    "preValue": 42,
+                    "reduceValue": 5,
+                    "repayCouponDownValue": 21,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 16
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -10210,
+                    "changeRebateValue": 0,
+                    "changeValue": -130,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 10080,
+                    "preLeftValue": 10210,
+                    "preRebateValue": 0,
+                    "preValue": 10210,
+                    "reduceValue": 25,
+                    "repayCouponDownValue": 105,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 10080
+                  }
+                },
+                "amount": 10080,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 10080,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021072510929030100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          },
+          "EP202107171066857": {
+            "couponReduceValue": 256,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107171066857",
+            "rebateValue": 0,
+            "repayAmount": 17957,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -17700,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 17700,
+                    "preLeftValue": 17700,
+                    "preRebateValue": 0,
+                    "preValue": 17700,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 17700
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -410,
+                    "changeRebateValue": 0,
+                    "changeValue": -205,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 205,
+                    "preLeftValue": 410,
+                    "preRebateValue": 0,
+                    "preValue": 410,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 205,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 205
+                  },
+                  "FEE": {
+                    "changeLeftValue": -103,
+                    "changeRebateValue": 0,
+                    "changeValue": -51,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 52,
+                    "preLeftValue": 103,
+                    "preRebateValue": 0,
+                    "preValue": 103,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 51,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 52
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -18213,
+                    "changeRebateValue": 0,
+                    "changeValue": -256,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 17957,
+                    "preLeftValue": 18213,
+                    "preRebateValue": 0,
+                    "preValue": 18213,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 256,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 17957
+                  }
+                },
+                "amount": 17957,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 17957,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021071710668570100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          },
+          "EP202107311035878": {
+            "couponReduceValue": 115,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107311035878",
+            "rebateValue": 0,
+            "repayAmount": 15531,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -15500,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 15500,
+                    "preLeftValue": 15500,
+                    "preRebateValue": 0,
+                    "preValue": 15500,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 15500
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -185,
+                    "changeRebateValue": 0,
+                    "changeValue": -160,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 25,
+                    "preLeftValue": 185,
+                    "preRebateValue": 0,
+                    "preValue": 185,
+                    "reduceValue": 68,
+                    "repayCouponDownValue": 92,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 25
+                  },
+                  "FEE": {
+                    "changeLeftValue": -47,
+                    "changeRebateValue": 0,
+                    "changeValue": -41,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 6,
+                    "preLeftValue": 47,
+                    "preRebateValue": 0,
+                    "preValue": 47,
+                    "reduceValue": 18,
+                    "repayCouponDownValue": 23,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 6
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -15732,
+                    "changeRebateValue": 0,
+                    "changeValue": -201,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 15531,
+                    "preLeftValue": 15732,
+                    "preRebateValue": 0,
+                    "preValue": 15732,
+                    "reduceValue": 86,
+                    "repayCouponDownValue": 115,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 15531
+                  }
+                },
+                "amount": 15531,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 15531,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021073110358780100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          }
+        },
+        "repayTrialConfigsMap": {
+          "EP202107251092903": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          },
+          "EP202107171066857": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          },
+          "EP202107311035878": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          }
+        },
+        "repaymentDetailByDeducts": [
+          {
+            "bizSerial": "e4477a6e-f6e9-438d-b278-93e6b60e98e0",
+            "couponUseAmount": 0,
+            "incomeOrder": 0,
+            "repaymentOrderInfos": [
+              {
+                "amount": 18213,
+                "billNo": "EP202107171066857",
+                "earlySettleAmount": 0,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 8213,
+                        "postRebateValue": 0,
+                        "postValue": 18213,
+                        "preLeftValue": 18213,
+                        "preRebateValue": 0,
+                        "preValue": 18213,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 7700,
+                        "postRebateValue": 0,
+                        "postValue": 17700,
+                        "preLeftValue": 17700,
+                        "preRebateValue": 0,
+                        "preValue": 17700,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      }
+                    },
+                    "amount": 18213,
+                    "leftAmount": 8213,
+                    "repayAmount": 10000,
+                    "stmtNo": "202108",
+                    "termId": "EP2021071710668570100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 8213,
+                "loanTerm": 1,
+                "repayAmount": 10000,
+                "stmtNo": "202108"
+              }
+            ],
+            "type": "OVER_PAY"
+          },
+          {
+            "bizSerial": "78dcd9e4-9831-49b7-b6a9-170be3885891",
+            "couponUseAmount": 476,
+            "incomeOrder": 1,
+            "repaymentOrderInfos": [
+              {
+                "amount": 10080,
+                "billNo": "EP202107251092903",
+                "earlySettleAmount": 25,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -10210,
+                        "changeRebateValue": 0,
+                        "changeValue": -130,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 10080,
+                        "preLeftValue": 10210,
+                        "preRebateValue": 0,
+                        "preValue": 10210,
+                        "reduceValue": 25,
+                        "repayCouponDownValue": 105,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10080
+                      },
+                      "FEE": {
+                        "changeLeftValue": -42,
+                        "changeRebateValue": 0,
+                        "changeValue": -26,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 16,
+                        "preLeftValue": 42,
+                        "preRebateValue": 0,
+                        "preValue": 42,
+                        "reduceValue": 5,
+                        "repayCouponDownValue": 21,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 16
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 10000,
+                        "preLeftValue": 10000,
+                        "preRebateValue": 0,
+                        "preValue": 10000,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -168,
+                        "changeRebateValue": 0,
+                        "changeValue": -104,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 64,
+                        "preLeftValue": 168,
+                        "preRebateValue": 0,
+                        "preValue": 168,
+                        "reduceValue": 20,
+                        "repayCouponDownValue": 84,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 64
+                      }
+                    },
+                    "amount": 10080,
+                    "leftAmount": 0,
+                    "repayAmount": 10080,
+                    "stmtNo": "202108",
+                    "termId": "EP2021072510929030100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 10080,
+                "stmtNo": "202108"
+              },
+              {
+                "amount": 17957,
+                "billNo": "EP202107171066857",
+                "earlySettleAmount": 0,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -8213,
+                        "changeRebateValue": 0,
+                        "changeValue": -256,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 17957,
+                        "preLeftValue": 8213,
+                        "preRebateValue": 0,
+                        "preValue": 18213,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 256,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 7957
+                      },
+                      "FEE": {
+                        "changeLeftValue": -103,
+                        "changeRebateValue": 0,
+                        "changeValue": -51,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 52,
+                        "preLeftValue": 103,
+                        "preRebateValue": 0,
+                        "preValue": 103,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 51,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 52
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -7700,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 17700,
+                        "preLeftValue": 7700,
+                        "preRebateValue": 0,
+                        "preValue": 17700,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 7700
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -410,
+                        "changeRebateValue": 0,
+                        "changeValue": -205,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 205,
+                        "preLeftValue": 410,
+                        "preRebateValue": 0,
+                        "preValue": 410,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 205,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 205
+                      }
+                    },
+                    "amount": 17957,
+                    "leftAmount": 0,
+                    "repayAmount": 7957,
+                    "stmtNo": "202108",
+                    "termId": "EP2021071710668570100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 7957,
+                "stmtNo": "202108"
+              },
+              {
+                "amount": 15531,
+                "billNo": "EP202107311035878",
+                "earlySettleAmount": 86,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -15732,
+                        "changeRebateValue": 0,
+                        "changeValue": -201,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 15531,
+                        "preLeftValue": 15732,
+                        "preRebateValue": 0,
+                        "preValue": 15732,
+                        "reduceValue": 86,
+                        "repayCouponDownValue": 115,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 15531
+                      },
+                      "FEE": {
+                        "changeLeftValue": -47,
+                        "changeRebateValue": 0,
+                        "changeValue": -41,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 6,
+                        "preLeftValue": 47,
+                        "preRebateValue": 0,
+                        "preValue": 47,
+                        "reduceValue": 18,
+                        "repayCouponDownValue": 23,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 6
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -15500,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 15500,
+                        "preLeftValue": 15500,
+                        "preRebateValue": 0,
+                        "preValue": 15500,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 15500
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -185,
+                        "changeRebateValue": 0,
+                        "changeValue": -160,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 25,
+                        "preLeftValue": 185,
+                        "preRebateValue": 0,
+                        "preValue": 185,
+                        "reduceValue": 68,
+                        "repayCouponDownValue": 92,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 25
+                      }
+                    },
+                    "amount": 15531,
+                    "leftAmount": 0,
+                    "repayAmount": 15531,
+                    "stmtNo": "202108",
+                    "termId": "EP2021073110358780100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 15531,
+                "stmtNo": "202108"
+              }
+            ],
+            "type": "CASH_PAY"
+          }
+        ]
+      }
+    },
+    {
+      "coupon": {
+        "couponType": "NONE"
+      },
+      "repaymentTrialRespV3": {
+        "orderResultMap": {
+          "EP202107251092903": {
+            "couponReduceValue": 0,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107251092903",
+            "rebateValue": 0,
+            "repayAmount": 10080,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -10000,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 10000,
+                    "preLeftValue": 10000,
+                    "preRebateValue": 0,
+                    "preValue": 10000,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 10000
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -168,
+                    "changeRebateValue": 0,
+                    "changeValue": -104,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 64,
+                    "preLeftValue": 168,
+                    "preRebateValue": 0,
+                    "preValue": 168,
+                    "reduceValue": 104,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 64
+                  },
+                  "FEE": {
+                    "changeLeftValue": -42,
+                    "changeRebateValue": 0,
+                    "changeValue": -26,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 16,
+                    "preLeftValue": 42,
+                    "preRebateValue": 0,
+                    "preValue": 42,
+                    "reduceValue": 26,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 16
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -10210,
+                    "changeRebateValue": 0,
+                    "changeValue": -130,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 10080,
+                    "preLeftValue": 10210,
+                    "preRebateValue": 0,
+                    "preValue": 10210,
+                    "reduceValue": 130,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 10080
+                  }
+                },
+                "amount": 10080,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 10080,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021072510929030100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          },
+          "EP202107171066857": {
+            "couponReduceValue": 0,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107171066857",
+            "rebateValue": 0,
+            "repayAmount": 17983,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -17700,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 17700,
+                    "preLeftValue": 17700,
+                    "preRebateValue": 0,
+                    "preValue": 17700,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 17700
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -410,
+                    "changeRebateValue": 0,
+                    "changeValue": -184,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 226,
+                    "preLeftValue": 410,
+                    "preRebateValue": 0,
+                    "preValue": 410,
+                    "reduceValue": 184,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 226
+                  },
+                  "FEE": {
+                    "changeLeftValue": -103,
+                    "changeRebateValue": 0,
+                    "changeValue": -46,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 57,
+                    "preLeftValue": 103,
+                    "preRebateValue": 0,
+                    "preValue": 103,
+                    "reduceValue": 46,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 57
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -18213,
+                    "changeRebateValue": 0,
+                    "changeValue": -230,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 17983,
+                    "preLeftValue": 18213,
+                    "preRebateValue": 0,
+                    "preValue": 18213,
+                    "reduceValue": 230,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 17983
+                  }
+                },
+                "amount": 17983,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 17983,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021071710668570100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          },
+          "EP202107311035878": {
+            "couponReduceValue": 0,
+            "earlySettleType": "ALL_EARLY_SETTLE",
+            "orderNo": "EP202107311035878",
+            "rebateValue": 0,
+            "repayAmount": 15531,
+            "repaymentPlanResults": [
+              {
+                "adjustAmountInfoBo": {
+                  "PRINCIPAL": {
+                    "changeLeftValue": -15500,
+                    "changeRebateValue": 0,
+                    "changeValue": 0,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 15500,
+                    "preLeftValue": 15500,
+                    "preRebateValue": 0,
+                    "preValue": 15500,
+                    "reduceValue": 0,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 15500
+                  },
+                  "WARRANTY_FEE": {
+                    "changeLeftValue": -185,
+                    "changeRebateValue": 0,
+                    "changeValue": -160,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 25,
+                    "preLeftValue": 185,
+                    "preRebateValue": 0,
+                    "preValue": 185,
+                    "reduceValue": 160,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 25
+                  },
+                  "FEE": {
+                    "changeLeftValue": -47,
+                    "changeRebateValue": 0,
+                    "changeValue": -41,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 6,
+                    "preLeftValue": 47,
+                    "preRebateValue": 0,
+                    "preValue": 47,
+                    "reduceValue": 41,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 6
+                  },
+                  "AMOUNT": {
+                    "changeLeftValue": -15732,
+                    "changeRebateValue": 0,
+                    "changeValue": -201,
+                    "postLeftValue": 0,
+                    "postRebateValue": 0,
+                    "postValue": 15531,
+                    "preLeftValue": 15732,
+                    "preRebateValue": 0,
+                    "preValue": 15732,
+                    "reduceValue": 201,
+                    "repayCouponDownValue": 0,
+                    "repayCouponReverseValue": 0,
+                    "repayValue": 15531
+                  }
+                },
+                "amount": 15531,
+                "leftAmount": 0,
+                "planStatus": "ONCE_PAY_OFF",
+                "repayAmount": 15531,
+                "stageNo": 1,
+                "stagePlanNo": "EP2021073110358780100",
+                "stmtNo": "202108"
+              }
+            ],
+            "totalStage": 1
+          }
+        },
+        "repayTrialConfigsMap": {
+          "EP202107251092903": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          },
+          "EP202107171066857": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          },
+          "EP202107311035878": {
+            "allowCouponComponents": [
+              "WARRANTY_FEE",
+              "FEE"
+            ],
+            "capitalIrr": 0.072,
+            "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+            "earlySettleJudgeTypeEnum": "ALL",
+            "highestIrr": 0.3599,
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 2
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ]
+          }
+        },
+        "repaymentDetailByDeducts": [
+          {
+            "bizSerial": "e4477a6e-f6e9-438d-b278-93e6b60e98e0",
+            "couponUseAmount": 0,
+            "incomeOrder": 0,
+            "repaymentOrderInfos": [
+              {
+                "amount": 18213,
+                "billNo": "EP202107171066857",
+                "earlySettleAmount": 0,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 8213,
+                        "postRebateValue": 0,
+                        "postValue": 18213,
+                        "preLeftValue": 18213,
+                        "preRebateValue": 0,
+                        "preValue": 18213,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 7700,
+                        "postRebateValue": 0,
+                        "postValue": 17700,
+                        "preLeftValue": 17700,
+                        "preRebateValue": 0,
+                        "preValue": 17700,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      }
+                    },
+                    "amount": 18213,
+                    "leftAmount": 8213,
+                    "repayAmount": 10000,
+                    "stmtNo": "202108",
+                    "termId": "EP2021071710668570100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 8213,
+                "loanTerm": 1,
+                "repayAmount": 10000,
+                "stmtNo": "202108"
+              }
+            ],
+            "type": "OVER_PAY"
+          },
+          {
+            "bizSerial": "78dcd9e4-9831-49b7-b6a9-170be3885891",
+            "couponUseAmount": 0,
+            "incomeOrder": 1,
+            "repaymentOrderInfos": [
+              {
+                "amount": 10080,
+                "billNo": "EP202107251092903",
+                "earlySettleAmount": 130,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -10210,
+                        "changeRebateValue": 0,
+                        "changeValue": -130,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 10080,
+                        "preLeftValue": 10210,
+                        "preRebateValue": 0,
+                        "preValue": 10210,
+                        "reduceValue": 130,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10080
+                      },
+                      "FEE": {
+                        "changeLeftValue": -42,
+                        "changeRebateValue": 0,
+                        "changeValue": -26,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 16,
+                        "preLeftValue": 42,
+                        "preRebateValue": 0,
+                        "preValue": 42,
+                        "reduceValue": 26,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 16
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -10000,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 10000,
+                        "preLeftValue": 10000,
+                        "preRebateValue": 0,
+                        "preValue": 10000,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 10000
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -168,
+                        "changeRebateValue": 0,
+                        "changeValue": -104,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 64,
+                        "preLeftValue": 168,
+                        "preRebateValue": 0,
+                        "preValue": 168,
+                        "reduceValue": 104,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 64
+                      }
+                    },
+                    "amount": 10080,
+                    "leftAmount": 0,
+                    "repayAmount": 10080,
+                    "stmtNo": "202108",
+                    "termId": "EP2021072510929030100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 10080,
+                "stmtNo": "202108"
+              },
+              {
+                "amount": 17983,
+                "billNo": "EP202107171066857",
+                "earlySettleAmount": 230,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -8213,
+                        "changeRebateValue": 0,
+                        "changeValue": -230,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 17983,
+                        "preLeftValue": 8213,
+                        "preRebateValue": 0,
+                        "preValue": 18213,
+                        "reduceValue": 230,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 7983
+                      },
+                      "FEE": {
+                        "changeLeftValue": -103,
+                        "changeRebateValue": 0,
+                        "changeValue": -46,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 57,
+                        "preLeftValue": 103,
+                        "preRebateValue": 0,
+                        "preValue": 103,
+                        "reduceValue": 46,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 57
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -7700,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 17700,
+                        "preLeftValue": 7700,
+                        "preRebateValue": 0,
+                        "preValue": 17700,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 7700
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -410,
+                        "changeRebateValue": 0,
+                        "changeValue": -184,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 226,
+                        "preLeftValue": 410,
+                        "preRebateValue": 0,
+                        "preValue": 410,
+                        "reduceValue": 184,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 226
+                      }
+                    },
+                    "amount": 17983,
+                    "leftAmount": 0,
+                    "repayAmount": 7983,
+                    "stmtNo": "202108",
+                    "termId": "EP2021071710668570100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 7983,
+                "stmtNo": "202108"
+              },
+              {
+                "amount": 15531,
+                "billNo": "EP202107311035878",
+                "earlySettleAmount": 201,
+                "incomePlanTrialList": [
+                  {
+                    "adjustAmountInfoMap": {
+                      "AMOUNT": {
+                        "changeLeftValue": -15732,
+                        "changeRebateValue": 0,
+                        "changeValue": -201,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 15531,
+                        "preLeftValue": 15732,
+                        "preRebateValue": 0,
+                        "preValue": 15732,
+                        "reduceValue": 201,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 15531
+                      },
+                      "FEE": {
+                        "changeLeftValue": -47,
+                        "changeRebateValue": 0,
+                        "changeValue": -41,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 6,
+                        "preLeftValue": 47,
+                        "preRebateValue": 0,
+                        "preValue": 47,
+                        "reduceValue": 41,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 6
+                      },
+                      "PRINCIPAL": {
+                        "changeLeftValue": -15500,
+                        "changeRebateValue": 0,
+                        "changeValue": 0,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 15500,
+                        "preLeftValue": 15500,
+                        "preRebateValue": 0,
+                        "preValue": 15500,
+                        "reduceValue": 0,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 15500
+                      },
+                      "WARRANTY_FEE": {
+                        "changeLeftValue": -185,
+                        "changeRebateValue": 0,
+                        "changeValue": -160,
+                        "postLeftValue": 0,
+                        "postRebateValue": 0,
+                        "postValue": 25,
+                        "preLeftValue": 185,
+                        "preRebateValue": 0,
+                        "preValue": 185,
+                        "reduceValue": 160,
+                        "repayCouponDownValue": 0,
+                        "repayCouponReverseValue": 0,
+                        "repayValue": 25
+                      }
+                    },
+                    "amount": 15531,
+                    "leftAmount": 0,
+                    "repayAmount": 15531,
+                    "stmtNo": "202108",
+                    "termId": "EP2021073110358780100",
+                    "termNo": "1"
+                  }
+                ],
+                "leftAmount": 0,
+                "loanTerm": 1,
+                "repayAmount": 15531,
+                "stmtNo": "202108"
+              }
+            ],
+            "type": "CASH_PAY"
+          }
+        ]
+      }
+    }
+  ]
+}

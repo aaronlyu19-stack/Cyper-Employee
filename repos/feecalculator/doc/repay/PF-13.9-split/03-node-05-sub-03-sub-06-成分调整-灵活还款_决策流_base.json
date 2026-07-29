@@ -1,0 +1,75 @@
+{
+  "decisionFlowKey": "subFlow_wlgopwfw",
+  "lineList": [
+    {
+      "lineKey": "line_rfalkvjw",
+      "order": 1,
+      "sourceNodeKey": "node_uxpxabbm",
+      "targetNodeKey": "node_etbzvzpf"
+    },
+    {
+      "lineKey": "line_qeohkhfb",
+      "order": 1,
+      "sourceNodeKey": "node_etbzvzpf",
+      "targetNodeKey": "node_lrwsgygx"
+    },
+    {
+      "lineKey": "line_ehescsgp",
+      "order": 1,
+      "sourceNodeKey": "node_lrwsgygx",
+      "targetNodeKey": "node_ratiroso"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.repayAmount > 0 and INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo != INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage",
+      "lineKey": "line_ckqjishb",
+      "order": 1,
+      "sourceNodeKey": "node_ratiroso",
+      "targetNodeKey": "node_ofumsnfs"
+    },
+    {
+      "condition": "//还款金额只够还逾期分期或者所有分期都逾期\nINNER.REPAY_EARLYSETTLE.repayAmount <= 0 || INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage",
+      "lineKey": "line_jplnekkm",
+      "order": 2,
+      "sourceNodeKey": "node_ratiroso",
+      "targetNodeKey": "node_rtsazabd"
+    },
+    {
+      "condition": "//只有到期日，刚好结清本金 不需要重算计划\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt == \nINNER.REPAY_EARLYSETTLE.repayAmount",
+      "lineKey": "line_ppzxmffv",
+      "order": 1,
+      "sourceNodeKey": "node_ofumsnfs",
+      "targetNodeKey": "node_ivpizfsg"
+    },
+    {
+      "condition": "!INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate\n|| INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt !=\nINNER.REPAY_EARLYSETTLE.repayAmount",
+      "lineKey": "line_uszakwpd",
+      "order": 2,
+      "sourceNodeKey": "node_ofumsnfs",
+      "targetNodeKey": "node_ssekvjnm"
+    },
+    {
+      "lineKey": "line_fophtmkh",
+      "order": 1,
+      "sourceNodeKey": "node_ivpizfsg",
+      "targetNodeKey": "node_rtsazabd"
+    },
+    {
+      "lineKey": "line_torpezpz",
+      "order": 1,
+      "sourceNodeKey": "node_ssekvjnm",
+      "targetNodeKey": "node_kzfswdjx"
+    },
+    {
+      "lineKey": "line_nnotrgpx",
+      "order": 1,
+      "sourceNodeKey": "node_kzfswdjx",
+      "targetNodeKey": "node_fnfkkgee"
+    },
+    {
+      "lineKey": "line_gibrewfg",
+      "order": 1,
+      "sourceNodeKey": "node_fnfkkgee",
+      "targetNodeKey": "node_rtsazabd"
+    }
+  ]
+}

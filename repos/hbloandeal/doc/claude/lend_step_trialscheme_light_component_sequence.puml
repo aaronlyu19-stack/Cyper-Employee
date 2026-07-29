@@ -1,0 +1,457 @@
+@startuml lend_step_trialscheme_light_component_sequence
+title 借款试算 - 轻资产子组件业务处理详细时序图
+skinparam maxMessageSize 250
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 10
+skinparam noteFontSize 11
+
+box "组件执行器" #LightYellow
+    participant "LendSchemeBaseManage\n(组件分发)" as Dispatch
+end box
+
+box "轻资产特有组件 (Light)" #LightPink
+    participant "LendLightTitleLayoutComponent\nLEND_LIGHT_TITLE" as LTitle
+    participant "LendLightDiscountLayoutComponent\nLEND_LIGHT_DISCOUNT" as LDiscount
+    participant "LendLightCouponMarketLayoutComponent\nLEND_LIGHT_COUPON_MARKET" as LCouponMkt
+    participant "LendLightStageLayoutComponent\nLEND_LIGHT_STAGE" as LStage
+    participant "LendLightRepayMethodLayoutComponent\nLEND_LIGHT_REPAY_METHOD" as LRepayMethod
+    participant "LendLightRepayPlanLayoutComponent\nLEND_LIGHT_REPAY_PLAN" as LRepayPlan
+    participant "LendLightBankLayoutComponent\nLEND_LIGHT_BANK" as LBank
+    participant "LendLightPersonalComponent\nLEND_LIGHT_PERSONAL" as LPersonal
+    participant "LendLightLocationLayoutComponent\nLEND_LIGHT_LOCATION" as LLocation
+    participant "LendLightRateLayoutComponent\nLEND_LIGHT_RATE" as LRate
+end box
+
+box "共享组件 (轻资产复用)" #LightBlue
+    participant "LendAmountLayoutComponent\nLEND_AMOUNT" as HAmount
+    participant "LendCardLayoutComponent\nLEND_CARD" as HCard
+    participant "LendOccupationLayoutComponent\nLEND_OCCUPATION" as HOccupation
+    participant "LendVipLayoutComponent\nLEND_VIP" as HVip
+    participant "LendUnionLayoutComponent\nLEND_UNION" as HUnion
+    participant "LendAgreementLayoutComponent\nLEND_AGREEMENT" as HAgreement
+    participant "LendPurposeLayoutComponent\nLEND_PURPOSE" as HPurpose
+    participant "LendSubmitButtonLayoutComponent\nLEND_SUBMIT_BUTTON" as HSubmit
+end box
+
+box "外部服务/依赖" #WhiteSmoke
+    participant "Redis缓存\nLendV2CacheService" as Cache
+    participant "Configs\n(Nacos配置中心)" as Config
+    participant "LightTrialSchemeService\n(轻资产试算)" as LightSvc
+    participant "AssetBankConfigService\n(资方配置)" as AssetBankSvc
+    participant "TrialSchemeV2Service\n(试算服务)" as TrialSvc
+    participant "UnionLoanService\n(联合贷)" as UnionSvc
+    participant "LendV2ObtainDataProcessor\n(银行卡/试算)" as ObtainData
+    participant "AgreementAppendService\n(协议)" as AgreementSvc
+end box
+
+note over Dispatch
+  **轻资产组件说明**
+  轻资产共 18 个组件，其中 8 个为共享组件(与重资产相同类)，10 个为轻资产特有组件。
+  共享组件的处理逻辑与重资产一致(见重资产时序图)，此图重点展示轻资产特有组件。
+
+  **组件间数据共享**: 多个轻资产组件共享 RaiseWithReductionBo(提额降息信息)，
+  由 LEND_LIGHT_DISCOUNT 首先获取并存入上下文，下游组件优先复用。
+end note
+
+== ================================================================ ==
+== 轻资产并行线程分配说明 ==
+== ================================================================ ==
+
+note over Dispatch #FFCCCB
+  **轻资产 18组件 → 5线程**
+  线程1(配置匹配): LEND_AMOUNT
+  线程2(卡+协议): LEND_CARD → LEND_AGREEMENT → LEND_SUBMIT_BUTTON
+  线程3: LEND_OCCUPATION
+  线程4: LEND_PURPOSE
+  线程5(未分组,12个串行): LEND_LIGHT_TITLE → LEND_LIGHT_DISCOUNT → LEND_LIGHT_COUPON_MARKET
+    → LEND_LIGHT_STAGE → LEND_LIGHT_REPAY_METHOD → LEND_LIGHT_REPAY_PLAN
+    → LEND_LIGHT_BANK → LEND_LIGHT_PERSONAL → LEND_VIP → LEND_UNION
+    → LEND_LIGHT_LOCATION → LEND_LIGHT_RATE
+end note
+
+== ============================================================= ==
+== 线程5: 轻资产特有组件 (未分组, 12个组件串行执行) ==
+== ============================================================= ==
+
+note over Dispatch #LightCyan
+  **线程5 未分组**: 含全部10个轻资产特有组件 + VIP + UNION
+  这些组件串行执行，是轻资产并行处理的性能瓶颈
+end note
+
+== LEND_LIGHT_TITLE (轻资产标题) ==
+
+Dispatch -> LTitle : dealData(QUERY_DATA)
+activate LTitle
+LTitle --> Dispatch : 未重写(跳过)
+deactivate LTitle
+
+Dispatch -> LTitle : dealData(HANDLE_DATA)
+activate LTitle
+LTitle -> Cache : getBizType(loanLifeToken)
+Cache --> LTitle : bizType
+LTitle -> Config : 读取轻资产标题配置Map\n(按bizType匹配,兜底DEFAULT)
+Config --> LTitle : 标题文本 + 客服文案/URL
+LTitle -> LTitle : 组装 title + customerMenus\n写入组件列表
+LTitle --> Dispatch
+deactivate LTitle
+
+Dispatch -> LTitle : dealData(BUILD_DATA)
+activate LTitle
+LTitle --> Dispatch : 未重写(跳过)
+deactivate LTitle
+
+== LEND_LIGHT_DISCOUNT (轻资产提额降息) ==
+
+Dispatch -> LDiscount : dealData(QUERY_DATA)
+activate LDiscount
+LDiscount --> Dispatch : ���重写(跳过)
+deactivate LDiscount
+
+Dispatch -> LDiscount : dealData(HANDLE_DATA)
+activate LDiscount
+LDiscount -> LDiscount : 从上下文获取 TryLendV2Info
+LDiscount -> LightSvc : getAssetBank()\n解析资方银行
+LightSvc --> LDiscount : assetBank
+
+alt 优惠券营销开关开启 && 非LIGHT_PRELOAN
+    LDiscount -> LightSvc : proxyCostLendDiscount()\n→ raiseWithReduction(uid, assetBank)
+    activate LightSvc
+    LightSvc --> LDiscount : RaiseWithReductionBo\n(提额降息信息)
+    deactivate LightSvc
+    LDiscount -> LightSvc : buildLendLowerInterestRate()\n组装降息展示数据
+    LightSvc --> LDiscount : UsersDiscountInfo
+    LDiscount -> LDiscount : **存入上下文 RaiseWithReductionBo**\n(供下游CouponMarket/RepayPlan/Rate复用)
+    LDiscount -> LDiscount : 写入组件列表
+end
+
+LDiscount --> Dispatch
+deactivate LDiscount
+
+Dispatch -> LDiscount : dealData(BUILD_DATA)
+activate LDiscount
+LDiscount -> LDiscount : 从组件列表取出\nUsersDiscountInfo
+LDiscount -> LDiscount : 设入 TrialSchemeV2Resp\n.usersDiscountInfo
+LDiscount --> Dispatch
+deactivate LDiscount
+
+== LEND_LIGHT_COUPON_MARKET (轻资产营销优惠券) ==
+
+Dispatch -> LCouponMkt : dealData(QUERY_DATA)
+activate LCouponMkt
+LCouponMkt --> Dispatch : 未重写(跳过)
+deactivate LCouponMkt
+
+Dispatch -> LCouponMkt : dealData(HANDLE_DATA)
+activate LCouponMkt
+LCouponMkt -> LCouponMkt : 从上下文获取 TryLendV2Info
+
+alt 优惠券营销开关开启 && 非LIGHT_PRELOAN
+    alt 上下文已有 RaiseWithReductionBo
+        LCouponMkt -> LCouponMkt : 复用上游Discount组件结果
+    else 上下文无数据
+        LCouponMkt -> LightSvc : raiseWithReduction(uid, assetBank)
+        activate LightSvc
+        LightSvc --> LCouponMkt : RaiseWithReductionBo
+        deactivate LightSvc
+    end
+    LCouponMkt -> LightSvc : proxyCostCouponMarket()\n→ buildLightLendMarket()
+    activate LightSvc
+    LightSvc --> LCouponMkt : CouponMarket\n(营销优惠券)
+    deactivate LightSvc
+    LCouponMkt -> LCouponMkt : 设入 tryLendV2Info.couponMarket\n直接更新上下文和响应
+end
+
+LCouponMkt --> Dispatch
+deactivate LCouponMkt
+
+Dispatch -> LCouponMkt : dealData(BUILD_DATA)
+activate LCouponMkt
+LCouponMkt --> Dispatch : 未重写(跳过)\n(数据在handle阶段直接写入响应)
+deactivate LCouponMkt
+
+== LEND_LIGHT_STAGE (轻资产分期) ==
+
+Dispatch -> LStage : dealData(QUERY_DATA)
+activate LStage
+LStage --> Dispatch : 未重写(跳过)
+deactivate LStage
+
+Dispatch -> LStage : dealData(HANDLE_DATA)
+activate LStage
+LStage -> LStage : 从上下文获取 TryLendV2Info
+LStage -> LightSvc : buildLightH5StageInfo(bankBorrowInfo)\n加工分期数据(原地修改)
+LightSvc --> LStage : bankBorrowInfo(已加工)
+LStage -> LStage : 更新上下文和响应
+LStage --> Dispatch
+deactivate LStage
+
+Dispatch -> LStage : dealData(BUILD_DATA)
+activate LStage
+LStage --> Dispatch : 未重写(跳过)\n(数据在handle阶段直接写入响应)
+deactivate LStage
+
+== LEND_LIGHT_REPAY_METHOD (轻资产还款方式) ==
+
+Dispatch -> LRepayMethod : dealData(QUERY_DATA)
+activate LRepayMethod
+LRepayMethod --> Dispatch : 未重写(跳过)
+deactivate LRepayMethod
+
+Dispatch -> LRepayMethod : dealData(HANDLE_DATA)
+activate LRepayMethod
+LRepayMethod -> LRepayMethod : 从上下文获取 TryLendV2Info\n+ 请求参数 + LendSchemeTrailResp
+LRepayMethod -> LightSvc : buildLightH5RepaymentMethodInfo()\n加工还款方式(原地修改)
+LightSvc --> LRepayMethod : bankBorrowInfo(已加工)
+LRepayMethod -> LRepayMethod : 更新上下文和响应
+LRepayMethod --> Dispatch
+deactivate LRepayMethod
+
+Dispatch -> LRepayMethod : dealData(BUILD_DATA)
+activate LRepayMethod
+LRepayMethod --> Dispatch : 未重写(跳过)\n(数据在handle阶段直接写入响应)
+deactivate LRepayMethod
+
+== LEND_LIGHT_REPAY_PLAN (轻资产还款计划) ==
+
+Dispatch -> LRepayPlan : dealData(QUERY_DATA)
+activate LRepayPlan
+LRepayPlan --> Dispatch : 未重写(跳过)
+deactivate LRepayPlan
+
+Dispatch -> LRepayPlan : dealData(HANDLE_DATA)
+activate LRepayPlan
+LRepayPlan -> LightSvc : getAssetBank()\n解析资方银行
+LightSvc --> LRepayPlan : assetBank
+
+alt 上下文已有 RaiseWithReductionBo
+    LRepayPlan -> LRepayPlan : 复用上游Discount组件结果
+else 上下文无数据 && 优惠券开关开启
+    LRepayPlan -> LightSvc : raiseWithReduction(uid, assetBank)
+    activate LightSvc
+    LightSvc --> LRepayPlan : RaiseWithReductionBo
+    deactivate LightSvc
+end
+
+LRepayPlan -> LightSvc : buildRepayPlanLightInfo()\n构建轻资产还款计划
+activate LightSvc
+LightSvc --> LRepayPlan : RepayPlanLightInfo
+deactivate LightSvc
+LRepayPlan -> LRepayPlan : 写入组件列表
+LRepayPlan --> Dispatch
+deactivate LRepayPlan
+
+Dispatch -> LRepayPlan : dealData(BUILD_DATA)
+activate LRepayPlan
+LRepayPlan -> LRepayPlan : 从组件列表取出\nRepayPlanLightInfo
+LRepayPlan -> LRepayPlan : 设入 TrialSchemeV2Resp\n.repayPlanLightInfo
+LRepayPlan --> Dispatch
+deactivate LRepayPlan
+
+== LEND_LIGHT_BANK (轻资产放款机构) ==
+
+Dispatch -> LBank : dealData(QUERY_DATA)
+activate LBank
+LBank --> Dispatch : 未重写(跳过)
+deactivate LBank
+
+Dispatch -> LBank : dealData(HANDLE_DATA)
+activate LBank
+LBank -> Cache : getAssetBank()\ngetAssetProductId()
+Cache --> LBank : assetBank, assetId
+LBank -> AssetBankSvc : getDisplayNameToGuest()\n获取面向用户展示名
+activate AssetBankSvc
+AssetBankSvc --> LBank : 放款机构展示名
+deactivate AssetBankSvc
+alt 展示名非空
+    LBank -> LBank : 构建 LendBankDto\n(key="放款机构", value=展示名)
+    LBank -> LBank : 写入组件列表
+end
+LBank --> Dispatch
+deactivate LBank
+
+Dispatch -> LBank : dealData(BUILD_DATA)
+activate LBank
+LBank -> LBank : 从组件列表取出\nLendBankDto
+LBank -> LBank : 设入 TrialSchemeV2Resp\n.lendBankDto
+LBank --> Dispatch
+deactivate LBank
+
+== LEND_LIGHT_PERSONAL (轻资产个人信息) ==
+
+Dispatch -> LPersonal : dealData(QUERY_DATA)
+activate LPersonal
+LPersonal --> Dispatch : 未重写(跳过)
+deactivate LPersonal
+
+Dispatch -> LPersonal : dealData(HANDLE_DATA)
+activate LPersonal
+LPersonal -> Cache : getAssetBank()
+Cache --> LPersonal : assetBank
+LPersonal -> LightSvc : lightPersonalInformation()\n获取个人信息
+activate LightSvc
+note right of LightSvc : 查询: 收入/婚姻/公司/学历\n可能调用 customercenter
+LightSvc --> LPersonal : Map(INCOME/MARRIAGE\n/COMPANY/ACADEMIC)
+deactivate LightSvc
+LPersonal -> LPersonal : 写入组件列表
+LPersonal --> Dispatch
+deactivate LPersonal
+
+Dispatch -> LPersonal : dealData(BUILD_DATA)
+activate LPersonal
+LPersonal -> LPersonal : 从组件列表取出\nIncomeInfo/MarriageInfo/CompanyInfo
+LPersonal -> LPersonal : 设入 TrialSchemeV2Resp
+LPersonal --> Dispatch
+deactivate LPersonal
+
+== LEND_VIP (会员/权益, 共享组件) ==
+
+Dispatch -> HVip : dealData(三阶段)
+activate HVip
+note over HVip
+  处理逻辑与重资产一致:
+  判断权益/会员分支 → 构建弹窗配置
+  (详见重资产组件时序图)
+end note
+HVip --> Dispatch
+deactivate HVip
+
+== LEND_UNION (联合贷/排队借款) ==
+
+Dispatch -> HUnion : dealData(QUERY_DATA)
+activate HUnion
+HUnion --> Dispatch : 未重写(跳过)
+deactivate HUnion
+
+Dispatch -> HUnion : dealData(HANDLE_DATA)
+activate HUnion
+HUnion -> Cache : getAssetBank()
+Cache --> HUnion : assetBank
+
+alt V5新逻辑 (lendV5Flag=true)
+    HUnion -> Config : 检查联合贷配置\n+ 读取V5方案页配置
+    Config --> HUnion : MSXFText文案
+    HUnion -> HUnion : 写入组件列表
+else 旧逻辑
+    HUnion -> Config : 检查联合贷V2开关\n+ 联合贷银行列表
+    Config --> HUnion : 配置数据
+    alt 配置有联合贷银行列表
+        HUnion -> HUnion : 直接匹配 assetBank
+    else 无列表配置
+        HUnion -> UnionSvc : checkUnion(unionLoanReq)\n检查联合贷资格
+        activate UnionSvc
+        UnionSvc --> HUnion : 是否展示联合贷
+        deactivate UnionSvc
+    end
+    HUnion -> Config : 获取联合贷描述文案\n+ 按钮信息 ButtonBo
+    HUnion -> HUnion : 写入组件列表
+end
+
+HUnion --> Dispatch
+deactivate HUnion
+
+Dispatch -> HUnion : dealData(BUILD_DATA)
+activate HUnion
+HUnion -> HUnion : 从组件列表取出\nButtonBo + unionLendDesc
+HUnion -> HUnion : 设入 TrialSchemeV2Resp\n.lendButton / .unionLendDesc
+HUnion --> Dispatch
+deactivate HUnion
+
+== LEND_LIGHT_LOCATION (轻资产所在地) ==
+
+Dispatch -> LLocation : dealData(QUERY_DATA)
+activate LLocation
+LLocation --> Dispatch : 未重写(跳过)
+deactivate LLocation
+
+Dispatch -> LLocation : dealData(HANDLE_DATA)
+activate LLocation
+LLocation -> Cache : getBizType / getAssetBank\n/ getAssetProductId
+Cache --> LLocation : 缓存数据
+LLocation -> LLocation : 收集金额/期数/还款方式参数
+LLocation -> LLocation : proxyCostLendLocation()\n→ LendLocationService.obtainLendLocationDto()
+note right of LLocation : 逻辑与重资产 LEND_LOCATION 基本一致
+LLocation -> LLocation : setLendLocationPosition()\nV5公告栏位置适配
+LLocation -> LLocation : 写入组件列表
+LLocation --> Dispatch
+deactivate LLocation
+
+Dispatch -> LLocation : dealData(BUILD_DATA)
+activate LLocation
+LLocation -> LLocation : 从组件列表取出\nLendLocationDto
+LLocation -> LLocation : 设入 TrialSchemeV2Resp\n.lendLocationDto
+LLocation --> Dispatch
+deactivate LLocation
+
+== LEND_LIGHT_RATE (轻资产利率) ==
+
+Dispatch -> LRate : dealData(QUERY_DATA)
+activate LRate
+LRate --> Dispatch : 未重写(跳过)
+deactivate LRate
+
+Dispatch -> LRate : dealData(HANDLE_DATA)
+activate LRate
+LRate -> Cache : getAssetBank()
+Cache --> LRate : assetBank
+
+alt 上下文已有 RaiseWithReductionBo
+    LRate -> LRate : 复用上游Discount组件结果
+else 上下文无数��� && 优惠券开关开启
+    LRate -> LightSvc : raiseWithReduction(uid, assetBank)
+    activate LightSvc
+    LightSvc --> LRate : RaiseWithReductionBo
+    deactivate LightSvc
+end
+
+LRate -> Config : 读取 MoreThanRateConfig\n超利率配置
+Config --> LRate : 配置
+LRate -> TrialSvc : proxyCostLendRate()\n→ buildLightRateInfo()
+activate TrialSvc
+TrialSvc --> LRate : RateInfo
+deactivate TrialSvc
+LRate -> LRate : 写入组件列表
+LRate --> Dispatch
+deactivate LRate
+
+Dispatch -> LRate : dealData(BUILD_DATA)
+activate LRate
+LRate -> LRate : 从组件列表取出 RateInfo
+LRate -> LRate : 设入 TrialSchemeV2Resp\n.rateInfo
+LRate --> Dispatch
+deactivate LRate
+
+== ============================================================ ==
+== 线程1-4: 共享组件 (轻资产复用，逻辑与重资产一致) ==
+== ============================================================ ==
+
+note over Dispatch #LightGreen
+  **线程1**: LEND_AMOUNT (借款金额) → 数据透传,不做额外处理
+  **线程2**: LEND_CARD → LEND_AGREEMENT → LEND_SUBMIT_BUTTON (银行卡+协议+提交按钮)
+  **线程3**: LEND_OCCUPATION (职业信息)
+  **线程4**: LEND_PURPOSE (借款用途)
+
+  以上共享组件的三阶段处理逻辑与重资产完全一致，详见重资产子组件时序图。
+end note
+
+legend right
+  **轻资产组件间数据依赖关系**
+  ----
+  LEND_LIGHT_DISCOUNT (降息)
+  ↓ 存入上下文: RaiseWithReductionBo
+  ├→ LEND_LIGHT_COUPON_MARKET (营销券) [复用]
+  ├→ LEND_LIGHT_REPAY_PLAN (还款计划) [复用]
+  └→ LEND_LIGHT_RATE (利率) [复用]
+  ----
+  **注意**: 轻资产12个特有+共享组件均在线程5串行执行,
+  上下文数据共享是安全的(同线程无并发问题)。
+  但这也意味着线程5是性能瓶颈,
+  其总耗时 = 12个组件耗时之和。
+  ----
+  **组件三阶段模式**
+  query(): 大部分未重写(仅LEND_CARD有预加载)
+  handle(): 核心业务逻辑(RPC调用/数据加工)
+  build(): 组装数据到 TrialSchemeV2Resp
+end legend
+
+@enduml

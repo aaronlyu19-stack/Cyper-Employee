@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<beans default-lazy-init="false"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:jms="http://www.springframework.org/schema/jms"
+	xmlns:batch="http://www.springframework.org/schema/batch"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee-3.1.xsd
+		http://www.springframework.org/schema/jms http://www.springframework.org/schema/jms/spring-jms-3.1.xsd
+		http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.1.xsd
+		http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.1.xsd">
+
+
+	<!-- 导入步骤定义 -->
+	<!-- 批量步骤模版，目前用于定义一组listener -->
+	<batch:step id="stepTemplate" abstract="true">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+			<batch:listener>
+				<bean class="cn.sunline.batch.DebugSupportListener"/>
+			</batch:listener>
+			<batch:listener>
+				<bean class="cn.sunline.cls.base.batch.listener.BatchStepOrgInit"/>
+			</batch:listener>
+		</batch:listeners>
+	</batch:step>
+
+	<!-- 用于支持并发批量的线程池 -->
+	<task:executor id="asyncTaskExecutor" pool-size="#{env['batchTaskPoolSize'] ?: 16}"/>
+	
+	<batch:job id="clsCompenRespJob" >
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+		</batch:listeners>
+		<batch:validator>
+			<bean class="cn.sunline.acm.service.sdk.BatchDateJobParametersValidator"/>
+		</batch:validator>
+
+        <batch:step parent="stepTemplate" id="compenFileWait" next="s2000UpdateOrder">
+            <batch:tasklet ref="c2000CompenRespFileWait" />
+        </batch:step>
+
+        <!-- 代偿回盘 -->
+        <batch:step parent="stepTemplate" id="s2000UpdateOrder" next="s2100Posting">
+            <batch:tasklet>
+                <batch:chunk reader="r2000CompenResp" processor="p2000CompenFile" commit-interval="1" />
+            </batch:tasklet>
+        </batch:step>
+
+        <!-- 回盘入账 -->
+        <batch:step parent="stepTemplate" id="s2100Posting">
+            <batch:tasklet>
+                <batch:chunk reader="r2100CompenPosting" processor="p2100CompenPosting" commit-interval="1" />
+            </batch:tasklet>
+        </batch:step>
+
+    </batch:job>
+</beans>
+

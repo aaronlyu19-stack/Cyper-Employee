@@ -1,0 +1,45 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_xtsxsmay",
+  "nodeName": "分期优惠属性设置",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_xtsxsmay",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_COUPON.coupRepayPlanList = \nfrom plan in INNER.REPAY_COUPON.coupRepayPlanList\norderby plan.repaymentDate ascending, plan.orderNo ascending",
+          "condition": "true",
+          "ruleKey": "rule_ktjynqze",
+          "ruleName": "分期按还款日先后次序排序",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_vxwklgec",
+      "rulesetName": "分期排序",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_xtsxsmay",
+      "ruleList": [
+        {
+          "action": "from order in INPUT.REPAY.orderList\nfrom plan in INNER.REPAY_COUPON.coupRepayPlanList\nwhere order.orderNo == plan.orderNo\nupdate plan.couponUseComponents = order.repayTrialOrderConfigs.allowCouponComponents",
+          "condition": "true",
+          "ruleKey": "rule_euzefvfj",
+          "ruleName": "优惠券成分更新",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_exhopaes",
+      "rulesetName": "优惠券使用成分更新",
+      "status": 1
+    }
+  ]
+}

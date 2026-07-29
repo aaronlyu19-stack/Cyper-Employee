@@ -1,0 +1,727 @@
+{
+  "assetId": "HTBANK",
+  "assetLoanAgreement": {
+    "agreementList": [
+      {
+        "agreementName": "借款及担保相关协议",
+        "agreementUrl": "huanbei://protocols?protocolTrigger=LOAN_STEP&bank=HTBANK&useStep=LOAN_STEP&businessType=CASH&principle=800.00&stage=12&lendCardNo=6227***97&lendCardName=%E9%BE%99%E5%8D%A1%E5%82%A8%E8%93%84%E5%8D%A1%28%E9%93%B6%E8%81%94%E5%8D%A1%29&repayCardNo=6227***97&repayCardName=%E9%BE%99%E5%8D%A1%E5%82%A8%E8%93%84%E5%8D%A1%28%E9%93%B6%E8%81%94%E5%8D%A1%29"
+      }
+    ],
+    "checkDesc": "本人承诺非学生，请阅读",
+    "defaultCheck": false,
+    "needCheckBox": false,
+    "needPop": true,
+    "tipForUnchecked": "请确认并且同意借款及担保相关协议"
+  },
+  "bank": "HTBANK",
+  "bizType": "CASH",
+  "couponDetailBo": {
+    "couponBoList": [
+      {
+        "campaignCode": "58c37bbb-6398-4d9d-9008-b30b58b1b6c7",
+        "cornerMarkUrl": "",
+        "couponId": "68c84a9d96264ea-382478757037051904",
+        "desp": "用还享花支付满50元、3-12期可用。",
+        "discountAmount": "0",
+        "effective": false,
+        "effectiveTimeslot": "2022.01.11-2022.01.12",
+        "name": "利息优惠券",
+        "reqId": "9ad368b7-49b4-47be-bbaf-eb0affe2f40dINTEREST_DISCOUNT_35D14413",
+        "selected": false,
+        "status": "ACTIVATED",
+        "subTitle": "新户专享",
+        "type": "INTEREST_DISCOUNT",
+        "valueStr": "5折"
+      }
+    ],
+    "couponItem": "\u003Cfont size='14' color='333E45' \u003E不使用优惠券\u003C/font\u003E",
+    "couponKey": "优惠券"
+  },
+  "couponInfoVos": [
+    {
+      "actionName": "立即使用",
+      "applyToApp": "[\"hb\",\"hb_pay\",\"hb_cash\"]",
+      "approachExpired": "1",
+      "campaignCode": "58c37bbb-6398-4d9d-9008-b30b58b1b6c7",
+      "campaignName": "还享花息费5折券",
+      "cornerMarkUrl": "",
+      "couponId": "68c84a9d96264ea-382478757037051904",
+      "createdAt": 1641868442000,
+      "desp": "用还享花支付满50元、3-12期可用。",
+      "disableMsg": "本次放款业务类型不支持使用该优惠券",
+      "discountAmount": "0",
+      "effective": false,
+      "effectiveFrom": 1641830400000,
+      "effectiveTimeslot": "2022.01.11-2022.01.12",
+      "effectiveTo": 1642003199000,
+      "event": "",
+      "jumpUrl": "huanbei://enjoyPayHomePage",
+      "loanRequirement": {
+
+      },
+      "mainTitle": "{\"type\":1,\"content\":\"5折\"}",
+      "name": "利息优惠券",
+      "reqId": "9ad368b7-49b4-47be-bbaf-eb0affe2f40dINTEREST_DISCOUNT_35D14413",
+      "status": "ACTIVATED",
+      "subTitle": "新户专享",
+      "templateCode": "INTEREST_DISCOUNT_35D14413",
+      "templateName": "还享花息费5折券",
+      "type": "INTEREST_DISCOUNT",
+      "useCondDetail": "在微信/支付宝付款时，选还享花关联银行卡（百信银行/亿联银行）即是用还享花额度支付。最高可抵扣10元。",
+      "useConditionInfo": [
+        {
+          "applyToBizTypes": [
+            "ENJOY_PAY"
+          ],
+          "dcpAccountTypes": [
+            "BXBANK",
+            "YL_BANK"
+          ],
+          "dcpPayChannels": [
+            "ALIPAY",
+            "WXPAY",
+            "UNIONPAY"
+          ],
+          "dcpSupportMerchantType": "ALL",
+          "dcpSupportMerchants": [
+            "ALL"
+          ],
+          "discountRatio": "50%",
+          "firstLoan": false,
+          "fullMinus": false,
+          "maxTrade": 50000,
+          "maxTradeStage": 12,
+          "minTrade": 50,
+          "minTradeStage": 3,
+          "offerPeriods": 1,
+          "offerPeriodsType": "FRONT",
+          "offerType": "RATEOUT",
+          "tradeTypes": [
+            "DCP_FLASH_PAY"
+          ]
+        }
+      ],
+      "useConditions": "[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":1,\"tradeTypes\":[\"DCP_FLASH_PAY\"],\"fullMinus\":false,\"minTrade\":50,\"firstLoan\":false,\"dcpSupportMerchants\":[\"ALL\"],\"minTradeStage\":3,\"discountRatioValue\":\"50\",\"dcpPayChannels\":[\"ALIPAY\",\"WXPAY\",\"UNIONPAY\"],\"dcpSupportMerchantType\":\"ALL\",\"dcpAccountTypes\":[\"BXBANK\",\"YL_BANK\"],\"offerType\":\"RATEOUT\",\"redeemAmtMaxLimit\":10,\"maxTrade\":50000,\"maxTradeStage\":12,\"applyToBizTypes\":[\"ENJOY_PAY\"],\"paymentSet\":{\"effectiveComponentList\":[\"WARRANTY_FEE\",\"INTEREST\"],\"rebate\":true},\"discountRatio\":\"50%\"}]",
+      "value": 0,
+      "valueStr": "5折"
+    }
+  ],
+  "defaultLendPurposeContent": "本次借款用于",
+  "fixedBottom": false,
+  "h5RepaymentMethodInfo": {
+    "repayWayInfoList": [
+      {
+        "disabled": false,
+        "rePayWayCode": "PLAN_REPAY",
+        "rePayWayDesc": "",
+        "rePayWayTitle": "分期还款",
+        "selected": true
+      }
+    ],
+    "showDesc": "首期02月12日，应还\u003Cfont color='#FF673F'\u003E76.81元\u003C/font\u003E",
+    "showKey": "怎么还",
+    "showValue": "每月等额"
+  },
+  "h5StageInfo": {
+    "disclaimers": "",
+    "rateDesc": "",
+    "stageKey": "借多久",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "lendAmountFocus": false,
+  "lendAmountPlaceholder": "借多少",
+  "lendCardInfoResp": {
+    "lendCardInfo": {
+      "available": true,
+      "bankLogo": "https://lattestatic.lattebank.com/icon_jianshe@3x.png",
+      "bankName": "建设银行",
+      "cardId": "c6d83a41-f12b-4db5-8f47-7a2322c681f7",
+      "msg": "正常30分钟（10:56前）内到账",
+      "operateType": "SET",
+      "setCardMsg": "请设置",
+      "shortCardNo": "8197"
+    },
+    "lendCardKey": "收款储蓄卡",
+    "lendCardList": [
+      {
+        "available": true,
+        "bankLogo": "https://lattestatic.lattebank.com/icon_jianshe@3x.png",
+        "bankName": "建设银行",
+        "cardId": "c6d83a41-f12b-4db5-8f47-7a2322c681f7",
+        "msg": "正常30分钟（10:56前）内到账",
+        "selected": true,
+        "shortCardNo": "8197"
+      }
+    ],
+    "useLendCardAsRepayCard": true
+  },
+  "lendLocationDto": {
+    "defaultLocationContent": "现居地/工作地",
+    "lendLocationBoList": [
+      {
+        "key": {
+          "HTBANK": "1"
+        },
+        "label": "福建省/厦门市",
+        "selected": true,
+        "selectedContentDesc": "福建省厦门市"
+      },
+      {
+        "key": {
+          "HTBANK": "2"
+        },
+        "label": "福建省/福州市",
+        "selected": false,
+        "selectedContentDesc": "福建省福州市"
+      },
+      {
+        "key": {
+          "HTBANK": "3"
+        },
+        "label": "福建市/泉州市",
+        "selected": false,
+        "selectedContentDesc": "福建市泉州市"
+      },
+      {
+        "key": {
+          "HTBANK": "4"
+        },
+        "label": "福建省/漳州市",
+        "selected": false,
+        "selectedContentDesc": "福建省漳州市"
+      },
+      {
+        "key": {
+          "HTBANK": "5"
+        },
+        "label": "以上均不是",
+        "selected": false,
+        "selectedContentDesc": "暂无匹配区域"
+      }
+    ],
+    "lendLocationDesc": "",
+    "lendLocationKey": "现居住/工作地"
+  },
+  "lendNotice": "警惕“购物退款”等诈骗信息，切勿向陌生账户转账！",
+  "lendNoticeUrl": "",
+  "lendTipMarkdownMap": {
+    "CORRECT_INPUT": {
+      "realTimeTip": "单笔可借500至800元，超过可分多笔借出",
+      "sumbitTip": "单笔可借500至800元，超过可分多笔借出",
+      "toastTip": ""
+    },
+    "INPUT_LESS_THAN_MIN": {
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "toastTip": "单笔最低可借500元"
+    },
+    "INPUT_MORE_THAN_MAX": {
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最多可借800元，超过可分下一笔借出\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最多可借800元，超过可分下一笔借出\u003C/font\u003E",
+      "toastTip": "单笔最多可借800元，超过可分下一笔借出"
+    },
+    "NOT_INPUT": {
+      "realTimeTip": "单笔可借500至800元，超过可分多笔借出",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E请输入借款金额\u003C/font\u003E",
+      "toastTip": "请输入借款金额"
+    },
+    "INPUT_UNIT_ERROR": {
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "toastTip": "借款金额需为100元的整数倍"
+    }
+  },
+  "lendType": "LOAN",
+  "lendUseTypeBo": {
+    "lendUseDesc": "请您如实提交借款用途，并按照此借款用途实际使用借款资金。借款用途不得违反法律、行政法规、规章、规范性文件及司法解释的禁止性规定，如投资、购房等。",
+    "lendUseTypeBoList": [
+      {
+        "key": {
+          "HTBANK": "1"
+        },
+        "label": "装修",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "2"
+        },
+        "label": "婚庆",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "3"
+        },
+        "label": "旅游",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "4"
+        },
+        "label": "教育",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "5"
+        },
+        "label": "租房",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "6"
+        },
+        "label": "汽车周边",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "7"
+        },
+        "label": "电子数码产品",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "8"
+        },
+        "label": "医疗",
+        "selected": true
+      }
+    ],
+    "lendUseTypeKey": "借款用途"
+  },
+  "lightProcess": false,
+  "loanLifeToken": "cf446ac2-ede7-4e21-a604-987dbfad13be",
+  "maxAmount": 80000,
+  "minAmount": 50000,
+  "minUnit": 10000,
+  "needReroute": false,
+  "rateInfo": {
+    "dialog": {
+      "message": "年化综合息费率是通过计算内含报酬率（使用未来现金流入量现值等于未来现金流出量现值的折现率）后年化而得，并非您支付的息费/借款本金的比例。前述费率仅供参考，实际应支付的息费请以还款计划表为准。如果提前结清，按使用天数最高0.0985%/日计费",
+      "negativeInfo": {
+        "text": "",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "我知道了",
+        "url": ""
+      },
+      "title": ""
+    },
+    "rate": " 年化综合息费率\u0028单利\u0029：26.99% ",
+    "rule": ""
+  },
+  "recommendAmountInfo": {
+    "recommendAmountKey": "猜您会借",
+    "recommendAmountList": [
+      {
+        "amount": 60000,
+        "iconText": ""
+      },
+      {
+        "amount": 70000,
+        "iconText": ""
+      },
+      {
+        "amount": 80000,
+        "iconText": "推荐"
+      }
+    ]
+  },
+  "repayDetailBo": {
+    "firstMonthRepayInfo": "\u003Cfont size='14' color='333e45' \u003E¥76.81\u003C/font\u003E\u003Cfont size='11' color='9A9DA0' \u003E\u002802月12日\u0029\u003C/font\u003E",
+    "plans": [
+      {
+        "amount": "￥76.81",
+        "fee": "5.00",
+        "itemDetails": [
+          "本金￥64.41+ 利息￥5.00+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "64.41",
+        "repaymentDate": "2022.02.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "4.60",
+        "itemDetails": [
+          "本金￥64.81+ 利息￥4.60+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "64.81",
+        "repaymentDate": "2022.03.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "4.19",
+        "itemDetails": [
+          "本金￥65.22+ 利息￥4.19+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "65.22",
+        "repaymentDate": "2022.04.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "3.78",
+        "itemDetails": [
+          "本金￥65.63+ 利息￥3.78+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "65.63",
+        "repaymentDate": "2022.05.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "3.37",
+        "itemDetails": [
+          "本金￥66.04+ 利息￥3.37+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "66.04",
+        "repaymentDate": "2022.06.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "2.96",
+        "itemDetails": [
+          "本金￥66.45+ 利息￥2.96+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "66.45",
+        "repaymentDate": "2022.07.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "2.55",
+        "itemDetails": [
+          "本金￥66.86+ 利息￥2.55+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "66.86",
+        "repaymentDate": "2022.08.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "2.13",
+        "itemDetails": [
+          "本金￥67.28+ 利息￥2.13+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "67.28",
+        "repaymentDate": "2022.09.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "1.71",
+        "itemDetails": [
+          "本金￥67.70+ 利息￥1.71+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "67.70",
+        "repaymentDate": "2022.10.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "1.29",
+        "itemDetails": [
+          "本金￥68.12+ 利息￥1.29+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "68.12",
+        "repaymentDate": "2022.11.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.81",
+        "fee": "0.86",
+        "itemDetails": [
+          "本金￥68.55+ 利息￥0.86+ 担保费￥7.40",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.56\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "68.55",
+        "repaymentDate": "2022.12.12",
+        "warrantyFee": "7.40"
+      },
+      {
+        "amount": "￥76.80",
+        "fee": "0.43",
+        "itemDetails": [
+          "本金￥68.93+ 利息￥0.43+ 担保费￥7.44",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥3.52\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "68.93",
+        "repaymentDate": "2023.01.12",
+        "warrantyFee": "7.44"
+      }
+    ],
+    "repayDetailKey": "首期还款",
+    "repaymentInfoList": [
+      {
+        "key": "1",
+        "title": "每月还款",
+        "value": {
+          "amount": "76.81"
+        }
+      },
+      {
+        "key": "0",
+        "showInDetail": true,
+        "title": "息费总计",
+        "value": {
+          "amount": "121.71元",
+          "feeRateDsp": "\u003Cfont size='12' color='333E45'\u003E原164.39元，优质用户专享\u003C/font\u003E\u003Cfont size='12' color='FF673F'\u003E-42.68元\u003C/font\u003E"
+        }
+      }
+    ],
+    "useInterestFree": false
+  },
+  "repaymentMethodInfo": {
+    "repaymentMethodKey": "还款方式",
+    "repaymentMethodList": [
+      {
+        "defaultSelected": true,
+        "disabled": false,
+        "iconText": "",
+        "originTips": "提前还款正常计息,综合年化成本{nominalCost}",
+        "repaymentWayType": "PLAN_REPAY",
+        "tips": "",
+        "tipsDisplayLocation": "IN_RIGHT",
+        "title": "分期还款"
+      }
+    ],
+    "repaymentMethodNotice": ""
+  },
+  "stageInfo": {
+    "stageKey": "借款期限",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "submitButtonText": "提交借款",
+  "title": "借现金",
+  "trackName": "借现金V2_重资产",
+  "useDebitCardLend": true,
+  "userProfessionBo": {
+    "userProfessionKey": "职业类型",
+    "userProfessionList": [
+      {
+        "key": {
+          "HTBANK": "党的机关、国家机关、群众团体和社会组织、企事业单位负责人"
+        },
+        "label": "党的机关、国家机关、群众团体和社会组织、企事业单位负责人",
+        "occupationCode": "10000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "专业技术人员"
+        },
+        "label": "专业技术人员",
+        "occupationCode": "20000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "法律、社会和宗教专业人员"
+        },
+        "label": "法律、社会和宗教专业人员",
+        "occupationCode": "20700",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "教学人员"
+        },
+        "label": "教学人员",
+        "occupationCode": "20800",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "办事人员和有关人员"
+        },
+        "label": "办事人员和有关人员",
+        "occupationCode": "30000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "社会生产服务和生活服务人员"
+        },
+        "label": "社会生产服务和生活服务人员",
+        "occupationCode": "40000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "批发与零售服务人员"
+        },
+        "label": "批发与零售服务人员",
+        "occupationCode": "40100",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "住宿和餐饮服务人员"
+        },
+        "label": "住宿和餐饮服务人员",
+        "occupationCode": "40300",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "金融服务人员"
+        },
+        "label": "金融服务人员",
+        "occupationCode": "40500",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "租赁和商务服务人员"
+        },
+        "label": "租赁和商务服务人员",
+        "occupationCode": "40700",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "文化/体育/娱乐服务人员"
+        },
+        "label": "文化/体育/娱乐服务人员",
+        "occupationCode": "41300",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "农、林、牧、渔业生产及辅助人员"
+        },
+        "label": "农、林、牧、渔业生产及辅助人员",
+        "occupationCode": "50000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "生产制造及有关人员"
+        },
+        "label": "生产制造及有关人员",
+        "occupationCode": "60000",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "废弃资源综合利用人员"
+        },
+        "label": "废弃资源综合利用人员",
+        "occupationCode": "62700",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "军人"
+        },
+        "label": "军人",
+        "occupationCode": "07",
+        "selected": false
+      },
+      {
+        "key": {
+          "HTBANK": "不便分类的其他从业人员"
+        },
+        "label": "不便分类的其他从业人员",
+        "occupationCode": "80000",
+        "selected": false
+      }
+    ]
+  },
+  "usersDiscountInfo": {
+    "discountList": [
+      {
+        "key": "优质用户专享减免",
+        "value": "-42.68元"
+      }
+    ],
+    "tagText": "含优质用户专享",
+    "totalDiscountItem": "-42.68元",
+    "totalDiscountKey": "优惠总计",
+    "usersDiscountItem": "\u003Cfont size='14' color='FF673F' \u003E-42.68元\u003C/font\u003E",
+    "usersDiscountKey": "优惠总计"
+  }
+}

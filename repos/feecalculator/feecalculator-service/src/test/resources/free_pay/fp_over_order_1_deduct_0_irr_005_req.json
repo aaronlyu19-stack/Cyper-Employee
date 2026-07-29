@@ -1,0 +1,101 @@
+{
+  "extraInfo": {
+    "sceneCode": "onl_usr_rep",
+    "assetType": "heavyAsset"
+  },
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202206131000002",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2022061310000020300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2022061310000020301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2022061310000020302"
+        }
+      ],
+      "uid": "6b6ef32c-033c-4d8d-9098-72211022a42c"
+    }
+  ],
+  "repayAmount": 60000,
+  "repayDate": 1655119180840,
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202206131000002": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "highestIrr": 0.239900000000000,
+      "capitalIrr": 0.17992500,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "startStage": 1,
+            "endStage": 9,
+            "percent": 0
+          },
+          {
+            "startStage": 10,
+            "endStage": 24,
+            "percent": 0
+          }
+        ]
+      },
+      "amountItemChangeBo": null,
+      "couponEffectiveType": "",
+      "bankRepayPlans": null,
+      "coupExtList": [
+        {
+          "stageNo": 1,
+          "coupFeeRatio": 0.183517879833001,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 2,
+          "coupFeeRatio": 0.244616501330752,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 3,
+          "coupFeeRatio": 0.403335860500379,
+          "coupWarrantyRatio": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_zsfcqfto",
+  "nodeName": "IRR挡板",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_zsfcqfto",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponPlanList[0].couponTotAmt = \nMin(\n(\n    (INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standPaidTotFeeAndW + \n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDayInt) \n    -\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origPaidTotFeeAndW\n),\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotFeeAndW\n)\n\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponPlanList[0].couponTotAmt = \nMin(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponPlanList[0].couponTotAmt, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleTotAmt)",
+          "condition": "true",
+          "ruleKey": "rule_kbcfxpaa",
+          "ruleName": "提前结清总应收金额计算",
+          "status": 1
+        },
+        {
+          "action": "from coup in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponPlanList\nwhere coup.stageNo == 1\nupdate {\n\tcoup.FEE.couponValue = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleFee)\n\tcoup.WARRANTY_FEE.couponValue = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustWarranty, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarranty)\n\tcoup.WARRANTY_FEE_IN.couponValue = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarrantyIn\n\tcoup.WARRANTY_FEE_OUT.couponValue = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarrantyOut\n\tcoup.EARLY_SETTLE_FEE.couponValue =\n\t\tMax(0, coup.couponTotAmt - \n\t\tcoup.FEE.couponValue -\n\t\tcoup.WARRANTY_FEE.couponValue)\n\n}",
+          "condition": "true",
+          "ruleKey": "rule_ptnkmlbh",
+          "ruleName": "调整金额赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zchevrlf",
+      "rulesetName": "调整金额计算",
+      "status": 1
+    }
+  ]
+}

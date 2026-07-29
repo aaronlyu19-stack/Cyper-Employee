@@ -1,0 +1,62 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_jkoaqbgq",
+  "nodeName": "调用资方试算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_jkoaqbgq",
+      "ruleList": [
+        {
+          "action": "// 远程调用资方试算\nINNER.LEND_TRIAL.bankStagePlans = fundCoreTrial(INNER.LEND_TRIAL);\n// 结果排序\nINNER.LEND_TRIAL.bankStagePlans = from bankPlan in INNER.LEND_TRIAL.bankStagePlans orderby bankPlan.stageNo",
+          "condition": "true",
+          "ruleKey": "rule_umhihoyd",
+          "ruleName": "调用资方试算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_wohqxtii",
+      "rulesetName": "调用资方试算",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_jkoaqbgq",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with {\n    principal = bankPlan.principal,\n    originalPrincipal = bankPlan.principal,\n    interest = bankPlan.interest,\n    originalInterest = bankPlan.interest,\n\twarrantyFee = bankPlan.warrantyFee,\n\toriginalWarrantyFee = bankPlan.warrantyFee,\n    repaymentDate = bankPlan.repaymentDate,\n    stageNo = bankPlan.stageNo\n});",
+          "condition": "from bankPlan in INNER.LEND_TRIAL.bankStagePlans",
+          "ruleKey": "rule_mkoeyqyo",
+          "ruleName": "结果赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zpfkmuko",
+      "rulesetName": "结果赋值",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_jkoaqbgq",
+      "ruleList": [
+        {
+          "action": "INNER.LEND_TRIAL.bankStagePlans.Clear();",
+          "condition": "true",
+          "ruleKey": "rule_pqupeqsb",
+          "ruleName": "结果赋值后清空中间变量",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_bpcgnhvf",
+      "rulesetName": "中间变量处理",
+      "status": 1
+    }
+  ]
+}

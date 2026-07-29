@@ -1,0 +1,70 @@
+@startuml
+title 代付子流程：渠道代付
+
+actor actorfront
+participant payment
+participant jasmine
+participant bizflow
+participant paygw
+participant DB
+
+
+actorfront -> payment: 渠道代付请求
+
+group 代付渠道限流
+    payment -> jasmine: 获取令牌
+    alt 令牌获取失败：限流
+     payment -> bizflow: PAUSED
+    end
+end
+
+payment -> payment: 渠道代收前置处理
+
+group 渠道代付申请
+    payment -> DB: 渠道代付，insert trans_log：UNKNOWN
+
+    group 合并出款，出款job统一出款
+        payment -> DB: 代付交易渠道开始处理，update payment_trans: PREPARE -> CREATE
+    end
+
+    group 沉淀资金消耗
+        payment -> DB: 代付交易渠道开始处理，update payment_trans: PREPARE -> SUCCESS
+        payment -> DB: 渠道代付，update trans_log：UNKNOWN -> SUCCESS
+        payment -> redis: 沉淀资金消耗金额累计
+    end
+
+    group 正常出款
+        payment -> DB: 代付交易渠道开始处理，update payment_trans: PREPARE -> UNKNOWN
+        payment -> paygw: 渠道代付申请
+        alt pay SUCCESS or FAILED
+            payment -> DB: 响应结果更新到 trans_log
+        end
+    end
+end
+
+payment -> payment: 渠道代付结果查询前置处理
+
+group 渠道代付结果查询
+    payment -> DB: 查询渠道代付交易 trans_log
+    alt DB 终态
+        payment -> bizflow: return SUCCESS
+    end
+    payment -> paygw: 渠道代付结果查询前置处理
+    alt paygw NOT_FOUND
+        alt paygw NOT_FOUND 超时
+            payment -> DB: 交易结果更新到 trans_log
+            payment -> bizflow: return SUCCESS
+        end
+        payment -> bizflow: return PAUSED
+    end
+    alt paygw UNKNOWN
+        payment -> bizflow: return PAUSED
+    end
+    alt paygw SUCCESS or FAILED
+        payment -> DB: 交易结果更新到 trans_log
+        payment -> bizflow: return SUCCESS
+    end
+end
+
+payment -> payment: 渠道代付结果构建
+@enduml

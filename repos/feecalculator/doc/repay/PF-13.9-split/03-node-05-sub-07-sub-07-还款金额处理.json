@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_vplbgrwq",
+  "nodeName": "还款金额处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_vplbgrwq",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.repayAmount -=\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount",
+          "condition": "//提前结清\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType != \nCONSTANTS.REPAY.earlySettleType.NOT_EARLY_SETTLE",
+          "ruleKey": "rule_ludwrryd",
+          "ruleName": "还款金额处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_lqzsflxx",
+      "rulesetName": "还款金额处理",
+      "status": 1
+    }
+  ]
+}

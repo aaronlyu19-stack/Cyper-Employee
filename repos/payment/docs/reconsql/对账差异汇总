@@ -1,0 +1,88 @@
+-- 差异汇总
+insert overwrite TABLE cas.cas_f_payment_recon_summary partition (day, tra_typ, pay_cha, mer_id)
+select concat(hb.sha_mer_id,hb.pay_cha,date_format(hb.day,'yyyyMMdd'))                         rcn_no,
+       hb.sha_mer_id,
+       hb_sum_num,
+       cha_sum_num,
+       nvl(dif_sum_num,0) as dif_sum_num,
+       hb_sum_amo,
+       cha_sum_amo,
+       dif_sum_amo,
+       0                                hb_sum_fee,
+       0                                cha_sum_fee,
+       0                                dif_sum_fee,
+       if(dif_sum_num > 0, '不一致', '一致') rcn_rst,
+       hb.day                          mer_dat,
+       hb.exe_dat                      rcn_tim,
+       hb.bat_no                        bat_no,
+       hb.day,
+       hb.tra_typ,
+       hb.pay_cha,
+       hb.mer_id
+       from
+       -- HB 汇总信息
+       (select f.day,
+            f.tra_typ,
+            f.pay_cha,
+            f.mer_id,
+            f.sha_mer_id,
+            f.exe_dat,
+            f.bat_no,
+            count(1)            hb_sum_num,
+            sum(p.share_amount) hb_sum_amo
+        from cas.cas_i_payment_recon_flow f
+               left join ods_loan.ods_loan_dspayment_payment_trans_share_log p
+                         on f.day = p.merch_date
+                           and f.tra_typ = 'USER_PAY'
+                           and f.pay_cha = 'ALIPAY'
+                           and f.mer_id = p.member_id
+                           and f.sha_mer_id = p.share_member_id
+                           and p.share_status = "SUCCESS"
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and p.merch_serial is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as hb
+        left join
+        --  渠道汇总信息
+       (select f.day,
+             f.tra_typ,
+             f.pay_cha,
+             f.mer_id,
+             f.sha_mer_id,
+             count(1)       cha_sum_num,
+             sum(t.sha_amt) cha_sum_amo
+        from cas.cas_i_payment_recon_flow f
+             left join cas.cas_f_payment_recon_trans t
+                       on f.day = t.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALIPAY'
+                         and f.mer_id = t.mer_id
+                         and f.sha_mer_id = t.sha_mer_id
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and t.mer_ser is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as cha
+        on hb.day = cha.day
+        and hb.tra_typ = cha.tra_typ
+        and hb.pay_cha = cha.pay_cha
+        and hb.mer_id = cha.mer_id
+        and hb.sha_mer_id = cha.sha_mer_id
+        left join
+       --  差异汇总信息
+       (select  f.day,
+               f.tra_typ,
+               f.pay_cha,
+               f.mer_id,
+               f.sha_mer_id,
+               count(1)       dif_sum_num,
+               sum(r.dif_amo) dif_sum_amo
+      from cas.cas_i_payment_recon_flow f
+             left join cas.cas_f_payment_recon_diff_detail r
+                       on f.day = r.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALIPAY'
+                         and f.mer_id = r.mer_id
+                         and f.sha_mer_id = r.sha_mer_id
+      where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and r.mer_ser is not null
+      group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as dif
+      on cha.day = dif.day
+      and cha.tra_typ = dif.tra_typ
+      and cha.pay_cha = dif.pay_cha
+      and cha.mer_id = dif.mer_id
+      and cha.sha_mer_id = dif.sha_mer_id

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<beans default-lazy-init="false"
+	   xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:batch="http://www.springframework.org/schema/batch"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+
+		http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd">
+
+
+	<!-- 导入步骤定义 -->
+	<!-- 批量步骤模版，目前用于定义一组listener -->
+	<batch:step id="stepTemplate" abstract="true">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+			<batch:listener>
+				<bean class="cn.sunline.batch.DebugSupportListener"/>
+			</batch:listener>
+			<batch:listener>
+				<bean class="cn.sunline.cls.base.batch.listener.BatchStepOrgInit"/>
+			</batch:listener>
+		</batch:listeners>
+	</batch:step>
+
+	<!-- 用于支持并发批量的线程池 -->
+	<task:executor id="asyncTaskExecutor" pool-size="#{env['batchTaskPoolSize'] ?: 16}"/>
+	
+	
+	<batch:job id="clsDailyJob" >
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+		</batch:listeners>
+		<batch:validator>
+			<bean class="cn.sunline.acm.service.sdk.BatchDateJobParametersValidator"/>
+		</batch:validator>
+		
+		<!-- 调账文件加载 -->
+		<!-- <batch:step parent="stepTemplate" id="s1000" next="s2000">
+			<batch:tasklet>
+				<batch:chunk reader="r1001" processor="p1001" writer="w1001" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		 -->
+		<!-- 调账处理 -->
+		<!-- <batch:step parent="stepTemplate" id="s2000" next="s6000">
+			<batch:tasklet>
+				<batch:chunk reader="r2101" processor="p2101" writer="w2101" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		 -->
+		 
+		<!-- 核心批量 -->
+		<batch:step parent="stepTemplate" id="daily6000" next="daily7000">
+			<batch:partition partitioner="rDaily6000">
+				<batch:handler grid-size="#{env['GridSize']?:8}" task-executor="asyncTaskExecutor" />
+				<batch:step>
+					<batch:tasklet>
+						<batch:chunk reader="rDaily6000" processor="pDaily6000" writer="wDaily6000" commit-interval="100" />
+					</batch:tasklet>
+				</batch:step>
+			</batch:partition>
+		</batch:step>
+		
+		<!-- 渠道合作方返佣 -->
+		<batch:step parent="stepTemplate" id="daily7000" next="daily9000">
+			<batch:partition partitioner="rDaily7001">
+				<batch:handler grid-size="#{env['GridSize']?:8}" task-executor="asyncTaskExecutor"/>
+				<batch:step>
+					<batch:tasklet>
+						<batch:chunk reader="rDaily7001" processor="pDaily7001" writer="wDaily7001" commit-interval="100" />
+					</batch:tasklet>
+				</batch:step>
+			</batch:partition>
+		</batch:step>
+		
+		<batch:step parent="stepTemplate" id="daily9000">
+			<batch:tasklet ref="tDaily9000"></batch:tasklet>
+		</batch:step> 
+		
+	</batch:job>
+</beans>
+

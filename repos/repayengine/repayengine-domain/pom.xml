@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>repayengine-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <name>repayengine domain</name>
+    <artifactId>repayengine-domain</artifactId>
+    <packaging>jar</packaging>
+    <version>${project.release.version}</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>feecalculator-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-util-boot-enum</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-common</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

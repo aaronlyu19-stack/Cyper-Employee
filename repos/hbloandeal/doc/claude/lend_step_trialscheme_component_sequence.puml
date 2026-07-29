@@ -1,0 +1,619 @@
+@startuml lend_step_trialscheme_component_sequence
+title 借款试算 - 子组件业务处理详细时序图
+skinparam maxMessageSize 250
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 10
+skinparam noteFontSize 11
+
+box "组件执行器" #LightYellow
+    participant "LendSchemeBaseManage\n(组件分发)" as Dispatch
+end box
+
+box "重资产组件 (Heavy)" #LightBlue
+    participant "LendTitleLayoutComponent\nLEND_TITLE" as HTitle
+    participant "LendAmountLayoutComponent\nLEND_AMOUNT" as HAmount
+    participant "LendCouponMarketLayoutComponent\nLEND_COUPON_MARKET" as HCouponMkt
+    participant "LendStageLayoutComponent\nLEND_STAGE" as HStage
+    participant "LendRepayMethodLayoutComponent\nLEND_REPAY_METHOD" as HRepayMethod
+    participant "LendRepayPlanLayoutComponent\nLEND_REPAY_PLAN" as HRepayPlan
+    participant "LendCardLayoutComponent\nLEND_CARD" as HCard
+    participant "LendCouponLayoutComponent\nLEND_COUPON" as HCoupon
+    participant "LendDiscountLayoutComponent\nLEND_DISCOUNT" as HDiscount
+    participant "LendPersonalSupplementComponent\nLEND_PERSONAL" as HPersonal
+    participant "LendOccupationLayoutComponent\nLEND_OCCUPATION" as HOccupation
+    participant "LendVipLayoutComponent\nLEND_VIP" as HVip
+    participant "LendLocationLayoutComponent\nLEND_LOCATION" as HLocation
+    participant "LendPurposeLayoutComponent\nLEND_PURPOSE" as HPurpose
+    participant "LendAgreementLayoutComponent\nLEND_AGREEMENT" as HAgreement
+    participant "LendRateLayoutComponent\nLEND_RATE" as HRate
+    participant "LendBankRateLayoutComponent\nLEND_BANK_RATE" as HBankRate
+    participant "LendSubmitButtonLayoutComponent\nLEND_SUBMIT_BUTTON" as HSubmit
+    participant "LendOpenAccountLayoutComponent\nLEND_OPEN_ACCOUNT" as HOpenAcct
+end box
+
+box "外部服务/依赖" #WhiteSmoke
+    participant "Redis缓存\nLendV2CacheService" as Cache
+    participant "Configs\n(Nacos配置中心)" as Config
+    participant "LendV2ObtainDataProcessor\n(银行卡/试算)" as ObtainData
+    participant "LendCouponMarketManage\n(营销优惠券策略)" as CouponMktSvc
+    participant "LendV2RepaymentService\n(还款计划)" as RepaySvc
+    participant "RepayMethodService\n(还款方式)" as RepayMethodSvc
+    participant "TrialSchemeV2Service\n(试算服务)" as TrialSvc
+    participant "LendRateDiscountService\n(降息优惠)" as DiscountSvc
+    participant "PersonalInformationService\n(个人信息)" as PersonalSvc
+    participant "UserProfessionConfigService\n(职业信息)" as OccupationSvc
+    participant "LendLocationService\n(所在地)" as LocationSvc
+    participant "LendPurposeService\n(借款用途)" as PurposeSvc
+    participant "AgreementAppendService\n(协议)" as AgreementSvc
+    participant "LendRateManage\n(利率)" as RateSvc
+    participant "FaceIdentifyService\n(人脸/开户)" as FaceSvc
+    participant "LendPrepositionRecordService\n(前置流水)" as RecordSvc
+end box
+
+note over Dispatch
+  **执行模式说明**
+  每个组件通过 LendSchemeBaseManage.executeComponent() 分发，
+  基于模板方法模式调用 LendBaseComponent.dealData()：
+  - QUERY_DATA → query(context)
+  - HANDLE_DATA → handle(context, enum)
+  - BUILD_DATA → buildFree(context, enum) [CMS布局] 或 build(context, enum)
+
+  **数据传递**：handle 阶段将数据存入 componentList，build 阶段取出设入 TrialSchemeV2Resp
+end note
+
+== ================================================================ ==
+== 重资产组件详细处理流程 (线程1: 核心金额组 - 10个组件串行执行) ==
+== ================================================================ ==
+
+note over Dispatch #LightCyan
+  **线程1 核心金额组**: LEND_TITLE → LEND_AMOUNT → LEND_STAGE → LEND_REPAY_METHOD
+  → LEND_REPAY_PLAN → LEND_COUPON → LEND_DISCOUNT → LEND_RATE → LEND_BANK_RATE → LEND_OPEN_ACCOUNT
+end note
+
+== LEND_TITLE (借款标题) ==
+
+Dispatch -> HTitle : dealData(QUERY_DATA)
+activate HTitle
+HTitle -> HTitle : processEnd(context)\n标记组件查询完成
+HTitle --> Dispatch
+deactivate HTitle
+
+Dispatch -> HTitle : dealData(HANDLE_DATA)
+activate HTitle
+HTitle --> Dispatch : 未重写(跳过)
+deactivate HTitle
+
+Dispatch -> HTitle : dealData(BUILD_DATA) [buildFree]
+activate HTitle
+HTitle -> Cache : getBizType(loanLifeToken)
+Cache --> HTitle : bizType
+HTitle -> Config : 读取标题组件配置\nLendTitleComponentConfigBo
+Config --> HTitle : 标题/客服文案/客服��接
+HTitle -> HTitle : 按bizType匹配配置\n(无匹配用DEFAULT)
+HTitle -> HTitle : 组装 title + customerMenus\n写入组件列表
+HTitle --> Dispatch
+deactivate HTitle
+
+== LEND_AMOUNT (借款金额) ==
+
+Dispatch -> HAmount : dealData(QUERY_DATA)
+activate HAmount
+HAmount --> Dispatch : 未重写(跳过)
+deactivate HAmount
+
+Dispatch -> HAmount : dealData(HANDLE_DATA)
+activate HAmount
+HAmount -> HAmount : 从上下文获取 TryLendV2Info\n(金额相关数据已在P3阶段填充)
+HAmount -> HAmount : 数据透传,不做额外处理
+HAmount --> Dispatch
+deactivate HAmount
+
+Dispatch -> HAmount : dealData(BUILD_DATA)
+activate HAmount
+HAmount --> Dispatch : 未重写(跳过)
+deactivate HAmount
+
+== LEND_STAGE (借多久/期数) ==
+
+Dispatch -> HStage : dealData(QUERY_DATA)
+activate HStage
+HStage --> Dispatch : 未重写(跳过)
+deactivate HStage
+
+Dispatch -> HStage : dealData(HANDLE_DATA)
+activate HStage
+HStage -> HStage : 从上下文获取 TryLendV2Info\n(分期信息已在P3阶段填充)
+HStage -> HStage : 设入 TrialSchemeV2Resp\n数据透传
+HStage --> Dispatch
+deactivate HStage
+
+Dispatch -> HStage : dealData(BUILD_DATA)
+activate HStage
+HStage --> Dispatch : 未重写(跳过)
+deactivate HStage
+
+== LEND_REPAY_METHOD (还款方式) ==
+
+Dispatch -> HRepayMethod : dealData(QUERY_DATA)
+activate HRepayMethod
+HRepayMethod --> Dispatch : 未重写(跳过)
+deactivate HRepayMethod
+
+Dispatch -> HRepayMethod : dealData(HANDLE_DATA)
+activate HRepayMethod
+HRepayMethod -> Cache : getBizType / getAssetBank
+Cache --> HRepayMethod : bizType, assetBank
+HRepayMethod -> TrialSvc : obtainTryLendV2Info()\n处理老流程还款方式
+TrialSvc --> HRepayMethod : 更新后的 tryLendV2Info
+HRepayMethod -> RepayMethodSvc : buildRepayMethod()\n构建H5还款方式
+RepayMethodSvc --> HRepayMethod : H5RepaymentMethodInfo
+HRepayMethod -> HRepayMethod : 写入组件列表
+HRepayMethod --> Dispatch
+deactivate HRepayMethod
+
+Dispatch -> HRepayMethod : dealData(BUILD_DATA)
+activate HRepayMethod
+HRepayMethod -> HRepayMethod : 从组件列表取出\nH5RepaymentMethodInfo
+HRepayMethod -> HRepayMethod : 设入 TrialSchemeV2Resp
+HRepayMethod --> Dispatch
+deactivate HRepayMethod
+
+== LEND_REPAY_PLAN (还款计划) ==
+
+Dispatch -> HRepayPlan : dealData(QUERY_DATA)
+activate HRepayPlan
+HRepayPlan --> Dispatch : 未重写(跳过)
+deactivate HRepayPlan
+
+Dispatch -> HRepayPlan : dealData(HANDLE_DATA)
+activate HRepayPlan
+HRepayPlan -> HRepayPlan : trialRespCheck()\n校验试算结果非空且成功
+HRepayPlan -> RepaySvc : obtainRepayDetailInfo()\n计算还款计划明细
+RepaySvc --> HRepayPlan : RepaymentInfoDto\n(含各期明细)
+HRepayPlan -> HRepayPlan : 写入组件列表
+HRepayPlan --> Dispatch
+deactivate HRepayPlan
+
+Dispatch -> HRepayPlan : dealData(BUILD_DATA)
+activate HRepayPlan
+HRepayPlan -> HRepayPlan : 从组件列表取出\nRepaymentInfoDto
+HRepayPlan -> HRepayPlan : 设入 TrialSchemeV2Resp\n.repayDetailBo
+HRepayPlan --> Dispatch
+deactivate HRepayPlan
+
+== LEND_COUPON (优惠券) ==
+
+Dispatch -> HCoupon : dealData(QUERY_DATA)
+activate HCoupon
+HCoupon --> Dispatch : 未重写(跳过)
+deactivate HCoupon
+
+Dispatch -> HCoupon : dealData(HANDLE_DATA)
+activate HCoupon
+HCoupon -> HCoupon : 从上下文获取 CouponBuildInfo\n(优惠券数据由P3异步预获取)
+HCoupon -> HCoupon : 若 couponDto 非空\n写入组件列表
+HCoupon --> Dispatch
+deactivate HCoupon
+
+Dispatch -> HCoupon : dealData(BUILD_DATA)
+activate HCoupon
+HCoupon -> HCoupon : 从组件列表取出 CouponDto
+HCoupon -> HCoupon : 设入 TrialSchemeV2Resp\n.couponDetailBo
+HCoupon --> Dispatch
+deactivate HCoupon
+
+== LEND_DISCOUNT (降息优惠) ==
+
+Dispatch -> HDiscount : dealData(QUERY_DATA)
+activate HDiscount
+HDiscount --> Dispatch : 未重写(跳过)
+deactivate HDiscount
+
+Dispatch -> HDiscount : dealData(HANDLE_DATA)
+activate HDiscount
+HDiscount -> DiscountSvc : proxyCostLendDiscount()\n获取降息优惠信息
+activate DiscountSvc
+DiscountSvc --> HDiscount : UsersDiscountInfo
+deactivate DiscountSvc
+HDiscount -> RecordSvc : storageDiscountRecord()\n记录降息前置流水
+HDiscount -> HDiscount : 写入组件列表
+HDiscount --> Dispatch
+deactivate HDiscount
+
+Dispatch -> HDiscount : dealData(BUILD_DATA)
+activate HDiscount
+HDiscount -> HDiscount : 从组件列表取出\nUsersDiscountInfo
+HDiscount -> HDiscount : 设入 TrialSchemeV2Resp\n.usersDiscountInfo
+HDiscount --> Dispatch
+deactivate HDiscount
+
+== LEND_RATE (利率展示) ==
+
+Dispatch -> HRate : dealData(QUERY_DATA)
+activate HRate
+HRate --> Dispatch : 未重写(跳过)
+deactivate HRate
+
+Dispatch -> HRate : dealData(HANDLE_DATA)
+activate HRate
+HRate -> HRate : 从上下文获取试算结果\n+ 优惠券信息
+HRate -> RateSvc : proxyCostLendRate()\n→ lendRateManage.lendRateManage()
+activate RateSvc
+RateSvc --> HRate : RateInfo
+deactivate RateSvc
+HRate -> HRate : 写入组件列表
+HRate --> Dispatch
+deactivate HRate
+
+Dispatch -> HRate : dealData(BUILD_DATA)
+activate HRate
+HRate -> HRate : 从组件列表取出 RateInfo
+HRate -> HRate : 设入 TrialSchemeV2Resp\n.rateInfo
+HRate --> Dispatch
+deactivate HRate
+
+== LEND_BANK_RATE (资方利率) ==
+
+Dispatch -> HBankRate : dealData(QUERY_DATA)
+activate HBankRate
+HBankRate --> Dispatch : 未重写(跳过)
+deactivate HBankRate
+
+Dispatch -> HBankRate : dealData(HANDLE_DATA)
+activate HBankRate
+HBankRate -> Cache : getAssetBank()
+Cache --> HBankRate : assetBank
+HBankRate -> TrialSvc : signBankRateInfo()\n根据资方+IRR前置信息
+TrialSvc --> HBankRate : BankRateInfo
+HBankRate -> HBankRate : 写入组件列表
+HBankRate --> Dispatch
+deactivate HBankRate
+
+Dispatch -> HBankRate : dealData(BUILD_DATA)
+activate HBankRate
+HBankRate -> HBankRate : 从组件列表取出\nBankRateInfo
+HBankRate -> HBankRate : 设入 TrialSchemeV2Resp\n.bankRateInfo
+HBankRate --> Dispatch
+deactivate HBankRate
+
+== LEND_OPEN_ACCOUNT (开户协议) ==
+
+Dispatch -> HOpenAcct : dealData(QUERY_DATA)
+activate HOpenAcct
+HOpenAcct --> Dispatch : 未重写(跳过)
+deactivate HOpenAcct
+
+Dispatch -> HOpenAcct : dealData(HANDLE_DATA)
+activate HOpenAcct
+HOpenAcct -> Cache : getAssetBank()
+Cache --> HOpenAcct : assetBank
+HOpenAcct -> FaceSvc : obtainAssetOpenAccountAgreement()
+activate FaceSvc
+FaceSvc --> HOpenAcct : AssetOpenAccountAgreement
+deactivate FaceSvc
+HOpenAcct -> HOpenAcct : 写入组件列表
+HOpenAcct --> Dispatch
+deactivate HOpenAcct
+
+Dispatch -> HOpenAcct : dealData(BUILD_DATA)
+activate HOpenAcct
+HOpenAcct -> HOpenAcct : 从组件列表取出\nAssetOpenAccountAgreement
+HOpenAcct -> HOpenAcct : 设入 TrialSchemeV2Resp\n.assetOpenAccountAgreement
+HOpenAcct --> Dispatch
+deactivate HOpenAcct
+
+== ============================================ ==
+== 重资产组件 (线程2: 营销组 - 1个组件) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程2 营销组**: LEND_COUPON_MARKET
+
+== LEND_COUPON_MARKET (营销优惠券) ==
+
+Dispatch -> HCouponMkt : dealData(QUERY_DATA)
+activate HCouponMkt
+HCouponMkt --> Dispatch : 未重写(跳过)
+deactivate HCouponMkt
+
+Dispatch -> HCouponMkt : dealData(HANDLE_DATA)
+activate HCouponMkt
+HCouponMkt -> HCouponMkt : 从上下文获取 CouponBuildInfo\n+ TryLendV2Info + RepaymentInfoDto
+HCouponMkt -> Cache : getBizType / getAssetBank\n/ getAssetProductId
+Cache --> HCouponMkt : bizType, assetBank, assetProductId
+
+alt V5版本且金额==最大可借金额
+    HCouponMkt -> HCouponMkt : 跳过营销栏位(不展示)
+else 正常流程
+    alt RepaymentInfoDto为空
+        HCouponMkt -> RepaySvc : obtainRepayDetailInfo()\n兜底获取还款详情
+        RepaySvc --> HCouponMkt : RepaymentInfoDto
+    end
+    HCouponMkt -> CouponMktSvc : buildCouponMarketParam()\n构建优惠券策略参数
+    CouponMktSvc --> HCouponMkt : 策略参数
+    HCouponMkt -> CouponMktSvc : proxyCostCouponMarket()\n→ resolveTrialSchemeProcess()
+    activate CouponMktSvc
+    CouponMktSvc --> HCouponMkt : CouponMarket\n(营销优惠券数据)
+    deactivate CouponMktSvc
+    HCouponMkt -> HCouponMkt : 设入 TryLendV2Info\n写入组件列表
+end
+
+HCouponMkt --> Dispatch
+deactivate HCouponMkt
+
+Dispatch -> HCouponMkt : dealData(BUILD_DATA)
+activate HCouponMkt
+HCouponMkt -> HCouponMkt : 从组件列表取出数据\n设入 TrialSchemeV2Resp
+HCouponMkt --> Dispatch
+deactivate HCouponMkt
+
+== ====================================================== ==
+== 重资产组件 (线程3: 银行卡+协议组 - 3个组件串行) ==
+== ====================================================== ==
+
+note over Dispatch #LightCyan : **线程3 银行卡+协议组**: LEND_CARD → LEND_AGREEMENT → LEND_SUBMIT_BUTTON
+
+== LEND_CARD (银行卡) ==
+
+Dispatch -> HCard : dealData(QUERY_DATA)
+activate HCard
+alt 上下文已有异步预加载的卡数据
+    HCard -> HCard : 从上下文取 LendAndRepayCardDto\n(P3异步获取)
+else 预加载数据为空
+    HCard -> ObtainData : obtainUserCards()\n同步获取银行卡
+    activate ObtainData
+    note right of ObtainData : 内部调用 cardengine\n查询用户绑定银行卡
+    ObtainData --> HCard : LendAndRepayCardDto
+    deactivate ObtainData
+end
+HCard -> HCard : 写入上下文
+HCard --> Dispatch
+deactivate HCard
+
+Dispatch -> HCard : dealData(HANDLE_DATA)
+activate HCard
+HCard -> Cache : cacheLendAmount()\ncacheStage()
+note right of Cache : 缓存金额/期数\n(绑卡验证码用)
+HCard -> HCard : 提取放款卡 LendCardDto\n还款卡 RepayCardDto\n卡列表开关 CardListSwitch
+HCard -> HCard : 写入组件列表
+HCard --> Dispatch
+deactivate HCard
+
+Dispatch -> HCard : dealData(BUILD_DATA)
+activate HCard
+HCard -> HCard : 从组件列表取出\nLendCardDto/RepayCardDto/CardListSwitch
+HCard -> HCard : 设入 TrialSchemeV2Resp
+HCard --> Dispatch
+deactivate HCard
+
+== LEND_AGREEMENT (借款协议) ==
+
+Dispatch -> HAgreement : dealData(QUERY_DATA)
+activate HAgreement
+HAgreement --> Dispatch : 未重写(跳过)
+deactivate HAgreement
+
+Dispatch -> HAgreement : dealData(HANDLE_DATA)
+activate HAgreement
+HAgreement -> Cache : getBizType / getAssetBank\n/ getAssetProductId
+Cache --> HAgreement : 缓存数据
+alt 上下文无银行卡数据
+    HAgreement -> ObtainData : obtainUserCards()\n兜底获取
+    ObtainData --> HAgreement : LendAndRepayCardDto
+end
+HAgreement -> AgreementSvc : proxyCostAgreement()\n生成协议信息
+activate AgreementSvc
+note right of AgreementSvc : 传入: uid/资方/金额/期数\n/借还卡ID等
+AgreementSvc --> HAgreement : AssetLoanAgreementResp
+deactivate AgreementSvc
+HAgreement -> RecordSvc : 记录协议强弹信息\n(needPopup)
+HAgreement -> HAgreement : 写入组件列表
+HAgreement --> Dispatch
+deactivate HAgreement
+
+Dispatch -> HAgreement : dealData(BUILD_DATA)
+activate HAgreement
+HAgreement -> HAgreement : 从组件列表取出\nAssetLoanAgreementResp
+HAgreement -> HAgreement : 设入 TrialSchemeV2Resp\n.assetLoanAgreement
+HAgreement --> Dispatch
+deactivate HAgreement
+
+== LEND_SUBMIT_BUTTON (提交按钮) ==
+
+Dispatch -> HSubmit : dealData(QUERY_DATA)
+activate HSubmit
+HSubmit --> Dispatch : 未重写(跳过)
+deactivate HSubmit
+
+Dispatch -> HSubmit : dealData(HANDLE_DATA)
+activate HSubmit
+HSubmit -> TrialSvc : getAgreementSubmitButton()\n获取提交按钮文案
+TrialSvc --> HSubmit : submitButtonText
+HSubmit -> Config : 读取 lendFixedBottomSwitch\n+ AppVersion判断
+Config --> HSubmit : fixedBottom 开关
+HSubmit -> HSubmit : 写入组件列表
+HSubmit --> Dispatch
+deactivate HSubmit
+
+Dispatch -> HSubmit : dealData(BUILD_DATA)
+activate HSubmit
+HSubmit -> HSubmit : 从组件列表取出\nsubmitButtonText/fixedBottom
+HSubmit -> HSubmit : 设入 TrialSchemeV2Resp
+HSubmit --> Dispatch
+deactivate HSubmit
+
+== ============================================ ==
+== 重资产组件 (线程4: 个人信息) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程4**: LEND_PERSONAL
+
+== LEND_PERSONAL (个人信息补全) ==
+
+Dispatch -> HPersonal : dealData(QUERY_DATA)
+activate HPersonal
+HPersonal --> Dispatch : 未重写(跳过)
+deactivate HPersonal
+
+Dispatch -> HPersonal : dealData(HANDLE_DATA)
+activate HPersonal
+HPersonal -> Cache : getAssetBank()
+Cache --> HPersonal : assetBank
+HPersonal -> PersonalSvc : proxyCostPersonalSupplement()\n获取个人信息补全
+activate PersonalSvc
+note right of PersonalSvc : 可能调用 customercenter\n查询用户档案
+PersonalSvc --> HPersonal : IncomeInfo + MarriageInfo\n+ CompanyInfo + AcademicInfo
+deactivate PersonalSvc
+HPersonal -> RecordSvc : storageLayoutIncomeAndMoreRecord()\n记录收入/婚姻/公司流水
+HPersonal -> HPersonal : 写入组件列表
+HPersonal --> Dispatch
+deactivate HPersonal
+
+Dispatch -> HPersonal : dealData(BUILD_DATA)
+activate HPersonal
+HPersonal -> HPersonal : 从组件列表取出\nIncomeInfo/MarriageInfo/CompanyInfo
+HPersonal -> HPersonal : 设入 TrialSchemeV2Resp
+HPersonal --> Dispatch
+deactivate HPersonal
+
+== ============================================ ==
+== 重资产组件 (线程5: 职业信息) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程5**: LEND_OCCUPATION
+
+== LEND_OCCUPATION (职业信息) ==
+
+Dispatch -> HOccupation : dealData(QUERY_DATA)
+activate HOccupation
+HOccupation --> Dispatch : 未重写(跳过)
+deactivate HOccupation
+
+Dispatch -> HOccupation : dealData(HANDLE_DATA)
+activate HOccupation
+HOccupation -> Cache : getBizType / getAssetBank
+Cache --> HOccupation : bizType, assetBank
+HOccupation -> OccupationSvc : proxyCostLendOccupation()\n获取用户职业信息
+activate OccupationSvc
+OccupationSvc --> HOccupation : UserProfessionBo
+deactivate OccupationSvc
+HOccupation -> RecordSvc : storageUserOccupationRecord()\n记录职业信息流水
+HOccupation -> HOccupation : 写入组件列表
+HOccupation --> Dispatch
+deactivate HOccupation
+
+Dispatch -> HOccupation : dealData(BUILD_DATA)
+activate HOccupation
+HOccupation -> HOccupation : 从组件列表取出\nUserProfessionBo
+HOccupation -> HOccupation : 设入 TrialSchemeV2Resp\n.userProfessionBo
+HOccupation --> Dispatch
+deactivate HOccupation
+
+== ============================================ ==
+== 重资产组件 (线程6: 借款用途) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程6**: LEND_PURPOSE
+
+== LEND_PURPOSE (借款用途) ==
+
+Dispatch -> HPurpose : dealData(QUERY_DATA)
+activate HPurpose
+HPurpose --> Dispatch : 未重写(跳过)
+deactivate HPurpose
+
+Dispatch -> HPurpose : dealData(HANDLE_DATA)
+activate HPurpose
+HPurpose -> Cache : getBizType / getAssetBank
+Cache --> HPurpose : bizType, assetBank
+HPurpose -> PurposeSvc : proxyCostLendPurpose()\n→ obtainLendPurposeDto()
+activate PurposeSvc
+PurposeSvc --> HPurpose : LendPurposeDto\n(用途列表)
+deactivate PurposeSvc
+HPurpose -> TrialSvc : buildDefaultPurpose()\n构建默认用途文案
+TrialSvc --> HPurpose : defaultLendPurposeContent
+HPurpose -> Cache : cacheChoosePurpose()\n缓存用户选中用途
+HPurpose -> HPurpose : 写入组件列表
+HPurpose --> Dispatch
+deactivate HPurpose
+
+Dispatch -> HPurpose : dealData(BUILD_DATA)
+activate HPurpose
+HPurpose -> HPurpose : 从组件列表取出\nLendPurposeDto + defaultContent
+HPurpose -> HPurpose : 设入 TrialSchemeV2Resp\n.lendUseTypeBo
+HPurpose --> Dispatch
+deactivate HPurpose
+
+== ============================================ ==
+== 重资产组件 (线程7: 定位信息) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程7**: LEND_LOCATION
+
+== LEND_LOCATION (所在地) ==
+
+Dispatch -> HLocation : dealData(QUERY_DATA)
+activate HLocation
+HLocation --> Dispatch : 未重写(跳过)
+deactivate HLocation
+
+Dispatch -> HLocation : dealData(HANDLE_DATA)
+activate HLocation
+HLocation -> Cache : getBizType / getAssetBank\n/ getAssetProductId
+Cache --> HLocation : 缓存数据
+HLocation -> LocationSvc : proxyCostLendLocation()\n传入金额/期数/还款方式
+activate LocationSvc
+LocationSvc --> HLocation : LendLocationDto
+deactivate LocationSvc
+HLocation -> HLocation : setLendLocationPosition()\nV5公告栏位置适配
+HLocation -> HLocation : 写入组件列表
+HLocation --> Dispatch
+deactivate HLocation
+
+Dispatch -> HLocation : dealData(BUILD_DATA)
+activate HLocation
+HLocation -> HLocation : 从组件列表取出\nLendLocationDto
+HLocation -> HLocation : 设入 TrialSchemeV2Resp\n.lendLocationDto
+HLocation --> Dispatch
+deactivate HLocation
+
+== ============================================ ==
+== 重资产组件 (线程8: 未分组) ==
+== ============================================ ==
+
+note over Dispatch #LightCyan : **线程8 未分组**: LEND_VIP
+
+== LEND_VIP (会员/权益) ==
+
+Dispatch -> HVip : dealData(QUERY_DATA)
+activate HVip
+HVip --> Dispatch : 未重写(跳过)
+deactivate HVip
+
+Dispatch -> HVip : dealData(HANDLE_DATA)
+activate HVip
+HVip -> Cache : canUseEquity()\n判断走权益还是会员
+Cache --> HVip : canUseEquity标记
+
+alt 权益分支 (canUseEquity=true)
+    HVip -> Cache : 获取权益试算结果\nLendTrailBo.extendInfos
+    Cache --> HVip : 权益金额/URL/合同列表
+    HVip -> HVip : 构建 EquityInfoBo
+    HVip -> Config : 读取权益弹窗配置
+    Config --> HVip : 弹窗配置
+else 会员分支 (canUseEquity=false)
+    HVip -> Config : 读取 vipPopupSwitchConfig\n+ toast提示文案
+    Config --> HVip : 会员弹窗/toast配置
+    HVip -> HVip : 根据accountType判断\n是否弹出会员弹窗
+end
+
+HVip -> HVip : 写入组件 componentBo map
+HVip --> Dispatch
+deactivate HVip
+
+Dispatch -> HVip : dealData(BUILD_DATA)
+activate HVip
+HVip --> Dispatch : 未重写(跳过)\n(数据在handle阶段直接通过\ncomponentBo传递)
+deactivate HVip
+
+@enduml

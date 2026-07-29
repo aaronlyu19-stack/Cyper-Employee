@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.fundcore.mapper.DueSettlementMapper">
+
+    <sql id="Base_Column_List">
+        `id`, `order_id`, `stage_order_no`, `stage_plan_no`, `stage_no`, `total_stage`, `repay_date`,
+        `principal`, `interest`, `total_amount`, `fund`, `hb_status`, `hb_repaid_time`, `fund_status`,
+        `fund_repaid_time`, `actual_amount`, `fund_repay_request_id`, `created_at`, `updated_at`,
+        `biz_serial`, `trans_serial`, `recon_state`, `fee`, `hb_pre_status`, `fund_pre_status`,
+        `loan_receipt_no`, `is_settle_up_start`, `is_margin`, `over_fee`, `damage_fee`, `asset_id`
+    </sql>
+
+    <resultMap id="BaseResultMap" type="cn.caijiajia.fundcore.domain.StagePlan">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="order_id" jdbcType="INTEGER" property="orderId" />
+        <result column="stage_order_no" jdbcType="VARCHAR" property="stageOrderNo" />
+        <result column="stage_plan_no" jdbcType="VARCHAR" property="stagePlanNo" />
+        <result column="stage_no" jdbcType="INTEGER" property="stageNo" />
+        <result column="total_stage" jdbcType="INTEGER" property="totalStage" />
+        <result column="repay_date" jdbcType="DATE" property="repayDate" />
+        <result column="principal" jdbcType="INTEGER" property="principal" />
+        <result column="interest" jdbcType="INTEGER" property="interest" />
+        <result column="total_amount" jdbcType="INTEGER" property="totalAmount" />
+        <result column="fund" jdbcType="VARCHAR" property="fund" />
+        <result column="hb_status" jdbcType="VARCHAR" property="hbStatus" />
+        <result column="hb_repaid_time" jdbcType="TIMESTAMP" property="hbRepaidTime" />
+        <result column="fund_status" jdbcType="VARCHAR" property="fundStatus" />
+        <result column="fund_repaid_time" jdbcType="DATE" property="fundRepaidTime" />
+        <result column="actual_amount" jdbcType="INTEGER" property="actualAmount" />
+        <result column="fund_repay_request_id" jdbcType="VARCHAR" property="fundRepayRequestId" />
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+        <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+        <result column="biz_serial" jdbcType="VARCHAR" property="bizSerial" />
+        <result column="trans_serial" jdbcType="VARCHAR" property="transSerial" />
+        <result column="recon_state" jdbcType="VARCHAR" property="reconState" />
+        <result column="fee" jdbcType="INTEGER" property="fee" />
+        <result column="hb_pre_status" jdbcType="VARCHAR" property="hbPreStatus" />
+        <result column="fund_pre_status" jdbcType="VARCHAR" property="fundPreStatus" />
+        <result column="loan_receipt_no" jdbcType="VARCHAR" property="loanReceiptNo" />
+        <result column="is_settle_up_start" jdbcType="VARCHAR" property="isSettleUpStart" />
+        <result column="is_margin" jdbcType="BIT" property="isMargin" />
+        <result column="over_fee" jdbcType="INTEGER" property="overFee" />
+        <result column="damage_fee" jdbcType="INTEGER" property="damageFee" />
+        <result column="asset_id" jdbcType="VARCHAR" property="assetId" />
+    </resultMap>
+
+    <!-- 获取用户未还款代偿回购应触发数据 -->
+    <select id="getDueSettleStageNo" parameterType="cn.caijiajia.fundcore.bo.duesettlement.DueSettlementBo" resultMap="BaseResultMap">
+        select
+            t1.stage_order_no,t1.stage_no
+        from `stage_plan` t1,
+            (select stage_order_no, min(stage_plan.repay_date) as repay_date
+             from stage_plan
+             where repay_date &gt;= #{startRepayDate}
+               and repay_date &lt;= #{endRepayDate}
+               and hb_status = 'LENDING'
+               and fund = #{bank}
+                <if test="stagePlanCreatAtLessThan != null" >
+                    and created_at &lt; #{stagePlanCreatAtLessThan}
+                </if>
+                <if test="stagePlanCreatAtGreaterThan != null" >
+                    and created_at &gt;= #{stagePlanCreatAtGreaterThan}
+                </if>
+               group by stage_order_no
+            ) t2
+        where
+         t1.repay_date &gt;= #{startRepayDate}
+        and t1.repay_date &lt;= #{endRepayDate}
+        and t1.hb_status = 'LENDING'
+        and t1.fund = #{bank}
+        and t1.stage_order_no = t2.stage_order_no
+        and t1.repay_date = t2.repay_date
+        <if test="stagePlanCreatAtLessThan != null" >
+            and created_at &lt; #{stagePlanCreatAtLessThan}
+        </if>
+        <if test="stagePlanCreatAtGreaterThan != null" >
+            and created_at &gt;= #{stagePlanCreatAtGreaterThan}
+        </if>
+    </select>
+
+    <!-- 获取用户已还款代偿回购应触发数据 -->
+    <select id="getDueSettleHbPayOffStageNo" parameterType="cn.caijiajia.fundcore.bo.duesettlement.DueSettlementBo" resultMap="BaseResultMap">
+        select
+            stage_order_no,stage_no
+        from `stage_plan`
+        where
+             hb_status = 'PAY_OFF'
+          and fund = #{bank}
+          and hb_repaid_time &gt;=  #{execDate}
+          and repay_date &gt;= #{startRepayDate}
+          and repay_date &lt;= #{endRepayDate}
+          <!-- 如果切扣日为空 且 切扣时间不为空 -->
+            <if test="triggerDays == null and pushNotifyEndTime != null" >
+                and hb_repaid_time &gt;= concat(DATE_FORMAT(repay_date, '%Y-%m-%d'), ' ', #{pushNotifyEndTime})
+            </if>
+        <!-- 如果切扣日不为空-->
+            <if test="triggerDays != null" >
+                <if test="pushNotifyEndTime != null" >
+                    and hb_repaid_time &gt;= concat(DATE_FORMAT(DATE_ADD(repay_date, INTERVAL #{triggerDays} DAY), '%Y-%m-%d'), ' ', #{pushNotifyEndTime})
+                </if>
+                <if test="pushNotifyEndTime == null" >
+                    and hb_repaid_time &gt;= DATE_ADD(repay_date, INTERVAL #{triggerDays} + 1 DAY)
+                </if>
+            </if>
+            <if test="stagePlanCreatAtLessThan != null" >
+                and created_at &lt; #{stagePlanCreatAtLessThan}
+            </if>
+            <if test="stagePlanCreatAtGreaterThan != null" >
+                and created_at &gt;= #{stagePlanCreatAtGreaterThan}
+            </if>
+        group by stage_order_no,stage_no
+        order by stage_no asc
+    </select>
+
+    <!-- 获取已代偿回购应触发数据 -->
+    <select id="getDueSettleFundPayOffStageNo" parameterType="cn.caijiajia.fundcore.bo.duesettlement.DueSettlementBo" resultMap="BaseResultMap">
+        select
+            stage_order_no,stage_no
+        from `stage_plan`
+        where
+            fund_repaid_time = DATE_ADD(#{execDate}, INTERVAL -1 DAY)
+          and fund_status = 'PAY_OFF'
+          and fund = #{bank}
+          and is_margin = 1
+            <if test="stagePlanCreatAtLessThan != null" >
+                and created_at &lt; #{stagePlanCreatAtLessThan}
+            </if>
+            <if test="stagePlanCreatAtGreaterThan != null" >
+                and created_at &gt;= #{stagePlanCreatAtGreaterThan}
+            </if>
+        group by stage_order_no,stage_no
+        order by stage_no asc
+    </select>
+
+
+
+    <select id="getDueSettlementStagePlan" parameterType="cn.caijiajia.fundcore.bo.duesettlement.DueSettlementBo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from `stage_plan`
+        where
+        repay_date &gt;= #{startRepayDate}
+        and repay_date &lt;= #{endRepayDate}
+        and hb_status = 'LENDING'
+        and fund = #{bank}
+    </select>
+
+</mapper>

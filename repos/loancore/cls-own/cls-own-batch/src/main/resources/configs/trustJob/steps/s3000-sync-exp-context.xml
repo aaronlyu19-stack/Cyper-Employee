@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- 借据 -->
+	<bean id="r3001SynLoan" class="cn.sunline.cls.own.batch.trust.s3000.R3001SynLoan" scope="step" />
+	<bean id="p3001SynLoan" class="cn.sunline.cls.own.batch.trust.s3000.P3001SynLoan" scope="step" />
+	<bean id="w3001SynLoan" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.trust.s3000.proto.SynLoanItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3001SynLoanExportItem" />
+	</bean>
+	<!-- 交易 -->
+	<bean id="r3002SynTxn" class="cn.sunline.cls.own.batch.trust.s3000.R3002SynTxn" scope="step" />
+	<bean id="p3002SynTxn" class="cn.sunline.cls.own.batch.trust.s3000.P3002SynTxn" scope="step" />
+	<bean id="w3002SynTxn" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.trust.s3000.proto.SynTxnItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3002SynTxnExportItem" />
+	</bean>
+	<!-- 期供 -->
+	<bean id="r3003SynTerm" class="cn.sunline.cls.own.batch.trust.s3000.R3003SynTerm" scope="step" />
+	<bean id="p3003SynTerm" class="cn.sunline.cls.own.batch.trust.s3000.P3003SynTerm" scope="step" />
+	<bean id="w3003SynTerm" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.trust.s3000.proto.SynTermItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3003SynTermExportItem" />
+	</bean>
+	
+	<!-- 逾期期供 -->
+	<bean id="r3004SynOvdTerm" class="cn.sunline.cls.own.batch.trust.s3000.R3004SynOvdTerm" scope="step" />
+	<bean id="p3004SynOvdTerm" class="cn.sunline.cls.own.batch.trust.s3000.P3004SynOvdTerm" scope="step" />
+	<bean id="w3004SynOvdTerm" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.trust.s3000.proto.SynTermItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3004SynOvdTermExportItem" />
+	</bean>
+	<!-- 期供费用 -->
+	<bean id="r3005SynTermFee" class="cn.sunline.cls.own.batch.trust.s3000.R3005SynTermFee" scope="step" />
+	<bean id="p3005SynTermFee" class="cn.sunline.cls.own.batch.trust.s3000.P3005SynTermFee" scope="step" />
+	<bean id="w3005SynTermFee" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.trust.s3000.proto.SynTermFeeItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3005SynTermFeeExportItem" />
+	</bean>
+</beans>
+

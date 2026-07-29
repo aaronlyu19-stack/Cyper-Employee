@@ -1,0 +1,199 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_kzpjtajl",
+  "nodeName": "借款分期计划计算-等额本息 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_roghkodj",
+    "lineList": [
+      {
+        "condition": "INPUT.LEND.productConfigs.productGroupType == CONSTANTS.LEND.productGroupTypeEnum.ORDER",
+        "lineKey": "line_ruxynkvp",
+        "order": 1,
+        "sourceNodeKey": "node_cfkylvcw",
+        "targetNodeKey": "node_mjhdcmuq"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.type == \"\" ||\nINPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.type\n == CONSTANTS.LEND.repayDayTypeEnum.DAY2DAY;",
+        "lineKey": "line_husvdfmu",
+        "order": 1,
+        "sourceNodeKey": "node_mjhdcmuq",
+        "targetNodeKey": "node_zebdcarz"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.type == CONSTANTS.LEND.repayDayTypeEnum.DAY2DAY_ME;",
+        "lineKey": "line_cezmdgkw",
+        "order": 2,
+        "sourceNodeKey": "node_mjhdcmuq",
+        "targetNodeKey": "node_giaopwrh"
+      },
+      {
+        "lineKey": "line_xovtdzbm",
+        "order": 1,
+        "sourceNodeKey": "node_zebdcarz",
+        "targetNodeKey": "node_yppsalas"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.repayDayRelationToGuest == \nCONSTANTS.LEND.repayDayRelationToGuest.ADVANCE_ONE_DAY;",
+        "lineKey": "line_anypeqxy",
+        "order": 1,
+        "sourceNodeKey": "node_yppsalas",
+        "targetNodeKey": "node_lhwborvs"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.repayDayRelationToGuest != \nCONSTANTS.LEND.repayDayRelationToGuest.ADVANCE_ONE_DAY;",
+        "lineKey": "line_cphhmegk",
+        "order": 2,
+        "sourceNodeKey": "node_yppsalas",
+        "targetNodeKey": "node_lwatpufw"
+      },
+      {
+        "lineKey": "line_pyifnepl",
+        "order": 1,
+        "sourceNodeKey": "node_lhwborvs",
+        "targetNodeKey": "node_lwatpufw"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.loanDay.Contains(ToString(getDayOfDate(INPUT.LEND.lendDate)))\n && INPUT.LEND.fundConfigs.containWarrantyFee;",
+        "lineKey": "line_xtmdfmdi",
+        "order": 1,
+        "sourceNodeKey": "node_giaopwrh",
+        "targetNodeKey": "node_zlgsspbu"
+      },
+      {
+        "condition": "!INPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.loanDay.Contains(INNER.LEND_TRIAL.lendDate.Day) && \nINPUT.LEND.fundConfigs.containWarrantyFee;",
+        "lineKey": "line_gjdiluxu",
+        "order": 2,
+        "sourceNodeKey": "node_giaopwrh",
+        "targetNodeKey": "node_yppsalas"
+      },
+      {
+        "lineKey": "line_lolkgwgb",
+        "order": 1,
+        "sourceNodeKey": "node_zlgsspbu",
+        "targetNodeKey": "node_yppsalas"
+      },
+      {
+        "condition": "INPUT.LEND.productConfigs.productGroupType == CONSTANTS.LEND.productGroupTypeEnum.BILL",
+        "lineKey": "line_nldmlggr",
+        "order": 2,
+        "sourceNodeKey": "node_cfkylvcw",
+        "targetNodeKey": "node_lwatpufw"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_cfkylvcw",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_mjhdcmuq",
+        "nodeName": "月末调整处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zebdcarz",
+        "nodeName": "还款日对日(无需处理)",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_yppsalas",
+        "nodeName": "还款日是否提前一天",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_lhwborvs",
+        "nodeName": "提前还款日处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_lhwborvs",
+            "ruleList": [
+              {
+                "action": "tempStrings.Append(\"front:\"+p.repaymentDate);\np.repaymentDate = p.repaymentDate.AddDays(-1);\ntempStrings.Append(\"back:\"+p.repaymentDate);",
+                "condition": "from p in OUTPUT.LEND.trialPlans",
+                "ruleKey": "rule_blwyethz",
+                "ruleName": "提前还款日处理",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ptorimlk",
+            "rulesetName": "提前还款日处理",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_lwatpufw",
+        "nodeName": "end",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_giaopwrh",
+        "nodeName": "月末固定还款日",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zlgsspbu",
+        "nodeName": "月末还款日处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_zlgsspbu",
+            "ruleList": [
+              {
+                "action": "// 还款日赋值\nplan.repaymentDate = withDayOfDate(plan.repaymentDate,INPUT.LEND.fundConfigs.repayDaySetOfMonthEndConfig.repayDay);",
+                "condition": "from plan in OUTPUT.LEND.trialPlans",
+                "ruleKey": "rule_wspwmjof",
+                "ruleName": "月末还款日处理",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_joqcrcwi",
+            "rulesetName": "月末还款日处理",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

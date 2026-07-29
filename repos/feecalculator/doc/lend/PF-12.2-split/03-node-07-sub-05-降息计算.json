@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_wrsmoskq",
+  "nodeName": "降息计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_wrsmoskq",
+      "ruleList": [
+        {
+          "action": "TEMP.iStageAmount = plan.amount",
+          "condition": "from plan in OUTPUT.LEND.trialPlans\nwhere plan.stageNo == TEMP.i",
+          "ruleKey": "rule_ipjzqkjo",
+          "ruleName": "获取原始应还",
+          "status": 1
+        },
+        {
+          "action": "plan.cutInterestRates = Max(TEMP.iStageAmount - plan.originalAmount,0);",
+          "condition": "from plan in TEMP.trialPlans\nwhere plan.stageNo == TEMP.i",
+          "ruleKey": "rule_smlsasqd",
+          "ruleName": "降息计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_udxrbiyf",
+      "rulesetName": "降息计算",
+      "status": 1
+    }
+  ]
+}

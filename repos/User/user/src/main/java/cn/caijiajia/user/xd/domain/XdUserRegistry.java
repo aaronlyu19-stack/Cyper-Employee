@@ -1,0 +1,53 @@
+package cn.caijiajia.user.xd.domain;
+
+import cn.caijiajia.user.common.constant.Meta;
+import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import java.util.Date;
+
+/**
+ * user_registry
+ */
+@Data
+@Entity(name = "user_registry")
+public class XdUserRegistry {
+    /**
+     * 自增长ID
+     */
+    @Id
+    @Column(name = "id")
+    private long id;
+    /**
+     * 用户ID，唯一标识
+     */
+    @Column(name = "uid")
+    private String uid;
+    /**
+     * 手机号，敏感字段
+     */
+    @Column(name = "mobile")
+    private String mobile;
+    /**
+     * 手机号MD5
+     */
+    @Column(name = "mobile_md5")
+    private String mobileMd5;
+    /**
+     * 状态 {@link Meta.Status}
+     */
+    @Column(name = "status")
+    private String status;
+    /**
+     * 创建时间
+     */
+    @Column(name = "created_at")
+    private Date createdAt;
+    /**
+     * 更新时间
+     */
+    @Column(name = "updated_at")
+    private Date updatedAt;
+}

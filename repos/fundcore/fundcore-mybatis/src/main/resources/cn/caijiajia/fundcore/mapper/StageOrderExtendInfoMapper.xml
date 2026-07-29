@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.fundcore.mapper.StageOrderExtendInfoMapper">
+    <!--协议订单lpr信息保存-->
+    <insert id="insertStageOrderExtendInfo" parameterType="map">
+        insert into stage_order_extend_info (uid,
+                                         stage_order_no,
+                                         publish_date,
+                                         lpr_end_date,
+                                         eff_date,
+                                         base_rate,
+                                         five_publish_date,
+                                         five_base_rate,
+                                         extend_info,
+                                         rsv1,
+                                         rsv2,
+                                         rsv3,
+                                         rsv4,
+                                         rsv5)
+        values (#{paramsMap.uid},
+                #{paramsMap.stage_order_no},
+                #{stageOrderExtendInfo.publishDate},
+                #{stageOrderExtendInfo.lprEndDate},
+                #{stageOrderExtendInfo.effDate},
+                #{stageOrderExtendInfo.baseRate},
+                #{stageOrderExtendInfo.fivePublishDate},
+                #{stageOrderExtendInfo.fiveBaseRate},
+                #{paramsMap.extend_info},
+                #{paramsMap.rsv1},
+                #{paramsMap.rsv2},
+                #{paramsMap.rsv3},
+                #{paramsMap.rsv4},
+                #{paramsMap.rsv5})
+    </insert>
+    <!-- 更新协议订单lpr信息-->
+    <update id="updateStageOrderExtendInfo" parameterType="map">
+        update stage_order_extend_info
+        <set>
+            <if test="stageOrderExtendInfo.publishDate != null and stageOrderExtendInfo.publishDate!=''">
+                publish_date=#{stageOrderExtendInfo.publishDate},
+            </if>
+            <if test="stageOrderExtendInfo.lprEndDate != null and stageOrderExtendInfo.lprEndDate!=''">
+                lpr_end_date=#{stageOrderExtendInfo.lprEndDate},
+            </if>
+            <if test="stageOrderExtendInfo.effDate != null">
+                eff_date=#{stageOrderExtendInfo.effDate},
+            </if>
+            <if test="stageOrderExtendInfo.baseRate != null and stageOrderExtendInfo.baseRate!=''">
+                base_rate=#{stageOrderExtendInfo.baseRate},
+            </if>
+            <if test="stageOrderExtendInfo.fivePublishDate != null and stageOrderExtendInfo.fivePublishDate!=''">
+                five_publish_date=#{stageOrderExtendInfo.fivePublishDate},
+            </if>
+            <if test="stageOrderExtendInfo.fiveBaseRate != null and stageOrderExtendInfo.fiveBaseRate!=''">
+                five_base_rate=#{stageOrderExtendInfo.fiveBaseRate},
+            </if>
+            <if test="paramsMap.extend_info != null">
+                extend_info=#{paramsMap.extend_info},
+            </if>
+            <if test="paramsMap.rsv1 != null and paramsMap.rsv1!=''">
+                rsv1=#{paramsMap.rsv1},
+            </if>
+            <if test="paramsMap.rsv2 != null and paramsMap.rsv2!=''">
+                rsv2=#{paramsMap.rsv2},
+            </if>
+            <if test="paramsMap.rsv3 != null and paramsMap.rsv3!=''">
+                rsv3=#{paramsMap.rsv3},
+            </if>
+            <if test="paramsMap.rsv4 != null and paramsMap.rsv4!=''">
+                rsv4=#{paramsMap.rsv4},
+            </if>
+            <if test="paramsMap.rsv5 != null">
+                rsv5=#{paramsMap.rsv5},
+            </if>
+        </set>
+        where stage_order_no=#{paramsMap.stage_order_no}
+    </update>
+    <!--判断订单信息是否存在-->
+    <select id="selectStageOrderExtendInfo" parameterType="map" resultType="int">
+        select count(1)
+        from stage_order_extend_info
+        where stage_order_no = #{paramsMap.stage_order_no}
+    </select>
+    <!-- 获取协议lpr相关信息-->
+    <select id="getLprStageOrderExtendInfo" parameterType="java.lang.String" resultType="cn.caijiajia.fundcore.domain.StageOrderExtendInfo">
+        select publish_date publishDate,
+               lpr_end_date lprEndDate,
+               eff_date effDate,
+               base_rate baseRate,
+               five_publish_date fivePublishDate,
+               five_base_rate fiveBaseRate
+        from stage_order_extend_info
+        where stage_order_no = #{stage_order_no}
+    </select>
+    <!-- 获取对应扩展数据 -->
+    <select id="getByOrderNo" parameterType="java.lang.String" resultType="cn.caijiajia.fundcore.domain.StageOrderExtendInfo">
+        select publish_date publishDate,
+               lpr_end_date lprEndDate,
+               eff_date effDate,
+               base_rate baseRate,
+               five_publish_date fivePublishDate,
+               five_base_rate fiveBaseRate,
+               extend_info extendInfo
+        from stage_order_extend_info
+        where stage_order_no = #{stage_order_no}
+    </select>
+</mapper>

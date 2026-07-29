@@ -1,0 +1,2209 @@
+{
+  "calculated": false,
+  "childVariableList": [
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "360"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 1,
+      "path": "CONSTANTS.DAYS_OF_YEAY",
+      "required": true,
+      "varDesc": "DAYS_OF_YEAY",
+      "varKey": "DAYS_OF_YEAY",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "360"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 2,
+      "path": "CONSTANTS.REPAY_DAYS_OF_YEAY",
+      "required": true,
+      "varDesc": "REPAY_DAYS_OF_YEAY",
+      "varKey": "REPAY_DAYS_OF_YEAY",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "30"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 3,
+      "path": "CONSTANTS.DAYS_OF_MONTH",
+      "required": true,
+      "varDesc": "DAYS_OF_MONTH",
+      "varKey": "DAYS_OF_MONTH",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "12"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 4,
+      "path": "CONSTANTS.MONTHS_OF_YEAR",
+      "required": true,
+      "varDesc": "MONTHS_OF_YEAR",
+      "varKey": "MONTHS_OF_YEAR",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "\"PRINCIPAL\""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 5,
+      "path": "CONSTANTS.COMPONENT_PRINCIPAL",
+      "required": true,
+      "varDesc": "COMPONENT_PRINCIPAL",
+      "varKey": "COMPONENT_PRINCIPAL",
+      "varRemark": "本金成分",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "\"FEE\""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 6,
+      "path": "CONSTANTS.COMPONENT_FEE",
+      "required": true,
+      "varDesc": "COMPONENT_FEE",
+      "varKey": "COMPONENT_FEE",
+      "varRemark": "利息成分",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "\"WARRANTY_FEE\""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 7,
+      "path": "CONSTANTS.COMPONENT_WARRANTY_FEE",
+      "required": true,
+      "varDesc": "COMPONENT_WARRANTY_FEE",
+      "varKey": "COMPONENT_WARRANTY_FEE",
+      "varRemark": "担保费成分",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"1000000\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.resp.BILL_REPAY_METHOD_ERROR_CODE",
+              "required": true,
+              "varDesc": "BILL_REPAY_METHOD_ERROR_CODE",
+              "varKey": "BILL_REPAY_METHOD_ERROR_CODE",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"账单制产品配置异常\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.resp.BILL_REPAY_METHOD_ERROR_MSG",
+              "required": true,
+              "varDesc": "BILL_REPAY_METHOD_ERROR_MSG",
+              "varKey": "BILL_REPAY_METHOD_ERROR_MSG",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "CONSTANTS.LEND.resp",
+          "required": true,
+          "varDesc": "resp",
+          "varKey": "resp",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"AI\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.repayMethodEnum.EQUAL_PRINCIPAL_AND_FEE",
+              "required": true,
+              "varDesc": "EQUAL_PRINCIPAL_AND_FEE",
+              "varKey": "EQUAL_PRINCIPAL_AND_FEE",
+              "varRemark": "等额本息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"OT\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.repayMethodEnum.CALC_FEE_BY_DAYS",
+              "required": true,
+              "varDesc": "CALC_FEE_BY_DAYS",
+              "varKey": "CALC_FEE_BY_DAYS",
+              "varRemark": "一次性还本付息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "CONSTANTS.LEND.repayMethodEnum",
+          "required": true,
+          "varDesc": "repayMethodEnum",
+          "varKey": "repayMethodEnum",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": false,
+              "childVariableList": [
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"INTEREST\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 1,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST",
+                  "required": true,
+                  "varDesc": "INTEREST",
+                  "varKey": "INTEREST",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"INTEREST_DISCOUNT_COUPON\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 2,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT_COUPON",
+                  "required": true,
+                  "varDesc": "INTEREST_DISCOUNT_COUPON",
+                  "varKey": "INTEREST_DISCOUNT_COUPON",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"FIXED_RATE_COUPON\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 3,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.FIXED_RATE_COUPON",
+                  "required": true,
+                  "varDesc": "FIXED_RATE_COUPON",
+                  "varKey": "FIXED_RATE_COUPON",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"TRADE_FULL_MINUS\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 4,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.TRADE_FULL_MINUS",
+                  "required": true,
+                  "varDesc": "TRADE_FULL_MINUS",
+                  "varKey": "TRADE_FULL_MINUS",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"INTEREST_DISCOUNT\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 5,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT",
+                  "required": true,
+                  "varDesc": "INTEREST_DISCOUNT",
+                  "varKey": "INTEREST_DISCOUNT",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"INTEREST_RATE_DISCOUNT\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 6,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_RATE_DISCOUNT",
+                  "required": true,
+                  "varDesc": "INTEREST_RATE_DISCOUNT",
+                  "varKey": "INTEREST_RATE_DISCOUNT",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"INTEREST_FREE_NEW\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 7,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_FREE_NEW",
+                  "required": true,
+                  "varDesc": "INTEREST_FREE_NEW",
+                  "varKey": "INTEREST_FREE_NEW",
+                  "varRemark": "免息券",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"YHQ_INTEREST\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 8,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.YHQ_INTEREST",
+                  "required": true,
+                  "varDesc": "YHQ_INTEREST",
+                  "varKey": "YHQ_INTEREST",
+                  "varRemark": "息费优惠券",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"YHQ_FEERATE\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 9,
+                  "path": "CONSTANTS.LEND.coupon.couponTypeEnum.YHQ_FEERATE",
+                  "required": true,
+                  "varDesc": "YHQ_FEERATE",
+                  "varKey": "YHQ_FEERATE",
+                  "varRemark": "新利率券",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                }
+              ],
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.coupon.couponTypeEnum",
+              "required": true,
+              "varDesc": "couponTypeEnum",
+              "varKey": "couponTypeEnum",
+              "varSource": "CONTEXT",
+              "varType": "Object",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "childVariableList": [
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"RATECUT\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 1,
+                  "path": "CONSTANTS.LEND.coupon.offerTypeEnum.RATECUT",
+                  "required": true,
+                  "varDesc": "RATECUT",
+                  "varKey": "RATECUT",
+                  "varRemark": "息费直减",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"RATEOUT\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 2,
+                  "path": "CONSTANTS.LEND.coupon.offerTypeEnum.RATEOUT",
+                  "required": true,
+                  "varDesc": "RATEOUT",
+                  "varKey": "RATEOUT",
+                  "varRemark": "息费折扣",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                }
+              ],
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.coupon.offerTypeEnum",
+              "required": true,
+              "varDesc": "offerTypeEnum",
+              "varKey": "offerTypeEnum",
+              "varSource": "CONTEXT",
+              "varType": "Object",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "childVariableList": [
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"FRONT\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 1,
+                  "path": "CONSTANTS.LEND.coupon.offerPeriodsTypeEnum.FRONT",
+                  "required": true,
+                  "varDesc": "FRONT",
+                  "varKey": "FRONT",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"BACK\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 2,
+                  "path": "CONSTANTS.LEND.coupon.offerPeriodsTypeEnum.BACK",
+                  "required": true,
+                  "varDesc": "BACK",
+                  "varKey": "BACK",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                }
+              ],
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.LEND.coupon.offerPeriodsTypeEnum",
+              "required": true,
+              "varDesc": "offerPeriodsTypeEnum",
+              "varKey": "offerPeriodsTypeEnum",
+              "varSource": "CONTEXT",
+              "varType": "Object",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "childVariableList": [
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"REDUCE\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 1,
+                  "path": "CONSTANTS.LEND.coupon.couponEffectiveTypeEnum.减免",
+                  "required": true,
+                  "varDesc": "减免",
+                  "varKey": "减免",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                },
+                {
+                  "calculated": true,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": "\"REBATE\""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 2,
+                  "path": "CONSTANTS.LEND.coupon.couponEffectiveTypeEnum.返现",
+                  "required": true,
+                  "varDesc": "返现",
+                  "varKey": "返现",
+                  "varSource": "CONTEXT",
+                  "varType": "String",
+                  "visible": true
+                }
+              ],
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.LEND.coupon.couponEffectiveTypeEnum",
+              "required": true,
+              "varDesc": "couponEffectiveTypeEnum",
+              "varKey": "couponEffectiveTypeEnum",
+              "varSource": "CONTEXT",
+              "varType": "Object",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 3,
+          "path": "CONSTANTS.LEND.coupon",
+          "required": true,
+          "varDesc": "coupon",
+          "varKey": "coupon",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL_INTEREST_RECHARGE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.rechargeTypeEnum.PRINCIPAL_INTEREST_RECHARGE",
+              "required": true,
+              "varDesc": "PRINCIPAL_INTEREST_RECHARGE",
+              "varKey": "PRINCIPAL_INTEREST_RECHARGE",
+              "varRemark": "本息回灌\n",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"ALL_RECHARGE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.rechargeTypeEnum.ALL_RECHARGE",
+              "required": true,
+              "varDesc": "ALL_RECHARGE",
+              "varKey": "ALL_RECHARGE",
+              "varRemark": "全回灌",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"NO_RECHARGE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.LEND.rechargeTypeEnum.NO_RECHARGE",
+              "required": true,
+              "varDesc": "NO_RECHARGE",
+              "varKey": "NO_RECHARGE",
+              "varRemark": "非回灌",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 4,
+          "path": "CONSTANTS.LEND.rechargeTypeEnum",
+          "required": true,
+          "varDesc": "rechargeTypeEnum",
+          "varKey": "rechargeTypeEnum",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"D\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.productGroupTypeEnum.ORDER",
+              "required": true,
+              "varDesc": "ORDER",
+              "varKey": "ORDER",
+              "varRemark": "订单制",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"Z\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.productGroupTypeEnum.BILL",
+              "required": true,
+              "varDesc": "BILL",
+              "varKey": "BILL",
+              "varRemark": "账单制",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 5,
+          "path": "CONSTANTS.LEND.productGroupTypeEnum",
+          "required": true,
+          "varDesc": "productGroupTypeEnum",
+          "varKey": "productGroupTypeEnum",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"ADVANCE_ONE_DAY\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.repayDayRelationToGuest.ADVANCE_ONE_DAY",
+              "required": true,
+              "varDesc": "ADVANCE_ONE_DAY",
+              "varKey": "ADVANCE_ONE_DAY",
+              "varRemark": "提前一天",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"SAME_DAY\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.repayDayRelationToGuest.SAME_DAY",
+              "required": true,
+              "varDesc": "SAME_DAY",
+              "varKey": "SAME_DAY",
+              "varRemark": "相同日期",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 6,
+          "path": "CONSTANTS.LEND.repayDayRelationToGuest",
+          "required": true,
+          "varDesc": "repayDayRelationToGuest",
+          "varKey": "repayDayRelationToGuest",
+          "varRemark": "客户账还款日关系",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"DAY2DAY\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.repayDayTypeEnum.DAY2DAY",
+              "required": true,
+              "varDesc": "DAY2DAY",
+              "varKey": "DAY2DAY",
+              "varRemark": "放款日对日",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"DAY2DAY_ME\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.repayDayTypeEnum.DAY2DAY_ME",
+              "required": true,
+              "varDesc": "DAY2DAY_ME",
+              "varKey": "DAY2DAY_ME",
+              "varRemark": "放款日对日&月末固定日",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 7,
+          "path": "CONSTANTS.LEND.repayDayTypeEnum",
+          "required": true,
+          "varDesc": "repayDayTypeEnum",
+          "varKey": "repayDayTypeEnum",
+          "varRemark": "月末放款调息配置",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"LEND_TRIAL\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.lendTrialSceneEnum.借款试算场景",
+              "required": true,
+              "varDesc": "借款试算场景",
+              "varKey": "借款试算场景",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"LEND_INCOME\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.lendTrialSceneEnum.放款入账场景",
+              "required": true,
+              "varDesc": "放款入账场景",
+              "varKey": "放款入账场景",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 8,
+          "path": "CONSTANTS.LEND.lendTrialSceneEnum",
+          "required": true,
+          "varDesc": "lendTrialSceneEnum",
+          "varKey": "lendTrialSceneEnum",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "50"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.freeRepay.MIN_RECALC_PRINCIPAL",
+              "required": true,
+              "varDesc": "MIN_RECALC_PRINCIPAL",
+              "varKey": "MIN_RECALC_PRINCIPAL",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 9,
+          "path": "CONSTANTS.LEND.freeRepay",
+          "required": true,
+          "varDesc": "freeRepay",
+          "varKey": "freeRepay",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "40"
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 10,
+          "path": "CONSTANTS.LEND.IRR_LOOP_NUM",
+          "required": true,
+          "varDesc": "IRR_LOOP_NUM",
+          "varKey": "IRR_LOOP_NUM",
+          "varRemark": "IRR函数计算时循环逼近次数，循环次数越多值越精确； 循环40次时可精确到小数点后10位\n",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"APR\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.LEND.loanCalcType.APR",
+              "required": true,
+              "varDesc": "APR",
+              "varKey": "APR",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"IRR\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.LEND.loanCalcType.IRR",
+              "required": true,
+              "varDesc": "IRR",
+              "varKey": "IRR",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 11,
+          "path": "CONSTANTS.LEND.loanCalcType",
+          "required": true,
+          "varDesc": "loanCalcType",
+          "varKey": "loanCalcType",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 8,
+      "path": "CONSTANTS.LEND",
+      "required": true,
+      "varDesc": "LEND",
+      "varKey": "LEND",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"FIXED_RATE_COUPON\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.couponType.FIXED_RATE_COUPON",
+              "required": true,
+              "varDesc": "FIXED_RATE_COUPON",
+              "varKey": "FIXED_RATE_COUPON",
+              "varRemark": "折扣券-利率折扣券 （放款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"INTEREST_DISCOUNT_COUPON\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.couponType.INTEREST_DISCOUNT_COUPON",
+              "required": true,
+              "varDesc": "INTEREST_DISCOUNT_COUPON",
+              "varKey": "INTEREST_DISCOUNT_COUPON",
+              "varRemark": "折扣券-利息减免券 （放款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"INTEREST_FREE_NEW\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.couponType.INTEREST_FREE_NEW",
+              "required": true,
+              "varDesc": "INTEREST_FREE_NEW",
+              "varKey": "INTEREST_FREE_NEW",
+              "varRemark": "免息券(新) （放款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"INTEREST\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.REPAY.couponType.INTEREST",
+              "required": true,
+              "varDesc": "INTEREST",
+              "varKey": "INTEREST",
+              "varRemark": "利息减免券/利息抵用券（放款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"REPAY_INTEREST\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "CONSTANTS.REPAY.couponType.REPAY_INTEREST",
+              "required": true,
+              "varDesc": "REPAY_INTEREST",
+              "varKey": "REPAY_INTEREST",
+              "varRemark": "直减券 （还款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"REPAY_INTEREST_DISCOUNT\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 6,
+              "path": "CONSTANTS.REPAY.couponType.REPAY_INTEREST_DISCOUNT",
+              "required": true,
+              "varDesc": "REPAY_INTEREST_DISCOUNT",
+              "varKey": "REPAY_INTEREST_DISCOUNT",
+              "varRemark": "折扣券 （还款券）",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"YHQ_INTEREST\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 7,
+              "path": "CONSTANTS.REPAY.couponType.YHQ_INTEREST",
+              "required": true,
+              "varDesc": "YHQ_INTEREST",
+              "varKey": "YHQ_INTEREST",
+              "varRemark": "新息费券",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "CONSTANTS.REPAY.couponType",
+          "required": true,
+          "varDesc": "couponType",
+          "varKey": "couponType",
+          "varRemark": "优惠券类型",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.componentType.PRINCIPAL",
+              "required": true,
+              "varDesc": "PRINCIPAL",
+              "varKey": "PRINCIPAL",
+              "varRemark": "本金",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.componentType.FEE",
+              "required": true,
+              "varDesc": "FEE",
+              "varKey": "FEE",
+              "varRemark": "利息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"WARRANTY_FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.componentType.WARRANTY_FEE",
+              "required": true,
+              "varDesc": "WARRANTY_FEE",
+              "varKey": "WARRANTY_FEE",
+              "varRemark": "担保费",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"WARRANTY_FEE_IN\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.REPAY.componentType.WARRANTY_FEE_IN",
+              "required": true,
+              "varDesc": "WARRANTY_FEE_IN",
+              "varKey": "WARRANTY_FEE_IN",
+              "varRemark": "担保费",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"WARRANTY_FEE_OUT\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "CONSTANTS.REPAY.componentType.WARRANTY_FEE_OUT",
+              "required": true,
+              "varDesc": "WARRANTY_FEE_OUT",
+              "varKey": "WARRANTY_FEE_OUT",
+              "varRemark": "担保费",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"LATE_FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 6,
+              "path": "CONSTANTS.REPAY.componentType.LATE_FEE",
+              "required": true,
+              "varDesc": "LATE_FEE",
+              "varKey": "LATE_FEE",
+              "varRemark": "滞纳金",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"INTEREST\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 7,
+              "path": "CONSTANTS.REPAY.componentType.INTEREST",
+              "required": true,
+              "varDesc": "INTEREST",
+              "varKey": "INTEREST",
+              "varRemark": "罚息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"MERCHANT_FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 8,
+              "path": "CONSTANTS.REPAY.componentType.MERCHANT_FEE",
+              "required": true,
+              "varDesc": "MERCHANT_FEE",
+              "varKey": "MERCHANT_FEE",
+              "varRemark": "服务费",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 9,
+              "path": "CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_FEE",
+              "varKey": "EARLY_SETTLE_FEE",
+              "varRemark": "提前结清手续费",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"COMPOUND_INTEREST\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 10,
+              "path": "CONSTANTS.REPAY.componentType.COMPOUND_INTEREST",
+              "required": true,
+              "varDesc": "COMPOUND_INTEREST",
+              "varKey": "COMPOUND_INTEREST",
+              "varRemark": "复利",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"AMOUNT\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 11,
+              "path": "CONSTANTS.REPAY.componentType.AMOUNT",
+              "required": true,
+              "varDesc": "AMOUNT",
+              "varKey": "AMOUNT",
+              "varRemark": "总金额",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "CONSTANTS.REPAY.componentType",
+          "required": true,
+          "varDesc": "componentType",
+          "varKey": "componentType",
+          "varRemark": "成分类型",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"ALL\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.earlySettleJudgeType.ALL",
+              "required": true,
+              "varDesc": "ALL",
+              "varKey": "ALL",
+              "varRemark": "全部成分",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL_AND_FEE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.earlySettleJudgeType.PRINCIPAL_AND_FEE",
+              "required": true,
+              "varDesc": "PRINCIPAL_AND_FEE",
+              "varKey": "PRINCIPAL_AND_FEE",
+              "varRemark": "本息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.earlySettleJudgeType.PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "required": true,
+              "varDesc": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "varKey": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "varRemark": "本息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 3,
+          "path": "CONSTANTS.REPAY.earlySettleJudgeType",
+          "required": true,
+          "varDesc": "earlySettleJudgeType",
+          "varKey": "earlySettleJudgeType",
+          "varRemark": "提前结清成分类型",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL_AND_FEE_EARLY_SETTLE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.earlySettleType.PRINCIPAL_AND_FEE_EARLY_SETTLE",
+              "required": true,
+              "varDesc": "PRINCIPAL_AND_FEE_EARLY_SETTLE",
+              "varKey": "PRINCIPAL_AND_FEE_EARLY_SETTLE",
+              "varRemark": "本息提前结清",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.earlySettleType.PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "required": true,
+              "varDesc": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "varKey": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+              "varRemark": "本息提前结清",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"ALL_EARLY_SETTLE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.earlySettleType.ALL_EARLY_SETTLE",
+              "required": true,
+              "varDesc": "ALL_EARLY_SETTLE",
+              "varKey": "ALL_EARLY_SETTLE",
+              "varRemark": "全部提前结清",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"NOT_EARLY_SETTLE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.REPAY.earlySettleType.NOT_EARLY_SETTLE",
+              "required": true,
+              "varDesc": "NOT_EARLY_SETTLE",
+              "varKey": "NOT_EARLY_SETTLE",
+              "varRemark": "非提前结清",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 4,
+          "path": "CONSTANTS.REPAY.earlySettleType",
+          "required": true,
+          "varDesc": "earlySettleType",
+          "varKey": "earlySettleType",
+          "varRemark": "提前结清类型：全部提前结清，本息提前结清，非提前结清",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_DAY\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_DAY",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_DAY",
+              "varKey": "EARLY_SETTLE_BY_DAY",
+              "varRemark": "按日计息",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_HIGHEST_IRR\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_HIGHEST_IRR",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_HIGHEST_IRR",
+              "varKey": "EARLY_SETTLE_BY_HIGHEST_IRR",
+              "varRemark": "按IRR挡板",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_FULL\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_FULL",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_FULL",
+              "varKey": "EARLY_SETTLE_BY_FULL",
+              "varRemark": "全收",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_APR\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_APR",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_APR",
+              "varKey": "EARLY_SETTLE_BY_APR",
+              "varRemark": "按APR挡板",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_TAC\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_TAC",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_TAC",
+              "varKey": "EARLY_SETTLE_BY_TAC",
+              "varRemark": "直销",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"EARLY_SETTLE_BY_FREE_PAY\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 6,
+              "path": "CONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_FREE_PAY",
+              "required": true,
+              "varDesc": "EARLY_SETTLE_BY_FREE_PAY",
+              "varKey": "EARLY_SETTLE_BY_FREE_PAY",
+              "varRemark": "直销",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 5,
+          "path": "CONSTANTS.REPAY.earlySettleFeeRule",
+          "required": true,
+          "varDesc": "earlySettleFeeRule",
+          "varKey": "earlySettleFeeRule",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "6"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.compute.SIX_PRECISION",
+              "required": true,
+              "varDesc": "SIX_PRECISION",
+              "varKey": "SIX_PRECISION",
+              "varRemark": "常规-数禾",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 6,
+          "path": "CONSTANTS.REPAY.compute",
+          "required": true,
+          "varDesc": "compute",
+          "varKey": "compute",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"REDUCE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.couponEffectiveType.REDUCE",
+              "required": true,
+              "varDesc": "REDUCE",
+              "varKey": "REDUCE",
+              "varRemark": "减免",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"REBATE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.couponEffectiveType.REBATE",
+              "required": true,
+              "varDesc": "REBATE",
+              "varKey": "REBATE",
+              "varRemark": "返现",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 7,
+          "path": "CONSTANTS.REPAY.couponEffectiveType",
+          "required": true,
+          "varDesc": "couponEffectiveType",
+          "varKey": "couponEffectiveType",
+          "varRemark": "优惠券生效类型",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"SH_NORMAL\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONSTANTS.REPAY.trailStrategyEnum.SH_NORMAL",
+              "required": true,
+              "varDesc": "SH_NORMAL",
+              "varKey": "SH_NORMAL",
+              "varRemark": "非回灌&常规算法",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"ALL_RECHARGE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONSTANTS.REPAY.trailStrategyEnum.ALL_RECHARGE",
+              "required": true,
+              "varDesc": "ALL_RECHARGE",
+              "varKey": "ALL_RECHARGE",
+              "varRemark": "全回灌算法",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"PF_RECHARGE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE",
+              "required": true,
+              "varDesc": "PF_RECHARGE",
+              "varKey": "PF_RECHARGE",
+              "varRemark": "本息回灌&灵活还款算法二",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"FREE_PAY_ONE\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_ONE",
+              "required": true,
+              "varDesc": "FREE_PAY_ONE",
+              "varKey": "FREE_PAY_ONE",
+              "varRemark": "常规&灵活还款算法一",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "\"FREE_PAY_TOW\""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_TOW",
+              "required": true,
+              "varDesc": "FREE_PAY_TOW",
+              "varKey": "FREE_PAY_TOW",
+              "varRemark": "常规&灵活还款算法二",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 8,
+          "path": "CONSTANTS.REPAY.trailStrategyEnum",
+          "required": true,
+          "varDesc": "trailStrategyEnum",
+          "varKey": "trailStrategyEnum",
+          "varRemark": "优惠券生效类型",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 9,
+      "path": "CONSTANTS.REPAY",
+      "required": true,
+      "varDesc": "REPAY",
+      "varKey": "REPAY",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "\"DOCKING\""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "CONSTANTS.assetRepayChannelEnum.资金方扣款",
+          "required": true,
+          "varDesc": "资金方扣款",
+          "varKey": "资金方扣款",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "\"THREE_SPLIT_ACCOUNT\""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "CONSTANTS.assetRepayChannelEnum.三方分账",
+          "required": true,
+          "varDesc": "三方分账",
+          "varKey": "三方分账",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "\"PAYMENT\""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 3,
+          "path": "CONSTANTS.assetRepayChannelEnum.代收转代付",
+          "required": true,
+          "varDesc": "代收转代付",
+          "varKey": "代收转代付",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "\"BOTH_SIDE_DEDUCT\""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 4,
+          "path": "CONSTANTS.assetRepayChannelEnum.两方代扣",
+          "required": true,
+          "varDesc": "两方代扣",
+          "varKey": "两方代扣",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 10,
+      "path": "CONSTANTS.assetRepayChannelEnum",
+      "required": true,
+      "varDesc": "assetRepayChannelEnum",
+      "varKey": "assetRepayChannelEnum",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    }
+  ],
+  "defaultValue": "",
+  "desensitizationFlag": "NOT",
+  "exceptionValues": [],
+  "expressionVo": {
+    "expressionContent": ""
+  },
+  "level": 1,
+  "monitorFlag": false,
+  "orderNo": 7,
+  "path": "CONSTANTS",
+  "required": true,
+  "varDesc": "CONSTANTS",
+  "varKey": "CONSTANTS",
+  "varSource": "CONTEXT",
+  "varType": "Object",
+  "visible": true
+}

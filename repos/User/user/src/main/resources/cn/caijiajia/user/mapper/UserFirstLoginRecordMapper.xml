@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserFirstLoginRecordMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserFirstLoginRecord">
+    <!--@mbg.generated-->
+    <!--@Table user_first_login_record-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="uid" jdbcType="CHAR" property="uid" />
+    <result column="first_cjj_id" jdbcType="CHAR" property="firstCjjId" />
+    <result column="app_name" jdbcType="VARCHAR" property="appName" />
+    <result column="inner_app_version" jdbcType="INTEGER" property="innerAppVersion" />
+    <result column="os_name" jdbcType="VARCHAR" property="osName" />
+    <result column="province" jdbcType="VARCHAR" property="province" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="channel" jdbcType="VARCHAR" property="channel" />
+    <result column="brand" jdbcType="VARCHAR" property="brand" />
+    <result column="first_login_at" jdbcType="TIMESTAMP" property="firstLoginAt" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="isolation_type" jdbcType="VARCHAR" property="isolationType" />
+    <result column="login_type" jdbcType="VARCHAR" property="loginType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, `uid`, first_cjj_id, app_name, inner_app_version, os_name, province, city, channel, 
+    brand, first_login_at, created_at, updated_at, isolation_type, login_type
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from user_first_login_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from user_first_login_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserFirstLoginRecord" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_first_login_record (`uid`, first_cjj_id, app_name, 
+      inner_app_version, os_name, province, 
+      city, channel, brand, 
+      first_login_at, created_at, updated_at, 
+      isolation_type, login_type)
+    values (#{uid,jdbcType=CHAR}, #{firstCjjId,jdbcType=CHAR}, #{appName,jdbcType=VARCHAR}, 
+      #{innerAppVersion,jdbcType=INTEGER}, #{osName,jdbcType=VARCHAR}, #{province,jdbcType=VARCHAR}, 
+      #{city,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{brand,jdbcType=VARCHAR}, 
+      #{firstLoginAt,jdbcType=TIMESTAMP}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}, 
+      #{isolationType,jdbcType=VARCHAR}, #{loginType,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserFirstLoginRecord" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_first_login_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="firstCjjId != null">
+        first_cjj_id,
+      </if>
+      <if test="appName != null">
+        app_name,
+      </if>
+      <if test="innerAppVersion != null">
+        inner_app_version,
+      </if>
+      <if test="osName != null">
+        os_name,
+      </if>
+      <if test="province != null">
+        province,
+      </if>
+      <if test="city != null">
+        city,
+      </if>
+      <if test="channel != null">
+        channel,
+      </if>
+      <if test="brand != null">
+        brand,
+      </if>
+      <if test="firstLoginAt != null">
+        first_login_at,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+      <if test="isolationType != null">
+        isolation_type,
+      </if>
+      <if test="loginType != null">
+        login_type,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        #{uid,jdbcType=CHAR},
+      </if>
+      <if test="firstCjjId != null">
+        #{firstCjjId,jdbcType=CHAR},
+      </if>
+      <if test="appName != null">
+        #{appName,jdbcType=VARCHAR},
+      </if>
+      <if test="innerAppVersion != null">
+        #{innerAppVersion,jdbcType=INTEGER},
+      </if>
+      <if test="osName != null">
+        #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="brand != null">
+        #{brand,jdbcType=VARCHAR},
+      </if>
+      <if test="firstLoginAt != null">
+        #{firstLoginAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isolationType != null">
+        #{isolationType,jdbcType=VARCHAR},
+      </if>
+      <if test="loginType != null">
+        #{loginType,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserFirstLoginRecord">
+    <!--@mbg.generated-->
+    update user_first_login_record
+    <set>
+      <if test="uid != null">
+        `uid` = #{uid,jdbcType=CHAR},
+      </if>
+      <if test="firstCjjId != null">
+        first_cjj_id = #{firstCjjId,jdbcType=CHAR},
+      </if>
+      <if test="appName != null">
+        app_name = #{appName,jdbcType=VARCHAR},
+      </if>
+      <if test="innerAppVersion != null">
+        inner_app_version = #{innerAppVersion,jdbcType=INTEGER},
+      </if>
+      <if test="osName != null">
+        os_name = #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        province = #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        city = #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="brand != null">
+        brand = #{brand,jdbcType=VARCHAR},
+      </if>
+      <if test="firstLoginAt != null">
+        first_login_at = #{firstLoginAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isolationType != null">
+        isolation_type = #{isolationType,jdbcType=VARCHAR},
+      </if>
+      <if test="loginType != null">
+        login_type = #{loginType,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.domain.UserFirstLoginRecord">
+    <!--@mbg.generated-->
+    update user_first_login_record
+    set `uid` = #{uid,jdbcType=CHAR},
+      first_cjj_id = #{firstCjjId,jdbcType=CHAR},
+      app_name = #{appName,jdbcType=VARCHAR},
+      inner_app_version = #{innerAppVersion,jdbcType=INTEGER},
+      os_name = #{osName,jdbcType=VARCHAR},
+      province = #{province,jdbcType=VARCHAR},
+      city = #{city,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      brand = #{brand,jdbcType=VARCHAR},
+      first_login_at = #{firstLoginAt,jdbcType=TIMESTAMP},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      isolation_type = #{isolationType,jdbcType=VARCHAR},
+      login_type = #{loginType,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="map" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_first_login_record
+    (`uid`, first_cjj_id, app_name, inner_app_version, os_name, province, city, channel, 
+      brand, first_login_at, created_at, updated_at, isolation_type, login_type)
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.uid,jdbcType=CHAR}, #{item.firstCjjId,jdbcType=CHAR}, #{item.appName,jdbcType=VARCHAR}, 
+        #{item.innerAppVersion,jdbcType=INTEGER}, #{item.osName,jdbcType=VARCHAR}, #{item.province,jdbcType=VARCHAR}, 
+        #{item.city,jdbcType=VARCHAR}, #{item.channel,jdbcType=VARCHAR}, #{item.brand,jdbcType=VARCHAR}, 
+        #{item.firstLoginAt,jdbcType=TIMESTAMP}, #{item.createdAt,jdbcType=TIMESTAMP}, 
+        #{item.updatedAt,jdbcType=TIMESTAMP}, #{item.isolationType,jdbcType=VARCHAR}, #{item.loginType,jdbcType=VARCHAR}
+        )
+    </foreach>
+  </insert>
+
+    <insert id="save" parameterType="cn.caijiajia.user.domain.UserFirstLoginRecord">
+        INSERT INTO `user_first_login_record` ( uid, first_cjj_id, app_name, inner_app_version, os_name, province, city, channel, brand, login_type, first_login_at )
+        VALUES( #{uid}, #{firstCjjId}, #{appName}, #{innerAppVersion}, #{osName}, #{province}, #{city}, #{channel}, #{brand}, #{loginType}, #{firstLoginAt} )
+    </insert>
+    <select id="listUserFirstLoginRecord" resultType="cn.caijiajia.user.domain.UserFirstLoginRecord">
+        select uid, first_cjj_id as firstCjjId, first_cjj_id as cjjId, app_name as appName, inner_app_version as innerAppVersion, os_name as osName, province, city, channel, brand, login_type as loginType, first_login_at as firstLoginAt
+        from user_first_login_record
+        where id between #{startId} and #{endId}
+        limit #{limitCount}
+    </select>
+
+    <delete id="deleteByUid">
+        delete from user_first_login_record where uid = #{uid}
+    </delete>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-15-->
+  <select id="selectByUidOrderByFirstLoginAtDesc" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_first_login_record
+    where `uid`=#{uid,jdbcType=CHAR} order by first_login_at desc limit 1
+  </select>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-15-->
+  <select id="selectByUidAndIsolationType" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_first_login_record
+    where `uid`=#{uid,jdbcType=CHAR} and isolation_type=#{isolationType,jdbcType=VARCHAR} limit 1
+  </select>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-15-->
+  <select id="selectByUidAndAppNameAndIsolationType" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_first_login_record
+    where `uid`=#{uid,jdbcType=CHAR} and app_name=#{appName,jdbcType=VARCHAR} and
+    isolation_type=#{isolationType,jdbcType=VARCHAR} limit 1
+  </select>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-15-->
+  <select id="selectByUid" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from user_first_login_record
+    where `uid`=#{uid,jdbcType=CHAR}
+  </select>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-15-->
+  <delete id="deleteByIdIn">
+    delete from user_first_login_record
+    where id in
+    <foreach close=")" collection="idCollection" index="index" item="item" open="(" separator=",">
+      #{item,jdbcType=BIGINT}
+    </foreach>
+  </delete>
+</mapper>

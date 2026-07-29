@@ -1,0 +1,36 @@
+@startuml
+title:贷中补资料-风险阻断前置
+participant app
+participant hbloandeal
+participant riskbizcore
+app -> hbloandeal: 用户点击立即借款(/tryLend)
+==借款1.0==
+hbloandeal -> hbloandeal: 根据风险阻断开关判断是否走新的风险阻断逻辑（包含客户端版本控制)
+alt 满足贷中补件（开关，版本）
+hbloandeal -> riskbizcore: 贷中补件风险阻断判断（LEND_FIRST_STEP）
+activate hbloandeal
+activate riskbizcore
+hbloandeal <- riskbizcore: 返回阻断结果
+deactivate hbloandeal
+deactivate riskbizcore
+end
+hbloandeal -> riskbizcore: 补邮箱判断（LEND_FIRST_STEP）
+activate hbloandeal
+activate riskbizcore
+hbloandeal <- riskbizcore: 返回补邮箱结果
+deactivate hbloandeal
+deactivate riskbizcore
+hbloandeal -> riskbizcore: 补身份证ocr判断（DIRECT_MARKET_MANUAL_OBTAIN）
+activate hbloandeal
+activate riskbizcore
+hbloandeal <- riskbizcore: 返回补身份证ocr结果
+deactivate hbloandeal
+deactivate riskbizcore
+hbloandeal -> riskbizcore: 屏拍判断（LEND_FIRST_STEP）
+activate hbloandeal
+activate riskbizcore
+hbloandeal <- riskbizcore: 返回屏拍结果
+deactivate hbloandeal
+deactivate riskbizcore
+app <- hbloandeal: 返回补资料项
+@enduml

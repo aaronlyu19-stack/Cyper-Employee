@@ -1,0 +1,57 @@
+{
+  "decisionFlowKey": "subFlow_aiwenhtd",
+  "lineList": [
+    {
+      "condition": "INNER.LEND_TRIAL.firstBillRepayDay == Date(\"0001-01-01T00:00:00\")",
+      "lineKey": "line_zktzauyr",
+      "order": 1,
+      "sourceNodeKey": "node_fcflqdhe",
+      "targetNodeKey": "node_ipygfiqr"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.firstBillRepayDay != Date(\"0001-01-01T00:00:00\")",
+      "lineKey": "line_avvdgmdf",
+      "order": 2,
+      "sourceNodeKey": "node_fcflqdhe",
+      "targetNodeKey": "node_bjmndfny"
+    },
+    {
+      "lineKey": "line_lzooyqcy",
+      "order": 1,
+      "sourceNodeKey": "node_ipygfiqr",
+      "targetNodeKey": "node_bjmndfny"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.totalStage > 1",
+      "lineKey": "line_hexnuigm",
+      "order": 1,
+      "sourceNodeKey": "node_bjmndfny",
+      "targetNodeKey": "node_wfabkfsr"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.totalStage == 1",
+      "lineKey": "line_wpjldkpq",
+      "order": 2,
+      "sourceNodeKey": "node_bjmndfny",
+      "targetNodeKey": "node_ymkbrmkx"
+    },
+    {
+      "lineKey": "line_bkqykfhi",
+      "order": 1,
+      "sourceNodeKey": "node_wfabkfsr",
+      "targetNodeKey": "node_lhrglfmg"
+    },
+    {
+      "lineKey": "line_ouunivro",
+      "order": 1,
+      "sourceNodeKey": "node_lhrglfmg",
+      "targetNodeKey": "node_ihenrdpf"
+    },
+    {
+      "lineKey": "line_fhufcqlh",
+      "order": 1,
+      "sourceNodeKey": "node_ymkbrmkx",
+      "targetNodeKey": "node_ynagjxxr"
+    }
+  ]
+}

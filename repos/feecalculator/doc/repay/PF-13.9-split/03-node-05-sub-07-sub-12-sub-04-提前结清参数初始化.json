@@ -1,0 +1,52 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_ojnbwwjj",
+  "nodeName": "提前结清参数初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ojnbwwjj",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayPrincipalAndFee = 0\n",
+          "condition": "true",
+          "ruleKey": "rule_ywrpsrrf",
+          "ruleName": "数据初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_kqqqieli",
+      "rulesetName": "初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ojnbwwjj",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd = \"N\"",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd == \"\"",
+          "ruleKey": "rule_ncubbyar",
+          "ruleName": "还款免息标识初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle = \"Y\"",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle == \"\"",
+          "ruleKey": "rule_nlhymubj",
+          "ruleName": "还款免息标识初始化1",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_frvepmet",
+      "rulesetName": "还款免息标识初始化",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_nyzdjckx",
+  "nodeName": "计算滞纳金-回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nyzdjckx",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount = \nMax(ToInteger(lateFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeAdjustAmount = \nToInteger(lateFeeAdjustAmt)",
+          "condition": "from bank in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductBankRepayPlans\nwhere bank.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额，资方回灌计划获取\nlet lateFeeIncomeAmt = bank.componentAmountMap.LATE_FEE.repayAmount\nlet lateFeeAdjustAmt = bank.componentAmountMap.LATE_FEE.adjustAmount",
+          "ruleKey": "rule_tcukjvpe",
+          "ruleName": "计算滞纳金剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.LATE_FEE)",
+          "ruleKey": "rule_oscimate",
+          "ruleName": "计算滞纳金入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_rchlzvpw",
+      "rulesetName": "计算滞纳金",
+      "status": 1
+    }
+  ]
+}

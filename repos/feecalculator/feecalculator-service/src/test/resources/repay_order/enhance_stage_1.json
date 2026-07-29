@@ -1,0 +1,197 @@
+{
+  "repayDate": "2024-04-30 16:09:54",
+  "trialType": "BY_ORDER",
+  "uid": "uid_996c40d9e0b3",
+  "trialScene": "trialScene_b054bcb1d795",
+  "trialDeducts": [
+    {
+      "bizSerial": "bizSerial_7f2fd9a0c253",
+      "trialAmount": 0,
+      "trialComponents": [
+        "PRINCIPAL"
+      ],
+      "trialSubComponents": [
+        "WARRANTY_FEE_IN"
+      ],
+      "order": 0,
+      "type": "OVER_PAY"
+    }
+  ],
+  "repayAmount": 0,
+  "overPay": {
+    "availableAmount": 0
+  },
+  "coupons": [
+    {
+      "couponType": "NONE",
+      "maxValue": 0,
+      "rate": "rate_388822b8bda7",
+      "couponId": "couponId_a32943a1328d",
+      "leftValue": 0
+    }
+  ],
+  "orderList": [
+    {
+      "orderNo": "orderNo_d744ca527f83",
+      "annualFeeRate": 0.00,
+      "riskFeeRate": 0.00,
+      "firstInterestDate": "2024-04-30 16:09:54",
+      "totalStage": 0,
+      "fundTag": "fundTag_2258710a67c5",
+      "isBill": false,
+      "principal": 0,
+      "repayStagePlanNos": [
+        "repayStagePlanNos_cae47253c342"
+      ],
+      "repayTrialOrderConfigs": {
+        "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+        "highestIrr": 0.00,
+        "capitalIrr": 0.00,
+        "repayTxnModel": "EARLY_SINGLE_FULL",
+        "earlySettleJudgeTypeEnum": "ALL",
+        "allowCouponComponents": [
+          "PRINCIPAL"
+        ],
+        "bankEarlySettleInfo": {
+          "bankEarlySettle": false,
+          "bankAdjustedComponents": {}
+        },
+        "incomeOrder": [
+          {
+            "element": "PRINCIPAL",
+            "order": 0
+          }
+        ],
+        "principalEarlySettleConfig": {
+          "feeRateConfigs": [
+            {
+              "startStage": 0,
+              "endStage": 0,
+              "percent": 0.00
+            }
+          ]
+        },
+        "amountItemChangeBo": {
+          "stageCycle": "DAY",
+          "val": 0,
+          "componentsEnumList": [
+            "PRINCIPAL"
+          ],
+          "valType": "ADJUST"
+        },
+        "couponEffectiveType": "couponEffectiveType_f5afc2a1b92b",
+        "bankRepayPlans": [
+          {
+            "stageNo": 0,
+            "componentAmountMap": {}
+          }
+        ],
+        "earlyRepayRule": "earlyRepayRule_fd42dd478b2d",
+        "stageLeftFeeCalcRule": "stageLeftFeeCalcRule_c0300663e078",
+        "earlyRepayLimitRate": 0.00
+      },
+      "originalStagePlanList": [
+        {
+          "orderNo": "orderNo_c9ed6869764b",
+          "stagePlanNo": "stagePlanNo_8dd0717f808b",
+          "stmtNo": "stmtNo_55f2976eb41e",
+          "stageNo": 0,
+          "repaymentDate": "2024-04-30 16:09:54",
+          "repaidAt": "2024-04-30 16:09:54",
+          "couponFee": 0,
+          "couponGuarFee": 0,
+          "couponGuarFeeIn": 0,
+          "couponGuarFeeOut": 0,
+          "payFlag": "payFlag_fe526659bbbf",
+          "componentAmountMap": {},
+          "adjustAmountInfoBo": {},
+          "subAdjustAmountInfoBo": {}
+        }
+      ],
+      "recalculateStagePlan": false,
+      "earlySettleType": "PRINCIPAL_AND_FEE_EARLY_SETTLE",
+      "isEarlySettle": false,
+      "bank": "bank_5b2c0d35efc7",
+      "assetId": "assetId_17ab9f39e645",
+      "productCd": "productCd_a6067bdb5704",
+      "uid": "uid_c237410f3cdc",
+      "settleConfigs": {
+        "settlementCalculationMethod": "DAY",
+        "costBaffleType": "APR",
+        "configCostBaffleRate": 0.00,
+        "costBaffleRate": 0.00,
+        "earlySettleJudgeType": "ALL",
+        "incomeOrder": [
+          {
+            "element": "PRINCIPAL",
+            "order": 0
+          }
+        ],
+        "allowCouponComponents": [
+          "PRINCIPAL"
+        ],
+        "overchargeRefund": false,
+        "minRefundAmount": 0.00,
+        "freeFeeBo": {
+          "stageCycle": "DAY",
+          "val": 0,
+          "componentsEnumList": [
+            "PRINCIPAL"
+          ],
+          "valType": "ADJUST"
+        },
+        "couponEffectiveType": "couponEffectiveType_78d336fec8ce"
+      },
+      "calculatorVersion": "ALL_IRR",
+      "origBankRepayPlans": [
+        {
+          "stageNo": 0,
+          "componentAmountMap": {}
+        }
+      ],
+      "bankRepayPlans": [
+        {
+          "stageNo": 0,
+          "componentAmountMap": {}
+        }
+      ],
+      "lastSettleDate": "2024-04-30 16:09:54",
+      "couponType": "couponType_83ad5824db53",
+      "lastSettlePaidInt": 0,
+      "lastSettlePaidGuarFee": 0,
+      "subComponentType": [
+        "subComponentType_c895a70efe83"
+      ],
+      "warrantyPointcut": 0.00,
+      "freePayStartegyEnum": "freePayStartegyEnum_63fa208c8892",
+      "strategyEnum": "SH_NORMAL",
+      "rechargeTypeEnum": "NORMAL",
+      "loanStatus": "loanStatus_546c65a454fc",
+      "coupNoRecovery": false,
+      "negotiateStatus": "negotiateStatus_cf94001bc5b1",
+      "negotiateRepaymentStagePlanList": [
+        {
+          "termNo": 0,
+          "termStatus": "termStatus_d062a30ab6f2",
+          "pmtDueDate": "2024-04-30 16:09:54",
+          "paidAmt": 0,
+          "unPaidAmt": 0,
+          "paidOutTime": "2024-04-30 16:09:54",
+          "schdTotalAmt": 0
+        }
+      ],
+      "repayPeriod": "EARLY",
+      "repayCount": "SINGLE",
+      "repayResult": "FULL",
+      "repayTxnModel": "EARLY_SINGLE_FULL",
+      "repayFreeIntInd": "repayFreeIntInd_196889b411a1",
+      "repFreePeriodType": "repFreePeriodType_48dc35ff0454",
+      "repFreePeriodValue": 0,
+      "retrieveAfterAdvSettle": "retrieveAfterAdvSettle_ac81a4b8f89e",
+      "incomeDirection": "incomeDirection_4218386920c3"
+    }
+  ],
+  "repayTrialConfigsMap": {},
+  "extraInfo": {},
+  "enhanceStageFlag": false
+}

@@ -1,0 +1,136 @@
+{
+  "accountTypeConfigMap": {
+    "BANK": {
+      "accountTypeDataConfigMap": {
+        "ACCOUNT_TRANS_INFO_SYNC": {
+          "innerDataSourceConfig": {
+            "innerDataSourceConfigMap": {
+              "default": {}
+            }
+          },
+          "outerDataSourceConfig": {
+            "outerDataSourceConfigMap": {
+              "default": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.transaction.detail.interface"
+                }
+              },
+              "CMB": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.transaction.detail.interface"
+                }
+              }
+            }
+          }
+        },
+        "ACCOUNT_ELECTRONIC_BILL_INFO_SYNC": {
+          "outerDataSourceConfig": {
+            "outerDataSourceConfigMap": {
+              "default": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.electronic.bill.detail.interface"
+                }
+              },
+              "CMB": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.electronic.bill.detail.interface"
+                }
+              }
+            }
+          }
+        },
+        "ACCOUNT_BALANCE_INFO_SYNC": {
+          "outerDataSourceConfig": {
+            "outerDataSourceConfigMap": {
+              "default": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.accounts.history.balance.interface"
+                }
+              },
+              "CMB": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.accounts.history.balance.interface"
+                }
+              }
+            }
+          }
+        },
+        "ACCOUNT_BALANCE_INFO_SYNC_CURRENT": {
+          "outerDataSourceConfig": {
+            "outerDataSourceConfigMap": {
+              "default": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.accounts.current.balance.interface"
+                }
+              },
+              "CMB": {
+                "dataFormat": "json",
+                "getMethod": "paygw",
+                "paygwConfig": {
+                  "appId": "payment.cbspay",
+                  "interfaceId": "payment.cbspay.query.accounts.current.balance.interface"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ACCOUNT_BOOK": {
+      "accountTypeDataConfigMap": {}
+    },
+    "PAY_CHANNEL": {
+      "accountTypeDataConfigMap": {
+        "ACCOUNT_TRANS_INFO_SYNC": {
+          "innerDataSourceConfig": {
+            "innerDataSourceConfigMap": {
+              "default": {
+                "dataFormat": "json",
+                "dpConfig": [
+                  {
+                    "sqlContent": "select biz_code as digest, count(1) as sumNum, sum(amount) as sumAmt, 'BORROW' as loan_type from ods_pdw_loan.ods_pdw_loan_dspaymentali_payment_payment_trans_df where ds = '${yesterdayYMD}' and third_party_merch_day = '${yesterdayY_M_D}' and trans_type = 'MERCH_PAY' and result = 'SUCCESS' and third_party_merch_id = '${merchId}' and third_party_channel = '${payChannel}' group by biz_code;"
+                  },
+                  {
+                    "sqlContent": "select '商户总交易款' as digest, count(1) as sumNum, sum(amount) as sumAmt, 'LOAN' as loan_type from ods_pdw_loan.ods_pdw_loan_dspaymentali_payment_payment_trans_df where ds = '${yesterdayYMD}' and third_party_merch_day = '${yesterdayY_M_D}' and trans_type = 'USER_PAY' and result = 'SUCCESS' and third_party_merch_id = '${merchId}' and third_party_channel = '${payChannel}';"
+                  }
+                ],
+                "getMethod": "DP"
+              }
+            }
+          },
+          "innerRuleConfig": {
+            "accountNoList": [],
+            "bankTypeList": [
+              "ALLINPAY",
+              "BAIDUFULLCARDPAY"
+            ]
+          }
+        }
+      }
+    },
+    "ELECTRONIC_ACCOUNT": {
+      "accountTypeDataConfigMap": {}
+    }
+  }
+}

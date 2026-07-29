@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.user.mapper.UserWechatDataLogMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserWechatDataLog" >
+    <constructor >
+      <idArg column="id" jdbcType="BIGINT" javaType="java.lang.Long" />
+      <arg column="batch_no" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="audit_status" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="type" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="total_num" jdbcType="INTEGER" javaType="java.lang.Integer" />
+      <arg column="success_num" jdbcType="INTEGER" javaType="java.lang.Integer" />
+      <arg column="fail_num" jdbcType="INTEGER" javaType="java.lang.Integer" />
+      <arg column="created_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+      <arg column="updated_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+      <arg column="operator" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="reviewer" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="user_data" jdbcType="CHAR" javaType="java.lang.String" />
+    </constructor>
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    `id`, `batch_no`, `audit_status`, `type`, `total_num`, `success_num`, `fail_num`, 
+    `created_at`, `updated_at`, `operator`, `reviewer`, `user_data`
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="cn.caijiajia.user.domain.UserWechatDataLogExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from `user_wechat_data_log`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <delete id="deleteByExample" parameterType="cn.caijiajia.user.domain.UserWechatDataLogExample" >
+    delete from `user_wechat_data_log`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insertSelective" parameterType="cn.caijiajia.user.domain.UserWechatDataLog" useGeneratedKeys="true" keyProperty="id" >
+    insert into `user_wechat_data_log`
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="batchNo != null" >
+        `batch_no`,
+      </if>
+      <if test="auditStatus != null" >
+        `audit_status`,
+      </if>
+      <if test="type != null" >
+        `type`,
+      </if>
+      <if test="totalNum != null" >
+        `total_num`,
+      </if>
+      <if test="successNum != null" >
+        `success_num`,
+      </if>
+      <if test="failNum != null" >
+        `fail_num`,
+      </if>
+      <if test="createdAt != null" >
+        `created_at`,
+      </if>
+      <if test="updatedAt != null" >
+        `updated_at`,
+      </if>
+      <if test="operator != null" >
+        `operator`,
+      </if>
+      <if test="reviewer != null" >
+        `reviewer`,
+      </if>
+      <if test="userData != null" >
+        `user_data`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="batchNo != null" >
+        #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="auditStatus != null" >
+        #{auditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null" >
+        #{totalNum,jdbcType=INTEGER},
+      </if>
+      <if test="successNum != null" >
+        #{successNum,jdbcType=INTEGER},
+      </if>
+      <if test="failNum != null" >
+        #{failNum,jdbcType=INTEGER},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operator != null" >
+        #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="reviewer != null" >
+        #{reviewer,jdbcType=VARCHAR},
+      </if>
+      <if test="userData != null" >
+        #{userData,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="cn.caijiajia.user.domain.UserWechatDataLogExample" resultType="java.lang.Integer" >
+    select count(*) from `user_wechat_data_log`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update `user_wechat_data_log`
+    <set >
+      <if test="record.id != null" >
+        `id` = #{record.id,jdbcType=BIGINT},
+      </if>
+      <if test="record.batchNo != null" >
+        `batch_no` = #{record.batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.auditStatus != null" >
+        `audit_status` = #{record.auditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.type != null" >
+        `type` = #{record.type,jdbcType=VARCHAR},
+      </if>
+      <if test="record.totalNum != null" >
+        `total_num` = #{record.totalNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successNum != null" >
+        `success_num` = #{record.successNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.failNum != null" >
+        `fail_num` = #{record.failNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.createdAt != null" >
+        `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.updatedAt != null" >
+        `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.operator != null" >
+        `operator` = #{record.operator,jdbcType=VARCHAR},
+      </if>
+      <if test="record.reviewer != null" >
+        `reviewer` = #{record.reviewer,jdbcType=VARCHAR},
+      </if>
+      <if test="record.userData != null" >
+        `user_data` = #{record.userData,jdbcType=CHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update `user_wechat_data_log`
+    set `id` = #{record.id,jdbcType=BIGINT},
+      `batch_no` = #{record.batchNo,jdbcType=VARCHAR},
+      `audit_status` = #{record.auditStatus,jdbcType=VARCHAR},
+      `type` = #{record.type,jdbcType=VARCHAR},
+      `total_num` = #{record.totalNum,jdbcType=INTEGER},
+      `success_num` = #{record.successNum,jdbcType=INTEGER},
+      `fail_num` = #{record.failNum,jdbcType=INTEGER},
+      `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+      `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP},
+      `operator` = #{record.operator,jdbcType=VARCHAR},
+      `reviewer` = #{record.reviewer,jdbcType=VARCHAR},
+      `user_data` = #{record.userData,jdbcType=CHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserWechatDataLog" >
+    update `user_wechat_data_log`
+    <set >
+      <if test="batchNo != null" >
+        `batch_no` = #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="auditStatus != null" >
+        `audit_status` = #{auditStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        `type` = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="totalNum != null" >
+        `total_num` = #{totalNum,jdbcType=INTEGER},
+      </if>
+      <if test="successNum != null" >
+        `success_num` = #{successNum,jdbcType=INTEGER},
+      </if>
+      <if test="failNum != null" >
+        `fail_num` = #{failNum,jdbcType=INTEGER},
+      </if>
+      <if test="createdAt != null" >
+        `created_at` = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        `updated_at` = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operator != null" >
+        `operator` = #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="reviewer != null" >
+        `reviewer` = #{reviewer,jdbcType=VARCHAR},
+      </if>
+      <if test="userData != null" >
+        `user_data` = #{userData,jdbcType=CHAR},
+      </if>
+    </set>
+    where `id` = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

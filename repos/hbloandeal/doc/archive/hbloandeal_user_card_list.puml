@@ -1,0 +1,66 @@
+@startuml
+title:用户卡列表
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant cardengine
+participant loan
+participant payment
+participant card
+app -> hbloandeal: 获取用户卡列表(/card/userCardList)
+hbloandeal -> hbapplycollector: 获取用户信息
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户信息(/query/users/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> card: 根据uid，获取用户所有卡信息，\n 包含储蓄卡和信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户所有卡信息(/cardbriefs/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 用户未申请完成时，所有卡都可用，\n 若已审完，对比申请身份证号和实名身份证号是否相同 \n 如不同则置灰
+hbloandeal -> hbloandeal: 根据是否可用排序卡列表
+alt 储蓄卡
+hbloandeal -> card: 根据uid，获取卡系统实名信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户实名信息(/users/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 判断实名信息是否为空，如不为空进行协议支付校验
+hbloandeal -> payment: 根据uid，卡信息，判断储蓄卡是否需要签协议支付
+activate hbloandeal
+activate payment
+hbloandeal <- payment: 返回协议支付信息(/queryIsValidationCard/{uid})
+deactivate hbloandeal
+deactivate payment
+hbloandeal -> hbloandeal: 协议支付结果，返回是否需要协议支付状态
+end
+hbloandeal -> loan: 获取用户待还订单
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 返回用户待还订单(/orders)
+deactivate hbloandeal
+deactivate loan
+hbloandeal -> hbloandeal: 判断是否包含独立设定还款卡的资方，若包含新增该条目
+hbloandeal -> hbapplycollector: 获取用户审核状态信息
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户核状态信息(/query/getUserAuditStatusInfo/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> hbloandeal: 判断用户是否过审，如果是新增还呗默认卡条目
+hbloandeal -> hbloandeal: 判断客户端版本是否支持还享花，若支持，展示还享花条目
+hbloandeal -> cardengine: 获取还享花默认卡
+activate hbloandeal
+activate cardengine
+hbloandeal <- cardengine: 返回还享花默认卡(/card/debit/fetch_default_card_list)
+deactivate hbloandeal
+deactivate cardengine
+hbloandeal -> hbloandeal: 若用户未过审，卡都不可用
+hbloandeal -> hbloandeal: 若用户未设定还享花默认卡，引导用户设定
+hbloandeal -> hbloandeal: 进行卡信息脱敏
+app <- hbloandeal: 返回用户卡列表
+@enduml

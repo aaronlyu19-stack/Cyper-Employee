@@ -1,0 +1,20 @@
+{
+	"r_cncharge_r_hasDeductFee_API":{
+		"apiSource":"OTHER_API",
+		"apiHttpclientParams":{
+			"readTimeout":2000,
+			"connectTimeout":2000
+		},
+		"apiRequestMethod":"GET",
+		"context":"repayengine",
+		"apiRequestUrl":"/cncharge/getIsFeeDeduction",
+		"serviceName":"cncharge",
+		"apiRequestParams":{
+			"borrowOrderNo":"borrowOrderNo",
+			"stageNo":"stageNo"
+		},
+		"computeKey":"r_cncharge_r_hasDeductFee_API",
+		"apiComputeFunction":"",
+		"computeKeyVersion":"1"
+	}
+}

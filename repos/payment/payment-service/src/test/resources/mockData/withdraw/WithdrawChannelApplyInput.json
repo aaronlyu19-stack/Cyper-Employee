@@ -1,0 +1,79 @@
+{
+  "withdrawChannelInfo": {
+    "merchId": "200604000006882",
+    "merchantIdInfoFullParam": {
+      "condition": "{}",
+      "createdAt": 1562749569000,
+      "createdBy": "huangxiaohui",
+      "edition": 0,
+      "enabled": true,
+      "expireTime": 253402271999000,
+      "extend": "{\"payCapacityList\": [\"USER_PAY\"], \"settleBankAccount\": \"1400100029\"}",
+      "fieldMap": {
+        "priKeyStoreName": {
+          "module": {
+            "edition": 24
+          },
+          "type": "FILE",
+          "value": "商户测试私钥-密码：111111.p12"
+        },
+        "userPass": {
+          "type": "TEXT",
+          "value": "111111"
+        },
+        "keyStorePassWord": {
+          "type": "TEXT",
+          "value": "111111"
+        },
+        "userName": {
+          "type": "TEXT",
+          "value": "20060400000688204"
+        }
+      },
+      "fieldMapEncrypt": {
+        "priKeyStoreName": {
+          "module": {
+            "edition": 25
+          },
+          "type": "FILE",
+          "value": "encrypt_商户测试私钥-密码：111111.p12"
+        },
+        "userPass": {
+          "type": "TEXT",
+          "value": "111111"
+        },
+        "keyStorePassWord": {
+          "type": "TEXT",
+          "value": "111111"
+        },
+        "userName": {
+          "type": "TEXT",
+          "value": "20060400000688204"
+        }
+      },
+      "id": 70,
+      "merchantConfig": "{\"priKeyStoreName\":{\"module\":{\"edition\":24},\"type\":\"FILE\",\"value\":\"商户测试私钥-密码：111111.p12\"},\"userPass\":{\"type\":\"TEXT\",\"value\":\"111111\"},\"keyStorePassWord\":{\"type\":\"TEXT\",\"value\":\"111111\"},\"userName\":{\"type\":\"TEXT\",\"value\":\"20060400000688204\"}}",
+      "merchantConfigEncrypt": "{\"priKeyStoreName\":{\"module\":{\"edition\":25},\"type\":\"FILE\",\"value\":\"encrypt_商户测试私钥-密码：111111.p12\"},\"userPass\":{\"type\":\"TEXT\",\"value\":\"111111\"},\"keyStorePassWord\":{\"type\":\"TEXT\",\"value\":\"111111\"},\"userName\":{\"type\":\"TEXT\",\"value\":\"20060400000688204\"}}",
+      "merchantDesc": "该商户号协议共享\n该商户号由账务平台 - 清算组维护，未明确配置的含义时，禁止修改此项配置",
+      "merchantId": "200604000006882",
+      "merchantName": "商户号「交易成功+协议共享」",
+      "merchantSubject": "shuhe",
+      "payChannel": "ALLINPAY",
+      "supportShare": false,
+      "updatedAt": 1704440163000,
+      "updatedBy": "聂加梅"
+    },
+    "thirdPartyChannel": "ALLINPAY"
+  },
+  "withdrawPayeeInfo": {
+    "payeeCardNo": "1400100029"
+  },
+  "withdrawTransInfo": {
+    "amount": 100,
+    "bizSerial": "ff07e13b-df23-41cb-ae07-4f5a0e7a1775",
+    "paymentTransOrderNoFullParam": "2045019",
+    "thirdPartyMerchSerialFullParam": "200604000006882-AI2024010500000000000002",
+    "transDate": 1704354626133,
+    "transactionChannelSource": "payment-job"
+  }
+}

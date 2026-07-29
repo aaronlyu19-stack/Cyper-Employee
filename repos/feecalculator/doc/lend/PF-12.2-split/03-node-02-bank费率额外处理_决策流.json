@@ -1,0 +1,562 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_crmxbzlb",
+  "nodeName": "bank费率额外处理 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_mwsawery",
+    "lineList": [
+      {
+        "lineKey": "line_egqxlijr",
+        "order": 1,
+        "sourceNodeKey": "node_oujmirjv",
+        "targetNodeKey": "node_weyhvsad"
+      },
+      {
+        "condition": "TEMP.lendTrialScene == CONSTANTS.LEND.lendTrialSceneEnum.放款入账场景",
+        "lineKey": "line_cxevpndj",
+        "order": 1,
+        "sourceNodeKey": "node_weyhvsad",
+        "targetNodeKey": "node_zapgzjjm"
+      },
+      {
+        "condition": "TEMP.tempStrings.Contains(INPUT.LEND.bank)",
+        "lineKey": "line_ysoqsjor",
+        "order": 1,
+        "sourceNodeKey": "node_zapgzjjm",
+        "targetNodeKey": "node_sguxgepq"
+      },
+      {
+        "condition": "TEMP.tempString == CONSTANTS.LEND.loanCalcType.IRR",
+        "lineKey": "line_voiflger",
+        "order": 1,
+        "sourceNodeKey": "node_sguxgepq",
+        "targetNodeKey": "node_pyzfposp"
+      },
+      {
+        "condition": "TEMP.tempString == CONSTANTS.LEND.loanCalcType.APR",
+        "lineKey": "line_tbhvjiof",
+        "order": 2,
+        "sourceNodeKey": "node_sguxgepq",
+        "targetNodeKey": "node_abjeddjc"
+      },
+      {
+        "lineKey": "line_lpbxzsme",
+        "order": 1,
+        "sourceNodeKey": "node_abjeddjc",
+        "targetNodeKey": "node_fqrxbpon"
+      },
+      {
+        "lineKey": "line_ndsxsgji",
+        "order": 1,
+        "sourceNodeKey": "node_fqrxbpon",
+        "targetNodeKey": "node_qgssuopr"
+      },
+      {
+        "condition": "TEMP.i <= INPUT.LEND.totalStage",
+        "lineKey": "line_mvvcqzbb",
+        "order": 1,
+        "sourceNodeKey": "node_qgssuopr",
+        "targetNodeKey": "node_fqrxbpon"
+      },
+      {
+        "condition": "TEMP.i > INPUT.LEND.totalStage",
+        "lineKey": "line_xcxuxiln",
+        "order": 2,
+        "sourceNodeKey": "node_qgssuopr",
+        "targetNodeKey": "node_tnkwmspw"
+      },
+      {
+        "lineKey": "line_slwvhier",
+        "order": 1,
+        "sourceNodeKey": "node_tnkwmspw",
+        "targetNodeKey": "node_wjwkdjcr"
+      },
+      {
+        "lineKey": "line_rrqfqleo",
+        "order": 1,
+        "sourceNodeKey": "node_wjwkdjcr",
+        "targetNodeKey": "node_pyzfposp"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_oujmirjv",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_weyhvsad",
+        "nodeName": "bank费率额外处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zapgzjjm",
+        "nodeName": "获取配置中的bank",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_zapgzjjm",
+            "ruleList": [
+              {
+                "action": "TEMP.tempStrings.Clear();",
+                "condition": "true",
+                "ruleKey": "rule_qcnlhjql",
+                "ruleName": "清空tempStrings",
+                "status": 1
+              },
+              {
+                "action": "TEMP.tempStrings.Append(c.bank);",
+                "condition": "from c in CONFIGS.LEND.extraDealBankConfig",
+                "ruleKey": "rule_qgnkvqwq",
+                "ruleName": "获取配置中的bank",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ajxmzdir",
+            "rulesetName": "获取配置中的bank",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_sguxgepq",
+        "nodeName": "获取配置bank",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_sguxgepq",
+            "ruleList": [
+              {
+                "action": "TEMP.tempString = c.valType;\nTEMP.tempDecimal = c.value;",
+                "condition": "from c in CONFIGS.LEND.extraDealBankConfig\nwhere c.bank == INPUT.LEND.bank && (c.assetId == \"\" || c.assetId ==INPUT.LEND.assetId)",
+                "ruleKey": "rule_evbzzeff",
+                "ruleName": "获取配置值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ptilcuif",
+            "rulesetName": "获取配置bank",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pyzfposp",
+        "nodeName": " 设置试算费率",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_pyzfposp",
+            "ruleList": [
+              {
+                "action": "TEMP.logRecords.Append(INPUT.LEND.assetId + \"执行资方上限兜底，单位：\"+TEMP.tempString+\"，上限值：\"+TEMP.tempDecimal+\",当前值：\"+INNER.LEND_TRIAL.calcAnnualFeeRate)\n\nTEMP.tempStrings.Clear();\nINNER.LEND_TRIAL.principal = INPUT.LEND.principal;\nINNER.LEND_TRIAL.calcAnnualFeeRate = Min(TEMP.tempDecimal,INNER.LEND_TRIAL.calcAnnualFeeRate);\n\n",
+                "condition": "TEMP.tempDecimal < INNER.LEND_TRIAL.calcAnnualFeeRate",
+                "ruleKey": "rule_jjrqbqzu",
+                "ruleName": " 设置试算费率",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_buthzufj",
+            "rulesetName": " 设置试算费率",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "TEMP.i = 1;\nTEMP.amountList.Clear();",
+        "executionMode": "ALL",
+        "nodeKey": "node_abjeddjc",
+        "nodeName": "循环参数初始化",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_fqrxbpon",
+        "nodeName": "计算每期应还",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_fqrxbpon",
+            "ruleList": [
+              {
+                "action": "TEMP.amountList.Append(\n    ToInteger(INNER.LEND_TRIAL.principal*TEMP.tempDecimal/CONSTANTS.MONTHS_OF_YEAR + \n    INNER.LEND_TRIAL.principal/INPUT.LEND.totalStage)\n);",
+                "condition": "true",
+                "ruleKey": "rule_dvexfzgi",
+                "ruleName": "计算每期应还",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zdgbiqbq",
+            "rulesetName": "计算每期应还",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "TEMP.i += 1;",
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_qgssuopr",
+        "nodeName": "循环参数增加",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_tnkwmspw",
+        "nodeName": "IRR函数实现 决策流",
+        "nodeType": "SUB_FLOW",
+        "subFlowConfig": {
+          "decisionFlowKey": "subFlow_qwikxinh",
+          "lineList": [
+            {
+              "lineKey": "line_jusfndhp",
+              "order": 1,
+              "sourceNodeKey": "node_qeaqqyya",
+              "targetNodeKey": "node_zmboacbc"
+            },
+            {
+              "condition": "TEMP.amountList.Count()<=0",
+              "lineKey": "line_mvicijxw",
+              "order": 1,
+              "sourceNodeKey": "node_zmboacbc",
+              "targetNodeKey": "node_jhhuhlxt"
+            },
+            {
+              "condition": "TEMP.amountList.Count()>0",
+              "lineKey": "line_xlhxgjro",
+              "order": 2,
+              "sourceNodeKey": "node_zmboacbc",
+              "targetNodeKey": "node_czneevyr"
+            },
+            {
+              "lineKey": "line_nbeqhlxc",
+              "order": 1,
+              "sourceNodeKey": "node_jhhuhlxt",
+              "targetNodeKey": "node_yvruyaoa"
+            },
+            {
+              "lineKey": "line_jjdnaeim",
+              "order": 1,
+              "sourceNodeKey": "node_yvruyaoa",
+              "targetNodeKey": "node_prthhztd"
+            },
+            {
+              "condition": "Abs(INNER.LEND_TRIAL.principal + npv) >= minTempVal",
+              "lineKey": "line_nvzqquck",
+              "order": 1,
+              "sourceNodeKey": "node_prthhztd",
+              "targetNodeKey": "node_pasklkqd"
+            },
+            {
+              "condition": "Abs(INNER.LEND_TRIAL.principal + npv) < minTempVal",
+              "lineKey": "line_vqzpczdt",
+              "order": 2,
+              "sourceNodeKey": "node_prthhztd",
+              "targetNodeKey": "node_ugfifadi"
+            },
+            {
+              "lineKey": "line_kybmcvyv",
+              "order": 1,
+              "sourceNodeKey": "node_pasklkqd",
+              "targetNodeKey": "node_cxymgynf"
+            },
+            {
+              "condition": "tempBoolean && i>0",
+              "lineKey": "line_bipivtbh",
+              "order": 1,
+              "sourceNodeKey": "node_cxymgynf",
+              "targetNodeKey": "node_prthhztd"
+            },
+            {
+              "lineKey": "line_wmmwurxq",
+              "order": 2,
+              "sourceNodeKey": "node_cxymgynf",
+              "targetNodeKey": "node_exjgyveb"
+            },
+            {
+              "lineKey": "line_hyjtrurt",
+              "order": 1,
+              "sourceNodeKey": "node_ugfifadi",
+              "targetNodeKey": "node_cxymgynf"
+            },
+            {
+              "lineKey": "line_bvqjpnip",
+              "order": 1,
+              "sourceNodeKey": "node_czneevyr",
+              "targetNodeKey": "node_yvruyaoa"
+            }
+          ],
+          "nodeList": [
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_qeaqqyya",
+              "nodeName": "开始节点",
+              "nodeType": "START"
+            },
+            {
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_zmboacbc",
+              "nodeName": "参数处理",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_zmboacbc",
+                  "ruleList": [
+                    {
+                      "action": "tempIntegers.Clear();",
+                      "condition": "true",
+                      "ruleKey": "rule_lxkxanyb",
+                      "ruleName": "初始化",
+                      "status": 1
+                    },
+                    {
+                      "action": "// 预设计算范围\nminTempVal = 0;\nmaxTempVal = 1;\n\n// 得到期收支总集合\ntempIntegers.Append(INNER.LEND_TRIAL.principal * -1);",
+                      "condition": "true",
+                      "ruleKey": "rule_iwnlwjzj",
+                      "ruleName": "参数准备",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_avbdzjmr",
+                  "rulesetName": "参数准备",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_jhhuhlxt",
+              "nodeName": "从分期中获取参数",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_jhhuhlxt",
+                  "ruleList": [
+                    {
+                      "action": "tempIntegers.Append(d.amount);",
+                      "condition": "from d in INNER.LEND_TRIAL.TEMP.trialPlans",
+                      "ruleKey": "rule_ofufjjib",
+                      "ruleName": "从分期中获取参数",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_dunqnedw",
+                  "rulesetName": "从分期中获取参数",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "action": "// 最大循环次数看，循环越多值越精准\ni = CONSTANTS.LEND.IRR_LOOP_NUM;\n// 继续循环标记\ntempBoolean = true;",
+              "executionMode": "ALL",
+              "nodeKey": "node_yvruyaoa",
+              "nodeName": "循环参数初始化",
+              "nodeType": "SCRIPT"
+            },
+            {
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_prthhztd",
+              "nodeName": "计算NPV",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_prthhztd",
+                  "ruleList": [
+                    {
+                      "action": "// npv初始化\nnpv = 0;\n// 二分法重新计算折现率\ntempDouble = (minTempVal + maxTempVal) / 2;",
+                      "condition": "true",
+                      "ruleKey": "rule_prnlcuyy",
+                      "ruleName": "折现率",
+                      "status": 1
+                    },
+                    {
+                      "action": "npv += tempIntegers[index] / Pow(1+tempDouble,index);",
+                      "condition": "from i in 1..tempIntegers.Count() - 1\nlet index = i",
+                      "ruleKey": "rule_qxiuikjx",
+                      "ruleName": "计算NPV",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ltmevuff",
+                  "rulesetName": "计算NPV",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_pasklkqd",
+              "nodeName": "结果处理",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_pasklkqd",
+                  "ruleList": [
+                    {
+                      "action": "// max赋值\nmaxTempVal = tempDouble",
+                      "condition": "Abs(INNER.LEND_TRIAL.principal) > npv",
+                      "elseAction": "minTempVal = tempDouble",
+                      "ruleKey": "rule_nngnildl",
+                      "ruleName": "结果处理",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_obujdklc",
+                  "rulesetName": "结果处理",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "action": "i--;",
+              "executionMode": "ALL",
+              "nodeKey": "node_cxymgynf",
+              "nodeName": "循环参数处理",
+              "nodeType": "SCRIPT"
+            },
+            {
+              "action": "irr = tempDouble * CONSTANTS.MONTHS_OF_YEAR",
+              "executionMode": "ALL",
+              "nodeKey": "node_exjgyveb",
+              "nodeName": "空行动项",
+              "nodeType": "SCRIPT"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ugfifadi",
+              "nodeName": "跳出循环",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ugfifadi",
+                  "ruleList": [
+                    {
+                      "action": "tempBoolean = false;",
+                      "condition": "true",
+                      "ruleKey": "rule_ooomwkdi",
+                      "ruleName": "跳出循环",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_lzmucgoo",
+                  "rulesetName": "跳出循环",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_czneevyr",
+              "nodeName": "上游构建参数",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_czneevyr",
+                  "ruleList": [
+                    {
+                      "action": "tempIntegers.Append(amout);",
+                      "condition": "from amout in TEMP.amountList",
+                      "ruleKey": "rule_ogedfznz",
+                      "ruleName": "上游构建参数",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_kfopdgzx",
+                  "rulesetName": "上游构建参数",
+                  "status": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_wjwkdjcr",
+        "nodeName": "irr计算结果赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_wjwkdjcr",
+            "ruleList": [
+              {
+                "action": "TEMP.tempDecimal = roundHalfUp(irr,6);;",
+                "condition": "true",
+                "ruleKey": "rule_kqmibrqy",
+                "ruleName": "irr计算结果赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zragxtjd",
+            "rulesetName": "irr计算结果赋值",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

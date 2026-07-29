@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserDeletedBackupMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserDeletedBackup">
+    <!--@mbg.generated-->
+    <!--@Table user_deleted_backup-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="mobile" jdbcType="VARCHAR" property="mobile" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="operator_uid" jdbcType="VARCHAR" property="operatorUid" />
+    <result column="register_at" jdbcType="TIMESTAMP" property="registerAt" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, mobile, `uid`, operator_uid, register_at, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from user_deleted_backup
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from user_deleted_backup
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserDeletedBackup" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_deleted_backup (mobile, `uid`, operator_uid, 
+      register_at, created_at, updated_at
+      )
+    values (#{mobile,jdbcType=VARCHAR}, #{uid,jdbcType=VARCHAR}, #{operatorUid,jdbcType=VARCHAR}, 
+      #{registerAt,jdbcType=TIMESTAMP}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserDeletedBackup" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_deleted_backup
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="mobile != null">
+        mobile,
+      </if>
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="operatorUid != null">
+        operator_uid,
+      </if>
+      <if test="registerAt != null">
+        register_at,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="mobile != null">
+        #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="operatorUid != null">
+        #{operatorUid,jdbcType=VARCHAR},
+      </if>
+      <if test="registerAt != null">
+        #{registerAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserDeletedBackup">
+    <!--@mbg.generated-->
+    update user_deleted_backup
+    <set>
+      <if test="mobile != null">
+        mobile = #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="uid != null">
+        `uid` = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="operatorUid != null">
+        operator_uid = #{operatorUid,jdbcType=VARCHAR},
+      </if>
+      <if test="registerAt != null">
+        register_at = #{registerAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.domain.UserDeletedBackup">
+    <!--@mbg.generated-->
+    update user_deleted_backup
+    set mobile = #{mobile,jdbcType=VARCHAR},
+      `uid` = #{uid,jdbcType=VARCHAR},
+      operator_uid = #{operatorUid,jdbcType=VARCHAR},
+      register_at = #{registerAt,jdbcType=TIMESTAMP},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="map" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_deleted_backup
+    (mobile, `uid`, operator_uid, register_at, created_at, updated_at)
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.mobile,jdbcType=VARCHAR}, #{item.uid,jdbcType=VARCHAR}, #{item.operatorUid,jdbcType=VARCHAR}, 
+        #{item.registerAt,jdbcType=TIMESTAMP}, #{item.createdAt,jdbcType=TIMESTAMP}, #{item.updatedAt,jdbcType=TIMESTAMP}
+        )
+    </foreach>
+  </insert>
+
+<!--auto generated by MybatisCodeHelper on 2025-09-25-->
+  <select id="selectByUid" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from user_deleted_backup
+    where `uid`=#{uid,jdbcType=VARCHAR}
+  </select>
+</mapper>

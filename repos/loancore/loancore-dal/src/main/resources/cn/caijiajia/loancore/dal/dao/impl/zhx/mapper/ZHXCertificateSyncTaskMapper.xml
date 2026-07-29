@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.loancore.dal.dao.impl.zhx.mapper.ZHXCertificateSyncTaskMapper">
+    <resultMap id="BaseResultMap" type="cn.caijiajia.loancore.dal.dao.impl.zhx.po.CertificateSyncTaskPo">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="uid" jdbcType="VARCHAR" property="uid" />
+        <result column="bill_no" jdbcType="VARCHAR" property="billNo" />
+        <result column="bank" jdbcType="VARCHAR" property="bank" />
+        <result column="certificate_type" jdbcType="VARCHAR" property="certificateType" />
+        <result column="file_path" jdbcType="VARCHAR" property="filePath" />
+        <result column="task_status" jdbcType="VARCHAR" property="taskStatus" />
+        <result column="error_msg" jdbcType="VARCHAR" property="errorMsg" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+        <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="jpa_version" jdbcType="BIGINT" property="jpaVersion" />
+    </resultMap>
+    <sql id="Base_Column_List">
+        `id`, `uid`, `bill_no`, `bank`, `certificate_type`, `file_path`, `task_status`, `error_msg`,
+        `created_by`, `created_at`, `updated_at`, `updated_by`, `jpa_version`
+    </sql>
+    <select id="selectCertificateSyncTasks" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from certificate_sync_task
+        where task_status = #{taskStatus,jdbcType=VARCHAR}
+        AND mod(id,#{shardingTotal,jdbcType=INTEGER}) =  #{shardingItem,jdbcType=INTEGER}
+        limit  #{limit,jdbcType=INTEGER}
+    </select>
+</mapper>

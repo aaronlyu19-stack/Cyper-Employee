@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.WeixinUserMapper">
+
+    <insert id="save" parameterType="cn.caijiajia.user.domain.WeixinUser" flushCache="true">
+        insert into user_weixin_new(open_id, union_id, bind_from, uid, nickname, user_info, bind_at)
+        values (#{openId}, #{unionId}, #{bindFrom}, #{uid}, #{nickname}, #{userInfo}, #{bindAt})
+        on duplicate key update id = id
+        <if test="unionId != null">
+            , union_id = #{unionId}
+        </if>
+        <if test="bindFrom != null">
+            , bind_from = #{bindFrom}
+        </if>
+        <if test="openId != null">
+            , open_id = #{openId}
+        </if>
+        <if test="uid != null">
+            , uid = #{uid}
+        </if>
+        <if test="nickname != null">
+            , nickname = #{nickname}
+        </if>
+        <if test="userInfo != null">
+            , user_info = #{userInfo}
+        </if>
+        <if test="bindAt != null">
+            , bind_at = #{bindAt}
+        </if>
+        <if test="bindStatus != null">
+            , bind_status = #{bindStatus}
+        </if>
+    </insert>
+
+    <sql id="Base_Column_List" >
+        id as id,
+       open_id as openId,
+       union_id as unionId,
+       bind_from as bindFrom,
+       uid as uid ,
+       nickname as nickname,
+       user_info as userInfo,
+       created_at as createdAt,
+       updated_at as updatedAt,
+       status as status,
+       first_follow_at as firstFollowAt,
+       last_unfollow_at as lastUnfollowAt,
+       bind_at as bindAt,
+       bind_status as bindStatus
+    </sql>
+
+    <select id="getUidByUnionId" resultType="String">
+        select uid from user_weixin_new where union_id = #{unionId} and bind_status = #{bindStatus} and uid is not null order by created_at desc limit 1;
+    </select>
+
+    <select id="getOpenIdByUnionIdAndBindFrom" resultType="String">
+        select open_id from user_weixin_new where union_id = #{unionId} and bind_from = #{bindFrom} order by created_at desc limit 1;
+    </select>
+
+    <select id="getOpenIdByUidAndBindFrom" resultType="String">
+        select open_id from user_weixin_new where  uid = #{uid} and bind_from = #{bindFrom} order by created_at desc limit 1;
+    </select>
+
+    <select id="getByOpenId" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select uid, nickname,status from user_weixin_new
+        where union_id = (select union_id from user_weixin_new where open_id = #{openId}) and uid is not null order by created_at desc limit 1;
+    </select>
+
+    <select id="getWinxinUserByOpenId" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select uid , union_id from user_weixin_new where open_id = #{openId}
+    </select>
+
+    <select id="getBindFromByUid" resultType="String">
+        select bind_from from user_weixin_new where uid = #{uid} and bind_status = #{bindStatus}
+    </select>
+
+    <insert id="follow" parameterType="cn.caijiajia.user.domain.WeixinUser" flushCache="true">
+        insert into user_weixin_new(open_id, union_id, bind_from, uid, nickname, user_info, status, first_follow_at, bind_status)
+        values (#{openId}, #{unionId}, #{bindFrom}, #{uid}, #{nickname}, #{userInfo}, 'FOLLOWING', now(), #{bindStatus})
+        on duplicate key update status = 'FOLLOWING', first_follow_at = case when first_follow_at is not null then first_follow_at else created_at end
+        <if test="openId != null">
+            , open_id = #{openId}
+        </if>
+        <if test="uid != null">
+            , uid = #{uid}
+        </if>
+        <if test="unionId != null">
+            , union_id = #{unionId}
+        </if>
+        <if test="bindFrom != null">
+            , bind_from = #{bindFrom}
+        </if>
+    </insert>
+
+    <update id="unfollow">
+        update user_weixin_new set status = 'UNFOLLOWED', last_unfollow_at = now() where open_id = #{openId} and bind_from = #{bindFrom}
+    </update>
+
+    <update id="updateUid">
+        update user_weixin_new set uid = #{uid} where union_id = #{unionId}
+    </update>
+
+    <update id="updateUidAndBindatByUnionidAndBindfrom">
+        update user_weixin_new set uid = #{uid} , bind_at = #{bindAt} where union_id = #{unionId} and bind_from = #{bindFrom}
+    </update>
+
+    <update id="updateUidByUnionidAndBindfrom">
+        update user_weixin_new set uid = #{uid} where union_id = #{unionId} and bind_from != #{bindFrom}
+    </update>
+
+    <select id="getBindFollowFromByUid" resultType="Map">
+        select bind_from as bindFrom, `status` as status from user_weixin_new where uid = #{uid}
+    </select>
+
+    <select id="countBindByUidAndBindFrom" resultType="int">
+        select count(*) from user_weixin_new  where uid = #{uid} and bind_from = #{bindFrom} and bind_status = #{bindStatus}
+    </select>
+
+    <select id="countHbBindByUidAndBindFrom" resultType="int">
+        select count(*) from user_weixin_new  where uid = #{uid}
+        and bind_from in
+        <foreach item="item" collection="bindFroms" separator="," open="(" close=")" index="">
+            #{item}
+        </foreach>
+        and bind_status = #{bindStatus}
+    </select>
+
+    <select id="countFollowedHbWeixin" resultType="int">
+        select count(*) from  user_weixin_new  where uid = #{uid} and bind_from = #{bindFrom} and status ='FOLLOWING'
+    </select>
+
+    <update id="updateWxBindStatus">
+        update user_weixin_new set bind_status = #{bindStatus} where uid = #{uid}
+    </update>
+
+    <select id="countWxBindStatus" resultType="java.lang.Integer">
+        select count(*) from user_weixin_new where uid = #{uid} and bind_status = #{bindStatus}
+    </select>
+
+    <select id="getOpenidByUid" resultType="String">
+        select open_id from  user_weixin_new  where uid = #{uid}
+    </select>
+
+    <delete id="delWechatData" parameterType="String">
+        delete from user_weixin_new where uid = #{uid} or open_id = #{uid}
+    </delete>
+
+    <update id="updateUnionIdById">
+        update user_weixin_new set union_id = #{unionId} where id = #{id}
+    </update>
+    <select id="selectByUnionIds" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select
+        <include refid="Base_Column_List" />
+        from user_weixin_new where 1=1
+        and union_id in
+        <foreach item="item" collection="unionIds" separator="," open="(" close=")" index="">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="selectByUid" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select
+        <include refid="Base_Column_List" />
+        from user_weixin_new where uid = #{uid}
+    </select>
+    <select id="getFollowInfoByOpenidAndAppId" resultType="java.lang.String">
+        select status from user_weixin_new where open_id = #{openId} and bind_from = #{appId} order by updated_at desc limit 1
+    </select>
+
+    <select id="selectById" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select
+        <include refid="Base_Column_List" />
+        from user_weixin_new
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+</mapper>

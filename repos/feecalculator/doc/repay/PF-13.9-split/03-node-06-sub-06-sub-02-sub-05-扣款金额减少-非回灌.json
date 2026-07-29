@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_mjetavce",
+  "nodeName": "扣款金额减少-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_mjetavce",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt -= \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount",
+          "condition": "true",
+          "ruleKey": "rule_hyknpdur",
+          "ruleName": "扣款金额减除",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount = 0",
+          "condition": "true",
+          "ruleKey": "rule_dyiweiuw",
+          "ruleName": "入账中间变量清空",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_rvocoyll",
+      "rulesetName": "扣款金额减除",
+      "status": 1
+    }
+  ]
+}

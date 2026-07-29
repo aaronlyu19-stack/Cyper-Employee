@@ -1,0 +1,193 @@
+@startuml repaychecksubmit sequence diagram
+
+' 全局样式设置
+skinparam lifetimeArrowWidth 0
+skinparam lifetimeArrowColor black
+skinparam actorBorderColor #7F6FD3
+skinparam lifeLineBorderColor black
+
+title REQ-34274 改动 3: 提交校验与还款审核节点顺序调整
+
+' 参与者定义
+actor "前端" as frontend
+participant "Controller\nRepayPendingController" as controller
+participant "Service\nMyPendingRepayService" as service
+participant "FlowService\nHbloandealRepayFlowService" as flowService
+participant "BizPlan\nPlanBizSystemTriggerService" as bizPlan
+participant "P1\nCommonPendingCheckDataProcess" as p1
+participant "P2\nCheckRepayProductRuleProcess" as p2
+participant "P3\nCheckStageRepaySubmitProcess" as p3
+participant "StageCheck\nPendingRepayStageCheckService" as stageCheck
+participant "RepayFront\nRepayFrontFeignClient" as repayFront
+participant "Tracking\nRepayCheckTrackingService" as tracking
+participant "P4\nCheckRepayAuditProcess" as p4
+participant "AuditSvc\nPendingClearAuditService" as auditSvc
+participant "P5\nCheckBillRepaySubmitProcess" as p5
+participant "P6\nLayoutListProcess" as p6
+participant "P7\nCheckRepayDataProcess" as p7
+participant "P8\nLayoutComponentReFlactProcess" as p8
+participant "Redis\nCacheService" as redis
+
+' 主流程
+frontend -> controller : POST /repayCheckSubmit
+note right of frontend :<color:red>【REQ-34274 改动 1】请求新增 repayFlowID 字段
+activate controller
+
+controller -> service : repayCheckSubmit(req)
+activate service
+service -> service : handleRepayCheckSubmit(req)
+
+service -> flowService : runBizFlow(req, null, "check")
+activate flowService
+flowService -> flowService : 构建 H5LendContext
+note right of flowService : 根据 FlowRepayConfig 获取<br/>bizFlow key
+
+flowService -> bizPlan : dealSystemPlanV2(bizFlowReq)
+activate bizPlan
+note over bizPlan : BizFlow 流程编排引擎开始<br/>按节点顺序执行 Process
+
+' Process 1: 获取待还订单数据
+bizPlan -> p1 : doProcess()
+activate p1
+note right of p1 : 构建 PendingRepayCheckBo<br/>获取待还分期计划
+p1 -> p1 : buildPendingRepayCheckBo()
+p1 -> p1 : 存入 Facts["CHECKDATA"]
+p1 -->> bizPlan :
+deactivate p1
+
+' Process 2: AMC 产品规则校验
+bizPlan -> p2 : doProcess()
+activate p2
+p2 -> p2 : 检查 AMC 拦截
+alt 存在 AMC 拦截
+    p2 -> p2 : 设置 FINISH=true
+    p2 -->> bizPlan : 返回 AMC 弹窗
+else 无 AMC 拦截
+    p2 -->> bizPlan : 继续
+end
+deactivate p2
+
+' Process 3: 提交校验（REQ-34274 改动 3 - 移至审核前）
+note over p3, p4 : <color:red>【REQ-34274 改动 3】提交校验 移至 还款审核 之前
+
+bizPlan -> p3 : doProcess()
+activate p3
+p3 -> stageCheck : checkSubmit(checkBo, actionType)
+activate stageCheck
+
+note right of stageCheck : 协商还款 (展期) 直接跳过
+stageCheck -> stageCheck : freeRepayCheck() 灵活还款校验
+
+stageCheck -> stageCheck : buildRepayCheckParam()
+note right of stageCheck : 按订单号分组构建 RepayOrderVo
+
+stageCheck -> stageCheck : checkRePackSubmit() 打包还款白名单校验
+stageCheck -> stageCheck : tongchengValid() 同程资方校验
+
+note over stageCheck, tracking : <color:red>【REQ-34274 改动 1+2】repayFlowID 透传 + 校验结果埋点
+
+stageCheck -> repayFront : repayCheck(RepaymentCheckReq)
+note right of stageCheck : <color:red>【REQ-34274 改动 1】携带 repayFlowID
+activate repayFront
+repayFront -->> stageCheck : RepaymentCheckResp
+deactivate repayFront
+
+alt 校验调用成功
+    stageCheck -> tracking : recordCheckResult(checkBo, checkResp)
+    note right of tracking : <color:red>【REQ-34274 改动 2】记录成功/失败埋点ext1=checkResult，ext2=orderNos，ext3=totalAmount
+    activate tracking
+    tracking -> tracking : buildTrackingMessage()
+    tracking -> tracking : trackingProducer.calc()
+    tracking -->> stageCheck :
+    deactivate tracking
+else 校验抛出 CjjClientException
+    stageCheck -> tracking : recordCheckFailure(checkBo, errorCode, reason)
+    activate tracking
+    note right of tracking : <color:red>【REQ-34274 改动 2】打印失败埋点
+    tracking -->> stageCheck :
+    deactivate tracking
+    stageCheck -> stageCheck : handleCheckResultDirectException(e)
+    note right of stageCheck : 抛出异常，中断流程
+end
+
+stageCheck -> stageCheck : handlePartRepayTag() 部分还款标识
+stageCheck -> stageCheck : handleCheckResult() 校验结果处理
+note right of stageCheck : 优先级：<br/>资金包 > 资方 > 默认 > 原始
+stageCheck -->> p3 :
+deactivate stageCheck
+p3 -->> bizPlan :
+deactivate p3
+
+' Process 4: 还款审核（REQ-34274 改动 3 - 移至校验后）
+note over p4 : <color:red>【REQ-34274 改动 3】移至提交校验之后
+
+bizPlan -> p4 : doProcess()
+activate p4
+note right of p4 : 跳过场景：<br/>还享花 by 订单、协商还款、灵活还款
+p4 -> auditSvc : pendingRepayAudit()
+activate auditSvc
+auditSvc -->> p4 : 审核结果
+deactivate auditSvc
+alt 需要人工审核
+    p4 -> p4 : 设置 FINISH=true
+    p4 -->> bizPlan : 返回审核弹窗
+else 无需审核
+    p4 -->> bizPlan : 继续
+end
+deactivate p4
+
+' Process 5: 账单制校验
+bizPlan -> p5 : doProcess()
+activate p5
+note right of p5 : DCP/账单制还款校验
+p5 -->> bizPlan :
+deactivate p5
+
+' Process 6: 获取页面布局
+bizPlan -> p6 : doProcess()
+activate p6
+note right of p6 : 加载组件列表配置<br/>(金额/卡/确认/第三方支付等)
+p6 -->> bizPlan :
+deactivate p6
+
+' Process 7: 基础 RPC 数据准备
+bizPlan -> p7 : doProcess()
+activate p7
+p7 -> repayFront : repayToolCheckV2() 支付策略
+activate repayFront
+repayFront -->> p7 : 支付工具列表
+deactivate repayFront
+p7 -> p7 : 构建支付工具顺序
+note right of p7 : 储蓄卡/支付宝/微信/<br/>线下还款/溢缴款
+p7 -> p7 : 协议签约检查
+p7 -> p7 : 提前结清策略
+p7 -->> bizPlan :
+deactivate p7
+
+' Process 8: 组件数据映射与结果组装
+bizPlan -> p8 : doProcess()
+activate p8
+p8 -> p8 : 遍历组件 reflactData()
+note right of p8 : 金额组件/银行卡组件/<br/>确认信息/第三方支付等
+p8 -> redis : set(repayToken:REPAY_CONFIRM_INFO)
+note right of redis : 缓存确认页数据<br/>TTL=1h
+activate redis
+redis -->> p8 :
+deactivate redis
+p8 -->> bizPlan :
+deactivate p8
+
+bizPlan -->> flowService : BizflowResp
+deactivate bizPlan
+flowService -->> service : H5LendContext
+deactivate flowService
+
+service -> service : 解析 BizflowResp
+note right of service : 提取 PendingRepayCheckSubmitResp
+
+service -->> controller : PendingRepayCheckSubmitResp
+deactivate service
+controller -->> frontend : 返回还款确认页数据
+deactivate controller
+
+@enduml

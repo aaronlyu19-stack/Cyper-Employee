@@ -1,0 +1,57 @@
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>feecalculator-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <name>feecalculator common</name>
+    <artifactId>feecalculator-common</artifactId>
+    <version>${project.release.version}</version>
+    <packaging>jar</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>productconfig-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-common-boot</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>flowtrace-starter</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loancore-feignclient</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <properties>
+        <sonar.skip>true</sonar.skip>
+    </properties>
+</project>

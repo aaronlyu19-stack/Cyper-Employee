@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.caijiajia</groupId>
+    <artifactId>customercenter-parent</artifactId>
+    <version>1.0.0.RELEASE</version>
+  </parent>
+
+  <artifactId>customercenter-base</artifactId>
+  <name>客户中心-基础模块</name>
+  <version>${project.release.version}</version>
+
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>redis-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>customercenter-common</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-jdbc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>mvc-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>bizconfig-starter</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.modelmapper</groupId>
+      <artifactId>modelmapper</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>risk-tool</artifactId>
+    </dependency>
+    <!--分表sharding-->
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>dal-jdbc-shardingsphere4-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.hutool</groupId>
+      <artifactId>hutool-all</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.googlecode.libphonenumber</groupId>
+      <artifactId>geocoder</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.googlecode.libphonenumber</groupId>
+      <artifactId>libphonenumber</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>distributed-lock-redis-starter</artifactId>
+      <exclusions>
+        <exclusion>
+          <artifactId>bcprov-jdk15on</artifactId>
+          <groupId>org.bouncycastle</groupId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>mybatis-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>dal-jdbc-mybatis-plus</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>logmonitor-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>switch-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
+
+</project>

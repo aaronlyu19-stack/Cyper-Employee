@@ -1,0 +1,109 @@
+{
+  "decisionFlowKey": "subFlow_abyghlyy",
+  "lineList": [
+    {
+      "lineKey": "line_xrbnktfp",
+      "order": 1,
+      "sourceNodeKey": "node_myfrewoy",
+      "targetNodeKey": "node_aaunezom"
+    },
+    {
+      "lineKey": "line_pwirgowf",
+      "order": 1,
+      "sourceNodeKey": "node_aaunezom",
+      "targetNodeKey": "node_qxskaikh"
+    },
+    {
+      "condition": "INPUT.REPAY.isBill\n",
+      "lineKey": "line_gwmxecqc",
+      "order": 1,
+      "sourceNodeKey": "node_qxskaikh",
+      "targetNodeKey": "node_sdupdvvc"
+    },
+    {
+      "condition": "!INPUT.REPAY.isBill",
+      "lineKey": "line_caexzaks",
+      "order": 2,
+      "sourceNodeKey": "node_qxskaikh",
+      "targetNodeKey": "node_ylligpdy"
+    },
+    {
+      "lineKey": "line_jobdntja",
+      "order": 1,
+      "sourceNodeKey": "node_sdupdvvc",
+      "targetNodeKey": "node_wtrxqzae"
+    },
+    {
+      "lineKey": "line_yngcoewm",
+      "order": 1,
+      "sourceNodeKey": "node_wtrxqzae",
+      "targetNodeKey": "node_yxwtdulp"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd != \"Y\" or\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle != \"N\"",
+      "lineKey": "line_fsmmdiwp",
+      "order": 1,
+      "sourceNodeKey": "node_yxwtdulp",
+      "targetNodeKey": "node_kumlzrdy"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd == \"Y\" \n&& INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle == \"N\"",
+      "lineKey": "line_tqfuhvxu",
+      "order": 2,
+      "sourceNodeKey": "node_yxwtdulp",
+      "targetNodeKey": "node_kpyywkfv"
+    },
+    {
+      "lineKey": "line_gicmkkby",
+      "order": 1,
+      "sourceNodeKey": "node_kumlzrdy",
+      "targetNodeKey": "node_opxtvotg"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].subComponentType.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+      "lineKey": "line_rtszncdq",
+      "order": 1,
+      "sourceNodeKey": "node_opxtvotg",
+      "targetNodeKey": "node_lydwcolo"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].subComponentType.Count() == 0",
+      "lineKey": "line_hjlsuerw",
+      "order": 2,
+      "sourceNodeKey": "node_opxtvotg",
+      "targetNodeKey": "node_csedmevz"
+    },
+    {
+      "lineKey": "line_ivfcujcg",
+      "order": 1,
+      "sourceNodeKey": "node_lydwcolo",
+      "targetNodeKey": "node_csedmevz"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo > 1",
+      "lineKey": "line_zarlxoiu",
+      "order": 1,
+      "sourceNodeKey": "node_kpyywkfv",
+      "targetNodeKey": "node_kumlzrdy"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+      "lineKey": "line_qfzhpcvu",
+      "order": 2,
+      "sourceNodeKey": "node_kpyywkfv",
+      "targetNodeKey": "node_okqnsjla"
+    },
+    {
+      "lineKey": "line_shxngouu",
+      "order": 1,
+      "sourceNodeKey": "node_okqnsjla",
+      "targetNodeKey": "node_opxtvotg"
+    },
+    {
+      "lineKey": "line_nvwxrwsh",
+      "order": 1,
+      "sourceNodeKey": "node_ylligpdy",
+      "targetNodeKey": "node_wtrxqzae"
+    }
+  ]
+}

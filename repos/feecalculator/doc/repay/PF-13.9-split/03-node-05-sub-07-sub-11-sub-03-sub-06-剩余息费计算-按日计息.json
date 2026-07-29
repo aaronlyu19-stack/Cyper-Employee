@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_xtebytdm",
+  "nodeName": "剩余息费计算-按日计息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_xtebytdm",
+      "ruleList": [
+        {
+          "action": "// 剩余计息天数\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.calDay = Max(getDiffDays(INPUT.REPAY.repayDate,plan.repaymentDate),0);\n// 剩余计息本金(总剩余本金 - 当期剩余本金)\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.principal -= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal;\n\nFlowLog.Append(\"【提前还当期后剩余计息天数\"+INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.calDay+\"，对客定价：\"+INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.annFeeRate+\"，保费切线：\"+INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.capFeeRate+\"，计息本金：\"+INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.principal+\"】\");\n\n// 剩余按日计息金额-对客定价\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDay = calcRepayFeeByDays(\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.principal,\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.annFeeRate,\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.calDay\n);\n// 剩余按日计息金额-资金成本\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDay = calcRepayFeeByDays(\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.principal,\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.capFeeRate,\n    INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.input.calDay\n);\n// 四舍五入取整\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDayInt = roundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDay,0);\n\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt = roundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDay,0);",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ahzaxywg",
+          "ruleName": "剩余息费计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_jpaionbo",
+      "rulesetName": "剩余息费计算",
+      "status": 1
+    }
+  ]
+}

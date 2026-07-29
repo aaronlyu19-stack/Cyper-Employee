@@ -1,0 +1,56 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_kmrkkhoo",
+  "nodeName": "逾期分期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_kmrkkhoo",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin += ToInteger(leftPrin)",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nlet leftPrin = plan.adjustAmountInfoBo.PRINCIPAL.postLeftValue",
+          "ruleKey": "rule_zqbyhcoy",
+          "ruleName": "原始未还总本金",
+          "status": 1
+        },
+        {
+          "action": "//逾期待还总金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueRepayAmt += \nToInteger(prinRepayAmt) + ToInteger(feeRepayAmt) + ToInteger(warrantyRepayAmt) + \nToInteger(lateFeeRepayAmt) + ToInteger(interestRepayAmt) + ToInteger(merchFeeRepayAmtSchdAmt) + \nToInteger(earlySettleFeeRepayAmt) + ToInteger(compInterestRepayAmt)\n//逾期待还总本金\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueTotalPrincipal += ToInteger(prinRepayAmt)",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(plan.stageNo) <= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo\n//应还金额，资方回灌计划获取\nlet prinRepayAmt = plan.freePaycomponentMap.PRINCIPAL.repayAmount\nlet feeRepayAmt = plan.freePaycomponentMap.FEE.repayAmount\nlet warrantyRepayAmt = plan.freePaycomponentMap.WARRANTY_FEE.repayAmount\nlet lateFeeRepayAmt = plan.freePaycomponentMap.LATE_FEE.repayAmount\nlet interestRepayAmt = plan.freePaycomponentMap.INTEREST.repayAmount\nlet merchFeeRepayAmtSchdAmt = plan.freePaycomponentMap.MERCHANT_FEE.repayAmount\nlet earlySettleFeeRepayAmt = plan.freePaycomponentMap.EARLY_SETTLE_FEE.repayAmount\nlet compInterestRepayAmt = plan.freePaycomponentMap.COMPOUND_INTEREST.repayAmount",
+          "ruleKey": "rule_ugyvhhas",
+          "ruleName": "逾期分期还款金额计算",
+          "status": 1
+        },
+        {
+          "action": "//还款金额 = 还款金额 - 逾期金额\nINNER.REPAY_EARLYSETTLE.repayAmount = INNER.REPAY_EARLYSETTLE.repayAmount - \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueRepayAmt\n//原始剩余未还总本金 = 原始剩余未还总本金 - 逾期本金\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin -\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueTotalPrincipal",
+          "condition": "true",
+          "ruleKey": "rule_euqoqmuk",
+          "ruleName": "还款金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate = plan.repaymentDate\n//上次结息后已还利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettlePaidInt = 0\n//上次结息后已还担保费\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettlePaidGuarFee = 0\n",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueRepayAmt > 0",
+          "ruleKey": "rule_hxsvuqwx",
+          "ruleName": "逾期分期最后计息日期重算",
+          "status": 1
+        },
+        {
+          "action": "//逾期分期，应还日期重新计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay =\ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate, INPUT.REPAY.repayDate)",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueRepayAmt > 0",
+          "ruleKey": "rule_pmmfxmez",
+          "ruleName": "逾期计息天数重算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_kjdbxbea",
+      "rulesetName": "逾期分期",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_jskageaq",
+  "nodeName": "灵活还款-入账分配",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_gljhwynj",
+    "lineList": [
+      {
+        "lineKey": "line_kvarlwio",
+        "order": 1,
+        "sourceNodeKey": "node_mtssambx",
+        "targetNodeKey": "node_neflsfkp"
+      },
+      {
+        "lineKey": "line_hkuucybx",
+        "order": 1,
+        "sourceNodeKey": "node_neflsfkp",
+        "targetNodeKey": "node_gebynzfd"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.PRINCIPAL",
+        "lineKey": "line_wepiuuvg",
+        "order": 1,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_ptgrtnbq"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.FEE",
+        "lineKey": "line_xvcvgfbz",
+        "order": 2,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_mnrxlhnr"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.WARRANTY_FEE",
+        "lineKey": "line_cjjduiut",
+        "order": 3,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_xhjizlmy"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.LATE_FEE",
+        "lineKey": "line_xumtyxks",
+        "order": 4,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_ozynibsz"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.INTEREST",
+        "lineKey": "line_frzkfahh",
+        "order": 5,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_oavnwzah"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.MERCHANT_FEE",
+        "lineKey": "line_frwjbcmz",
+        "order": 6,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_pyxxhlml"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE",
+        "lineKey": "line_rzpygnuk",
+        "order": 7,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_lxqbdamr"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.COMPOUND_INTEREST",
+        "lineKey": "line_wnyjwrll",
+        "order": 8,
+        "sourceNodeKey": "node_gebynzfd",
+        "targetNodeKey": "node_xuqcmkjj"
+      },
+      {
+        "lineKey": "line_bvncccem",
+        "order": 1,
+        "sourceNodeKey": "node_ptgrtnbq",
+        "targetNodeKey": "node_pupprwdo"
+      },
+      {
+        "lineKey": "line_mchiykpl",
+        "order": 1,
+        "sourceNodeKey": "node_pupprwdo",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_ximbobrs",
+        "order": 1,
+        "sourceNodeKey": "node_lpapicjt",
+        "targetNodeKey": "node_qsafftws"
+      },
+      {
+        "condition": "INNER.REPAY_DEDUCT.incomeIndex < INNER.REPAY_DEDUCT.incomeCount\nand (INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt > 0\nor\nINNER.REPAY_DEDUCT.deductIndex == INNER.REPAY_DEDUCT.deductCount-1\n)",
+        "lineKey": "line_elpfzisi",
+        "order": 1,
+        "sourceNodeKey": "node_qsafftws",
+        "targetNodeKey": "node_gebynzfd"
+      },
+      {
+        "lineKey": "line_bmwaymim",
+        "order": 1,
+        "sourceNodeKey": "node_mnrxlhnr",
+        "targetNodeKey": "node_rnahkrka"
+      },
+      {
+        "lineKey": "line_ztfoxgqp",
+        "order": 1,
+        "sourceNodeKey": "node_rnahkrka",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_lnmybdel",
+        "order": 1,
+        "sourceNodeKey": "node_xhjizlmy",
+        "targetNodeKey": "node_ssqidjqb"
+      },
+      {
+        "lineKey": "line_loinbsfo",
+        "order": 1,
+        "sourceNodeKey": "node_ssqidjqb",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_dnhsjlem",
+        "order": 1,
+        "sourceNodeKey": "node_ozynibsz",
+        "targetNodeKey": "node_wrshywtx"
+      },
+      {
+        "lineKey": "line_lcyffzlv",
+        "order": 1,
+        "sourceNodeKey": "node_wrshywtx",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_pfszkrcg",
+        "order": 1,
+        "sourceNodeKey": "node_oavnwzah",
+        "targetNodeKey": "node_glqqolss"
+      },
+      {
+        "lineKey": "line_xpxbwzoq",
+        "order": 1,
+        "sourceNodeKey": "node_glqqolss",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_ikroahpr",
+        "order": 1,
+        "sourceNodeKey": "node_pyxxhlml",
+        "targetNodeKey": "node_sppaquly"
+      },
+      {
+        "lineKey": "line_vfmexklt",
+        "order": 1,
+        "sourceNodeKey": "node_sppaquly",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_iukfbepq",
+        "order": 1,
+        "sourceNodeKey": "node_lxqbdamr",
+        "targetNodeKey": "node_jslzkzxk"
+      },
+      {
+        "lineKey": "line_cpydwwbb",
+        "order": 1,
+        "sourceNodeKey": "node_jslzkzxk",
+        "targetNodeKey": "node_lpapicjt"
+      },
+      {
+        "lineKey": "line_yngruywt",
+        "order": 1,
+        "sourceNodeKey": "node_xuqcmkjj",
+        "targetNodeKey": "node_whvebqov"
+      },
+      {
+        "lineKey": "line_dpdezrtd",
+        "order": 1,
+        "sourceNodeKey": "node_whvebqov",
+        "targetNodeKey": "node_lpapicjt"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_mtssambx",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_neflsfkp",
+        "nodeName": "入账遍历参数初始化",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_neflsfkp",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.incomeIndex = 0\nINNER.REPAY_DEDUCT.incomeCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder.Count()\nINNER.REPAY_DEDUCT.incomeComponents.Clear()",
+                "condition": "true",
+                "ruleKey": "rule_rtnikduw",
+                "ruleName": "初始化",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_qayecinp",
+            "rulesetName": "初始化",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_gebynzfd",
+        "nodeName": "金额分配-入账分配",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_gebynzfd",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.incomeComponent =\nINNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder[INNER.REPAY_DEDUCT.incomeIndex].element",
+                "condition": "true",
+                "ruleKey": "rule_ajlaawoj",
+                "ruleName": "获取入账成分",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_hzhdkswu",
+            "rulesetName": "金额分配-入账分配",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ptgrtnbq",
+        "nodeName": "计算本金",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_ptgrtnbq",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinLeftAmount = \nMax(ToInteger(prinIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinAdjustAmount = \nToInteger(prinAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet prinIncomeAmt = freePlan.deductFreePaycomponentMap.PRINCIPAL.repayAmount - freePlan.deductFreePaycomponentMap.PRINCIPAL.deductAmount\nlet prinAdjustAmt = freePlan.deductFreePaycomponentMap.PRINCIPAL.adjustAmount",
+                "ruleKey": "rule_drjmflnu",
+                "ruleName": "计算本金还款金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.PRINCIPAL)",
+                "ruleKey": "rule_ohebvikn",
+                "ruleName": "计算本金入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_pkoizhek",
+            "rulesetName": "计算本金",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pupprwdo",
+        "nodeName": "本金入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_pupprwdo",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.PRINCIPAL = deductAdjustAmountInfoBo.PRINCIPAL with {\n            preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preValue,\n            postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postValue,\n            changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preValue,\n            preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preLeftValue,\n            postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount,\n            changeLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preLeftValue,\n            repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.repayCouponDownValue,\n            repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.repayCouponReverseValue,\n            preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preRebateValue,\n            postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postRebateValue,\n            changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.changeRebateValue,      \n            reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.reduceValue,\n            repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount\n//本金变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.preValue  = plan.incomeAdjustAmountInfoBo.PRINCIPAL.postValue \n plan.incomeAdjustAmountInfoBo.PRINCIPAL.changeValue= 0\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue = plan.incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.preLeftValue = plan.incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.changeLeftValue = 0\n //返现类\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.preRebateValue = plan.incomeAdjustAmountInfoBo.PRINCIPAL.postRebateValue\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.PRINCIPAL.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.PRINCIPAL.origAmount = freePlan.deductFreePaycomponentMap.PRINCIPAL.origAmount\n freePlan.deductFreePaycomponentMap.PRINCIPAL.coupAmount = freePlan.deductFreePaycomponentMap.PRINCIPAL.coupAmount\n freePlan.deductFreePaycomponentMap.PRINCIPAL.adjustAmount = freePlan.deductFreePaycomponentMap.PRINCIPAL.adjustAmount\n freePlan.deductFreePaycomponentMap.PRINCIPAL.repayAmount = freePlan.deductFreePaycomponentMap.PRINCIPAL.repayAmount\n freePlan.deductFreePaycomponentMap.PRINCIPAL.deductAmount = freePlan.deductFreePaycomponentMap.PRINCIPAL.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.prinAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.PRINCIPAL = deductAdjustAmountInfoBo.PRINCIPAL with {\n            preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preValue,\n            postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preValue,\n            changeValue = 0,\n            preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preLeftValue,\n            postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preLeftValue,\n            changeLeftValue = 0,\n            repayCouponDownValue = 0,\n            repayCouponReverseValue = 0,\n            preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.preRebateValue,\n            postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postRebateValue,\n            changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.changeRebateValue,\n            reduceValue = 0,\n            repayValue = 0\n    }",
+                "ruleKey": "rule_hbudauwv",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_xexmjrbh",
+            "rulesetName": "本金入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_lpapicjt",
+        "nodeName": "扣款金额减少",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_lpapicjt",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt -= \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount",
+                "condition": "true",
+                "ruleKey": "rule_lityusag",
+                "ruleName": "扣款金额减除",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount = 0",
+                "condition": "true",
+                "ruleKey": "rule_vsxmxaxg",
+                "ruleName": "入账中间变量清空",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_uxbkuxew",
+            "rulesetName": "扣款金额减除",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "INNER.REPAY_DEDUCT.incomeIndex ++",
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_qsafftws",
+        "nodeName": "成分索引递增",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_mnrxlhnr",
+        "nodeName": "计算利息",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_mnrxlhnr",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeLeftAmount = \nMax(ToInteger(feeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeAdjustAmount = \nToInteger(feeAdjustAmt)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeCouponAmount = \nToInteger(feeCoupAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet feeIncomeAmt = freePlan.deductFreePaycomponentMap.FEE.repayAmount - freePlan.deductFreePaycomponentMap.FEE.deductAmount\nlet feeAdjustAmt = freePlan.deductFreePaycomponentMap.FEE.adjustAmount\nlet feeCoupAmt = freePlan.deductFreePaycomponentMap.FEE.coupAmount",
+                "ruleKey": "rule_pmdbonxj",
+                "ruleName": "计算利息还款金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.FEE)",
+                "ruleKey": "rule_kzcclhrk",
+                "ruleName": "计算利息入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_bluwvlej",
+            "rulesetName": "计算利息",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_rnahkrka",
+        "nodeName": "利息入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_rnahkrka",
+            "ruleList": [
+              {
+                "action": "//还款金额大于0或没有还款金额但本金已还完，利息，保费可以使用优惠\nfrom plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.FEE = deductAdjustAmountInfoBo.FEE with {\n            preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preValue,\n            postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postValue,\n            changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preValue,\n            preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preLeftValue,\n            postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount,\n            changeLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preLeftValue,\n            repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.repayCouponDownValue,\n            repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.repayCouponReverseValue,\n            preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preRebateValue,\n            postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postRebateValue,\n            changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.changeRebateValue,\n            reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.reduceValue,\n            repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount\n    }\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount\n//成分赋值\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.FEE.preValue  = plan.incomeAdjustAmountInfoBo.FEE.postValue \n plan.incomeAdjustAmountInfoBo.FEE.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.FEE.changeValue= 0\n plan.incomeAdjustAmountInfoBo.FEE.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.FEE.postLeftValue = plan.incomeAdjustAmountInfoBo.FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount\n plan.incomeAdjustAmountInfoBo.FEE.preLeftValue = plan.incomeAdjustAmountInfoBo.FEE.postLeftValue\n plan.incomeAdjustAmountInfoBo.FEE.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.FEE.preRebateValue = plan.incomeAdjustAmountInfoBo.FEE.postRebateValue\n plan.incomeAdjustAmountInfoBo.FEE.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.FEE.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.FEE.origAmount = freePlan.deductFreePaycomponentMap.FEE.origAmount\n freePlan.deductFreePaycomponentMap.FEE.coupAmount = freePlan.deductFreePaycomponentMap.FEE.coupAmount\n freePlan.deductFreePaycomponentMap.FEE.adjustAmount = freePlan.deductFreePaycomponentMap.FEE.adjustAmount\n freePlan.deductFreePaycomponentMap.FEE.repayAmount = freePlan.deductFreePaycomponentMap.FEE.repayAmount\n freePlan.deductFreePaycomponentMap.FEE.deductAmount = freePlan.deductFreePaycomponentMap.FEE.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeAdjustAmount != 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.feeCouponAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.FEE = deductAdjustAmountInfoBo.FEE with {\n            preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preValue,\n            postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preValue,\n            changeValue = 0,\n            preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preLeftValue,\n            postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preLeftValue,\n            changeLeftValue = 0,\n            repayCouponDownValue = 0,\n            repayCouponReverseValue = 0,\n            preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.preRebateValue,\n            postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postRebateValue,\n            changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.changeRebateValue,\n            reduceValue = 0,\n            repayValue = 0\n    }",
+                "ruleKey": "rule_lnvvhofu",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_rhnwwqtv",
+            "rulesetName": "利息入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_xhjizlmy",
+        "nodeName": "计算担保费",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_xhjizlmy",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount = \nMax(ToInteger(warrantyIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyAdjustAmount = \nToInteger(warrantyAdjustAmt)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyCouponAmount = \nToInteger(warrantyCouponAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet warrantyIncomeAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.repayAmount - freePlan.deductFreePaycomponentMap.WARRANTY_FEE.deductAmount\nlet warrantyAdjustAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.adjustAmount\nlet warrantyCouponAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.coupAmount",
+                "ruleKey": "rule_zmrmeyln",
+                "ruleName": "计算担保费还款金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+                "ruleKey": "rule_vdnmkrod",
+                "ruleName": "计算担保费入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zibjkhew",
+            "rulesetName": "计算担保费",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ssqidjqb",
+        "nodeName": "担保费入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_ssqidjqb",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.WARRANTY_FEE = deductAdjustAmountInfoBo.WARRANTY_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount,\n        changeLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue,   \n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.repayCouponDownValue,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount\n//担保费变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.preValue  = plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.postValue \n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.changeValue= 0\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue = plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue = plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.preRebateValue = plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.postRebateValue\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.WARRANTY_FEE.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.WARRANTY_FEE.origAmount = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.origAmount\n freePlan.deductFreePaycomponentMap.WARRANTY_FEE.coupAmount = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.coupAmount\n freePlan.deductFreePaycomponentMap.WARRANTY_FEE.adjustAmount = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.adjustAmount\n freePlan.deductFreePaycomponentMap.WARRANTY_FEE.repayAmount = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.repayAmount\n freePlan.deductFreePaycomponentMap.WARRANTY_FEE.deductAmount = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyAdjustAmount != 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyCouponAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.WARRANTY_FEE = deductAdjustAmountInfoBo.WARRANTY_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preValue,\n        changeValue = 0,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue,\n        changeLeftValue = 0,   \n        repayCouponDownValue = 0,\n        repayCouponReverseValue = 0,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.changeRebateValue,\n        reduceValue = 0,\n        repayValue = 0\n        }",
+                "ruleKey": "rule_uhqpvcva",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_jluunqtf",
+            "rulesetName": "担保费入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ozynibsz",
+        "nodeName": "计算滞纳金",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_ozynibsz",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount = \nMax(ToInteger(lateFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeAdjustAmount = \nToInteger(lateFeeAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet lateFeeIncomeAmt = freePlan.deductFreePaycomponentMap.LATE_FEE.repayAmount - freePlan.deductFreePaycomponentMap.LATE_FEE.deductAmount\nlet lateFeeAdjustAmt = freePlan.deductFreePaycomponentMap.LATE_FEE.adjustAmount",
+                "ruleKey": "rule_oibdihxc",
+                "ruleName": "计算滞纳金还款金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.LATE_FEE)",
+                "ruleKey": "rule_lqwghaco",
+                "ruleName": "计算滞纳金入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_fbvgoewb",
+            "rulesetName": "计算滞纳金",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_wrshywtx",
+        "nodeName": "滞纳金入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_wrshywtx",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.LATE_FEE = deductAdjustAmountInfoBo.LATE_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount,\n        changeLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preLeftValue,\n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.repayCouponDownValue,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount\n//滞纳金变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.LATE_FEE.preValue  = plan.incomeAdjustAmountInfoBo.LATE_FEE.postValue \n plan.incomeAdjustAmountInfoBo.LATE_FEE.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.LATE_FEE.changeValue= 0\n plan.incomeAdjustAmountInfoBo.LATE_FEE.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.LATE_FEE.postLeftValue = plan.incomeAdjustAmountInfoBo.LATE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount\n plan.incomeAdjustAmountInfoBo.LATE_FEE.preLeftValue = plan.incomeAdjustAmountInfoBo.LATE_FEE.postLeftValue\n plan.incomeAdjustAmountInfoBo.LATE_FEE.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.LATE_FEE.preRebateValue = plan.incomeAdjustAmountInfoBo.LATE_FEE.postRebateValue\n plan.incomeAdjustAmountInfoBo.LATE_FEE.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.LATE_FEE.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.LATE_FEE.origAmount = freePlan.deductFreePaycomponentMap.LATE_FEE.origAmount\n freePlan.deductFreePaycomponentMap.LATE_FEE.coupAmount = freePlan.deductFreePaycomponentMap.LATE_FEE.coupAmount\n freePlan.deductFreePaycomponentMap.LATE_FEE.adjustAmount = freePlan.deductFreePaycomponentMap.LATE_FEE.adjustAmount\n freePlan.deductFreePaycomponentMap.LATE_FEE.repayAmount = freePlan.deductFreePaycomponentMap.LATE_FEE.repayAmount\n freePlan.deductFreePaycomponentMap.LATE_FEE.deductAmount = freePlan.deductFreePaycomponentMap.LATE_FEE.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.LATE_FEE = deductAdjustAmountInfoBo.LATE_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preValue,\n        changeValue = 0,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preLeftValue,\n        changeLeftValue = 0,\n        repayCouponDownValue = 0,\n        repayCouponReverseValue = 0,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.LATE_FEE.changeRebateValue,\n        reduceValue = 0,\n        repayValue = 0\n}",
+                "ruleKey": "rule_rmmuaiwd",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_tofpqzyx",
+            "rulesetName": "滞纳金入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_oavnwzah",
+        "nodeName": "计算罚息",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_oavnwzah",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount = \nMax(ToInteger(interestIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestAdjustAmount = \nToInteger(interestAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet interestIncomeAmt = freePlan.deductFreePaycomponentMap.INTEREST.repayAmount - freePlan.deductFreePaycomponentMap.INTEREST.deductAmount\nlet interestAdjustAmt = freePlan.deductFreePaycomponentMap.INTEREST.adjustAmount",
+                "ruleKey": "rule_qdhgitwq",
+                "ruleName": "计算罚息剩余金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.INTEREST)",
+                "ruleKey": "rule_jhjnjaoc",
+                "ruleName": "计算罚息入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_koiwjlfm",
+            "rulesetName": "计算罚息",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_glqqolss",
+        "nodeName": "罚息入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_glqqolss",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.INTEREST = deductAdjustAmountInfoBo.INTEREST with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preLeftValue ,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount,\n        changeLeftValue =  INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preLeftValue,\n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.repayCouponDownValue,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount\n//罚息变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.INTEREST.preValue  = plan.incomeAdjustAmountInfoBo.INTEREST.postValue \n plan.incomeAdjustAmountInfoBo.INTEREST.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.INTEREST.changeValue= 0\n plan.incomeAdjustAmountInfoBo.INTEREST.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.INTEREST.postLeftValue = plan.incomeAdjustAmountInfoBo.INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount\n plan.incomeAdjustAmountInfoBo.INTEREST.preLeftValue = plan.incomeAdjustAmountInfoBo.INTEREST.postLeftValue\n plan.incomeAdjustAmountInfoBo.INTEREST.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.INTEREST.preRebateValue = plan.incomeAdjustAmountInfoBo.INTEREST.postRebateValue\n plan.incomeAdjustAmountInfoBo.INTEREST.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.INTEREST.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.INTEREST.origAmount = freePlan.deductFreePaycomponentMap.INTEREST.origAmount\n freePlan.deductFreePaycomponentMap.INTEREST.coupAmount = freePlan.deductFreePaycomponentMap.INTEREST.coupAmount\n freePlan.deductFreePaycomponentMap.INTEREST.adjustAmount = freePlan.deductFreePaycomponentMap.INTEREST.adjustAmount\n freePlan.deductFreePaycomponentMap.INTEREST.repayAmount = freePlan.deductFreePaycomponentMap.INTEREST.repayAmount\n freePlan.deductFreePaycomponentMap.INTEREST.deductAmount = freePlan.deductFreePaycomponentMap.INTEREST.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.INTEREST = deductAdjustAmountInfoBo.INTEREST with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preValue,\n        changeValue = 0,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preLeftValue ,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preLeftValue ,\n        changeLeftValue = 0,\n        repayCouponDownValue = 0,\n        repayCouponReverseValue = 0,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.changeRebateValue,\n        reduceValue = 0,\n        repayValue = 0\n}",
+                "ruleKey": "rule_bprlhgcg",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_yxcmecvn",
+            "rulesetName": "罚息入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pyxxhlml",
+        "nodeName": "计算服务费",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_pyxxhlml",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeLeftAmount = \nMax(ToInteger(merchFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeAdjustAmount = \nToInteger(merchFeeAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet merchFeeIncomeAmt = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.repayAmount - freePlan.deductFreePaycomponentMap.MERCHANT_FEE.deductAmount\nlet merchFeeAdjustAmt = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.adjustAmount",
+                "ruleKey": "rule_topadzfw",
+                "ruleName": "计算服务费剩余金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.MERCHANT_FEE)",
+                "ruleKey": "rule_yhebuxja",
+                "ruleName": "计算服务费入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_msufhxey",
+            "rulesetName": "计算服务费",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_sppaquly",
+        "nodeName": "服务费入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_sppaquly",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.MERCHANT_FEE = deductAdjustAmountInfoBo.MERCHANT_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount,\n        changeLeftValue =  INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue,\n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.repayCouponDownValue,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount\n//服务费变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.preValue  = plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.postValue \n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.changeValue= 0\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue = plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue = plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.preRebateValue = plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.postRebateValue\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.MERCHANT_FEE.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.MERCHANT_FEE.origAmount = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.origAmount\n freePlan.deductFreePaycomponentMap.MERCHANT_FEE.coupAmount = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.coupAmount\n freePlan.deductFreePaycomponentMap.MERCHANT_FEE.adjustAmount = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.adjustAmount\n freePlan.deductFreePaycomponentMap.MERCHANT_FEE.repayAmount = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.repayAmount\n freePlan.deductFreePaycomponentMap.MERCHANT_FEE.deductAmount = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.MERCHANT_FEE = deductAdjustAmountInfoBo.MERCHANT_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preValue,\n        changeValue = 0,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue,\n        changeLeftValue = 0,\n        repayCouponDownValue = 0,\n        repayCouponReverseValue = 0,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.MERCHANT_FEE.changeRebateValue,\n        reduceValue = 0,\n        repayValue = 0\n}",
+                "ruleKey": "rule_atfzxiac",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ngfdtpoj",
+            "rulesetName": "服务费入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_lxqbdamr",
+        "nodeName": "计算提前结清手续费",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_lxqbdamr",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nMax(ToInteger(earlySettleFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nToInteger(earlySettleFeeAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet earlySettleFeeIncomeAmt = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.repayAmount - freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.deductAmount\nlet earlySettleFeeAdjustAmt = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.adjustAmount",
+                "ruleKey": "rule_bpmppiuk",
+                "ruleName": "计算提前结清手续费剩余金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE)",
+                "ruleKey": "rule_jjvlavoj",
+                "ruleName": "计算提前结清手续费入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_uhfgdppe",
+            "rulesetName": "计算提前结清手续费",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_jslzkzxk",
+        "nodeName": "提前结清手续费入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_jslzkzxk",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.EARLY_SETTLE_FEE = deductAdjustAmountInfoBo.EARLY_SETTLE_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount,\n        changeLeftValue =  INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue,\n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponDownValue ,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount\n//提前结清变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue  = plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postValue \n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeValue= 0\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue = plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue = plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preRebateValue = plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postRebateValue\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.origAmount = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.origAmount\n freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.coupAmount = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.coupAmount\n freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.adjustAmount = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.adjustAmount\n freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.repayAmount = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.repayAmount\n freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.deductAmount = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.EARLY_SETTLE_FEE = deductAdjustAmountInfoBo.EARLY_SETTLE_FEE with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue,\n        changeValue = 0,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue,\n        changeLeftValue = 0,\n        repayCouponDownValue = 0,\n        repayCouponReverseValue = 0,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeRebateValue,\n        reduceValue = 0,\n        repayValue = 0\n}",
+                "ruleKey": "rule_kgtpqlbk",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_wczwqral",
+            "rulesetName": "提前结清手续费入账",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_xuqcmkjj",
+        "nodeName": "计算复利",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_xuqcmkjj",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestLeftAmount = \nMax(ToInteger(compInterestIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestAdjustAmount = \nToInteger(compInterestAdjustAmt)",
+                "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet compInterestIncomeAmt = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.repayAmount - freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.deductAmount\nlet compInterestAdjustAmt = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.adjustAmount",
+                "ruleKey": "rule_xhnwvzdw",
+                "ruleName": "计算复利剩余金额",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.COMPOUND_INTEREST)",
+                "ruleKey": "rule_qjkztbvv",
+                "ruleName": "计算复利入账金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zytxtyhj",
+            "rulesetName": "计算复利",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_whvebqov",
+        "nodeName": "复利入账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_whvebqov",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.COMPOUND_INTEREST = deductAdjustAmountInfoBo.COMPOUND_INTEREST with {\n        preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preValue,\n        postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postValue,\n        changeValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postValue -\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preValue,\n        preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue,\n        postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount,\n        changeLeftValue =  INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount-\n                INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue,\n        repayCouponDownValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.repayCouponDownValue,\n        repayCouponReverseValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.repayCouponReverseValue,\n        preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preRebateValue,\n        postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postRebateValue,\n        changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.changeRebateValue,\n        reduceValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.reduceValue,\n        repayValue = INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount\n}\n\n//入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.incomeAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount\n//复利变动成分调整\nfrom plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preValue  = plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postValue \n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.repayCouponDownValue = 0\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.changeValue= 0\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.reduceValue = 0\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue = plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue -\n                INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue = plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.changeLeftValue = 0\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preRebateValue = plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postRebateValue\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.changeRebateValue = 0\n plan.incomeAdjustAmountInfoBo.COMPOUND_INTEREST.repayValue = 0\n}\n\n//已扣款金额更新\nfrom freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate {\n freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.origAmount = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.origAmount\n freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.coupAmount = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.coupAmount\n freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.adjustAmount = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.adjustAmount\n freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.repayAmount = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.repayAmount\n freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.deductAmount = freePlan.deductFreePaycomponentMap.COMPOUND_INTEREST.deductAmount +\n INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount\n}",
+                "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount > 0 ||\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestAdjustAmount != 0",
+                "elseAction": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nupdate plan.deductAdjustAmountInfoBo.COMPOUND_INTEREST = deductAdjustAmountInfoBo.COMPOUND_INTEREST with {\n            preValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preValue,\n            postValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preValue,\n            changeValue = 0,\n            preLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue,\n            postLeftValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue,\n            changeLeftValue = 0,\n            repayCouponDownValue = 0,\n            repayCouponReverseValue = 0,\n            preRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.preRebateValue,\n            postRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.postRebateValue,\n            changeRebateValue = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.COMPOUND_INTEREST.changeRebateValue,\n            reduceValue = 0,\n            repayValue = 0\n}",
+                "ruleKey": "rule_zepkvnia",
+                "ruleName": "扣款单成分入账",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_dcyvwwbl",
+            "rulesetName": "复利入账",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

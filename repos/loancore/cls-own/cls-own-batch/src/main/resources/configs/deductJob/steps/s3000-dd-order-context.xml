@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 约定扣款 -->
+	<bean id="r3001DdOrder" class="cn.sunline.cls.own.batch.deduct.s3000.R3001DdOrder" scope="step"/>
+
+	<bean id="p3001DdOrder" class="cn.sunline.cls.own.batch.deduct.s3000.P3001DdOrder" scope="step"/>
+	
+	<bean id="w3001DdOrder" class="cn.sunline.batch.NullItemWriter" scope="step"/>
+	
+</beans>

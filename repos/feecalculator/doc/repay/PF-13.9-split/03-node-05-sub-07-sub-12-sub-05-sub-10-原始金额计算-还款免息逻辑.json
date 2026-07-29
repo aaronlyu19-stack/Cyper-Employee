@@ -1,0 +1,42 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_kpyywkfv",
+  "nodeName": "原始金额计算-还款免息逻辑",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_kpyywkfv",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origPaidTotFeeAndW = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standPaidTotFeeAndW = 0",
+          "condition": "true",
+          "ruleKey": "rule_cpbwbjqg",
+          "ruleName": "已还金额初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origPaidTotFeeAndW += (ToInteger(paidFee) + ToInteger(paidW)) \n",
+          "condition": "from order in INPUT.REPAY.orderList\nfrom plan in order.originalStagePlanList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\n//首期免息逻辑，不统计第一期息费\nand ToInteger(plan.stageNo) > 1 \nand ToInteger(plan.stageNo) < INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet paidFee = plan.adjustAmountInfoBo.FEE.postValue\nlet paidW = plan.adjustAmountInfoBo.WARRANTY_FEE.postValue  ",
+          "ruleKey": "rule_tpqxebxi",
+          "ruleName": "原始已还息费",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standPaidTotFeeAndW += ToInteger(paidSum)",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standardPlanList\nwhere \n//首期免息逻辑，不统计第一期息费\nplan.stage > 1\nand plan.stage < INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet paidFee = plan.fee\nlet paidW = plan.warrantyFee\nlet paidSum = ToInteger(paidFee) + ToInteger(paidW)",
+          "ruleKey": "rule_kuwxwxjn",
+          "ruleName": "挡板已还息费",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_wlsaqdmd",
+      "rulesetName": "还款免息逻辑",
+      "status": 1
+    }
+  ]
+}

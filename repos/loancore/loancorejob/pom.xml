@@ -1,0 +1,165 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls</groupId>
+		<artifactId>cls-parent</artifactId>
+		<version>1.0.0.RELEASE</version>
+	</parent>
+	<groupId>cn.caijiajia</groupId>
+	<artifactId>loancorejob</artifactId>
+  	<name>loancorejob</name>
+
+
+	<dependencies>
+		<!-- 公共模块依赖 -->
+		<dependency>
+			<groupId>cn.sunline.cls.own</groupId>
+			<artifactId>cls-own-batch</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>bizflow-decision</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+				<exclusion>
+					<artifactId>feign2-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.own</groupId>
+			<artifactId>cls-own-service</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>feign2-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+				<exclusion>
+					<artifactId>aws-service-s3-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- 对接数禾调度平台 -->
+		<dependency>
+			<groupId>cn.sunline.acm</groupId>
+			<artifactId>acm-service-impl</artifactId>
+		</dependency>
+		<!-- <dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>schedulerplus-starter</artifactId>
+		</dependency> -->
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>consul-starter</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- rpc依赖 -->
+		<dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-consul-starter</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- 独立运行的daemon进程需要依赖 -->
+		<dependency>
+			<groupId>commons-daemon</groupId>
+			<artifactId>commons-daemon</artifactId>
+			<optional>true</optional>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- 数据库连接池和驱动 -->
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<optional>true</optional>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>druid</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<!-- 本机测试时 有时候回出现依赖不到该包 validation报错 -->
+		<dependency>
+			<groupId>javax.el</groupId>
+			<artifactId>javax.el-api</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>fastjson</artifactId>
+		</dependency>
+	</dependencies>
+	<build>
+		<finalName>${jar.name}</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>cn.sunline.common.spring.ServiceDaemon</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<configuration>
+					<includeScope>runtime</includeScope>
+					<useBaseVersion>true</useBaseVersion>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${jdk.version}</source>
+					<target>${jdk.version}</target>
+					<showDeprecation>true</showDeprecation>
+					<showWarnings>true</showWarnings>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+						<path>
+							<groupId>org.mapstruct</groupId>
+							<artifactId>mapstruct-processor</artifactId>
+							<version>${mapstruct.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<!-- <plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<archive>
+						<manifest>
+							<useUniqueVersions>false</useUniqueVersions>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>${project.artifactId}-dependency/</classpathPrefix>
+							<mainClass>cn.sunline.common.spring.ServiceDaemon</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin> -->
+		</plugins>
+	</build>
+	<version>${project.service.release.version}</version>
+</project>

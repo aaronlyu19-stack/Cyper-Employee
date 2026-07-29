@@ -1,0 +1,83 @@
+@startuml
+
+title 扣款结果查询
+
+actor 上游应用
+participant payment
+database MySQL
+
+== 异步扣款 ==
+
+上游应用 -> payment : 交易结果查询请求
+activate payment
+
+payment -> MySQL : 查询是否在异步扣款处理中
+payment <-- MySQL : 异步扣款等待
+上游应用 <-- payment : 异步扣款等待
+deactivate payment
+
+== 交易成功 ==
+
+上游应用 -> payment : 交易结果查询请求
+activate payment
+
+payment -> MySQL : 查询是否交易成功
+payment <-- MySQL : 交易成功
+上游应用 <-- payment : 交易成功
+deactivate payment
+
+== 交易处理中 ==
+
+上游应用 -> payment : 交易结果查询请求
+activate payment
+
+payment -> MySQL : 查询是否交易处理中
+payment <-- MySQL : 交易处理中
+payment -> paygw : 调用支付渠道查询交易结果
+
+paygw -> 支付渠道 : 实际查询请求
+paygw <-- 支付渠道 : 响应实际结果
+payment <-- paygw : 响应实际结果
+
+alt 交易处理中
+上游应用 <-- payment : 交易处理中
+end
+
+alt 交易成功
+上游应用 <-- payment : 交易成功
+end
+
+alt 交易失败
+
+note over payment
+ 选择下一个
+ 支付渠道
+end note
+
+alt 选取失败
+上游应用 <-- payment : 交易失败
+end
+
+alt 选取成功
+payment -> paygw : 调用支付渠道发起扣款
+
+paygw -> 支付渠道 : 实际扣款请求
+
+上游应用 <-- payment : 扣款处理中
+deactivate payment
+
+end
+
+
+
+
+
+|||
+
+end
+
+
+deactivate payment
+
+
+@enduml

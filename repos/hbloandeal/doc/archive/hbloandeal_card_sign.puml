@@ -1,0 +1,69 @@
+@startuml
+title:储蓄卡绑定
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant lendengine
+participant cardengine
+participant productbase
+participant vcode
+participant card
+app -> hbloandeal: 获取动码(/card/vcode/send)
+alt 溢缴款还款
+hbloandeal -> vcode: 进行vcode动码发送
+activate hbloandeal
+activate vcode
+hbloandeal <- vcode: 返回动码流水(/send)
+deactivate hbloandeal
+deactivate vcode
+end
+alt 借还款协议支付（包含切卡）
+hbloandeal -> card: 获取卡系统用户实名信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户实名信息(/users/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbapplycollector: 若卡系统没有实名信息，通过hbapplycollector获取用户信息
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户信息(/query/users/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> hbloandeal: 根据不同的动码场景，组装参数
+alt 未实名用户走老流程
+hbloandeal -> card: 获取卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/cards/{cardId})
+deactivate hbloandeal
+deactivate card
+alt 切卡，绑卡
+hbloandeal -> productbase: 获取动码
+activate hbloandeal
+activate productbase
+hbloandeal <- productbase: 返回动码流水(/vcode/send/v2)
+deactivate hbloandeal
+deactivate productbase
+end
+alt 借款场景
+hbloandeal -> lendengine: 获取动码
+activate hbloandeal
+activate lendengine
+hbloandeal <- lendengine: 返回动码流水(/lend/send_vcode)
+deactivate hbloandeal
+deactivate lendengine
+end
+end
+alt 还款场景
+hbloandeal -> cardengine: 获取动码
+activate hbloandeal
+activate cardengine
+hbloandeal <- cardengine: 返回动码流水(/card/debit/pre_bind)
+deactivate hbloandeal
+deactivate cardengine
+end
+end
+app <- hbloandeal: 返回动码流水等信息
+
+@enduml

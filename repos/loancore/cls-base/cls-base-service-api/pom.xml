@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.base</groupId>
+		<artifactId>cls-base</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-base-service-api</artifactId>
+	<name>cls-base-service-api - base接口</name>
+	<dependencies>
+		<!-- 本项目模块 -->
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-infextension</artifactId>
+		</dependency>
+		<!-- 公共api -->
+		<dependency>
+			<groupId>cn.sunline.yer</groupId>
+			<artifactId>yer-dictionary</artifactId>
+		</dependency>
+	</dependencies>
+	<version>${project.release.version}</version>
+</project>

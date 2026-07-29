@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_lxqbdamr",
+  "nodeName": "计算提前结清手续费",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_lxqbdamr",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nMax(ToInteger(earlySettleFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nToInteger(earlySettleFeeAdjustAmt)",
+          "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet earlySettleFeeIncomeAmt = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.repayAmount - freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.deductAmount\nlet earlySettleFeeAdjustAmt = freePlan.deductFreePaycomponentMap.EARLY_SETTLE_FEE.adjustAmount",
+          "ruleKey": "rule_bpmppiuk",
+          "ruleName": "计算提前结清手续费剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE)",
+          "ruleKey": "rule_jjvlavoj",
+          "ruleName": "计算提前结清手续费入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_uhfgdppe",
+      "rulesetName": "计算提前结清手续费",
+      "status": 1
+    }
+  ]
+}

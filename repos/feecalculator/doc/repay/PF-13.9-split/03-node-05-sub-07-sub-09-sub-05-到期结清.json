@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_itoeyfbp",
+  "nodeName": "到期结清",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_itoeyfbp",
+      "ruleList": [
+        {
+          "action": "//本金\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal\n//利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee\n//保费\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarranty",
+          "condition": "true",
+          "ruleKey": "rule_prheanwo",
+          "ruleName": "应收金额-默认",
+          "status": 1
+        },
+        {
+          "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(plan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarranty\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+          "condition": "true",
+          "ruleKey": "rule_qxvgdskt",
+          "ruleName": "到期结清",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_obapqhtg",
+      "rulesetName": "到期结清",
+      "status": 1
+    }
+  ]
+}

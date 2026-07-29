@@ -1,0 +1,21 @@
+CREATE TABLE `customer_err_tag_record` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '主键id',
+  `uid` varchar(40) NOT NULL COMMENT '用户id',
+  `customer_no` varchar(32) NOT NULL COMMENT '客户号',
+  `biz_serial` varchar(64) DEFAULT NULL COMMENT '业务流水号',
+  `scene` varchar(64) DEFAULT NULL COMMENT '变更场景',
+  `reason` varchar(200) DEFAULT NULL COMMENT '原因',
+  `tag` varchar(256) NOT NULL COMMENT '异常标签',
+  `err_fields` varchar(512) NOT NULL COMMENT '异常字段和值',
+  `fix_serial` varchar(64) DEFAULT NULL COMMENT '修复流水号',
+  `fix_status` varchar(8) DEFAULT NULL COMMENT '修复状态：INIT初始化|PROCESS修复中|SUC修复成功|FAILED修复失败',
+  `fix_times`  smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT '修复次数',
+  `fix_fields` varchar(512) DEFAULT NULL COMMENT '修复后的字段和值',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建日期',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_uid` (`uid`),
+  KEY `idx_uid_fix_status` (`uid`,`fix_status`) USING BTREE,
+  KEY `idx_created_at` (`created_at`),
+  KEY `idx_updated_at` (`updated_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='客户数据异常标签记录表';

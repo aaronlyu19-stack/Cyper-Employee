@@ -1,0 +1,32 @@
+{
+  "orderInfoList": [
+    {
+      "orderNo": "ORDER123456789",
+      "uid": "testUid123",
+      "principal": 100000,
+      "bank": "SELF",
+      "businessType": "CASH",
+      "lendStatus": "LENDING",
+      "lendCardId": "CARD123456",
+      "cusOrderNo": "CUS123456789",
+      "stage": 12,
+      "lendTime": 1638345600000,
+      "planInfoList": [
+        {
+          "stagePlanNo": "PLAN001",
+          "stageNo": 1,
+          "amount": 10000,
+          "leftAmount": 10000,
+          "principal": 8000,
+          "fee": 500,
+          "interest": 0,
+          "lateFee": 0,
+          "warrantyFee": 100,
+          "lendStatus": "LENDING",
+          "repaymentDate": 1640937600000,
+          "exceedStatus": "M0"
+        }
+      ]
+    }
+  ]
+}

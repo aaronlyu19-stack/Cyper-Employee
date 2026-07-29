@@ -1,0 +1,21 @@
+{
+	"onceLimitBizTypeEffectiveDay":{
+		"JXD_API":30,
+		"JXD":30,
+		"HUGE_LOAN_OFFLINE":30,
+		"HUGE_LOAN":30
+	},
+	"onceLimitBizTypeList":[
+		"HUGE_LOAN",
+		"JXD",
+		"HUGE_LOAN_OFFLINE",
+		"JXD_API"
+	],
+	"onceLimitSingleLoanLimits":{
+		"JXD_API":500000,
+		"JXD":500000,
+		"HUGE_LOAN_OFFLINE":20000000,
+		"HUGE_LOAN":20000000
+	},
+	"singleLoanLimitTip":"借款失败，单笔借款不能超过%s元"
+}

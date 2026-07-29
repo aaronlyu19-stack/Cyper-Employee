@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_pyxxhlml",
+  "nodeName": "计算服务费",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_pyxxhlml",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeLeftAmount = \nMax(ToInteger(merchFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeAdjustAmount = \nToInteger(merchFeeAdjustAmt)",
+          "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet merchFeeIncomeAmt = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.repayAmount - freePlan.deductFreePaycomponentMap.MERCHANT_FEE.deductAmount\nlet merchFeeAdjustAmt = freePlan.deductFreePaycomponentMap.MERCHANT_FEE.adjustAmount",
+          "ruleKey": "rule_topadzfw",
+          "ruleName": "计算服务费剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.merchFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.MERCHANT_FEE)",
+          "ruleKey": "rule_yhebuxja",
+          "ruleName": "计算服务费入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_msufhxey",
+      "rulesetName": "计算服务费",
+      "status": 1
+    }
+  ]
+}

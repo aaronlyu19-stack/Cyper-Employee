@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.caijiajia</groupId>
+    <artifactId>lendengine-parent</artifactId>
+    <version>1.0.0.RELEASE</version>
+  </parent>
+
+  <groupId>cn.caijiajia</groupId>
+  <artifactId>lendfacade-feignclient</artifactId>
+  <version>${project.release.version}</version>
+
+  <name>lendfacade-feignclient</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-openfeign-core</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>cn.caijiajia</groupId>
+      <artifactId>lendfacade-common</artifactId>
+      <exclusions>
+        <exclusion>
+          <artifactId>feign-starter</artifactId>
+          <groupId>cn.caijiajia</groupId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+  </dependencies>
+
+  <build>
+
+  </build>
+</project>

@@ -1,0 +1,89 @@
+{
+  "decisionFlowKey": "subFlow_rqtdovvq",
+  "lineList": [
+    {
+      "lineKey": "line_ujtoduar",
+      "order": 1,
+      "sourceNodeKey": "node_llsvbmab",
+      "targetNodeKey": "node_ekdxpcai"
+    },
+    {
+      "lineKey": "line_uskekmmn",
+      "order": 1,
+      "sourceNodeKey": "node_ekdxpcai",
+      "targetNodeKey": "node_xoqdbpwk"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.TEMP.i == 1 && i != INNER.LEND_TRIAL.totalStage",
+      "lineKey": "line_alkqjwsx",
+      "order": 1,
+      "sourceNodeKey": "node_xoqdbpwk",
+      "targetNodeKey": "node_gxiqvonm"
+    },
+    {
+      "condition": "i > 1 && i < INNER.LEND_TRIAL.totalStage ",
+      "lineKey": "line_vhkoceif",
+      "order": 2,
+      "sourceNodeKey": "node_xoqdbpwk",
+      "targetNodeKey": "node_nouslbge"
+    },
+    {
+      "condition": "i == INNER.LEND_TRIAL.totalStage",
+      "lineKey": "line_obdkjzww",
+      "order": 3,
+      "sourceNodeKey": "node_xoqdbpwk",
+      "targetNodeKey": "node_giccoxwx"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.principal > MIN_RECALC_PRINCIPAL",
+      "lineKey": "line_hyvrlgoz",
+      "order": 1,
+      "sourceNodeKey": "node_gxiqvonm",
+      "targetNodeKey": "node_kugrhesx"
+    },
+    {
+      "condition": "INNER.LEND_TRIAL.principal <= MIN_RECALC_PRINCIPAL",
+      "lineKey": "line_cruuvnmz",
+      "order": 2,
+      "sourceNodeKey": "node_gxiqvonm",
+      "targetNodeKey": "node_mmxzsdoa"
+    },
+    {
+      "lineKey": "line_epbpsnmy",
+      "order": 1,
+      "sourceNodeKey": "node_kugrhesx",
+      "targetNodeKey": "node_mxqqoqct"
+    },
+    {
+      "lineKey": "line_pxabddkd",
+      "order": 1,
+      "sourceNodeKey": "node_mxqqoqct",
+      "targetNodeKey": "node_mnglrnkh"
+    },
+    {
+      "condition": "i <= INNER.LEND_TRIAL.totalStage",
+      "lineKey": "line_icuokfsb",
+      "order": 1,
+      "sourceNodeKey": "node_mnglrnkh",
+      "targetNodeKey": "node_xoqdbpwk"
+    },
+    {
+      "lineKey": "line_xctrrlub",
+      "order": 1,
+      "sourceNodeKey": "node_mmxzsdoa",
+      "targetNodeKey": "node_mxqqoqct"
+    },
+    {
+      "lineKey": "line_gsqhylck",
+      "order": 1,
+      "sourceNodeKey": "node_nouslbge",
+      "targetNodeKey": "node_mxqqoqct"
+    },
+    {
+      "lineKey": "line_kpwtrfab",
+      "order": 1,
+      "sourceNodeKey": "node_giccoxwx",
+      "targetNodeKey": "node_mxqqoqct"
+    }
+  ]
+}

@@ -1,0 +1,4007 @@
+[
+  {
+    "calculated": false,
+    "childVariableList": [
+      {
+        "calculated": false,
+        "childVariableList": [
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 1,
+            "path": "LEND.trialPlans.principal",
+            "required": true,
+            "varDesc": "principal",
+            "varKey": "principal",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 2,
+            "path": "LEND.trialPlans.interest",
+            "required": true,
+            "varDesc": "interest",
+            "varKey": "interest",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 3,
+            "path": "LEND.trialPlans.warrantyFee",
+            "required": true,
+            "varDesc": "warrantyFee",
+            "varKey": "warrantyFee",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": true,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": "principal + interest + warrantyFee"
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 4,
+            "path": "LEND.trialPlans.amount",
+            "required": true,
+            "varDesc": "amount",
+            "varKey": "amount",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 5,
+            "path": "LEND.trialPlans.originalPrincipal",
+            "required": true,
+            "varDesc": "originalPrincipal",
+            "varKey": "originalPrincipal",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 6,
+            "path": "LEND.trialPlans.originalInterest",
+            "required": true,
+            "varDesc": "originalInterest",
+            "varKey": "originalInterest",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 7,
+            "path": "LEND.trialPlans.originalWarrantyFee",
+            "required": true,
+            "varDesc": "originalWarrantyFee",
+            "varKey": "originalWarrantyFee",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": true,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": "originalPrincipal + originalInterest + originalWarrantyFee"
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 8,
+            "path": "LEND.trialPlans.originalTotalAmount",
+            "required": true,
+            "varDesc": "originalTotalAmount",
+            "varKey": "originalTotalAmount",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 9,
+            "path": "LEND.trialPlans.couponPrincipal",
+            "required": true,
+            "varDesc": "couponPrincipal",
+            "varKey": "couponPrincipal",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 10,
+            "path": "LEND.trialPlans.couponInterest",
+            "required": true,
+            "varDesc": "couponInterest",
+            "varKey": "couponInterest",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 11,
+            "path": "LEND.trialPlans.couponWarrantyFee",
+            "required": true,
+            "varDesc": "couponWarrantyFee",
+            "varKey": "couponWarrantyFee",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 12,
+            "path": "LEND.trialPlans.adjustPrincipal",
+            "required": true,
+            "varDesc": "adjustPrincipal",
+            "varKey": "adjustPrincipal",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 13,
+            "path": "LEND.trialPlans.adjustInterest",
+            "required": true,
+            "varDesc": "adjustInterest",
+            "varKey": "adjustInterest",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 14,
+            "path": "LEND.trialPlans.adjustWarrantyFee",
+            "required": true,
+            "varDesc": "adjustWarrantyFee",
+            "varKey": "adjustWarrantyFee",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 15,
+            "path": "LEND.trialPlans.schdTotRebatePrincipal",
+            "required": true,
+            "varDesc": "schdTotRebatePrincipal",
+            "varKey": "schdTotRebatePrincipal",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 16,
+            "path": "LEND.trialPlans.schdTotRebateInterest",
+            "required": true,
+            "varDesc": "schdTotRebateInterest",
+            "varKey": "schdTotRebateInterest",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 17,
+            "path": "LEND.trialPlans.schdTotRebateWarrantyFee",
+            "required": true,
+            "varDesc": "schdTotRebateWarrantyFee",
+            "varKey": "schdTotRebateWarrantyFee",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 18,
+            "path": "LEND.trialPlans.stageNo",
+            "required": true,
+            "varDesc": "stageNo",
+            "varKey": "stageNo",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 19,
+            "path": "LEND.trialPlans.repaymentDate",
+            "required": true,
+            "varDesc": "repaymentDate",
+            "varKey": "repaymentDate",
+            "varSource": "CONTEXT",
+            "varType": "Date",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 20,
+            "path": "LEND.trialPlans.cutInterestRates",
+            "required": true,
+            "varDesc": "cutInterestRates",
+            "varKey": "cutInterestRates",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          }
+        ],
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 1,
+        "path": "LEND.trialPlans",
+        "required": false,
+        "subVarType": "Object",
+        "varDesc": "trialPlans",
+        "varKey": "trialPlans",
+        "varSource": "CONTEXT",
+        "varType": "Array",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "childVariableList": [
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 1,
+            "path": "LEND.ext.respCode",
+            "required": true,
+            "varDesc": "respCode",
+            "varKey": "respCode",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 2,
+            "path": "LEND.ext.respDesc",
+            "required": true,
+            "varDesc": "respDesc",
+            "varKey": "respDesc",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          }
+        ],
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 2,
+        "path": "LEND.ext",
+        "required": false,
+        "varDesc": "ext",
+        "varKey": "ext",
+        "varSource": "CONTEXT",
+        "varType": "Object",
+        "visible": true
+      },
+      {
+        "calculated": true,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": "from n in trialPlans select n.principal compute Sum"
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 3,
+        "path": "LEND.principal",
+        "required": true,
+        "varDesc": "principal",
+        "varKey": "principal",
+        "varSource": "CONTEXT",
+        "varType": "Integer",
+        "visible": true
+      },
+      {
+        "calculated": true,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": "from n in trialPlans select n.interest compute Sum"
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 4,
+        "path": "LEND.interest",
+        "required": true,
+        "varDesc": "interest",
+        "varKey": "interest",
+        "varSource": "CONTEXT",
+        "varType": "Integer",
+        "visible": true
+      },
+      {
+        "calculated": true,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": "from n in trialPlans\n select n.warrantyFee compute Sum"
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 5,
+        "path": "LEND.warrantyFee",
+        "required": true,
+        "varDesc": "warrantyFee",
+        "varKey": "warrantyFee",
+        "varSource": "CONTEXT",
+        "varType": "Integer",
+        "visible": true
+      },
+      {
+        "calculated": true,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": "OUTPUT.LEND.principal + OUTPUT.LEND.interest + OUTPUT.LEND.warrantyFee"
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 6,
+        "path": "LEND.amount",
+        "required": true,
+        "varDesc": "amount",
+        "varKey": "amount",
+        "varSource": "CONTEXT",
+        "varType": "Integer",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 7,
+        "path": "LEND.calcAnnualFeeRate",
+        "required": true,
+        "varDesc": "calcAnnualFeeRate",
+        "varKey": "calcAnnualFeeRate",
+        "varSource": "CONTEXT",
+        "varType": "Decimal",
+        "visible": true
+      },
+      {
+        "calculated": true,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": "from n in trialPlans select n.cutInterestRates compute Sum"
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 8,
+        "path": "LEND.totalCutInterestRates",
+        "required": true,
+        "varDesc": "totalCutInterestRates",
+        "varKey": "totalCutInterestRates",
+        "varSource": "CONTEXT",
+        "varType": "Integer",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 9,
+        "path": "LEND.couponEffectiveType",
+        "required": true,
+        "varDesc": "couponEffectiveType",
+        "varKey": "couponEffectiveType",
+        "varSource": "CONTEXT",
+        "varType": "String",
+        "visible": true
+      }
+    ],
+    "defaultValue": "",
+    "desensitizationFlag": "AUTO",
+    "exceptionValues": [],
+    "expressionVo": {
+      "expressionContent": ""
+    },
+    "level": 1,
+    "monitorFlag": false,
+    "orderNo": 1,
+    "path": "LEND",
+    "required": false,
+    "varDesc": "LEND",
+    "varKey": "LEND",
+    "varSource": "CONTEXT",
+    "varType": "Object",
+    "visible": true
+  },
+  {
+    "calculated": false,
+    "childVariableList": [
+      {
+        "calculated": false,
+        "childVariableList": [
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 1,
+            "path": "REPAY.orderInfo.orderNo",
+            "required": true,
+            "varDesc": "orderNo",
+            "varKey": "orderNo",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 2,
+            "path": "REPAY.orderInfo.earlySettleType",
+            "required": true,
+            "varDesc": "earlySettleType",
+            "varKey": "earlySettleType",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 3,
+            "path": "REPAY.orderInfo.strategyEnum",
+            "required": true,
+            "varDesc": "strategyEnum",
+            "varKey": "strategyEnum",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 4,
+            "path": "REPAY.orderInfo.rechargeType",
+            "required": true,
+            "varDesc": "rechargeType",
+            "varKey": "rechargeType",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 5,
+            "path": "REPAY.orderInfo.repayResult",
+            "required": true,
+            "subjectField": "",
+            "varDesc": "还款结果，全部、部分",
+            "varKey": "repayResult",
+            "varRemark": "",
+            "varSource": "DEFAULT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 6,
+            "path": "REPAY.orderInfo.settleFeeDate",
+            "required": true,
+            "subjectField": "",
+            "varDesc": "结息日期",
+            "varKey": "settleFeeDate",
+            "varRemark": "",
+            "varSource": "DEFAULT",
+            "varType": "Date",
+            "visible": true
+          }
+        ],
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 1,
+        "path": "REPAY.orderInfo",
+        "required": false,
+        "subVarType": "Object",
+        "varDesc": "orderInfo",
+        "varKey": "orderInfo",
+        "varSource": "CONTEXT",
+        "varType": "Array",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "childVariableList": [
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 1,
+            "path": "REPAY.deduct.bizSerial",
+            "required": true,
+            "varDesc": "bizSerial",
+            "varKey": "bizSerial",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "childVariableList": [
+              {
+                "calculated": false,
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 1,
+                "path": "REPAY.deduct.repayPlanList.orderNo",
+                "required": true,
+                "varDesc": "orderNo",
+                "varKey": "orderNo",
+                "varSource": "CONTEXT",
+                "varType": "String",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 2,
+                "path": "REPAY.deduct.repayPlanList.stagePlanNo",
+                "required": true,
+                "varDesc": "stagePlanNo",
+                "varKey": "stagePlanNo",
+                "varSource": "CONTEXT",
+                "varType": "String",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 3,
+                "path": "REPAY.deduct.repayPlanList.stageNo",
+                "required": true,
+                "varDesc": "stageNo",
+                "varKey": "stageNo",
+                "varSource": "CONTEXT",
+                "varType": "String",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 4,
+                "path": "REPAY.deduct.repayPlanList.stmtNo",
+                "required": true,
+                "varDesc": "stmtNo",
+                "varKey": "stmtNo",
+                "varSource": "CONTEXT",
+                "varType": "String",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 5,
+                "path": "REPAY.deduct.repayPlanList.repaymentDate",
+                "required": true,
+                "varDesc": "repaymentDate",
+                "varKey": "repaymentDate",
+                "varSource": "CONTEXT",
+                "varType": "Date",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "childVariableList": [
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 1,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.PRINCIPAL",
+                    "required": false,
+                    "varDesc": "PRINCIPAL",
+                    "varKey": "PRINCIPAL",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 2,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.FEE",
+                    "required": false,
+                    "varDesc": "FEE",
+                    "varKey": "FEE",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 3,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.WARRANTY_FEE",
+                    "required": false,
+                    "varDesc": "WARRANTY_FEE",
+                    "varKey": "WARRANTY_FEE",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 4,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.EARLY_SETTLE_FEE",
+                    "required": false,
+                    "varDesc": "EARLY_SETTLE_FEE",
+                    "varKey": "EARLY_SETTLE_FEE",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 5,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.INTEREST",
+                    "required": false,
+                    "varDesc": "INTEREST",
+                    "varKey": "INTEREST",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 6,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.LATE_FEE",
+                    "required": false,
+                    "varDesc": "LATE_FEE",
+                    "varKey": "LATE_FEE",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 7,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.MERCHANT_FEE",
+                    "required": false,
+                    "varDesc": "MERCHANT_FEE",
+                    "varKey": "MERCHANT_FEE",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 8,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.AMOUNT",
+                    "required": false,
+                    "varDesc": "AMOUNT",
+                    "varKey": "AMOUNT",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 9,
+                    "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo.COMPOUND_INTEREST",
+                    "required": false,
+                    "varDesc": "COMPOUND_INTEREST",
+                    "varKey": "COMPOUND_INTEREST",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  }
+                ],
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 6,
+                "path": "REPAY.deduct.repayPlanList.adjustAmountInfoBo",
+                "required": false,
+                "varDesc": "adjustAmountInfoBo",
+                "varKey": "adjustAmountInfoBo",
+                "varSource": "CONTEXT",
+                "varType": "Object",
+                "visible": true
+              },
+              {
+                "calculated": false,
+                "childVariableList": [
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 1,
+                    "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_IN",
+                    "required": false,
+                    "varDesc": "WARRANTY_FEE_IN",
+                    "varKey": "WARRANTY_FEE_IN",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  },
+                  {
+                    "calculated": false,
+                    "childVariableList": [
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 1,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.preValue",
+                        "required": true,
+                        "varDesc": "preValue",
+                        "varKey": "preValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 2,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.postValue",
+                        "required": true,
+                        "varDesc": "postValue",
+                        "varKey": "postValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 3,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.changeValue",
+                        "required": true,
+                        "varDesc": "changeValue",
+                        "varKey": "changeValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 4,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.preLeftValue",
+                        "required": true,
+                        "varDesc": "preLeftValue",
+                        "varKey": "preLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 5,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.postLeftValue",
+                        "required": true,
+                        "varDesc": "postLeftValue",
+                        "varKey": "postLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 6,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.changeLeftValue",
+                        "required": true,
+                        "varDesc": "changeLeftValue",
+                        "varKey": "changeLeftValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 7,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.repayCouponDownValue",
+                        "required": true,
+                        "varDesc": "repayCouponDownValue",
+                        "varKey": "repayCouponDownValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 8,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.repayCouponReverseValue",
+                        "required": true,
+                        "varDesc": "repayCouponReverseValue",
+                        "varKey": "repayCouponReverseValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 9,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.preRebateValue",
+                        "required": true,
+                        "varDesc": "preRebateValue",
+                        "varKey": "preRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 10,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.postRebateValue",
+                        "required": true,
+                        "varDesc": "postRebateValue",
+                        "varKey": "postRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 11,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.changeRebateValue",
+                        "required": true,
+                        "varDesc": "changeRebateValue",
+                        "varKey": "changeRebateValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 12,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.reduceValue",
+                        "required": true,
+                        "varDesc": "reduceValue",
+                        "varKey": "reduceValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      },
+                      {
+                        "calculated": false,
+                        "defaultValue": "",
+                        "desensitizationFlag": "AUTO",
+                        "exceptionValues": [],
+                        "expressionVo": {
+                          "expressionContent": ""
+                        },
+                        "level": 6,
+                        "monitorFlag": false,
+                        "orderNo": 13,
+                        "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT.repayValue",
+                        "required": true,
+                        "varDesc": "repayValue",
+                        "varKey": "repayValue",
+                        "varSource": "CONTEXT",
+                        "varType": "Integer",
+                        "visible": true
+                      }
+                    ],
+                    "defaultValue": "",
+                    "desensitizationFlag": "AUTO",
+                    "exceptionValues": [],
+                    "expressionVo": {
+                      "expressionContent": ""
+                    },
+                    "level": 5,
+                    "monitorFlag": false,
+                    "orderNo": 2,
+                    "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo.WARRANTY_FEE_OUT",
+                    "required": false,
+                    "varDesc": "WARRANTY_FEE_OUT",
+                    "varKey": "WARRANTY_FEE_OUT",
+                    "varSource": "CONTEXT",
+                    "varType": "Object",
+                    "visible": true
+                  }
+                ],
+                "defaultValue": "",
+                "desensitizationFlag": "AUTO",
+                "exceptionValues": [],
+                "expressionVo": {
+                  "expressionContent": ""
+                },
+                "level": 4,
+                "monitorFlag": false,
+                "orderNo": 7,
+                "path": "REPAY.deduct.repayPlanList.subAdjustAmountInfoBo",
+                "required": false,
+                "varDesc": "subAdjustAmountInfoBo",
+                "varKey": "subAdjustAmountInfoBo",
+                "varSource": "CONTEXT",
+                "varType": "Object",
+                "visible": true
+              }
+            ],
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 2,
+            "path": "REPAY.deduct.repayPlanList",
+            "required": false,
+            "subVarType": "Object",
+            "varDesc": "repayPlanList",
+            "varKey": "repayPlanList",
+            "varSource": "CONTEXT",
+            "varType": "Array",
+            "visible": true
+          }
+        ],
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 2,
+        "path": "REPAY.deduct",
+        "required": false,
+        "subVarType": "Object",
+        "varDesc": "deduct",
+        "varKey": "deduct",
+        "varSource": "CONTEXT",
+        "varType": "Array",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "childVariableList": [
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 1,
+            "path": "REPAY.ext.respCode",
+            "required": true,
+            "varDesc": "respCode",
+            "varKey": "respCode",
+            "varSource": "CONTEXT",
+            "varType": "Integer",
+            "visible": true
+          },
+          {
+            "calculated": false,
+            "defaultValue": "",
+            "desensitizationFlag": "AUTO",
+            "exceptionValues": [],
+            "expressionVo": {
+              "expressionContent": ""
+            },
+            "level": 3,
+            "monitorFlag": false,
+            "orderNo": 2,
+            "path": "REPAY.ext.respDesc",
+            "required": true,
+            "varDesc": "respDesc",
+            "varKey": "respDesc",
+            "varSource": "CONTEXT",
+            "varType": "String",
+            "visible": true
+          }
+        ],
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 3,
+        "path": "REPAY.ext",
+        "required": false,
+        "varDesc": "ext",
+        "varKey": "ext",
+        "varSource": "CONTEXT",
+        "varType": "Object",
+        "visible": true
+      },
+      {
+        "calculated": false,
+        "defaultValue": "",
+        "desensitizationFlag": "AUTO",
+        "exceptionValues": [],
+        "expressionVo": {
+          "expressionContent": ""
+        },
+        "level": 2,
+        "monitorFlag": false,
+        "orderNo": 4,
+        "path": "REPAY.errLog",
+        "required": true,
+        "subVarType": "String",
+        "subjectField": "",
+        "varDesc": "异常日志",
+        "varKey": "errLog",
+        "varRemark": "",
+        "varSource": "DEFAULT",
+        "varType": "Array",
+        "visible": true
+      }
+    ],
+    "defaultValue": "",
+    "desensitizationFlag": "AUTO",
+    "exceptionValues": [],
+    "expressionVo": {
+      "expressionContent": ""
+    },
+    "level": 1,
+    "monitorFlag": false,
+    "orderNo": 2,
+    "path": "REPAY",
+    "required": false,
+    "varDesc": "REPAY",
+    "varKey": "REPAY",
+    "varSource": "CONTEXT",
+    "varType": "Object",
+    "visible": true
+  }
+]

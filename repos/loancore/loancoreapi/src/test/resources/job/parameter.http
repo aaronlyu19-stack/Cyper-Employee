@@ -1,0 +1,366 @@
+### 提前结清
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:54:43.538",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "earlySettleType": "ORDER_RATE",
+    "parameterDescription": "通用提前结清方式",
+    "parameterName": "通用提前结清方式",
+    "parameterNo": "AdvancePayoff001"
+  },
+  "parameterType": "EARLY_REPAY"
+}
+
+### 提前结清计提
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:54:43.538",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "earlySettleType": "ACCOUNTING_AMT",
+    "parameterDescription": "按计提提前结清方式",
+    "parameterName": "按计提提前结清方式",
+    "parameterNo": "AdvancePayoff002"
+  },
+  "parameterType": "EARLY_REPAY"
+}
+
+### 灵活还款
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T18:28:07.053",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "freeRepayType": "ANY_AMT_RE_CALC",
+    "parameterDescription": "可随时还款任意金额",
+    "parameterName": "通用灵活还款",
+    "parameterNo": "FreeRepay001"
+  },
+  "parameterType": "FREE_REPAY"
+}
+
+### 基础利率01
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T12:00:08.541",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "baseRate": 0.0899,
+    "parameterDescription": "基础利率",
+    "parameterName": "信贷基础利率0001",
+    "parameterNo": "InterestRate0001",
+    "rateBizType": "CUSTOMER",
+    "rateCalcAmtType": "LOAN_UNPAID_PRINCIPAL",
+    "rateCalcInterestType": "ACCOUNTING_DATE",
+    "rateCycleType": "Y",
+    "rateMonthDayType": "FIX_30",
+    "rateType": "FIX",
+    "rateYearDayType": "FIX_360"
+  },
+  "parameterType": "RATE"
+}
+
+### 基础利率02
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T12:00:08.558",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "baseRate": 0.1199,
+    "parameterDescription": "基础利率",
+    "parameterName": "信贷基础利率0002",
+    "parameterNo": "InterestRate0002",
+    "rateBizType": "CUSTOMER",
+    "rateCalcAmtType": "LOAN_UNPAID_PRINCIPAL",
+    "rateCalcInterestType": "ACCOUNTING_DATE",
+    "rateCycleType": "Y",
+    "rateMonthDayType": "FIX_30",
+    "rateType": "FIX",
+    "rateYearDayType": "FIX_360"
+  },
+  "parameterType": "RATE"
+}
+
+### 对日还款日
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:52:54.253",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "parameterDescription": "对日还款日",
+    "parameterName": "通用还款日",
+    "parameterNo": "PayDate001",
+    "supportAdjustRepayDays": "N",
+    "supportMappingRepayDay": "N",
+    "supportStmtRepayDate": "N"
+  },
+  "parameterType": "REPAY_DATE"
+}
+
+### 闪付账单产品统一账单日
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:52:54.275",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "parameterDescription": "闪付账单产品统一账单日",
+    "parameterName": "基础账单日",
+    "parameterNo": "PayDate002",
+    "supportAdjustRepayDays": "N",
+    "supportMappingRepayDay": "N",
+    "supportStmtRepayDate": "Y"
+  },
+  "parameterType": "REPAY_DATE"
+}
+
+### 罚息
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T12:01:54.725",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "fixPenDayRate": 0.000666,
+    "parameterDescription": "23.99的最高罚息",
+    "parameterName": "罚息",
+    "parameterNo": "PenRate001",
+    "penCalcAmtType": "TERM_UNPAID_PRINCIPAL",
+    "penRateType": "FIX",
+    "penTerminalType": "OVER_DUE_DAYS",
+    "maxPenDayRate": 0.000666,
+    "penTerminalValue": "90"
+  },
+  "parameterType": "PEN"
+}
+
+### 通用提前还当前
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:56:02.754",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "maxBaffleRate": 0.2399,
+    "minBaffleRate": 0,
+    "orderRateCalType": "CALC_NEXT_TERM",
+    "parameterDescription": "通用提前还当前",
+    "parameterName": "通用提前还当前",
+    "parameterNo": "PrepayCurrent001",
+    "supportBaffleRate": "N",
+    "supportFull": "N",
+    "supportOrderRate": "Y"
+  },
+  "parameterType": "EARLY_PLAN_REPAY"
+}
+
+### 信贷通用退款
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:57:15.727",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "minRefundCardAmt": 50,
+    "parameterDescription": "信贷通用退款",
+    "parameterName": "信贷基础退款参数001",
+    "parameterNo": "Refund001",
+    "refundType": "REFUND_CARD",
+    "supportExceedRefund": "Y"
+  },
+  "parameterType": "REFUND"
+}
+
+### 信用付通用退款
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:57:15.752",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "minRefundCardAmt": 50,
+    "parameterDescription": "信用付通用退款",
+    "parameterName": "信贷基础退款参数002",
+    "parameterNo": "Refund002",
+    "refundType": "REFUND_OVERFLOW",
+    "supportExceedRefund": "Y"
+  },
+  "parameterType": "REFUND"
+}
+
+### 等额本息
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:48:03.032",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "cycleIntervalValue": 1,
+    "cycleType": "M",
+    "parameterDescription": "一种按不变的月还款额分期偿还借款本息的方法",
+    "parameterName": "等额本息",
+    "parameterNo": "RepayMethod001",
+    "repayMethod": "AI",
+    "roundingMode": "HALF_UP",
+    "scale": 2
+  },
+  "parameterType": "REPAY_METHOD"
+}
+
+### 一次性还本付息
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:44:43.593",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "cycleIntervalValue": 1,
+    "cycleType": "M",
+    "parameterDescription": "借款期满时，一次性归还全部本金和利息的还款方式",
+    "parameterName": "一次性还本付息",
+    "parameterNo": "RepayMethod002",
+    "repayMethod": "OT",
+    "roundingMode": "HALF_UP",
+    "scale": 2
+  },
+  "parameterType": "REPAY_METHOD"
+}
+
+### 通用还款冲销顺序
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:50:54.593",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "parameterDescription": "适用常规还款方式的冲销顺序",
+    "parameterName": "通用还款冲销顺序",
+    "parameterNo": "RepayOrder001",
+    "repayIncomeType": "TERM",
+    "repayOrderIncomeList": [{
+      "componentType": "PRINCIPAL",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 1
+    }, {
+      "componentType": "INTEREST",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 5
+    }, {
+      "componentType": "GUARANTEE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 10
+    }, {
+      "componentType": "ADV_SETTLE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 15
+    }, {
+      "componentType": "PENALTY",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 20
+    }, {
+      "componentType": "LATE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 25
+    }, {
+      "componentType": "COMPOUND",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 30
+    }]
+  },
+  "parameterType": "REPAY_ORDER"
+}
+
+### 纵向还款冲销顺序
+POST /loancore/test/cfgParameterOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T11:50:54.612",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "parameterDescription": "适用提前结清时的纵向冲销顺序",
+    "parameterName": "纵向还款冲销顺序",
+    "parameterNo": "RepayOrder002",
+    "repayIncomeType": "COMPONENT",
+    "repayOrderIncomeList": [{
+      "componentType": "PRINCIPAL",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 1
+    }, {
+      "componentType": "INTEREST",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 5
+    }, {
+      "componentType": "GUARANTEE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 10
+    }, {
+      "componentType": "ADV_SETTLE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 15
+    }, {
+      "componentType": "PENALTY",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 20
+    }, {
+      "componentType": "LATE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 25
+    }, {
+      "componentType": "COMPOUND",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 30
+    }]
+  },
+  "parameterType": "REPAY_ORDER"
+}

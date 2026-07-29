@@ -1,0 +1,205 @@
+erDiagram
+    %% 交易相关表
+    TRANS_LOG ||--o{ TRANS_LOG_XD : "关联"
+    TRANS_LOG {
+        bigint id PK "主键ID"
+        varchar trans_id UK "交易流水号"
+        varchar biz_type "业务类型"
+        varchar channel "支付渠道"
+        decimal amount "交易金额"
+        varchar currency "币种"
+        varchar status "交易状态"
+        varchar user_id "用户ID"
+        varchar merchant_id "商户ID"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    TRANS_LOG_XD {
+        bigint id PK "主键ID"
+        varchar trans_id UK "交易流水号"
+        varchar channel_trans_id "渠道交易号"
+        varchar biz_type "业务类型"
+        decimal amount "交易金额"
+        varchar status "交易状态"
+        text request_data "请求数据"
+        text response_data "响应数据"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 账户相关表
+    ACCOUNT_INFO ||--o{ ACCOUNT_TRANS : "账户交易"
+    ACCOUNT_INFO {
+        bigint id PK "主键ID"
+        varchar account_no UK "账户号"
+        varchar user_id "用户ID"
+        varchar account_type "���户类型"
+        decimal balance "账户余额"
+        decimal frozen_amount "冻结金额"
+        varchar status "账户状态"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    ACCOUNT_TRANS {
+        bigint id PK "主键ID"
+        varchar trans_id UK "交易流水号"
+        varchar account_no "账户号"
+        varchar trans_type "交易类型"
+        decimal amount "交易金额"
+        decimal balance_before "交易前余额"
+        decimal balance_after "交易后余额"
+        varchar status "交易状态"
+        datetime create_time "创建时间"
+    }
+
+    %% 签约相关表
+    SIGN_CONTRACT ||--o{ WITHHOLD_RECORD : "代扣记录"
+    SIGN_CONTRACT {
+        bigint id PK "主键ID"
+        varchar contract_no UK "签约协议号"
+        varchar user_id "用户ID"
+        varchar bank_card_no "银行卡号"
+        varchar bank_code "银行代码"
+        varchar channel "签约渠道"
+        varchar status "签约状态"
+        datetime sign_time "签约时间"
+        datetime expire_time "过期时间"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    WITHHOLD_RECORD {
+        bigint id PK "主键ID"
+        varchar withhold_id UK "代扣流水号"
+        varchar contract_no "签约协议号"
+        varchar user_id "用户ID"
+        decimal amount "代扣金额"
+        varchar status "代扣状态"
+        varchar channel "代扣渠道"
+        datetime withhold_time "代扣时间"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 退款相关表
+    TRANS_LOG ||--o{ REFUND_LOG : "退款记录"
+    REFUND_LOG {
+        bigint id PK "主键ID"
+        varchar refund_id UK "退款流水号"
+        varchar origin_trans_id "原交易流水号"
+        decimal refund_amount "退款金额"
+        varchar refund_reason "退款原因"
+        varchar status "退款状态"
+        varchar channel "退款渠道"
+        datetime refund_time "退款时间"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 支付配置表
+    PAY_CHANNEL_CONFIG {
+        bigint id PK "主键ID"
+        varchar channel_code UK "渠道代码"
+        varchar channel_name "渠道名称"
+        varchar merchant_id "商户号"
+        varchar app_id "应用ID"
+        text config_data "配置数据"
+        varchar status "状态"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    BIZ_CODE_CONFIG {
+        bigint id PK "主键ID"
+        varchar biz_code UK "业务代码"
+        varchar biz_name "业务名称"
+        varchar channel "支持渠道"
+        text config_data "配置数据"
+        varchar status "状态"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    MERCHANT_CONFIG {
+        bigint id PK "主键ID"
+        varchar merchant_id UK "商户ID"
+        varchar merchant_name "商户名称"
+        varchar channel "支付渠道"
+        text config_data "配置数据"
+        varchar status "状态"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% CBS联行号表
+    CBS_CNAPS_INFO {
+        bigint id PK "主键ID"
+        varchar cnaps_code UK "联行号"
+        varchar bank_code "银行代码"
+        varchar bank_type_name "银行类型"
+        varchar full_name "网点全名"
+        varchar province_code "省份代码"
+        varchar province_name "省份名称"
+        varchar city_code "城市代码"
+        varchar city_name "城市名称"
+        varchar type "联行号类别"
+        varchar status "行号状态"
+        varchar modify_type "变更类别"
+        bigint modify_date "更新时间戳"
+        bigint valid_date "有效日期"
+        bigint expired_date "结束日期"
+        varchar relate_code "关联联行号"
+        varchar channel_type "渠道类型"
+        tinyint is_deleted "逻辑删除"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 信用卡还款表
+    CREDIT_CARD_REPAY {
+        bigint id PK "主键ID"
+        varchar repay_id UK "还款流水号"
+        varchar user_id "用户ID"
+        varchar card_no "信用卡号"
+        varchar bank_code "银行代码"
+        decimal repay_amount "还款金额"
+        varchar status "还款状态"
+        varchar channel "还款渠道"
+        datetime repay_time "还款时间"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 结果拉取配置表
+    FETCH_CONFIG {
+        bigint id PK "主键ID"
+        varchar biz_type "业务类型"
+        varchar channel "渠道"
+        int fetch_interval "拉取间隔(秒)"
+        int max_retry "最大重试次数"
+        varchar status "状态"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    SYNC_LOG {
+        bigint id PK "主键ID"
+        varchar trans_id "交易流水号"
+        varchar biz_type "业务类型"
+        varchar channel "渠道"
+        int retry_count "重试次数"
+        varchar sync_status "同步状态"
+        text error_msg "错误信息"
+        datetime next_sync_time "下次同步时间"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    %% 关系说明
+    TRANS_LOG ||--o{ ACCOUNT_TRANS : "关联账户交易"
+    SIGN_CONTRACT ||--o{ TRANS_LOG : "签约产生交易"
+    PAY_CHANNEL_CONFIG ||--o{ TRANS_LOG : "渠道配置"
+    BIZ_CODE_CONFIG ||--o{ TRANS_LOG : "业务配置"
+    MERCHANT_CONFIG ||--o{ TRANS_LOG : "商户配置"

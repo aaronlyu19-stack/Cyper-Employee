@@ -1,0 +1,441 @@
+//多订单，逾期，BT202101051000166，BT20211121666993
+{
+  "contrList": [
+    {
+      "applyDate": 1609776000000,
+      "blockCode": "",
+      "channel": "ZAIMI_STORE",
+      "contrNo": "BT_GROUP20210105200316042WI00000",
+      "custSource": "ZAIMI_STORE",
+      "isValid": "Y",
+      "loanList": [
+        {
+          "assetId": "FOCUS_LOAN_ZHX",
+          "bank": "FOCUS_LOAN",
+          "bankCardId": "44543191-c25d-4fcd-a020-0ea788f8846f",
+          "billNo": "BT202101051000166",
+          "businessType": "BALANCE_TRANSFER",
+          "calculatorVersion": "IRR_AND_APR",
+          "channel": "ZAIMI_STORE",
+          "createdAt": 1609848206000,
+          "currBal": 68151,
+          "cusOrderNo": "316159515911572196",
+          "cutOverDueStage": "M0",
+          "depositBal": 0,
+          "exBizOrderId": "fd25e7d4-4f4d-11eb-b0da-8c8590648d56",
+          "exceedStatus": "M0",
+          "expireDate": 1617552000000,
+          "fundCostIntRate": 0.067,
+          "guaranteeFee": 2730,
+          "interestAprRate": 0.154000001523252,
+          "interestRate": 0.22955021,
+          "interestRatePeriod": "Y",
+          "lastPaidDate": 1608134400000,
+          "lendConfigs": {
+            "configProductLimitOfRate": 0.154,
+            "fundLimitOfRate": 0.36,
+            "fundRate": 0.067,
+            "productLimitOfRate": 0.229550207743494,
+            "rateCalculationStandard": "APR",
+            "warrantyFeeLimitOfRate": 1
+          },
+          "loanPrin": 100000,
+          "loanStatus": "O",
+          "loanTerm": 3,
+          "lpr": 0.0385,
+          "nextCycleDate": 1612454400000,
+          "overDueAmt": 34632,
+          "overDueDate": 1612454400000,
+          "overDueDays": -4,
+          "overDueGuranteeFee": 926,
+          "overDueInt": 373,
+          "overDueLateFee": 0,
+          "overDueMulctFee": 0,
+          "overDuePen": 42,
+          "overDuePrin": 33333,
+          "overDueServFee": 0,
+          "overDueTerm": 2,
+          "overDueTxnFee": 0,
+          "penRate": 0.00063764,
+          "penaltyConfigs": {
+            "penaltyComponents": "CTD_PRIN",
+            "penaltyRate": 0.000637639465954
+          },
+          "productCd": "BALANCE_TRANSFER",
+          "productName": "余额代偿分期",
+          "productSubCd": "BALANCE_TRANSFER_3",
+          "refund": false,
+          "repayMethod": "AI",
+          "returnAmt": 0,
+          "returnCnt": 0,
+          "riskIntRate": 0.25,
+          "settleConfigs": {
+            "allowCouponComponents": [
+              "FEE"
+            ],
+            "configCostBaffleRate": 0.154,
+            "costBaffleRate": 0.229550207743494,
+            "costBaffleType": "APR",
+            "earlySettleJudgeType": "ALL",
+            "incomeOrder": [
+              {
+                "element": "PRINCIPAL",
+                "order": 0
+              },
+              {
+                "element": "FEE",
+                "order": 1
+              },
+              {
+                "element": "WARRANTY_FEE",
+                "order": 2
+              },
+              {
+                "element": "EARLY_SETTLE_FEE",
+                "order": 3
+              },
+              {
+                "element": "LATE_FEE",
+                "order": 4
+              },
+              {
+                "element": "INTEREST",
+                "order": 5
+              }
+            ],
+            "minRefundAmount": 0.5,
+            "overchargeRefund": true,
+            "settlementCalculationMethod": "TER"
+          },
+          "termList": [
+            {
+              "ageCd": "2",
+              "bnpList": [
+                {
+                  "adjAmt": 0,
+                  "bnpName": "本金",
+                  "bnpType": "PRINCIPAL",
+                  "overDueAmt": 0,
+                  "paidAmt": 33148,
+                  "refundAmt": 0,
+                  "schdAmt": 33148,
+                  "schdTotAmt": 33148,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "利息",
+                  "bnpType": "INTEREST",
+                  "overDueAmt": 0,
+                  "paidAmt": 558,
+                  "refundAmt": 0,
+                  "schdAmt": 558,
+                  "schdTotAmt": 558,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "罚息",
+                  "bnpType": "PENALTY",
+                  "overDueAmt": 42,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 42,
+                  "unpaidAmt": 42,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "复利",
+                  "bnpType": "COMPOUND",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "滞纳金",
+                  "bnpType": "LATE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "担保费",
+                  "bnpType": "GUARANTEE_FEE",
+                  "overDueAmt": 16,
+                  "paidAmt": 894,
+                  "refundAmt": 0,
+                  "schdAmt": 910,
+                  "schdTotAmt": 910,
+                  "unpaidAmt": 16,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "提前结清手续费",
+                  "bnpType": "ADV_SETTLE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                }
+              ],
+              "coupGuarFee": 0,
+              "coupInt": 0,
+              "createdAt": 1609848206000,
+              "deductType": "MANUAL_REPAY",
+              "exceedStatus": "M1",
+              "overDueAmt": 58,
+              "paidAmt": 34600,
+              "payFlag": "N",
+              "pmtDueDate": 1612454400000,
+              "returnDepositBal": 0,
+              "schdAmt": 34658,
+              "termId": "BT2021010510001660300",
+              "termNo": "1",
+              "termStatus": "O",
+              "updatedAt": 1612168999000,
+              "wavAmt": 0
+            },
+            {
+              "ageCd": "1",
+              "bnpList": [
+                {
+                  "adjAmt": 0,
+                  "bnpName": "本金",
+                  "bnpType": "PRINCIPAL",
+                  "overDueAmt": 33333,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 33333,
+                  "schdTotAmt": 33333,
+                  "unpaidAmt": 33333,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "利息",
+                  "bnpType": "INTEREST",
+                  "overDueAmt": 373,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 373,
+                  "schdTotAmt": 373,
+                  "unpaidAmt": 373,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "罚息",
+                  "bnpType": "PENALTY",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "复利",
+                  "bnpType": "COMPOUND",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "滞纳金",
+                  "bnpType": "LATE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "担保费",
+                  "bnpType": "GUARANTEE_FEE",
+                  "overDueAmt": 910,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 910,
+                  "schdTotAmt": 910,
+                  "unpaidAmt": 910,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "提前结清手续费",
+                  "bnpType": "ADV_SETTLE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                }
+              ],
+              "coupGuarFee": 0,
+              "coupInt": 0,
+              "createdAt": 1609848206000,
+              "exceedStatus": "M1",
+              "overDueAmt": 34616,
+              "paidAmt": 0,
+              "payFlag": "N",
+              "pmtDueDate": 1614873600000,
+              "returnDepositBal": 0,
+              "schdAmt": 34616,
+              "termId": "BT2021010510001660301",
+              "termNo": "2",
+              "termStatus": "O",
+              "updatedAt": 1612170761000,
+              "wavAmt": 0
+            },
+            {
+              "ageCd": "0",
+              "bnpList": [
+                {
+                  "adjAmt": 0,
+                  "bnpName": "本金",
+                  "bnpType": "PRINCIPAL",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 33519,
+                  "schdTotAmt": 33519,
+                  "unpaidAmt": 33519,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "利息",
+                  "bnpType": "INTEREST",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 187,
+                  "schdTotAmt": 187,
+                  "unpaidAmt": 187,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "罚息",
+                  "bnpType": "PENALTY",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "复利",
+                  "bnpType": "COMPOUND",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "滞纳金",
+                  "bnpType": "LATE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "担保费",
+                  "bnpType": "GUARANTEE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 910,
+                  "schdTotAmt": 910,
+                  "unpaidAmt": 910,
+                  "wavAmt": 0
+                },
+                {
+                  "adjAmt": 0,
+                  "bnpName": "提前结清手续费",
+                  "bnpType": "ADV_SETTLE_FEE",
+                  "overDueAmt": 0,
+                  "paidAmt": 0,
+                  "refundAmt": 0,
+                  "schdAmt": 0,
+                  "schdTotAmt": 0,
+                  "unpaidAmt": 0,
+                  "wavAmt": 0
+                }
+              ],
+              "coupGuarFee": 0,
+              "coupInt": 0,
+              "createdAt": 1609848206000,
+              "exceedStatus": "M0",
+              "overDueAmt": 0,
+              "paidAmt": 0,
+              "payFlag": "N",
+              "pmtDueDate": 1617552000000,
+              "returnDepositBal": 0,
+              "schdAmt": 34616,
+              "termId": "BT2021010510001660302",
+              "termNo": "3",
+              "termStatus": "U",
+              "updatedAt": 1609848206000,
+              "wavAmt": 0
+            }
+          ],
+          "termNo": 3,
+          "unpaidAmt": 69290,
+          "upaidGuarnteeFee": 1836,
+          "updatedAt": 1612557013000,
+          "upperLimitOfRate": 0.22955021,
+          "withdrawAmt": 100000,
+          "withdrawDate": 1609776000000,
+          "xfrOutPrin": 33519
+        }
+      ],
+      "productGroupCd": "BT_GROUP",
+      "setupDate": 1608134400000,
+      "uid": "ce318783-3674-415a-a74a-1e5a15bedd59"
+    }
+  ],
+  "respCode": "S_000"
+}

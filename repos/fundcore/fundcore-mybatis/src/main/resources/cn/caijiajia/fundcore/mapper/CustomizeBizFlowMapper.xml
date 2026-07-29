@@ -1,0 +1,51 @@
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >-->
+<!--<mapper namespace="cn.caijiajia.bizflow.process.mapper.CustomizeBizFlowMapper">-->
+
+<!--    <sql id="Base_Column_List">-->
+<!--        `id`-->
+<!--        , `biz_key`, `biz_serial`, `facts`, `request_param`, `exec_status`, `node`, `handled_times`,-->
+<!--        `next_handle_time`, `label`, `created_at`, `updated_at`-->
+<!--    </sql>-->
+
+<!--    <resultMap id="BaseResultMap" type="cn.caijiajia.bizflow.process.domain.BfFlowInfo">-->
+<!--        <id column="id" jdbcType="BIGINT" property="id"/>-->
+<!--        <result column="biz_key" jdbcType="VARCHAR" property="bizKey"/>-->
+<!--        <result column="biz_serial" jdbcType="VARCHAR" property="bizSerial"/>-->
+<!--        <result column="facts" jdbcType="CHAR" property="facts"/>-->
+<!--        <result column="request_param" jdbcType="CHAR" property="requestParam"/>-->
+<!--        <result column="exec_status" jdbcType="VARCHAR" property="execStatus"/>-->
+<!--        <result column="node" jdbcType="CHAR" property="node"/>-->
+<!--        <result column="handled_times" jdbcType="INTEGER" property="handledTimes"/>-->
+<!--        <result column="next_handle_time" jdbcType="TIMESTAMP" property="nextHandleTime"/>-->
+<!--        <result column="label" jdbcType="VARCHAR" property="label"/>-->
+<!--        <result column="created_at" jdbcType="TIMESTAMP" property="createdAt"/>-->
+<!--        <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt"/>-->
+<!--    </resultMap>-->
+
+<!--    <select id="getBfFlowInfos" parameterType="java.util.Map" resultMap="BaseResultMap">-->
+<!--        select-->
+<!--        `id`, `biz_key`, `biz_serial`-->
+<!--        from `bf_flow_info`-->
+<!--        <if test="forceIndex != null">-->
+<!--            force index(idx_exec_fund_update)-->
+<!--        </if>-->
+<!--        where 1 = 1-->
+<!--        <if test="endTime != null">-->
+<!--            and created_at &lt; #{endTime}-->
+<!--        </if>-->
+<!--        and exec_status = #{execStatus}-->
+<!--        and biz_key in-->
+<!--        <foreach collection="bizKeyList" index="index" item="item" open="(" separator="," close=")">-->
+<!--            #{item}-->
+<!--        </foreach>-->
+<!--        <if test="v_fund != null">-->
+<!--            and v_fund = #{v_fund}-->
+<!--        </if>-->
+<!--        <if test="orderByClause != null">-->
+<!--            order by ${orderByClause}-->
+<!--        </if>-->
+<!--        limit ${limit}-->
+<!--    </select>-->
+
+<!--</mapper>-->

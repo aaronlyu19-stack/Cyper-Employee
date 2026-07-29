@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_fgxmtura",
+  "nodeName": "结果分期赋值",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_fgxmtura",
+      "ruleList": [
+        {
+          "action": "// 结果赋值\nOUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = iStagePrincipal,\n    interest = iStageInterest,\n    originalPrincipal = iStagePrincipal,\n    originalInterest = iStageInterest,\n    repaymentDate = iRepaymentDate,\n    stageNo = i\n});\n",
+          "condition": "true",
+          "ruleKey": "rule_ixgxtvwi",
+          "ruleName": "结果分期赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_esiwpums",
+      "rulesetName": "结果分期赋值",
+      "status": 1
+    }
+  ]
+}

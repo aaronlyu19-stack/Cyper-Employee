@@ -1,0 +1,65 @@
+{
+  "bizSerialNo": "e31d1601-99b7-47e3-94e8-8854fee0c9c6",
+  "extraInfo": {
+    "GRAY_FLAG": "V4_FLOW",
+    "trialMode":"RECHARGE_TRIAL"
+  },
+  "flowScene": "INCOME",
+  "orderList": [
+    {
+      "orderNo": "CH202311151000049",
+      "repayStagePlanList": [
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2023111510000490601"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2023111510000490602"
+        }
+      ],
+      "bankRepayPlans": [
+        {
+          "componentAmountMap": {
+            "AMOUNT": {
+              "amount": 92710,
+              "repayAmount": 92710
+            },
+            "FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 92710,
+              "repayAmount": 92710
+            }
+          },
+          "stageNo": 2
+        },
+        {
+          "componentAmountMap": {
+            "AMOUNT": {
+              "amount": 90884,
+              "repayAmount": 90884
+            },
+            "FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 90884,
+              "repayAmount": 90884
+            }
+          },
+          "stageNo": 3
+        }
+      ],
+      "uid": "581738b0-bc4b-43ed-995e-e7347c084322"
+    }
+  ],
+  "repayAmount": 283671,
+  "repayDate": "2023-11-24",
+  "trialScene1": "INCOME",
+  "trialType": "BY_ORDER",
+  "uid": "581738b0-bc4b-43ed-995e-e7347c084322"
+}

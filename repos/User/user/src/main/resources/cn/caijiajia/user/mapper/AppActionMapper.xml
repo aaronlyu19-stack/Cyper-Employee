@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.AppActionMapper">
+    
+    <select id="select" resultType="cn.caijiajia.user.domain.AppAction">
+        select cjj_id as cjjId, action, last_act_at as lastActAt, retries_today as retriesToday from app_action where cjj_id = #{cjjId} and action = #{action}
+    </select>
+    
+    <update id="saveOrUpdate">
+        insert into app_action(cjj_id, action, data, last_act_at, retries_today) 
+            values (#{cjjId}, #{action}, #{data}, now(), #{retriesToday})
+            on duplicate key update data = #{data}, last_act_at = now(), retries_today = #{retriesToday}
+    </update>
+    
+</mapper> 

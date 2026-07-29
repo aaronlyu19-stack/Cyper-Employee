@@ -1,0 +1,75 @@
+{
+  "coupons": [
+    {
+      "couponId": "42edbc483cd9430-256468645829783552",
+      "couponType": "REPAY_INTEREST",
+      "leftValue": 500,
+      "maxValue": 500
+    },
+    {
+      "couponType": "NONE"
+    }
+  ],
+  "orderList": [
+    {
+      "orderNo": "EP202104161000058",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "EP2021041610000580100"
+        }
+      ],
+      "uid": "fdf444bb-3605-43fb-adc3-325574c80ff8"
+    }
+  ],
+  "overPay": {
+    "availableAmount": 0
+  },
+  "repayAmount": 100305,
+  "repayDate": "2021-04-20",
+  "stmtNo": "202105",
+  "trialDeducts": [],
+  "trialType": "BY_ORDER",
+  "uid": "fdf444bb-3605-43fb-adc3-325574c80ff8",
+  "repayTrialConfigsMap": {
+    "EP202104161000058": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.2399,
+      "capitalIrr": 0.067,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": null
+    }
+  }
+}

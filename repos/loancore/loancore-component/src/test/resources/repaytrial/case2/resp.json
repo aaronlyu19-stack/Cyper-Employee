@@ -1,0 +1,49 @@
+{
+  "repayAmount": 200000,
+  "repayTrialLoanList": [{
+    "billNo": "BT001",
+    "repayAmount": 200000,
+    "repayCompFee": 0,
+    "repayGuaranteeFee": 0,
+    "repayInterest": 0,
+    "repayLateFee": 0,
+    "repayPen": 0,
+    "repayPreFee": 0,
+    "repayPrincipal": 200000,
+    "repayTrialTermList": [{
+      "repayAmount": 100000,
+      "repayPrincipal": 100000,
+      "repayScene": "EARLY_SETTLE",
+      "repaymentDate": 1731168000000,
+      "scheduledAmount": 100000,
+      "scheduledCompFee": 0,
+      "scheduledGuaranteeFee": 0,
+      "scheduledInterest": 0,
+      "scheduledLateFee": 0,
+      "scheduledPen": 0,
+      "scheduledPreFee": 0,
+      "scheduledPrincipal": 100000,
+      "termId": "BT00102",
+      "termNo": 2
+    }, {
+      "repayAmount": 100000,
+      "repayPrincipal": 100000,
+      "repayScene": "EARLY_SETTLE",
+      "repaymentDate": 1733760000000,
+      "scheduledAmount": 100000,
+      "scheduledCompFee": 0,
+      "scheduledGuaranteeFee": 0,
+      "scheduledInterest": 0,
+      "scheduledLateFee": 0,
+      "scheduledPen": 0,
+      "scheduledPreFee": 0,
+      "scheduledPrincipal": 100000,
+      "termId": "BT00103",
+      "termNo": 3
+    }],
+    "settleReductionAmount": 0,
+    "uid": "U001"
+  }],
+  "respCode": "0",
+  "respDesc": "SUCCESS"
+}

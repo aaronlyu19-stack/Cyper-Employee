@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.payment.repository.master.CbsCnapsInfoMapper">
+
+    <!-- 批量插入 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into cbs_cnaps_info (
+            bank_code, city_code, cnaps_code, type, expired_date,
+            full_name, modify_date, modify_type, relate_code, status,
+            valid_date, bank_type_name, province_code, city_name, province_name,
+            is_deleted, channel_type, created_at, updated_at
+        ) values
+        <foreach collection="list" item="item" separator=",">
+            (
+                #{item.bankCode,jdbcType=VARCHAR},
+                #{item.cityCode,jdbcType=VARCHAR},
+                #{item.cnapsCode,jdbcType=VARCHAR},
+                #{item.type,jdbcType=VARCHAR},
+                #{item.expiredDate,jdbcType=TIMESTAMP},
+                #{item.fullName,jdbcType=VARCHAR},
+                #{item.modifyDate,jdbcType=TIMESTAMP},
+                #{item.modifyType,jdbcType=VARCHAR},
+                #{item.relateCode,jdbcType=VARCHAR},
+                #{item.status,jdbcType=VARCHAR},
+                #{item.validDate,jdbcType=TIMESTAMP},
+                #{item.bankTypeName,jdbcType=VARCHAR},
+                #{item.provinceCode,jdbcType=VARCHAR},
+                #{item.cityName,jdbcType=VARCHAR},
+                #{item.provinceName,jdbcType=VARCHAR},
+                #{item.isDeleted,jdbcType=INTEGER},
+                #{item.channelType,jdbcType=VARCHAR},
+                now(),
+                now()
+            )
+        </foreach>
+    </insert>
+
+</mapper>

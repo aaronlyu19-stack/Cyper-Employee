@@ -1,0 +1,132 @@
+@startuml
+title:还款流程
+participant loanweb
+participant hbloandeal
+participant tradeorder
+participant repayfront
+participant cardengine
+participant repayengine
+participant payment
+participant card
+participant bankgateway
+==还款校验==
+loanweb -> hbloandeal: 立即还款，判断是否走老的还款流程（/repay/pending/repayCheckUrl）
+activate loanweb
+activate hbloandeal
+loanweb <-- hbloandeal: 返回还款校验跳转连接
+deactivate loanweb
+deactivate hbloandeal
+hbloandeal -> tradeorder: 获取还款订单分期信息（/stageView/plan）
+activate hbloandeal
+activate tradeorder
+hbloandeal <-- tradeorder: 返回还款订单分期信息
+deactivate hbloandeal
+deactivate tradeorder
+alt 分期制
+hbloandeal -> repayfront: 还款还款校验（/repayCheck）
+activate hbloandeal
+activate repayfront
+hbloandeal <-- repayfront: 返回还款校验跳转连接
+deactivate hbloandeal
+deactivate repayfront
+alt 账单制
+hbloandeal -> hbloandeal: 进行多账期校验
+end
+hbloandeal -> repayfront: 还款结清审核（/repayAudit/preSubmit）
+activate hbloandeal
+activate repayfront
+hbloandeal <-- repayfront: 返回结清审核结果
+deactivate hbloandeal
+deactivate repayfront
+alt 根据配置判断是否自动提交，若分自动提交，则提醒用户进行主动提交
+hbloandeal -> repayfront: 结清审核提交（/repayAudit/submit）
+activate hbloandeal
+activate repayfront
+hbloandeal <-- repayfront: 返回结清审核提交结果
+deactivate hbloandeal
+deactivate repayfront
+end
+alt 轻资产，重资产提前结清，大地保险，其他场景直接拿tradeorder返回信息
+hbloandeal -> repayengine: 还款试算（/repay_trial/v2.0.0)
+activate hbloandeal
+activate repayengine
+hbloandeal <-- repayengine: 还款试算结果
+deactivate hbloandeal
+deactivate repayengine
+end
+hbloandeal -> card: 获取卡信息(/cardbriefs/{uid})
+activate hbloandeal
+activate card
+hbloandeal <-- card: 返回卡信息
+deactivate hbloandeal
+deactivate card
+hbloandeal -> bankgateway: 进行卡过滤（/querySupportBank)
+activate hbloandeal
+activate bankgateway
+hbloandeal <-- bankgateway: 返回过滤信息
+deactivate hbloandeal
+deactivate bankgateway
+hbloandeal -> repayfront: 获取第三方支付方式信息（/repayTool/check)
+activate hbloandeal
+activate repayfront
+hbloandeal <-- repayfront: 返回第三方支付方式信息
+deactivate hbloandeal
+deactivate repayfront
+hbloandeal -> hbloandeal: 组装还款校验结果信息
+loanweb <-- hbloandeal: 返回还款校验信息
+==还款提交==
+loanweb -> hbloandeal: 还款确认
+alt 分期制
+hbloandeal -> repayfront: 还款还款校验（/repayCheck）
+activate hbloandeal
+activate repayfront
+hbloandeal <-- repayfront: 返回还款校验跳转连接
+deactivate hbloandeal
+deactivate repayfront
+alt 账单制
+hbloandeal -> hbloandeal: 进行多账期校验
+end
+hbloandeal -> cardengine: 动码验证（resume_bind）
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 返回动码验证结果
+deactivate hbloandeal
+deactivate cardengine
+alt 轻资产，重资产提前结清，大地保险，其他场景直接拿tradeorder返回信息
+hbloandeal -> repayengine: 还款试算（/repay_trial/v2.0.0)
+activate hbloandeal
+activate repayengine
+hbloandeal <-- repayengine: 还款试算结果
+deactivate hbloandeal
+deactivate repayengine
+end
+alt 微信还款
+hbloandeal -> payment: 获取微信支付流水（/queryChannelSerialNo)
+activate hbloandeal
+activate payment
+hbloandeal <-- payment: 返回微信支付流水
+deactivate hbloandeal
+deactivate payment
+hbloandeal -> payment: 获取微信支付参数（/getAppPayParams)
+activate hbloandeal
+activate payment
+hbloandeal <-- payment: 返回微信支付参数
+deactivate hbloandeal
+deactivate payment
+end
+hbloandeal -> hbloandeal: 组装还款入参
+hbloandeal -> tradeorder: 提交还款（/trade/submit)
+activate hbloandeal
+activate tradeorder
+hbloandeal <-- tradeorder: 返回提交还款结果
+deactivate hbloandeal
+deactivate tradeorder
+hbloandeal -> hbloandeal: 插入交易流水
+loanweb <-- hbloandeal: 返回还款结果（包含微信支付参数）
+alt 分期制
+hbloandeal <-- tradeorder: 接受还款结果消息，更新流水
+end
+alt 账单制
+hbloandeal <-- repayengine: 接受还款结果消息，更新流水
+end
+@enduml

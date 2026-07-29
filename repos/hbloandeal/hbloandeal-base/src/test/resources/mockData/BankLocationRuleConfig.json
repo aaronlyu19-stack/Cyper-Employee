@@ -1,0 +1,141 @@
+{
+  "FOCUS_LOAN": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(31|43|33){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(浙江|湖南){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(浙江|江苏|湖南){1}.*\")",
+      "${r_personas_r_address}.matches(\"^.*(浙江|湖南){1}.*\")"
+    ],
+    "locations": [
+
+      "浙江省/杭州市",
+      "浙江省/嘉兴市",
+      "湖南省/湘潭市",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 2,
+      "startIndex": 1,
+      "endIndex": 3
+    }
+  },
+  "XIANBANK": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(41){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(陕西){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(陕西){1}.*\")",
+      "${r_personas_r_applyProvince}.matches(\"^.*(陕西){1}.*\")"
+    ],
+    "locations": [
+      "陕西省/西安市",
+      "陕西省/宝鸡",
+      "陕西省/汉中",
+      "陕西省/铜川",
+      "以上均不是"
+    ],
+    "operation": "||"
+  },
+  "QINNOBANK": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(41){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(陕西){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(陕西){1}.*\")",
+      "${r_personas_r_applyProvince}.matches(\"^.*(陕西){1}.*\")"
+    ],
+    "locations": [
+      "陕西省/西安市",
+      "陕西省/宝鸡",
+      "陕西省/汉中",
+      "陕西省/铜川",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 2,
+      "startIndex": 1,
+      "endIndex": 3
+    }
+  },
+  "BQDBANK": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(41){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(陕西){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(陕西){1}.*\")",
+      "${r_personas_r_applyProvince}.matches(\"^.*(陕西){1}.*\")"
+    ],
+    "locations": [
+      "山东省/青岛市",
+      "山东省/烟台市",
+      "山东省/济南",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 2,
+      "startIndex": 1,
+      "endIndex": 3
+    }
+  },
+  "DYCCB": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(37){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(山东){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(山东){1}.*\")",
+      "${r_personas_r_applyProvince}.matches(\"^.*(山东){1}.*\")"
+    ],
+    "locations": [
+      "山东省/东营",
+      "山东省/青岛市",
+      "山东省/烟台市",
+      "山东省/济南",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 2,
+      "startIndex": 1,
+      "endIndex": 3
+    }
+  },
+  "PRELOAN": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(37|61){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(山东|陕西){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(山东|陕西){1}.*\")",
+      "${r_personas_r_applyProvince}.matches(\"^.*(山东){1}.*\")"
+    ],
+    "locations": [
+      "陕西省/西安市",
+      "山东省/青岛市",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 1,
+      "startIndex": 1,
+      "endIndex": 2
+    }
+  },
+  "ZJRCBANK": {
+    "rules": [
+      "${r_personas_r_idNoTopSix}.matches(\"^(31|43|33){1}.*\")",
+      "${r_infoconverter_r_mobile_province}.matches(\"^.*(浙江|湖南){1}.*\")",
+      "${r_featurecompute_r_idProvinceFE2}.matches(\"^.*(浙江|江苏|湖南){1}.*\")",
+      "${r_personas_r_address}.matches(\"^.*(浙江|湖南){1}.*\")"
+    ],
+    "locations": [
+
+      "浙江省/杭州市",
+      "浙江省/嘉兴市",
+      "湖南省/湘潭市",
+      "以上均不是"
+    ],
+    "operation": "||",
+    "selectedRule": {
+      "defaultIndex": 2,
+      "startIndex": 1,
+      "endIndex": 3
+    }
+  }
+}

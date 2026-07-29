@@ -1,0 +1,63 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_laswwqyl",
+  "nodeName": "模块-降息计算 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_cqepgwdj",
+    "lineList": [
+      {
+        "condition": "TEMP.lendTrialScene == CONSTANTS.LEND.lendTrialSceneEnum.借款试算场景",
+        "lineKey": "line_xxgimbwe",
+        "order": 1,
+        "sourceNodeKey": "node_ncxuqpff",
+        "targetNodeKey": "node_vhyyhszx"
+      },
+      {
+        "lineKey": "line_cwmhggxn",
+        "order": 1,
+        "sourceNodeKey": "node_vhyyhszx",
+        "targetNodeKey": "node_tfslcqhw"
+      },
+      {
+        "lineKey": "line_xhjkcrgt",
+        "order": 1,
+        "sourceNodeKey": "node_tfslcqhw",
+        "targetNodeKey": "node_idpvpyeh"
+      },
+      {
+        "lineKey": "line_lccsyxgw",
+        "order": 1,
+        "sourceNodeKey": "node_idpvpyeh",
+        "targetNodeKey": "node_flibsgfp"
+      },
+      {
+        "lineKey": "line_jepsgfsr",
+        "order": 1,
+        "sourceNodeKey": "node_flibsgfp",
+        "targetNodeKey": "node_wrsmoskq"
+      },
+      {
+        "lineKey": "line_fjfpiiwe",
+        "order": 1,
+        "sourceNodeKey": "node_wrsmoskq",
+        "targetNodeKey": "node_uchefiss"
+      },
+      {
+        "condition": "TEMP.i <= INPUT.LEND.totalStage;",
+        "lineKey": "line_jthxjjoz",
+        "order": 1,
+        "sourceNodeKey": "node_uchefiss",
+        "targetNodeKey": "node_wrsmoskq"
+      },
+      {
+        "condition": "TEMP.i > INPUT.LEND.totalStage",
+        "lineKey": "line_alkkkyiy",
+        "order": 2,
+        "sourceNodeKey": "node_uchefiss",
+        "targetNodeKey": "node_wqlivzkz"
+      }
+    ],
+    "nodeList": "[拆分为 8 个子文件]"
+  }
+}

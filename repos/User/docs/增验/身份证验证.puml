@@ -1,0 +1,43 @@
+@startuml
+
+participant 用户
+participant APP
+participant userauth
+participant 用户中心
+participant 安全服务
+
+
+用户 -> APP: 输入身份证后四位
+APP -> userauth: 提交身份证验证  /userauth/addCheck/verify
+userauth -> userauth: 更新身份证认证记录
+userauth -> userauth: 检查身份证验证限频
+return
+
+alt 大于3次
+    userauth -> APP: 提示：“您的账号异常，已被锁定，请23小时后重试”
+end
+
+userauth -> 客户中心: 查询用户身份证号码
+return
+
+userauth -> userauth: 比对身份证后四位是否一致
+alt 不一致
+    userauth -> APP: 提示：“身份证号错误，剩余2次机会，请确认为本人操作，如有疑问请联系客服。”
+end
+
+userauth -> 安全服务: 生成一次性Token
+return 一次性Token
+
+userauth -> userauth: 重置限频次数
+
+userauth -> userauth: 更新身份证认证记录
+note right #DAE8FC : 业务对象:身份证认证记录
+
+userauth -> APP: 返回一次性Token
+
+APP -> userauth: 提交增验结果 /userauth/addCheck/verify
+userauth -> 安全服务: 验证一次性Token
+
+userauth -> APP: 返回验证结果
+
+@enduml

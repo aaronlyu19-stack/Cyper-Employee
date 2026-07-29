@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_xdtqholq",
+  "nodeName": "初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_xdtqholq",
+      "ruleList": [
+        {
+          "action": "//全局变量清空\nINNER.REPAY_DEDUCT.deductIndex = 0\nINNER.REPAY_DEDUCT.deductCount = 0\nINNER.REPAY_DEDUCT.stageIndex = 0\nINNER.REPAY_DEDUCT.stageCount = 0\nINNER.REPAY_DEDUCT.incomeIndex = 0\nINNER.REPAY_DEDUCT.incomeCount = 0\nINNER.REPAY_DEDUCT.incomeComponent = \"\"\nINNER.REPAY_DEDUCT.incomeComponents.Clear()\n//扣款单清空\nINNER.REPAY_DEDUCT.deductInfo.Clear()\nINNER.REPAY_DEDUCT.incomeRepayOrderList.Clear()\n//属性赋值\nINNER.REPAY_DEDUCT.deductCount = INPUT.REPAY.trialDeducts.Count()\nOUTPUT.REPAY.deduct.Clear()\n//灵活还款执行策略清空\nINNER.REPAY_DEDUCT.freePayStrategyEnums.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_xcguqavp",
+          "ruleName": "初始化",
+          "status": 1
+        },
+        {
+          "action": "INPUT.REPAY.trialDeducts = \nfrom trial in INPUT.REPAY.trialDeducts\norderby trial.order ascending",
+          "condition": "true",
+          "ruleKey": "rule_dflbuvzz",
+          "ruleName": "扣款单排序",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.freePayStrategyEnums.Append(strategy)",
+          "condition": "from strategy in INNER.REPAY_EARLYSETTLE.freePayStrategyEnums",
+          "ruleKey": "rule_nicgukdt",
+          "ruleName": "灵活还款执行策略初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zrtgotmk",
+      "rulesetName": "初始化",
+      "status": 1
+    }
+  ]
+}

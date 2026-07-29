@@ -1,0 +1,23 @@
+@startuml
+
+title 协议预签约
+
+actor 上游应用
+
+上游应用 -> payment : 协议预签约请求
+
+activate payment
+
+payment -> paygw : 调用支付渠道发起协议签约
+
+paygw -> 支付渠道 : 实际签约请求
+
+paygw <-- 支付渠道
+
+payment <-- paygw
+
+上游应用 <-- payment : 签约短信已发送
+
+deactivate payment
+
+@enduml

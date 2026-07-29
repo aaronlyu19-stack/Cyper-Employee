@@ -1,0 +1,98 @@
+@startuml
+title:还款流程
+participant loanweb
+participant hbloandeal
+participant loancore
+participant loan
+participant tradeorder
+participant repayfront
+participant cardengine
+participant repayengine
+participant payment
+participant card
+participant bankgateway
+participant creditpay
+participant couponFront
+==还款校验==
+loanweb -> hbloandeal: 立即还款，判断是否走老的还款流程（/repay/pending/repayCheckUrl）
+activate loanweb
+activate hbloandeal
+loanweb <-- hbloandeal: 返回还款校验跳转连接
+deactivate loanweb
+deactivate hbloandeal
+
+alt 待还页面
+   alt if 七日待还,显示重新签约入口
+     hbloandeal->loan: 查询是否需要现实重新签约\n loanCustomerFeignClientProxy.getCustomerByUid
+   end
+   alt 还享花处理
+       hbloandeal->loancore: 查询合同详情获得合同号 (/loancore/tnqContract)
+       activate loancore
+       hbloandeal<-loancore: 获取合同号
+       deactivate loancore
+       hbloandeal->loancore: 查询查询账单(/loancore/tntStmtQuery, \n repayStatus：U)
+       activate loancore
+       hbloandeal<-loancore: 获取账单 List<StmtListFeign>
+       deactivate loancore
+        deactivate loancore
+        hbloandeal->loancore: 查询合同详情(/loancore/tnqContract, \n Range：T)
+        activate loancore
+        hbloandeal<-loancore: 月账单是否有处理中的订单,PayFlag:Y
+        deactivate loancore
+
+    end
+    alt 账单制
+        hbloandeal -> tradeorder: 获取账单 /tradeorder/view/stageOrder/plan \n fetchPendingPlan:true,
+        hbloandeal <- tradeorder: 获取账单 返回 List<StagePlanDom> 需要筛选出非还享花的逾期，在借，处理中的分期订单
+       hbloandeal -> repayfront: 获取 分期置灰 /repayOrder/gray
+       hbloandeal <- repayfront: 获取 置灰分期信息
+    end
+
+    alt 随借随还或者轻资产需要调试算
+         hbloandeal -> repayengine: 获取试算 /repayengine/repay_trial/v2.0.0
+         hbloandeal <- repayengine: 随借随还 计算减免金额和待还金额，轻资产计算待还金额
+    end
+
+    alt zaimiFlag
+      hbloandeal -> repayengine: 获取bizSerial /lend/lend_result
+      hbloandeal <- repayengine:  从le获取bizSerial；
+      hbloandeal -> creditpay: 从creditpay获取商城订单数据；：/creditpay/creditOrder/query
+      hbloandeal <- creditpay: 是否是新商城的数据；
+    end
+    alt 全部待还
+       hbloandeal->loancore: 查询核销转让订单 loanFeignClient.getOrdersInfo
+       hbloandeal<-loancore: 核销转让订单添加到记录表内
+    end
+end
+
+alt 借还详情页面
+      hbloandeal->loan: 查询订单详情 LoanFeignClientProxy getOrdersInfo_get
+      hbloandeal<-loan: 获取订单详情
+
+      alt 轻资产
+             hbloandeal->bankgateway: 同步轻资产额度\n bankGateway 是否返回授信账户信息\n 授信额度>0: 同步轻资产额度 riskaccountengine/syncLightAssetsLimits \n
+             hbloandeal->bankgateway: 从bankgateway查询 getStageOrder
+             hbloandeal<-bankgateway: 获取订单详情
+      end
+       hbloandeal->hbloandeal:马上消费联合贷机构名称特殊展示 \n 组装 订单编号: 放款机构, 受让机构。
+       hbloandeal->bankgateway: 如果是上海银行获取上海银行二类户
+       hbloandeal->card: 获取card信息/cards/{cardId}
+       hbloandeal<-card: 拼装card信息
+       hbloandeal->lendengine: 获取借款结果信息 /lend/lend_result
+       hbloandeal<-lendengine: 借款结果
+       hbloandeal->couponFront: 根据借款使用的券， 获取券的信息 /coupon/coupon/{couponId}
+       hbloandeal<-couponFront: 借款结果，组装数据，包括合规话术：请按时还款，逾期会产生费用并上报人行征信金融信用信息基础数据库
+          alt 马上联合贷资金方自带的保险信息
+        hbloandeal->lendengine: 获取  /function/dockingResult/{orderNo} 订单附加信息，
+        hbloandeal<-lendengine: 获取 docking结果
+          hbloandeal->bankgateway:通过docking获取出资比例信息
+        end
+
+    hbloandeal->hbloandeal: 获取支付渠道\n
+
+
+
+end
+
+
+@enduml

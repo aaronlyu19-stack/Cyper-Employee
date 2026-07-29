@@ -1,0 +1,378 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_auurjjhf",
+  "nodeName": "优惠券-优惠券通用处理流程 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_wpbpicgl",
+    "lineList": [
+      {
+        "lineKey": "line_glxkgzof",
+        "order": 1,
+        "sourceNodeKey": "node_imstnako",
+        "targetNodeKey": "node_vhfngdtk"
+      },
+      {
+        "condition": "INNER.LEND_TRIAL.TEMP.lendTrialScene == lendTrialSceneEnum.放款入账场景",
+        "lineKey": "line_yyodxvec",
+        "order": 1,
+        "sourceNodeKey": "node_vhfngdtk",
+        "targetNodeKey": "node_xbqicuvx"
+      },
+      {
+        "condition": "INNER.LEND_TRIAL.TEMP.lendTrialScene != lendTrialSceneEnum.放款入账场景",
+        "lineKey": "line_jvubhnbv",
+        "order": 2,
+        "sourceNodeKey": "node_vhfngdtk",
+        "targetNodeKey": "node_rqtrrjck"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.useConditions.rebate",
+        "lineKey": "line_cobpfymg",
+        "order": 1,
+        "sourceNodeKey": "node_xbqicuvx",
+        "targetNodeKey": "node_nrmwvxxr"
+      },
+      {
+        "condition": "!INPUT.LEND.coupon.useConditions.rebate",
+        "lineKey": "line_efnxpsoz",
+        "order": 2,
+        "sourceNodeKey": "node_xbqicuvx",
+        "targetNodeKey": "node_raolpbwz"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.assetRepayChannel == CONSTANTS.assetRepayChannelEnum.资金方扣款;",
+        "lineKey": "line_wxmmpbqi",
+        "order": 1,
+        "sourceNodeKey": "node_nrmwvxxr",
+        "targetNodeKey": "node_xtjepgvq"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.assetRepayChannel == CONSTANTS.assetRepayChannelEnum.两方代扣;",
+        "lineKey": "line_aubqdlvs",
+        "order": 2,
+        "sourceNodeKey": "node_nrmwvxxr",
+        "targetNodeKey": "node_yrueqoog"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.assetRepayChannel == CONSTANTS.assetRepayChannelEnum.三方分账;",
+        "lineKey": "line_mwrwfkjl",
+        "order": 3,
+        "sourceNodeKey": "node_nrmwvxxr",
+        "targetNodeKey": "node_xvcqfvzh"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.assetRepayChannel == CONSTANTS.assetRepayChannelEnum.代收转代付;",
+        "lineKey": "line_firijpcd",
+        "order": 4,
+        "sourceNodeKey": "node_nrmwvxxr",
+        "targetNodeKey": "node_acivriox"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.assetRepayChannel == \"\";",
+        "lineKey": "line_fwnzqqgf",
+        "order": 5,
+        "sourceNodeKey": "node_nrmwvxxr",
+        "targetNodeKey": "node_bffhtgsi"
+      },
+      {
+        "lineKey": "line_cmbvwofw",
+        "order": 1,
+        "sourceNodeKey": "node_xtjepgvq",
+        "targetNodeKey": "node_bffhtgsi"
+      },
+      {
+        "lineKey": "line_xysltkvh",
+        "order": 1,
+        "sourceNodeKey": "node_yrueqoog",
+        "targetNodeKey": "node_ydsrjjhk"
+      },
+      {
+        "condition": "INPUT.LEND.bankStagePlans.Count()>0",
+        "lineKey": "line_lzojmbqp",
+        "order": 1,
+        "sourceNodeKey": "node_ydsrjjhk",
+        "targetNodeKey": "node_fucblzeg"
+      },
+      {
+        "condition": "INPUT.LEND.bankStagePlans.Count()==0",
+        "lineKey": "line_eyikwqgf",
+        "order": 2,
+        "sourceNodeKey": "node_ydsrjjhk",
+        "targetNodeKey": "node_bffhtgsi"
+      },
+      {
+        "lineKey": "line_cqvwmkml",
+        "order": 1,
+        "sourceNodeKey": "node_fucblzeg",
+        "targetNodeKey": "node_qfvrubow"
+      },
+      {
+        "lineKey": "line_pehihkpx",
+        "order": 1,
+        "sourceNodeKey": "node_qfvrubow",
+        "targetNodeKey": "node_mkvirwou"
+      },
+      {
+        "condition": "i >= INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_trsaxkei",
+        "order": 1,
+        "sourceNodeKey": "node_mkvirwou",
+        "targetNodeKey": "node_hkfiydgm"
+      },
+      {
+        "condition": "i < INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_agdzpjif",
+        "order": 2,
+        "sourceNodeKey": "node_mkvirwou",
+        "targetNodeKey": "node_qfvrubow"
+      },
+      {
+        "condition": "tempBoolean",
+        "lineKey": "line_clubnmni",
+        "order": 1,
+        "sourceNodeKey": "node_hkfiydgm",
+        "targetNodeKey": "node_bffhtgsi"
+      },
+      {
+        "condition": "tempBoolean",
+        "lineKey": "line_sineeakb",
+        "order": 2,
+        "sourceNodeKey": "node_hkfiydgm",
+        "targetNodeKey": "node_raolpbwz"
+      },
+      {
+        "lineKey": "line_ogzfabum",
+        "order": 1,
+        "sourceNodeKey": "node_xvcqfvzh",
+        "targetNodeKey": "node_ydsrjjhk"
+      },
+      {
+        "lineKey": "line_jfyitkzr",
+        "order": 1,
+        "sourceNodeKey": "node_acivriox",
+        "targetNodeKey": "node_raolpbwz"
+      },
+      {
+        "lineKey": "line_tocrrlgt",
+        "order": 1,
+        "sourceNodeKey": "node_rqtrrjck",
+        "targetNodeKey": "node_raolpbwz"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_imstnako",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_vhfngdtk",
+        "nodeName": "调用场景",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_xbqicuvx",
+        "nodeName": "是否通用流程",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_nrmwvxxr",
+        "nodeName": "判断扣款方式",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_xtjepgvq",
+        "nodeName": "资金方扣款",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_bffhtgsi",
+        "nodeName": "返现处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_bffhtgsi",
+            "ruleList": [
+              {
+                "action": "// 还原券优惠金额\nplan.principal += plan.couponPrincipal;\nplan.interest += plan.couponInterest;\nplan.warrantyFee += plan.couponWarrantyFee;\n// 返现金额赋值\nplan.schdTotRebatePrincipal = plan.couponPrincipal;\nplan.schdTotRebateInterest = plan.couponInterest;\nplan.schdTotRebateWarrantyFee = plan.couponWarrantyFee;\n// 优惠金额归零\nplan.couponPrincipal = 0;\nplan.couponInterest = 0;\nplan.couponWarrantyFee = 0;\n// 返现类型\nOUTPUT.LEND.couponEffectiveType = CONSTANTS.LEND.coupon.couponEffectiveTypeEnum.返现;",
+                "condition": "from plan in OUTPUT.LEND.trialPlans",
+                "ruleKey": "rule_tdadwiqp",
+                "ruleName": "返现处理",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_pnnvbvhu",
+            "rulesetName": "返现处理",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_yrueqoog",
+        "nodeName": "两方代扣",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_ydsrjjhk",
+        "nodeName": "是否回灌计划",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "action": "i = 0;\n// 返现标识\ntempBoolean = false;",
+        "executionMode": "ALL",
+        "nodeKey": "node_fucblzeg",
+        "nodeName": "循环初始化",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_qfvrubow",
+        "nodeName": "返现判断",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_qfvrubow",
+            "ruleList": [
+              {
+                "action": "tempBoolean = true;",
+                "condition": "// 任意分期金额小于资方金额，则返现\nINPUT.LEND.fundConfigs.rechargeType == rechargeTypeEnum.ALL_RECHARGE\n&&\nOUTPUT.LEND.trialPlans[i].amount <\nINPUT.LEND.bankStagePlans[i].amount;",
+                "ruleKey": "rule_iwejlzzx",
+                "ruleName": "返现判断（全回灌）",
+                "status": 1
+              },
+              {
+                "action": "tempBoolean = true;",
+                "condition": "// 任意分期金额小于资方金额，则返现\nINPUT.LEND.fundConfigs.rechargeType != rechargeTypeEnum.ALL_RECHARGE\n&&\nOUTPUT.LEND.trialPlans[i].principal + OUTPUT.LEND.trialPlans[i].interest <\nINPUT.LEND.bankStagePlans[i].principal + INPUT.LEND.bankStagePlans[i].interest",
+                "elseAction": "",
+                "ruleKey": "rule_gbnjfpsr",
+                "ruleName": "返现判断（非全回灌，只比较本息）",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_kiczzdsr",
+            "rulesetName": "返现判断",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "i++;",
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_mkvirwou",
+        "nodeName": "循环参数增加",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_hkfiydgm",
+        "nodeName": "券处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_raolpbwz",
+        "nodeName": "减免处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_raolpbwz",
+            "ruleList": [
+              {
+                "action": "// 返现类型\nOUTPUT.LEND.couponEffectiveType = CONSTANTS.LEND.coupon.couponEffectiveTypeEnum.减免;",
+                "condition": "true",
+                "ruleKey": "rule_kdxijreh",
+                "ruleName": "减免处理",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_tjdgoeyq",
+            "rulesetName": "减免处理",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_xvcqfvzh",
+        "nodeName": "三方/四方分账",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_acivriox",
+        "nodeName": "代收转代付",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_rqtrrjck",
+        "nodeName": "试算阶段",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 批量调账 -->
+	<bean id="r2101" class="cn.sunline.cls.own.batch.daily.s2000.R2101TxnAdjPost" scope="step"/>
+
+	<bean id="p2101" class="cn.sunline.cls.own.batch.daily.s2000.P2101TxnAdjPost" scope="step"/>
+	
+	<bean id="w2101" class="cn.sunline.batch.NullItemWriter" scope="step"/>
+</beans>
+

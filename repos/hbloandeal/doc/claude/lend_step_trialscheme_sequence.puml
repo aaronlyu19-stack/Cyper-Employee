@@ -1,0 +1,443 @@
+@startuml lend_step_trialscheme_sequence
+title 借款四步 - 试算(trialScheme)流程时序图
+skinparam maxMessageSize 200
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 10
+
+actor "客户端" as Client
+box "借款入口层" #LightBlue
+    participant "LendBizFlowProcess" as Entry
+    participant "LendRunBizFlowManage" as RunManage
+end box
+
+box "BizPlan画布引擎" #LightYellow
+    participant "画布引擎\n(PF-lendbiz..._migrate v3)" as Engine
+end box
+
+box "主流程节点" #LightGreen
+    participant "LendStepProcess\n(借款步骤处理)" as StepProc
+    participant "TrialSchemeProcess\n(借款试算)" as SchemeProc
+end box
+
+box "试算子流程节点\n(PF-subflow...162127_migrate v7)" #LightCoral
+    participant "P1AccountTypeProcess\n(轻重类型判断)" as P1
+    participant "P2SchemeLayoutProcess\n(获取页面布局)" as P2
+    participant "P3BaseRpcPrepareProcess\n(重资产RPC准备)" as P3Heavy
+    participant "P3LightBaseRpcPrepareProcess\n(轻资产RPC准备)" as P3Light
+    participant "LightTrialErrorProcess\n(轻资产异常分流)" as LightError
+    participant "P4ParallelProcess\n(组件并行化处理)" as P4
+    participant "P5DataMappingProcess\n(数据映射)" as P5
+end box
+
+box "外部服务" #WhiteSmoke
+    participant "LendRouteManage\n(路由撮合)" as Route
+    participant "LendV2ObtainDataProcessor\n(试算引擎)" as Trial
+    participant "LendV2CouponService\n(优惠券)" as Coupon
+    participant "CMS\n(组件布局)" as CMS
+    participant "Redis\n(缓存)" as Redis
+    participant "LendSchemeBaseManage\n(组件执行器)" as CompExec
+end box
+
+== 入口调用 ==
+
+Client -> Entry : trialScheme(TrialSchemeV2Req)
+activate Entry
+
+Entry -> Entry : 设置耗时流水 costTrackBizId
+Entry -> Redis : 缓存借款5.0标识 (lendV5Flag)
+Entry -> RunManage : runBizFlow(lendReq, "trialScheme")
+activate RunManage
+
+RunManage -> RunManage : 构建 LendProcessContext\nstep="trialScheme"
+RunManage -> RunManage : 获取 bizKey\n从 configs.getLendProcessBizFlowV2()\n→ "PF-lendbiz20220310141858_migrate"
+RunManage -> Engine : dealSystemPlanV2(systemPlanExecBo)
+activate Engine
+
+== 主画布执行 ==
+
+Engine -> StepProc : dealProcess(context)
+activate StepProc
+StepProc -> StepProc : 提取 step="trialScheme"\n写入 facts.lendStep
+StepProc --> Engine : SUCCESS
+deactivate StepProc
+
+Engine -> Engine : <条件分发>\nlendStep == "trialScheme"
+
+Engine -> SchemeProc : dealProcess(context)
+activate SchemeProc
+SchemeProc -> Redis : getAccountType(loanLifeToken)
+Redis --> SchemeProc : accountType
+SchemeProc -> SchemeProc : layoutSchemeGrayManage()\n→ return true (全量)
+SchemeProc -> SchemeProc : 初始化 LendSchemeLayoutInfo\n设置 facts.isLayout=true
+SchemeProc -> Redis : cacheLayoutType(true)
+SchemeProc --> Engine : SUCCESS
+deactivate SchemeProc
+
+Engine -> Engine : <条件判断>\nisLayout == true
+
+note over Engine : 进入试算布局化子流程\nPF-subflow20220413162127_migrate v7
+
+== 试算子流程 - P1 轻重类型判断 ==
+
+Engine -> P1 : dealProcess(context)
+activate P1
+P1 -> P1 : 记录试算进入流水\n(storageSchemeRecord)
+P1 -> P1 : 记录金额/还款方式/期数流水\n(storageAmountRecord)
+P1 -> P1 : 判断 accountType\n写入 facts.isHeavy
+P1 -> P1 : 读取并行灰度配置=1(全量)\n写入 facts.isParallelGray=true
+P1 --> Engine : SUCCESS
+deactivate P1
+
+Engine -> Engine : <条件分支>\nisHeavy ?
+
+alt 重资产路径 (isHeavy=true)
+
+    == 试算子流程 - P2 获取重页面布局 ==
+
+    Engine -> P2 : dealProcess(context)\n[重资产布局]
+    activate P2
+    P2 -> CMS : queryComponentListByCMS(HEAVY)
+    CMS --> P2 : 重资产组件布局列表(19个组件)
+    note right of P2
+      重资产组件列表:
+      LEND_TITLE, LEND_AMOUNT,
+      LEND_COUPON_MARKET, LEND_STAGE,
+      LEND_REPAY_METHOD, LEND_REPAY_PLAN,
+      LEND_CARD, LEND_COUPON,
+      LEND_DISCOUNT, LEND_PERSONAL,
+      LEND_OCCUPATION, LEND_VIP,
+      LEND_LOCATION, LEND_PURPOSE,
+      LEND_AGREEMENT, LEND_RATE,
+      LEND_BANK_RATE, LEND_SUBMIT_BUTTON,
+      LEND_OPEN_ACCOUNT
+    end note
+    P2 -> P2 : 初始化所有组件状态="0"(未执行)\n写入 LendSchemeLayoutInfo
+    P2 --> Engine : SUCCESS
+    deactivate P2
+
+    == 试算子流程 - P3 重资产RPC数据准备 ==
+
+    Engine -> P3Heavy : dealProcess(context)
+    activate P3Heavy
+
+    group 路由处理 dealRoute
+        P3Heavy -> Redis : 检查路由参数是否变化\n(金额/期数/还款方式/优惠券)
+        Redis --> P3Heavy : 缓存比较结果
+
+        alt 参数无变化
+            P3Heavy -> Redis : 读取上次路由缓存
+            Redis --> P3Heavy : 路由结果
+        else 参数有变化
+            P3Heavy -> Route : lendRoute(routeReq)
+            activate Route
+            Route --> P3Heavy : 路由结果\n(资金方撮合结果)
+            deactivate Route
+            P3Heavy -> Redis : 缓存路由结果
+        end
+
+        alt 路由返回 lendConvertToken (重转轻)
+            P3Heavy -> P3Heavy : 设置 facts.heavyToLight=true
+        end
+    end
+
+    group 试算与数据准备 dealTrialSchemeAndDataPrepare (并行)
+        P3Heavy -> Coupon : 【异步】obtainCouponDetailBoV2()
+        activate Coupon
+        P3Heavy -> Trial : 【主线程】obtainLendSchemeInfo(req, HEAVY)
+        activate Trial
+        Trial --> P3Heavy : 试算方案数据
+        deactivate Trial
+        Coupon --> P3Heavy : 优惠券详情
+        deactivate Coupon
+        note right of P3Heavy : 同时异步查询:\n银行卡列表 + 协议强弹
+    end
+
+    P3Heavy --> Engine : SUCCESS
+    deactivate P3Heavy
+
+    Engine -> Engine : <条件判断>\nheavyToLight ?
+
+    alt heavyToLight=true (重转轻)
+        Engine -> P5 : dealProcess(context)\n[直接数据映射]
+        activate P5
+        P5 -> P5 : TryLendV2Info\n→ 对客响应
+        P5 --> Engine : SUCCESS
+        deactivate P5
+    else heavyToLight=false (正常重资产)
+        note over Engine : → 进入组件并行化处理
+    end
+
+    == 试算子流程 - P4 重资产组件并行化处理 ==
+
+    Engine -> P4 : dealProcess(context)\n[重资产组件并行]
+    activate P4
+
+    P4 -> P4 : 获取CMS组件列表(19个组件)
+    P4 -> P4 : 读取分组配置\nparallelComponentKeyListGroup
+
+    group 重资产 - 多线程并行执行 (线程池: trialSchemeParallelThreadPool, 超时10s)
+
+        P4 -> CompExec : **线程1 (核心金额组10个)**\nLEND_TITLE(借款标题)\nLEND_AMOUNT(借款金额)\nLEND_STAGE(借多久/期数)\nLEND_REPAY_METHOD(还款方式)\nLEND_REPAY_PLAN(还款计划)\nLEND_COUPON(优惠券)\nLEND_DISCOUNT(优惠信息)\nLEND_RATE(利率展示)\nLEND_BANK_RATE(资方利率)\nLEND_OPEN_ACCOUNT(开户)
+        activate CompExec
+        note right of CompExec : 每个组件依次执行:\nQUERY_DATA(查询)\n→ HANDLE_DATA(处理)\n→ BUILD_DATA(构建)
+        CompExec --> P4 : Future<组1结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程2 (营销组1个)**\nLEND_COUPON_MARKET(营销优惠券)
+        activate CompExec
+        CompExec --> P4 : Future<组2结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程3 (银行卡+协议组3个)**\nLEND_CARD(银行卡)\nLEND_AGREEMENT(协议)\nLEND_SUBMIT_BUTTON(提交按钮)
+        activate CompExec
+        note right of CompExec #Pink : LEND_CARD → LEND_AGREEMENT\n→ LEND_SUBMIT_BUTTON\n存在依赖关系，不可拆分
+        CompExec --> P4 : Future<组3结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程4** LEND_PERSONAL(个人信息)
+        activate CompExec
+        CompExec --> P4 : Future<组4结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程5** LEND_OCCUPATION(职业信息)
+        activate CompExec
+        CompExec --> P4 : Future<组5结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程6** LEND_PURPOSE(借款用途)
+        activate CompExec
+        CompExec --> P4 : Future<组6结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程7** LEND_LOCATION(定位信息)
+        activate CompExec
+        CompExec --> P4 : Future<组7结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程8 (未分组)**\nLEND_VIP(会员权益)
+        activate CompExec
+        CompExec --> P4 : Future<组8结果>
+        deactivate CompExec
+
+    end
+
+    P4 -> P4 : Future.get(10s) 等待全部8线程完成
+    P4 -> P4 : 执行组件去重 deleteRepeatedReference()
+    P4 -> P4 : 异步校验组件数量和重复性
+
+    P4 --> Engine : SUCCESS
+    deactivate P4
+
+else 轻资产路径 (isHeavy=false)
+
+    == 试算子流程 - P2 获取轻页面布局 ==
+
+    Engine -> P2 : dealProcess(context)\n[轻资产布局]
+    activate P2
+    P2 -> CMS : queryComponentListByCMS(LIGHT)
+    CMS --> P2 : 轻资产组件布局列表(18个组件)
+    note right of P2
+      轻资产组件列表:
+      LEND_LIGHT_TITLE, LEND_AMOUNT,
+      LEND_LIGHT_DISCOUNT,
+      LEND_LIGHT_COUPON_MARKET,
+      LEND_LIGHT_STAGE,
+      LEND_LIGHT_REPAY_METHOD,
+      LEND_LIGHT_REPAY_PLAN,
+      LEND_CARD, LEND_LIGHT_BANK,
+      LEND_LIGHT_PERSONAL,
+      LEND_OCCUPATION, LEND_VIP,
+      LEND_UNION, LEND_AGREEMENT,
+      LEND_LIGHT_LOCATION,
+      LEND_PURPOSE, LEND_LIGHT_RATE,
+      LEND_SUBMIT_BUTTON
+    end note
+    P2 -> P2 : 初始化所有组件状态="0"(未执行)\n写入 LendSchemeLayoutInfo
+    P2 --> Engine : SUCCESS
+    deactivate P2
+
+    == 试算子流程 - P3 轻资产RPC数据准备 ==
+
+    Engine -> P3Light : dealProcess(context)
+    activate P3Light
+
+    P3Light -> Redis : 获取tryLend阶段路由缓存\n(TryLendV2Info)
+    Redis --> P3Light : TryLendV2Info
+
+    group 初始化轻资产数据 (分布式锁保护)
+        P3Light -> Redis : 获取分布式锁
+        P3Light -> P3Light : 解析资金方/资产ID
+        P3Light -> Redis : 缓存资金包信息
+        P3Light -> P3Light : washAgainMaxAmount()\n重新设置最大可借金额
+        P3Light -> P3Light : washAgainVipBank()\n会员资方屏蔽处理
+        P3Light -> P3Light : washAgainDefaultBank()\n重新设置默认资方卡
+        P3Light -> P3Light : washAgainDefaultStage()\n重新设置默认分期
+        P3Light -> P3Light : buildLightFixedTip()\n轻资产固定话术
+        P3Light -> Redis : 释放分布式锁
+    end
+
+    P3Light -> Trial : obtainLendSchemeInfo(req, LIGHT)
+    activate Trial
+
+    alt 试算成功
+        Trial --> P3Light : 试算方案数据
+        deactivate Trial
+        P3Light -> P3Light : 更新试算历史记录
+    else 试算异常 (特定错误码)
+        Trial --> P3Light : 异常
+        P3Light -> P3Light : 不抛异常\n写入 facts.lightTrialErrorFlag=true\n写入异常详情
+    end
+
+    P3Light --> Engine : SUCCESS
+    deactivate P3Light
+
+    Engine -> Engine : <条件判断>\nlightTrialErrorFlag ?
+
+    alt lightTrialErrorFlag=true (轻资产试算异常)
+
+        == 试算子流程 - 轻资产异常分流 ==
+
+        Engine -> LightError : dealProcess(context)
+        activate LightError
+        LightError -> LightError : 解析嵌套异常\n提取 standardErrorCode
+        LightError -> LightError : 匹配分流配置\n(lightTrialErrorRoutingConfig)
+
+        alt SHOW_LAST_TRIAL
+            LightError -> Redis : 查询上次成功试算
+            alt 有历史记录
+                LightError -> LightError : 构建展示上次试算结果
+            else 无历史记录
+                LightError -> LightError : 降级为 TOAST_ONLY
+            end
+        else JUMP_NEXT_FUND
+            LightError -> LightError : 查找未试算资方
+            alt 有可用资方
+                LightError -> LightError : 填充下一资方信息
+            else 无可用资方
+                LightError -> LightError : 降级为 ERROR_DIALOG
+            end
+        end
+
+        LightError -> LightError : 构建 LightTrialErrorInfo
+        LightError --> Engine : SUCCESS (异常分流结束)
+        deactivate LightError
+
+    else 正常 (轻资产试算成功)
+        note over Engine : → 进入组件并行化处理
+    end
+
+    == 试算子流程 - P4 轻资产组件并行化处理 ==
+
+    Engine -> P4 : dealProcess(context)\n[轻资产组件并行]
+    activate P4
+
+    P4 -> P4 : 获取CMS组件列表(18个组件)
+    P4 -> P4 : 读取分组配置\nparallelComponentKeyListGroup\n(与重资产共用同一配置,按实际组件过滤)
+
+    group 轻资产 - 多线程并行执行 (线程池: trialSchemeParallelThreadPool, 超时10s)
+
+        P4 -> CompExec : **线程1 (核心金额组-轻匹配4个)**\nLEND_AMOUNT(借款金额)\nLEND_LIGHT_STAGE→跳过(配置无此key)\nLEND_LIGHT_REPAY_METHOD→跳过\n实际: LEND_AMOUNT
+        activate CompExec
+        note right of CompExec : 分组配置按实际CMS组件列表\n做交集过滤,轻资产特有组件\n(LEND_LIGHT_*)不在分组配置中\n会归入"未分组"线程
+        CompExec --> P4 : Future<组1结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程2 (银行卡+协议组-轻匹配3个)**\nLEND_CARD(银行卡)\nLEND_AGREEMENT(协议)\nLEND_SUBMIT_BUTTON(提交按钮)
+        activate CompExec
+        CompExec --> P4 : Future<组2结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程3** LEND_OCCUPATION(职业信息)
+        activate CompExec
+        CompExec --> P4 : Future<组3结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程4** LEND_PURPOSE(借款用途)
+        activate CompExec
+        CompExec --> P4 : Future<组4结果>
+        deactivate CompExec
+
+        P4 -> CompExec : **线程5 (未分组-轻资产特有组件12个)**\nLEND_LIGHT_TITLE(轻标题)\nLEND_LIGHT_DISCOUNT(轻优惠)\nLEND_LIGHT_COUPON_MARKET(轻营销券)\nLEND_LIGHT_STAGE(轻期数)\nLEND_LIGHT_REPAY_METHOD(轻还款方式)\nLEND_LIGHT_REPAY_PLAN(轻还款计划)\nLEND_LIGHT_BANK(轻资方银行)\nLEND_LIGHT_PERSONAL(轻个人信息)\nLEND_VIP(会员权益)\nLEND_UNION(联合会员)\nLEND_LIGHT_LOCATION(轻定位)\nLEND_LIGHT_RATE(轻利率)
+        activate CompExec
+        CompExec --> P4 : Future<组5结果>
+        deactivate CompExec
+
+    end
+
+    P4 -> P4 : Future.get(10s) 等待全部线程完成
+    P4 -> P4 : 执行组件去重 deleteRepeatedReference()
+    P4 -> P4 : 异步校验组件数量和重复性
+
+    P4 --> Engine : SUCCESS
+    deactivate P4
+
+end
+
+== 试算子流程 - P5 数据映射 (重/轻 公共) ==
+
+Engine -> P5 : dealProcess(context)
+activate P5
+
+P5 -> P5 : 记录成功试算流水\n(storageSuccessSchemeRecord)
+P5 -> P5 : 设置 accountType 标记 (H/L)
+P5 -> P5 : 结果组件按 componentOrder 排序
+P5 -> P5 : 设置 needComponentProcess=true\n(前端组件化渲染标记)
+P5 -> P5 : 异步发送组件日志
+P5 -> P5 : 处理二次路由成功确认框
+P5 -> P5 : 设置借款5.1页面配置\n(银行卡固定/优惠券独立等)
+P5 -> P5 : TrialSchemeV2Resp\n→ TrialSchemeV2RespForClient
+P5 -> P5 : 设置 loanFundMode
+
+P5 --> Engine : SUCCESS
+deactivate P5
+
+== 返回 ==
+
+Engine --> RunManage : BizflowResp<LendProcessContext>
+deactivate Engine
+
+RunManage -> RunManage : dealLimitChange()\n处理额度调降场景
+RunManage -> RunManage : bizFlowException()\n异常检查
+RunManage --> Entry : BizflowResp
+deactivate RunManage
+
+Entry -> Entry : trialSchemeEnd()\n记录结束
+Entry -> Entry : 设置 bizSchemeTrackId 埋点
+Entry --> Client : TrialSchemeV2RespForClient
+deactivate Entry
+
+legend right
+  **组件并行分组配置 (prod)**
+  配置项: hbloandeal_trial_scheme_parallel_component_group
+  ----
+  **重资产 (19组件→8线程)**
+  | 线程 | 组件 |
+  | 1(核心金额) | TITLE,AMOUNT,STAGE,REPAY_METHOD,\nREPAY_PLAN,COUPON,DISCOUNT,\nRATE,BANK_RATE,OPEN_ACCOUNT |
+  | 2(营销) | COUPON_MARKET |
+  | 3(卡+协议) | CARD,AGREEMENT,SUBMIT_BUTTON |
+  | 4 | PERSONAL |
+  | 5 | OCCUPATION |
+  | 6 | PURPOSE |
+  | 7 | LOCATION |
+  | 8(未分组) | VIP |
+  ----
+  **轻资产 (18组件→5线程)**
+  | 线程 | 组件 |
+  | 1(配置匹配) | AMOUNT |
+  | 2(卡+协议) | CARD,AGREEMENT,SUBMIT_BUTTON |
+  | 3 | OCCUPATION |
+  | 4 | PURPOSE |
+  | 5(未分组) | LIGHT_TITLE,LIGHT_DISCOUNT,\nLIGHT_COUPON_MARKET,LIGHT_STAGE,\nLIGHT_REPAY_METHOD,LIGHT_REPAY_PLAN,\nLIGHT_BANK,LIGHT_PERSONAL,VIP,\nUNION,LIGHT_LOCATION,LIGHT_RATE |
+
+  **组件执行三阶段**
+  QUERY_DATA(查询数据源)
+  → HANDLE_DATA(加工处理)
+  → BUILD_DATA(构建输出)
+  ----
+  **子组件详细业务逻辑时序图**
+  重资产: lend_step_trialscheme_component_sequence.puml
+  轻资产: lend_step_trialscheme_light_component_sequence.puml
+end legend
+
+@enduml

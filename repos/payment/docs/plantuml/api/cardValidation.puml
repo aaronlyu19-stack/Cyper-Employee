@@ -1,0 +1,61 @@
+@startuml
+
+title 普通验卡请求
+
+actor 上游应用
+
+上游应用 -> payment : 普通验卡请求
+activate payment
+
+payment -> card : 获取详细卡信息
+
+|||
+
+note over payment
+ 根据条件筛选可用
+ 的验卡渠道列表
+end note
+
+note over payment
+ 选取第一个
+ 验卡渠道
+end note
+
+|||
+
+payment -> paygw : 调用验卡渠道发起验卡请求
+
+paygw -> 验卡渠道 : 实际验卡请求
+paygw <-- 验卡渠道
+
+payment <-- paygw
+|||
+
+
+alt 验卡成功
+上游应用 <-- payment : 验卡成功
+end
+
+
+alt 验卡失败
+
+note over payment
+ 选取第二个
+ 验卡渠道
+end note
+
+|||
+
+payment -> paygw : 调用验卡渠道发起验卡请求
+
+paygw -> 验卡渠道 : 实际验卡请求
+paygw <-- 验卡渠道
+
+payment <-- paygw
+
+上游应用 <-- payment : 实际验卡结果
+deactivate payment
+
+end
+
+@enduml

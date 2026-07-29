@@ -1,0 +1,55 @@
+@startuml
+title:储蓄卡列表
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant cardengine
+participant loan
+participant bankgateway
+participant card
+app -> hbloandeal: 获取用户卡列表(/card/debitCardList)
+alt 预借款
+hbloandeal -> card: 根据uid，获取用户所有卡信息，\n 包含储蓄卡和信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户所有卡信息(/cardbriefs/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 进行卡号脱敏
+app <- hbloandeal: 返回储蓄卡列表
+end
+hbloandeal -> card: 根据uid，获取用户所有卡信息，\n 包含储蓄卡和信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户所有卡信息(/cardbriefs/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> bankgateway: 根据配置，决定是否去docking问储蓄卡是否支持
+activate hbloandeal
+activate bankgateway
+hbloandeal <- bankgateway: 返回用卡是否支持信息(/querySupportBank)
+deactivate hbloandeal
+deactivate bankgateway
+hbloandeal -> cardengine: 若当前产品是还享花，获取还享花默认卡
+activate hbloandeal
+activate cardengine
+hbloandeal <- cardengine: 返回还享花默认卡(/card/debit/default_card)
+deactivate hbloandeal
+deactivate cardengine
+hbloandeal <- bankgateway: 若资方支持独立设定还卡，获取资方默认卡
+activate hbloandeal
+activate bankgateway
+hbloandeal <- bankgateway: 返回当前资方默认卡(/getDefaultCard)
+deactivate hbloandeal
+deactivate bankgateway
+hbloandeal <- loan: 若资方不支持独立设定还卡，获取还呗默认卡
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 返回还呗默认卡(/customers/{uid})
+deactivate hbloandeal
+deactivate loan
+hbloandeal -> hbloandeal: 根据默认卡信息，勾选默认卡
+hbloandeal -> hbloandeal: 进行卡号脱敏
+app <- hbloandeal: 返回储蓄卡列表
+
+@enduml

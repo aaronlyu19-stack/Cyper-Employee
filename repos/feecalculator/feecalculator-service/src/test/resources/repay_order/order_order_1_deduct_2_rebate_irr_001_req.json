@@ -1,0 +1,100 @@
+{
+  "extraInfo": {},
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "BT202202101000041",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "BT2022021010000410300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "BT2022021010000410301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "BT2022021010000410302"
+        }
+      ],
+      "uid": "e0e1c202-584e-4802-86de-4523713c32ab"
+    }
+  ],
+  "repayAmount": 102099,
+  "repayDate": "2022-03-02",
+  "trialDeducts": [
+    {
+      "bizSerial": "acadaffe-7b9c-4b9c-a100-7835fa698274",
+      "order": 1,
+      "trialAmount": 101539,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE"
+      ]
+    },
+    {
+      "bizSerial": "e99aff5f-7037-4d1b-ae40-5c2090ef8beb",
+      "order": 2,
+      "trialAmount": 1574,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "BT202202101000041": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.359900000000000,
+      "capitalIrr": 0.09000000,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": {
+        "stageCycle": "DAY",
+        "val": 30,
+        "componentsEnumList": [
+          "WARRANTY_FEE",
+          "FEE"
+        ],
+        "valType": "COUPON"
+      },
+      "couponEffectiveType": "REBATE",
+      "bankRepayPlans": null
+    }
+  }
+}

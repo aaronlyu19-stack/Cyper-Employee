@@ -1,0 +1,43 @@
+@startuml
+title 审批流程
+
+actor actorfront
+participant payment
+participant bpm
+participant MQ
+participant bizflow
+participant 审批流发起系统
+participant DB
+
+
+actorfront -> payment: bpm审批
+
+payment -> payment: 审批前置
+
+group 审批申请
+    alt 外部审批流
+        payment <-- 审批流发起系统: 同步终态审批结果到 payment【payment jar包对外提供回调接口】
+        payment -> DB: 终态审批结果 insert bpm_trans
+    end
+    alt 内部审批流
+        payment -> bpm: 审批接口【通过trade-common jar 包装的 bpm 方法调用】
+        payment -> DB: bpm审批流水：待审核, insert bpm_trans
+    end
+end
+
+group 审批结果查询【bpm不提供主动查询接口,审批结果同步依赖其结果消息】
+    payment -> DB: 审批结果, select bpm_trans
+    alt 终态
+        payment -> payment: 构建审批结果参数
+    end
+    alt 非终态
+        payment -> bizflow: PAUSED
+    end
+end
+
+group bpm审批结果消息处理逻辑【内部审批流】
+    bpm -> MQ: 发送审批结果消息
+    payment <-- MQ: 收到审批结果消息
+    payment -> DB: 审批结果更新, bpm_trans【通过trade-common jar提供的方法操作】
+end
+@enduml

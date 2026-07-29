@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_xbdrvfwi",
+  "nodeName": "剩余息费分配-不收取",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_xbdrvfwi",
+      "ruleList": [
+        {
+          "action": "// 利息调增，保费调减，总金额不变;调增为负调减为正\n\n// 剩余保费调整值\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjWarrantyFee = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt,plan.componentAmountMap.WARRANTY_FEE.amount);\n// 剩余利息调整值\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjFee = -INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjWarrantyFee;",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo+1",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ujirljuq",
+          "ruleName": "剩余息费计算-不收取",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_yublrqyk",
+      "rulesetName": "剩余息费计算-不收取",
+      "status": 1
+    }
+  ]
+}

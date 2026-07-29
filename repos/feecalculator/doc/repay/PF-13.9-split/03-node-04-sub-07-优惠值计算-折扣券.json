@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dwbquktv",
+  "nodeName": "优惠值计算-折扣券",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dwbquktv",
+      "ruleList": [
+        {
+          "action": "//优惠金额\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.disCoupFee = 0.01 * INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.FEE.leftAmount *\nINPUT.REPAY.repayCoupon.rate\n\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee = roundHalfUp(INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.disCoupFee,0)\n\n//优惠折扣金额\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee = \nMin((INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.FEE.leftAmount - \nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee), \nINNER.REPAY_COUPON.couponValue)\n//优惠券金额更新\nINNER.REPAY_COUPON.couponValue -= INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee",
+          "condition": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Contains(CONSTANTS.REPAY.componentType.FEE)",
+          "ruleKey": "rule_pjkhlyto",
+          "ruleName": "优惠利息值计算",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.disCoupWarranty = 0.01 * INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.WARRANTY_FEE.leftAmount *\nINPUT.REPAY.repayCoupon.rate\n\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty = roundHalfUp(INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.disCoupWarranty,0)\n\n//担保费优惠金额\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty = \nMin((INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.WARRANTY_FEE.leftAmount -\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty), \nINNER.REPAY_COUPON.couponValue)\n\n//优惠券金额更新\nINNER.REPAY_COUPON.couponValue -= INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty",
+          "condition": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+          "ruleKey": "rule_lqbszkdl",
+          "ruleName": "优惠担保费值计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_pkbnhdky",
+      "rulesetName": "优惠值变动-折扣券",
+      "status": 1
+    }
+  ]
+}

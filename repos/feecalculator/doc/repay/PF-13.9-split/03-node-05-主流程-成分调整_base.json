@@ -1,0 +1,63 @@
+{
+  "decisionFlowKey": "subFlow_lvhgftaj",
+  "lineList": [
+    {
+      "lineKey": "line_dodliect",
+      "order": 1,
+      "sourceNodeKey": "node_nlrrnffo",
+      "targetNodeKey": "node_urvfqilf"
+    },
+    {
+      "lineKey": "line_mzkjksig",
+      "order": 1,
+      "sourceNodeKey": "node_urvfqilf",
+      "targetNodeKey": "node_yuqqjyoy"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.ALL_RECHARGE ||\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE",
+      "lineKey": "line_ochccdwf",
+      "order": 1,
+      "sourceNodeKey": "node_yuqqjyoy",
+      "targetNodeKey": "node_hzazezwi"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.SH_NORMAL ||\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_ONE ||\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_TOW ||\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE_NORMAL",
+      "lineKey": "line_ksyqciug",
+      "order": 2,
+      "sourceNodeKey": "node_yuqqjyoy",
+      "targetNodeKey": "node_ihxibiuh"
+    },
+    {
+      "lineKey": "line_kvugvvvn",
+      "order": 1,
+      "sourceNodeKey": "node_hzazezwi",
+      "targetNodeKey": "node_itvgelzi"
+    },
+    {
+      "lineKey": "line_ssibyaei",
+      "order": 1,
+      "sourceNodeKey": "node_itvgelzi",
+      "targetNodeKey": "node_hkkrxzhp"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderNum < INNER.REPAY_EARLYSETTLE.orderTotNum",
+      "lineKey": "line_vwkqosdq",
+      "order": 1,
+      "sourceNodeKey": "node_hkkrxzhp",
+      "targetNodeKey": "node_yuqqjyoy"
+    },
+    {
+      "condition": "true",
+      "lineKey": "line_bpfzwcsy",
+      "order": 2,
+      "sourceNodeKey": "node_hkkrxzhp",
+      "targetNodeKey": "node_jpligjvd"
+    },
+    {
+      "lineKey": "line_mlyrcepc",
+      "order": 1,
+      "sourceNodeKey": "node_ihxibiuh",
+      "targetNodeKey": "node_itvgelzi"
+    }
+  ]
+}

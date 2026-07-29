@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_czekbcom",
+  "nodeName": "计算使用天数",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_czekbcom",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate,INPUT.REPAY.repayDate)+1",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+          "ruleKey": "rule_xrfscnmz",
+          "ruleName": "首期计算",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate,INPUT.REPAY.repayDate)",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo > 1",
+          "ruleKey": "rule_agywizey",
+          "ruleName": "非首期计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_knohnalz",
+      "rulesetName": "计算使用天数",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,1204 @@
+[
+  //分期制
+  // 0 无保费
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 1 有保费
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 2 无保费 首期息费减免券
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon":{
+      "couponId":"e79efb8c1493401-250715025578483712",
+      "couponTypeEnum":"INTEREST",
+      "useConditions":"[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":24}]",
+      "value":20
+    }
+  },
+  // 3 有保费 首期息费减免券
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon":{
+      "couponId":"e79efb8c1493401-250715025578483712",
+      "couponTypeEnum":"INTEREST",
+      "useConditions":"[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":24}]",
+      "value":20
+    }
+  },
+  // 4 无保费 利率折扣券(有面额) 超面额
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"5\"}]",
+      "value": 50
+    }
+  },
+  // 5 有保费 利率折扣券(有面额) 超面额
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"5\",\"rebate\":false,\"effectiveComponentList\":[\"FEE\",\"WARRANTY_FEE\"]}]",
+      "value": 50
+    }
+  },
+  // 6 无保费 交易满减券
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "TRADE_FULL_MINUS",
+      "useConditions": "[{\"maxTrade\":51,\"fenToYuanValue\":\"0.5\",\"minTrade\":8,\"minTradeStage\":1,\"maxTradeStage\":3}]",
+      "value": 50
+    }
+  },
+  // 7 有保费 交易满减券
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "TRADE_FULL_MINUS",
+      "useConditions": "[{\"maxTrade\":51,\"fenToYuanValue\":\"0.5\",\"minTrade\":8,\"minTradeStage\":1,\"maxTradeStage\":3}]",
+      "value": 50
+    }
+  },
+  // 8 无保费 利息优惠券(息费折扣)
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT",
+      "useConditions": "[{\"minTrade\":10,\"maxTrade\":55,\"minTradeStage\":1,\"maxTradeStage\":3,\"mallPayRange\":\"ALL\",\"discountRatio\":\"60%\",\"discountRatioValue\":\"60\",\"offerType\":\"RATEOUT\",\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"redeemAmtMaxLimit\":1}]",
+      "value": 0
+    }
+  },
+  // 9 无保费 利息优惠券(息费直减)
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT",
+      "useConditions": "[{\"minTrade\":10,\"maxTrade\":55,\"minTradeStage\":1,\"maxTradeStage\":3,\"mallPayRange\":\"ALL\",\"discountRatio\":\"60%\",\"discountRatioValue\":\"60\",\"offerType\":\"RATECUT\",\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"redeemAmtMaxLimit\":1}]",
+      "value": 2
+    }
+  },
+  // 10 有保费 利息优惠券(息费折扣)
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT",
+      "useConditions": "[{\"minTrade\":10,\"maxTrade\":55,\"minTradeStage\":1,\"maxTradeStage\":3,\"mallPayRange\":\"ALL\",\"discountRatio\":\"60%\",\"discountRatioValue\":\"60\",\"offerType\":\"RATEOUT\",\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"redeemAmtMaxLimit\":1}]",
+      "value": 0
+    }
+  },
+  // 11 有保费 利息优惠券(息费直减)
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT",
+      "useConditions": "[{\"minTrade\":10,\"maxTrade\":55,\"minTradeStage\":1,\"maxTradeStage\":3,\"mallPayRange\":\"ALL\",\"discountRatio\":\"60%\",\"discountRatioValue\":\"60\",\"offerType\":\"RATECUT\",\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"redeemAmtMaxLimit\":1}]",
+      "value": 2
+    }
+  },
+  // 12 无保费 免息券(新)
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "5b7308f9fba5418-286563065552666624",
+      "couponTypeEnum": "INTEREST_FREE_NEW",
+      "useConditions": "[{\"applyToBizTypes\":[\"CASH\"],\"minLoan\":50,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"freeDays\":\"5\"}]",
+      "value": 0
+    }
+  },
+  // 13 有保费 免息券(新)
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "5b7308f9fba5418-286563065552666624",
+      "couponTypeEnum": "INTEREST_FREE_NEW",
+      "useConditions": "[{\"applyToBizTypes\":[\"CASH\"],\"minLoan\":50,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"freeDays\":\"5\"}]",
+      "value": 0
+    }
+  },
+  // 14 无保费 固定利率券
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "0adbddd2c45a4d2-286907471652687872",
+      "couponTypeEnum": "FIXED_RATE_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"fixedRate\":\"10.00%\"}]",
+      "value": 0
+    }
+  },
+  // 15 有保费 固定利率券
+  {
+    "annualFeeRate":0.20,
+    "assetId":"FOCUS_LOAN",
+    "bank":"FOCUS_LOAN",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "0adbddd2c45a4d2-286907471652687872",
+      "couponTypeEnum": "FIXED_RATE_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"fixedRate\":\"10.00%\"}]",
+      "value": 0
+    }
+  },
+  // 16 无保费 利率折扣券(无面额上限)
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "c0392b3bf972448-286226115897552896",
+      "couponTypeEnum": "INTEREST_RATE_DISCOUNT",
+      "useConditions": "[{\"applyToBizTypes\":[\"ENJOY_PAY\",\"CASH\"],\"minTrade\":1,\"maxTrade\":1000,\"minTradeStage\":1,\"maxTradeStage\":12,\"tradeTypes\":[\"DCP_FLASH_PAY\",\"DCP_MARKET_PAY\"],\"dcpAccountTypes\":[\"BXBANK\"],\"dcpPayChannels\":[\"WXPAY\",\"UNIONPAY\",\"ALIPAY\"],\"dcpSupportMerchantType\":\"ALL\",\"dcpSupportMerchants\":[\"ALL\"],\"mallPayRange\":\"ALL\",\"minLoan\":0,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"discountRatio\":\"5%\",\"discountRatioValue\":\"5\",\"discountRatioLimit\":\"5%\",\"discountRatioLimitValue\":\"5\"}]",
+      "value": 0
+    }
+  },
+  // 17 有保费 利率折扣券(无面额上限)
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "c0392b3bf972448-286226115897552896",
+      "couponTypeEnum": "INTEREST_RATE_DISCOUNT",
+      "useConditions": "[{\"applyToBizTypes\":[\"ENJOY_PAY\",\"CASH\"],\"minTrade\":1,\"maxTrade\":1000,\"minTradeStage\":1,\"maxTradeStage\":12,\"tradeTypes\":[\"DCP_FLASH_PAY\",\"DCP_MARKET_PAY\"],\"dcpAccountTypes\":[\"BXBANK\"],\"dcpPayChannels\":[\"WXPAY\",\"UNIONPAY\",\"ALIPAY\"],\"dcpSupportMerchantType\":\"ALL\",\"dcpSupportMerchants\":[\"ALL\"],\"mallPayRange\":\"ALL\",\"minLoan\":0,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"discountRatio\":\"5%\",\"discountRatioValue\":\"5\",\"discountRatioLimit\":\"5%\",\"discountRatioLimitValue\":\"5\"}]",
+      "value": 0
+    }
+  },
+  // 18 有保费 定价低于资金成本
+  {
+    "annualFeeRate":0.05,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 19 无保费非资方回灌 利率折扣券 折扣利率低于资金成本
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"5\"}]",
+      "value": 50
+    }
+  },
+  // 20 无保费非资方回灌 利率折扣券(有面额) 未超券面额
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"50\"}]",
+      "value": 50
+    }
+  },
+  // 21 有保费资方回灌 资方试算 利率折扣券(有面额) 未超券面额
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"50\"}]",
+      "value": 50
+    }
+  },
+  // 22 有保费非资方回灌 月末放款调整第一期保费 减一日息
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1622446985000,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+
+  //账单制
+  // 23 无保费非资方回灌
+  {
+    "accountConfig": {
+      "outAccountDay": 1,
+      "repayDay": 5
+    },
+    "annualFeeRate": 0.07,
+    "assetId": "FOCUS_LOAN",
+    "bank": "FOCUS_LOAN",
+    "businessType": "ECOM_PAY",
+    "lendDate": 1618824474000,
+    "principal": 100000,
+    "productCd": "ECOM_PAY",
+    "productGroupCd": "DCP_GROUP",
+    "productSubCd": "STORE_PAY_3",
+    "totalStage": 3,
+    "uid": "aasdaasdadadasdad"
+  },
+  // 24 有保费非资方回灌
+  {
+    "accountConfig": {
+      "outAccountDay": 1,
+      "repayDay": 5
+    },
+    "annualFeeRate": 0.20,
+    "assetId": "FOCUS_LOAN",
+    "bank": "FOCUS_LOAN",
+    "businessType": "ECOM_PAY",
+    "lendDate": 1618824474000,
+    "principal": 100000,
+    "productCd": "ECOM_PAY",
+    "productGroupCd": "DCP_GROUP",
+    "productSubCd": "STORE_PAY_3",
+    "totalStage": 3,
+    "uid": "aasdaasdadadasdad"
+  },
+
+  //一次性还本息
+  // 25 无保费非资方回灌
+  {
+    "accountConfig": {
+      "outAccountDay": 1,
+      "repayDay": 5
+    },
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CT_GROUP",
+    "productSubCd":"CT_NET_EASE_1",
+    "totalStage":1,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 26 有保费非资方回灌
+  {
+    "accountConfig": {
+      "outAccountDay": 1,
+      "repayDay": 5
+    },
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CT_GROUP",
+    "productSubCd":"CT_NET_EASE_1",
+    "totalStage":1,
+    "uid":"12caf7405-0506-4b83-83be-1046deccc566"
+  },
+
+
+  /*
+   * 贷后
+   */
+  //订单制
+  // 27 无保费 资方回灌 资方试算 本息回灌
+  {
+    "annualFeeRate":0.1,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "bankStagePlans": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3
+      }
+    ]
+  },
+  // 28 有保费 资方回灌 资方试算 本息回灌
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "bankStagePlans": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1,
+        "warrantyFee": 628
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2,
+        "warrantyFee": 628
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3,
+        "warrantyFee": 628
+      }
+    ]
+  },
+  // 29 无保费 资方回灌 资方试算 全回灌
+  {
+    "annualFeeRate":0.07,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "bankStagePlans": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3
+      }
+    ]
+  },
+  // 30 有保费 资方回灌 资方试算 全回灌
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "bankStagePlans": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3,
+        "warrantyFee": 728
+      }
+    ]
+  },
+  // 31 无保费非资方回灌 利率折扣券(有面额) 超券面额
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"7\"}]",
+      "value": 1
+    }
+  },
+  // 32 有保费非资方回灌 利率折扣券(有面额) 超券面额
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":12,\"discountRatio\":\"30%\",\"discountRatioValue\":\"30\",\"redeemAmtMaxLimit\":\"7\"}]",
+      "value": 30
+    }
+  },
+  // 33 无保费 资方试算 本息回灌
+  {
+    "annualFeeRate":0.1,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 34 有保费 资方试算 本息回灌
+  {
+    "annualFeeRate":0.16,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+
+  // 35 有保费 月末放款调整第一期保费
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1622446985000,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 36 有保费 减一日息
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1621064585000,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566"
+  },
+  // 37 有保费 资方回灌 全回灌 利率折扣券(无面额上限)
+  {
+    "annualFeeRate":0.30,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "c0392b3bf972448-286226115897552896",
+      "couponTypeEnum": "INTEREST_RATE_DISCOUNT",
+      "useConditions": "[{\"applyToBizTypes\":[\"ENJOY_PAY\",\"CASH\"],\"minTrade\":1,\"maxTrade\":1000,\"minTradeStage\":1,\"maxTradeStage\":12,\"tradeTypes\":[\"DCP_FLASH_PAY\",\"DCP_MARKET_PAY\"],\"dcpAccountTypes\":[\"BXBANK\"],\"dcpPayChannels\":[\"WXPAY\",\"UNIONPAY\",\"ALIPAY\"],\"dcpSupportMerchantType\":\"ALL\",\"dcpSupportMerchants\":[\"ALL\"],\"mallPayRange\":\"ALL\",\"minLoan\":0,\"maxLoan\":50000,\"minStages\":1,\"maxStages\":12,\"discountRatio\":\"5%\",\"discountRatioValue\":\"5\",\"discountRatioLimit\":\"5%\",\"discountRatioLimitValue\":\"5\"}]",
+      "value": 0
+    },
+    "bankStagePlans": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3,
+        "warrantyFee": 728
+      }
+    ]
+  },
+  // 38
+  {"annualFeeRate":0.273,"assetId":"FBBANK","bank":"CCICBANK","businessType":"CASH","coupon":{"couponId":"c10708a02d334d9-308426618485768192","couponTypeEnum":"INTEREST_DISCOUNT_COUPON","useConditions":"[{\"redeemAmtMaxLimit\":\"10\",\"minLoan\":1000,\"maxLoan\":100000,\"minStages\":6,\"maxStages\":24,\"discountRatioValue\":\"20\",\"applyToBizTypes\":[\"BALANCE_TRANSFER\",\"CASH\",\"HUGE_LOAN\",\"BUSINESS_LOAN\"],\"paymentSet\":{},\"discountRatio\":\"20%\"}]","value":10},"lendDate":1624583417886,"principal":100000,"productCd":"CASH","productGroupCd":"CASH_GROUP","productSubCd":"CASH_12","totalStage":12,"uid":"c10708a0-2d33-4d9a-8507-56302bbc9311"},
+  // 39
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon":{
+      "couponId":"e79efb8c1493401-250715025578483712",
+      "couponTypeEnum":"INTEREST",
+      "useConditions":"[{\"minLoan\":0,\"maxLoan\":50000,\"minStages\":3,\"maxStages\":24}]",
+      "value":20
+    }
+  },
+  // 40
+  {
+    "annualFeeRate":0.20,
+    "assetId":"XZTRUST_1",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "lendDate":1618477768118,
+    "principal":100000,
+    "productCd":"CASH",
+    "productGroupCd":"CASH_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"2caf7405-0506-4b83-83be-1046deccc566",
+    "coupon": {
+      "couponId": "ee7c3e9d73814f1-284407556078780416",
+      "couponTypeEnum": "INTEREST_DISCOUNT",
+      "useConditions": "[{\"minTrade\":10,\"maxTrade\":55,\"minTradeStage\":1,\"maxTradeStage\":3,\"mallPayRange\":\"ALL\",\"discountRatio\":\"60%\",\"discountRatioValue\":\"60\",\"offerType\":\"RATECUT\",\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"redeemAmtMaxLimit\":1}]",
+      "value": 8
+    }
+  },
+// 41 全回灌+入场场景+折扣券+资方试算+跨日(试算返回应还款日与回灌不一致)
+  {
+    "annualFeeRate": 0.3599,
+    "assetId": "HAIERCFC_FR",
+    "bank": "HAIERCFC",
+    "bankStagePlans": [{
+      "interest": 17150,
+      "principal": 91426,
+      "repaymentDate": 1635264000000,
+      "stageNo": 1,
+      "warrantyFee": 0
+    }, {
+      "interest": 14492,
+      "principal": 94084,
+      "repaymentDate": 1637942400000,
+      "stageNo": 2,
+      "warrantyFee": 0
+    }, {
+      "interest": 11758,
+      "principal": 96818,
+      "repaymentDate": 1640534400000,
+      "stageNo": 3,
+      "warrantyFee": 0
+    }, {
+      "interest": 8943,
+      "principal": 99633,
+      "repaymentDate": 1643212800000,
+      "stageNo": 4,
+      "warrantyFee": 0
+    }, {
+      "interest": 6047,
+      "principal": 102529,
+      "repaymentDate": 1645891200000,
+      "stageNo": 5,
+      "warrantyFee": 0
+    }, {
+      "interest": 3067,
+      "principal": 105510,
+      "repaymentDate": 1648310400000,
+      "stageNo": 6,
+      "warrantyFee": 0
+    }],
+    "businessType": "CASH",
+    "coupon": {
+      "couponId": "6f5bcd9127a449d-343952056823558144",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"redeemAmtMaxLimit\":\"20\",\"minLoan\":5000,\"maxLoan\":100000,\"minStages\":6,\"maxStages\":24,\"discountRatioValue\":\"20\",\"applyToBizTypes\":[\"BALANCE_TRANSFER\",\"CASH\",\"HUGE_LOAN\",\"BUSINESS_LOAN\"],\"paymentSet\":{},\"discountRatio\":\"20%\"}]",
+      "value": 20
+    },
+    "lendDate": "2021-09-30",
+    "lendTrialScene": "LEND_INCOME",
+    "principal": 590000,
+    "productCd": "CASH",
+    "productGroupCd": "CASH_GROUP",
+    "productSubCd": "CASH_6",
+    "totalStage": 6,
+    "uid": "6f5bcd91-27a4-49d9-b729-ce9f8aa73857"
+  },// 42 入场场景+折扣券+有保费
+  {
+    "annualFeeRate": 0.3599,
+    "assetId": "TEST_YJQ",
+    "bank": "TEST_YJQ",
+    "lendDate": "2021-09-30",
+    "principal": 590000,
+    "bankStagePlans": [{
+      "interest": 3245,
+      "principal": 96990,
+      "repaymentDate": 1635264000000,
+      "stageNo": 1,
+      "warrantyFee": 0
+    }, {
+      "interest": 2712,
+      "principal": 97523,
+      "repaymentDate": 1637942400000,
+      "stageNo": 2,
+      "warrantyFee": 0
+    }, {
+      "interest": 2175,
+      "principal": 98060,
+      "repaymentDate": 1640534400000,
+      "stageNo": 3,
+      "warrantyFee": 0
+    }, {
+      "interest": 1636,
+      "principal": 98599,
+      "repaymentDate": 1643212800000,
+      "stageNo": 4,
+      "warrantyFee": 0
+    }, {
+      "interest": 1094,
+      "principal": 99141,
+      "repaymentDate": 1645891200000,
+      "stageNo": 5,
+      "warrantyFee": 0
+    }, {
+      "interest": 548,
+      "principal": 99687,
+      "repaymentDate": 1648310400000,
+      "stageNo": 6,
+      "warrantyFee": 0
+    }],
+    "businessType": "CASH",
+    "coupon": {
+      "couponId": "6f5bcd9127a449d-343952056823558144",
+      "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+      "useConditions": "[{\"redeemAmtMaxLimit\":\"20\",\"minLoan\":5000,\"maxLoan\":100000,\"minStages\":6,\"maxStages\":24,\"discountRatioValue\":\"20\",\"applyToBizTypes\":[\"BALANCE_TRANSFER\",\"CASH\",\"HUGE_LOAN\",\"BUSINESS_LOAN\"],\"paymentSet\":{},\"discountRatio\":\"20%\"}]",
+      "value": 20
+    },
+    "lendTrialScene": "LEND_INCOME",
+    "productCd": "CASH",
+    "productGroupCd": "CASH_GROUP",
+    "productSubCd": "CASH_6",
+    "totalStage": 6,
+    "uid": "6f5bcd91-27a4-49d9-b729-ce9f8aa73857"
+  },// 43 灵活还款常规场景
+  {
+    "annualFeeRate": 0.179925,
+    "assetId": "FOCUS_LOAN_LHHK",
+    "bank": "FOCUS_LOAN",
+    "businessType": "CASH",
+    "lendDate": "2022-06-07",
+    "lendTrialScene": "LEND_TRIAL",
+    "principal": 83497,
+    "productCd": "CASH_FREE_REPAY",
+    "productGroupCd": "DEFAULT_ORDER_GROUP",
+    "productSubCd": "CASH_FREE_REPAY_12",
+    "totalStage": 5,
+    "uid": "279e24eb-0c00-4ba9-8feb-f74796a89f2c"
+  },// 44 券配置页面试算
+  {
+    "annualFeeRate":0.3599,
+    "assetId":"FOCUS_LOAN_ZHX",
+    "bank":"FOCUS_LOAN",
+    "businessType":"CASH",
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.1199,
+    "principal":50000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_3",
+    "totalStage":3,
+    "uid":"6b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 45 有保费，息费券，前1期，打折，面额10元，不超上限
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":1,\"offerType\":\"RATEOUT\",\"redeemAmtMaxLimit\":10,\"interestDiscount\":75}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.1,
+    "principal":48099,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 46 息费券减免，前3期，1折，面额22元超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":3,\"offerType\":\"RATEOUT\",\"redeemAmtMaxLimit\":22,\"interestDiscount\":10}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 47 有保费，非回灌，息费券减免，前3期，免息额度1500元，面额25元不超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":3,\"offerType\":\"LIMITCUT\",\"redeemAmtMaxLimit\":25,\"interestDiscount\":10,\"redeemLimitAmt\":1500}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 48 有保费，非回灌，息费券减免，前3期，免息额度3000元(超借款金额)，面额25元超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":3,\"offerType\":\"LIMITCUT\",\"redeemAmtMaxLimit\":25,\"interestDiscount\":10,\"redeemLimitAmt\":3000}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 49 有保费，非回灌，息费券减免，前3期，免息额度3000元(超借款金额)，面额100元不超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":3,\"offerType\":\"LIMITCUT\",\"redeemAmtMaxLimit\":100,\"interestDiscount\":10,\"redeemLimitAmt\":3000}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 50 有保费，非回灌，息费券减免，后7期(实际只有6期), 按期数，面额100元不超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"BACK\",\"offerPeriods\":7,\"offerType\":\"PERIODCUT\",\"redeemAmtMaxLimit\":100,\"interestDiscount\":10}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 51 有保费，非回灌，息费券减免，后2期, 按期数，面额10元超上限，同时优惠到保费、利息
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"BACK\",\"offerPeriods\":2,\"offerType\":\"PERIODCUT\",\"redeemAmtMaxLimit\":10}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 52 有保费，非回灌，息费券减免，前2期, 免息10天(首期30天)，面额100元不超上限
+  {
+    "annualFeeRate":0.24,
+    "assetId":"XZTRUST",
+    "bank":"XZTRUST",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":2,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"
+    },
+    "lendDate":"2022-09-02",
+    "lendTrialScene":"COUPON_TRIAL",
+    "fundRate":0.07,
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 53 有保费，非回灌，息费券减免，前10期(02-01申请，首期28天，次期31天), 免息10天，面额100元不超上限
+  {
+    "annualFeeRate":0.24,
+    "assetId":"TEST_YJQ",
+    "bank":"TEST_YJQ",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"
+    },
+    "lendDate":"2022-02-01",
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 54 有保费，非回灌，减一日息，息费券减免，前10期(12-31申请，减一日息后月份变化，每期天数：31、28、31、、), 免息10天，面额100元不超上限
+  {
+    "annualFeeRate":0.24,
+    "assetId":"TEST_YJQ",
+    "bank":"TEST_YJQ",
+    "businessType":"CASH",
+    "coupon":{
+      "couponId":"37f18945aa1743b-467346244443668480",
+      "couponTypeEnum":"YHQ_INTEREST",
+      "useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"
+    },
+    "lendDate":"2022-12-31",
+    "principal":250000,
+    "productCd":"CASH",
+    "productGroupCd":"DEFAULT_ORDER_GROUP",
+    "productSubCd":"CASH_6",
+    "totalStage":6,
+    "uid":"3b6ef32c-033c-4d8d-9098-72211022a424"
+  },// 55 无保费，全回灌，息费券返现，前10期, 免息10天，面额100元不超上限
+  {"annualFeeRate":0.24,"assetId1":"TEST_YJQ","bank1":"TEST_YJQ","fundRate":0.07,"lendTrialScene":"LEND_TRIAL","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"},"lendDate":"2022-12-31","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424","bankStagePlans":[{"interest":5000,"principal":39631,"repaymentDate":1675094400000,"stageNo":1,"warrantyFee":0},{"interest":4207,"principal":40424,"repaymentDate":1677513600000,"stageNo":2,"warrantyFee":0},{"interest":3399,"principal":41232,"repaymentDate":1680192000000,"stageNo":3,"warrantyFee":0},{"interest":2574,"principal":42057,"repaymentDate":1682784000000,"stageNo":4,"warrantyFee":0},{"interest":1733,"principal":42898,"repaymentDate":1685462400000,"stageNo":5,"warrantyFee":0},{"interest":875,"principal":43758,"repaymentDate":1688054400000,"stageNo":6,"warrantyFee":0}]}
+  ,// 56 无保费，全回灌，息费券返现，前10期, 免息10天，面额100元不超上限
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","fundRate":0.07,"lendTrialScene":"LEND_INCOME","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"},"lendDate":"2022-12-31","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424","bankStagePlans":[{"interest":5000,"principal":39631,"repaymentDate":1675094400000,"stageNo":1,"warrantyFee":0},{"interest":4207,"principal":40424,"repaymentDate":1677513600000,"stageNo":2,"warrantyFee":0},{"interest":3399,"principal":41232,"repaymentDate":1680192000000,"stageNo":3,"warrantyFee":0},{"interest":2574,"principal":42057,"repaymentDate":1682784000000,"stageNo":4,"warrantyFee":0},{"interest":1733,"principal":42898,"repaymentDate":1685462400000,"stageNo":5,"warrantyFee":0},{"interest":875,"principal":43758,"repaymentDate":1688054400000,"stageNo":6,"warrantyFee":0}]}
+  ,// 57 有保费，全回灌，息费券返现，前10期, 免息10天，面额100元不超上限
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","fundRate":0.07,"lendTrialScene1":"LEND_INCOME","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"},"lendDate":"2022-12-31","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424","bankStagePlans":[{"interest":1458,"principal":41063,"repaymentDate":1675094400000,"stageNo":1,"warrantyFee":2110},{"interest":1219,"principal":41302,"repaymentDate":1677513600000,"stageNo":2,"warrantyFee":2110},{"interest":978,"principal":41543,"repaymentDate":1680192000000,"stageNo":3,"warrantyFee":2110},{"interest":736,"principal":41785,"repaymentDate":1682784000000,"stageNo":4,"warrantyFee":2110},{"interest":492,"principal":42029,"repaymentDate":1685462400000,"stageNo":5,"warrantyFee":2110},{"interest":247,"principal":42278,"repaymentDate":1688054400000,"stageNo":6,"warrantyFee":2108}]}
+  ,// 58 有保费，全回灌，息费券返现，前10期, 免息10天，面额100元不超上限
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","fundRate":0.07,"lendTrialScene":"LEND_INCOME","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10}]"},"lendDate":"2022-12-31","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424","bankStagePlans":[{"interest":1458,"principal":41063,"repaymentDate":1675094400000,"stageNo":1,"warrantyFee":2110},{"interest":1219,"principal":41302,"repaymentDate":1677513600000,"stageNo":2,"warrantyFee":2110},{"interest":978,"principal":41543,"repaymentDate":1680192000000,"stageNo":3,"warrantyFee":2110},{"interest":736,"principal":41785,"repaymentDate":1682784000000,"stageNo":4,"warrantyFee":2110},{"interest":492,"principal":42029,"repaymentDate":1685462400000,"stageNo":5,"warrantyFee":2110},{"interest":247,"principal":42278,"repaymentDate":1688054400000,"stageNo":6,"warrantyFee":2108}]}
+  ,// 59 有保费，非回灌，息费券减免，实际借6期，优惠前10期(02-01申请，首期28天，次期31天), 免息10天，面额50元,超上限
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":50,\"freeDays\":10,\"redeemType\":\"TOTAL\"}]"},"lendDate":"2022-02-01","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+  ,// 60 有保费，非回灌，减一日息，息费券减免，前10期(12-31申请，减一日息后月份变化，每期天数：31、28、31、、), 免息10天，面额100元不超上限
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":10,\"offerType\":\"DAYSCUT\",\"redeemAmtMaxLimit\":100,\"freeDays\":10,\"redeemType\":\"TOTAL\"}]"},"lendDate":"2022-12-31","principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+  ,// 61 有保费，息费券，前2期，打折，面额10元，不超上限
+  {"annualFeeRate":0.24,"assetId":"XZTRUST","bank":"XZTRUST","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":2,\"offerType\":\"RATEOUT\",\"redeemAmtMaxLimit\":10,\"interestDiscount\":75,\"redeemType\":\"TOTAL\"}]"},"lendDate":"2022-09-02","lendTrialScene":"COUPON_TRIAL","fundRate":0.1,"principal":48099,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+  ,// 62 有保费，非回灌，息费券减免，后7期(实际只有6期), 按期数，面额100元不超上限，同时优惠到保费、利息
+  {"annualFeeRate":0.24,"assetId":"XZTRUST","bank":"XZTRUST","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"BACK\",\"offerPeriods\":7,\"offerType\":\"PERIODCUT\",\"redeemAmtMaxLimit\":100,\"interestDiscount\":10,\"redeemType\":\"TOTAL\"}]"},"lendDate":"2022-09-02","lendTrialScene":"COUPON_TRIAL","fundRate":0.07,"principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+  ,// 63 有保费，非回灌，息费券减免，前3期，免息额度1500元，面额25元不超上限，同时优惠到保费、利息
+  {"annualFeeRate":0.24,"assetId":"TEST_YJQ","bank":"TEST_YJQ","businessType":"CASH","coupon":{"couponId":"37f18945aa1743b-467346244443668480","couponTypeEnum":"YHQ_INTEREST","useConditions":"[{\"offerPeriodsType\":\"FRONT\",\"offerPeriods\":3,\"offerType\":\"LIMITCUT\",\"redeemAmtMaxLimit\":25,\"interestDiscount\":10,\"redeemLimitAmt\":1500,\"redeemType\":\"TOTAL\"}]"},"lendDate":"2022-09-02","lendTrialScene":"COUPON_TRIAL","fundRate":0.07,"principal":250000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+,// 64 对客35%，有保费，非回灌，单保费模式
+  {"annualFeeRate":0.35,"assetId":"TEST_YJQ","bank":"TEST_YJQ","businessType":"CASH","lendDate":"2025-07-10","lendTrialScene":"INCOME","fundRate":0.07,"principal":100000,"productCd":"CASH","productGroupCd":"DEFAULT_ORDER_GROUP","productSubCd":"CASH_6","totalStage":6,"uid":"3b6ef32c-033c-4d8d-9098-72211022a424"}
+]

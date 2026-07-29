@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- 文件合并 -->
+	<bean id="t3010fileMerger" class="cn.sunline.batch.FileMergerTasklet"
+		scope="step">
+		<property name="pollInterval" value="#{env['pollInterval']?:2000}" />
+		<property name="srcFileExt" value="data"></property>
+		<property name="resources">
+			<list>
+				<ref bean="res3010SynTermExportItem" />
+			</list>
+		</property>
+	</bean>
+</beans>

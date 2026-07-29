@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dbputnns",
+  "nodeName": "计算免息天数",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dbputnns",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freeDay = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.val",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.val > 0\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.componentsEnumList.Count() > 0\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+          "ruleKey": "rule_acigmffz",
+          "ruleName": "计算免息天数",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_beqzturh",
+      "rulesetName": "计算免息天数",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_bsmgdgve",
+  "nodeName": "优惠券生效类型",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_bsmgdgve",
+      "ruleList": [
+        {
+          "action": "//优惠券变动明细为临时变量，每次赋值前需清空\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanList.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_ktpdnbkz",
+          "ruleName": "优惠券变动明细清空",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_wkoqsnjm",
+      "rulesetName": "免息券类型",
+      "status": 1
+    }
+  ]
+}

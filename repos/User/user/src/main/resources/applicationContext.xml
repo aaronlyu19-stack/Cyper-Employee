@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd
+      http://www.caijiajia.cn/schema/cjjrabbit http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd">
+
+
+    <!--======================== Dozer ==========================-->
+    <bean id="dozerMapper" class="org.dozer.DozerBeanMapper">
+        <property name="mappingFiles">
+            <list>
+                <value>
+                    dozer-mappings.xml
+                </value>
+            </list>
+        </property>
+    </bean>
+
+    <rabbit:fanout-exchange name="esign.exchange.sign"/>
+    <rabbit:fanout-exchange name="user.exchange.signUp" />
+    <rabbit:fanout-exchange name="user.exchange.activateDevice" />
+    <rabbit:fanout-exchange name="user.exchange.weixinBindAccount" />
+    <rabbit:fanout-exchange name="user.exchange.weixinFollowEvent" />
+    <rabbit:fanout-exchange name="dataanalysis.exchange.loginEvent" />
+    <rabbit:fanout-exchange name="user.exchange.createLatteUser" />
+    <rabbit:fanout-exchange name="user.exchange.latteLogin" />
+    <rabbit:fanout-exchange name="user.exchange.closeAccount"/>
+    <rabbit:fanout-exchange name="user.exchange.fillDeviceOaid"/>
+    <rabbit:fanout-exchange name="user.exchange.signUpWithApi"/>
+    <rabbit:fanout-exchange name="user.exchange.userToCustomerMsg"/>
+    <rabbit:fanout-exchange name="user.exchange.uploadUserClosedList"/>
+    <rabbit:fanout-exchange name="user.exchange.dataMigrationId"/>
+
+    <cjjrabbit:queue name="user.queue.changeMobile"/>
+    <cjjrabbit:queue name="user.queue.customerCloseAccount"/>
+    <cjjrabbit:queue name="user.queue.weixinfollow"/>
+    <cjjrabbit:queue name="user.queue.weixinunfollow"/>
+    <cjjrabbit:queue name="user.queue.customersystemCloseAccount"/>
+    <cjjrabbit:queue name="user.clean.wechat.data"/>
+    <cjjrabbit:queue name="user.queue.deleteUserMsg"/>
+    <cjjrabbit:queue name="user.queue.uploadUserClosedList"/>
+    <cjjrabbit:queue name="user.queue.uploadHistoryUserClosedList"/>
+    <cjjrabbit:queue name="user.queue.douyinWebHookMsg"/>
+    <cjjrabbit:queue name="user.queue.dataMigrationId"/>
+
+    <rabbit:fanout-exchange name="userloan.exchange.mobileChangeSuccess">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.changeMobile"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.customerCloseAccount" pattern="customer_close_account.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <rabbit:fanout-exchange name="customersystem.exchange.applyCloseAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.customersystemCloseAccount"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="weixin.exchange.follow">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.weixinfollow"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="weixin.exchange.unfollow">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.weixinunfollow"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.customerCloseAccount" pattern="customer_close_account.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.clean.wechat.data" pattern="user_clean_wechat_data.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- 删除用户信息-->
+    <rabbit:fanout-exchange name="customersystem.exchange.deletePersonalInformation">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.deleteUserMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!-- 用户注销名单上报 -->
+    <rabbit:fanout-exchange name="user.exchange.closeAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.uploadUserClosedList"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="user.exchange.uploadUserClosedList">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.uploadHistoryUserClosedList"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="wxgateway.exchange.douyinWebHookMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.douyinWebHookMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="user.exchange.dataMigrationId">
+        <rabbit:bindings>
+            <rabbit:binding queue="user.queue.dataMigrationId"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="5"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  max-concurrency="100">
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.changeMobile" method="receiveChangeMobileMsg"/>
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.customerCloseAccount"
+                            method="customerCloseAccount"/>
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.weixinfollow" method="receiveWeixinFollowMsg"/>
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.weixinunfollow"
+                            method="receiveWeixinUnfollowMsg"/>
+        <!--        用户注销消息-->
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.customersystemCloseAccount" method="receiveCustomersystemCloseAccount"/>
+        <cjjrabbit:listener ref="cleanUserWechatDataConsumer" queues="user.clean.wechat.data"
+                            method="cleanUserWechatData"/>
+        <cjjrabbit:listener ref="deleteUserConsumer" queues="user.queue.deleteUserMsg" method="receiveDeleteUserMsg"/>
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.uploadUserClosedList" method="uploadUserClosedList"/>
+        <cjjrabbit:listener ref="msgQueueConsumer" queues="user.queue.uploadHistoryUserClosedList" method="uploadUserClosedList"/>
+        <cjjrabbit:listener ref="douyinSiXinConsumer" queues="user.queue.douyinWebHookMsg" method="receiveDouyinSiXinMsg"/>
+    </cjjrabbit:listener-container>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="5"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  max-concurrency="30">
+        <cjjrabbit:listener ref="dataMigrationConsumer" queues="user.queue.dataMigrationId" method="receiveDataMigrationMsg"/>
+    </cjjrabbit:listener-container>
+
+
+</beans>

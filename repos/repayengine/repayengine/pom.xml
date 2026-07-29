@@ -1,0 +1,95 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>repayengine-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+    <name>${context.name}</name>
+    <artifactId>${context.name}</artifactId>
+    <packaging>jar</packaging>
+    <!--这里是 SpringBoot 应用的一个坑，发布镜像以前一定要改掉-->
+    <version>${project.service.release.version}</version>
+
+    <dependencies>
+        <!--Boot 应用根依赖-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>springboot-service-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-util</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.xerial.snappy</groupId>
+            <artifactId>snappy-java</artifactId>
+            <version>1.1.10.5</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <finalName>${jar.name}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <jvmArguments>
+                        -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8080
+                    </jvmArguments>
+                    <mainClass>cn.caijiajia.repayengine.Application</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <testFailureIgnore>true</testFailureIgnore>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/repayengine/consumer/QueueConsumer.java
+        </sonar.exclusions>
+    </properties>
+</project>
+

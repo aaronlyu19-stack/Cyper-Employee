@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_fmmkvudk",
+  "nodeName": "优惠值计算-直减券",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_fmmkvudk",
+      "ruleList": [
+        {
+          "action": "//利息优惠金额\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee = \nMin(INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.FEE.leftAmount, INNER.REPAY_COUPON.couponValue)\n//优惠券金额更新\nINNER.REPAY_COUPON.couponValue -= INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupFee\n",
+          "condition": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Contains(CONSTANTS.REPAY.componentType.FEE)",
+          "ruleKey": "rule_ynuwstey",
+          "ruleName": "优惠利息值计算",
+          "status": 1
+        },
+        {
+          "action": "//担保费优惠金额\nINNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty = \nMin(ToInteger(INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].componentAmountMap.WARRANTY_FEE.leftAmount), INNER.REPAY_COUPON.couponValue)\n//优惠券金额更新\nINNER.REPAY_COUPON.couponValue -= INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].processInfo.coupWarranty\n",
+          "condition": "INNER.REPAY_COUPON.coupRepayPlanList[INNER.REPAY_COUPON.stageNum].couponUseComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+          "ruleKey": "rule_lcchodzb",
+          "ruleName": "优惠担保费值计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_lkexqccb",
+      "rulesetName": "优惠值计算-直减券",
+      "status": 1
+    }
+  ]
+}

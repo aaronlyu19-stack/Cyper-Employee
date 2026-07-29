@@ -1,0 +1,40 @@
+{
+  "assetId": "*",
+  "cfgAccounting": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "freeRepay": true
+    }],
+    "earlyRepayParameterNo": "AdvancePayoff001",
+    "earlyRepayPlanParameterNo": "PrepayCurrent001",
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "defaultMethod": true,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlyRepay": true,
+      "parameterNo": "RepayOrder002"
+    }],
+    "reverseLoanType": "CANCEL",
+    "stmtRepayDateParameterNo": "PayDate002",
+    "supportDoubleGuaranteeFee": "N",
+    "supportGuaranteeFee": "N",
+    "supportRefund": "N",
+    "supportReverseLoan": "Y",
+    "termRechargeType": "NONE",
+    "compensateDays": 4
+  },
+  "changeTime": "2024-08-28T12:25:16.249",
+  "channel": "*",
+  "operator": "SYS",
+  "productCode": "ENJOY_PAY"
+}

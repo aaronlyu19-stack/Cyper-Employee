@@ -1,0 +1,58 @@
+{
+  "decisionFlowKey": "subFlow_nttglyfl",
+  "lineList": [
+    {
+      "lineKey": "line_nejiwnue",
+      "order": 1,
+      "sourceNodeKey": "node_zodqsjqj",
+      "targetNodeKey": "node_unvkvtgm"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.coupType == CONSTANTS.REPAY.couponType.INTEREST_FREE_NEW\nor INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freeDay > 0",
+      "lineKey": "line_esmwybhw",
+      "order": 1,
+      "sourceNodeKey": "node_unvkvtgm",
+      "targetNodeKey": "node_yccabflx"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isEarlySettle",
+      "lineKey": "line_jxiqbaek",
+      "order": 1,
+      "sourceNodeKey": "node_yccabflx",
+      "targetNodeKey": "node_wymfkzvt"
+    },
+    {
+      "lineKey": "line_civbemvl",
+      "order": 1,
+      "sourceNodeKey": "node_wymfkzvt",
+      "targetNodeKey": "node_bsmgdgve"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.couponEffectiveType == CONSTANTS.REPAY.couponEffectiveType.REDUCE",
+      "lineKey": "line_jckyxpiz",
+      "order": 1,
+      "sourceNodeKey": "node_bsmgdgve",
+      "targetNodeKey": "node_lokidwak"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.couponEffectiveType == CONSTANTS.REPAY.couponEffectiveType.REBATE",
+      "lineKey": "line_hgtjyjsh",
+      "order": 2,
+      "sourceNodeKey": "node_bsmgdgve",
+      "targetNodeKey": "node_vdudznas"
+    },
+    {
+      "condition": "!INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isEarlySettle",
+      "lineKey": "line_jzsisocy",
+      "order": 2,
+      "sourceNodeKey": "node_yccabflx",
+      "targetNodeKey": "node_eoubhzfo"
+    },
+    {
+      "lineKey": "line_xvubncjt",
+      "order": 1,
+      "sourceNodeKey": "node_eoubhzfo",
+      "targetNodeKey": "node_bsmgdgve"
+    }
+  ]
+}

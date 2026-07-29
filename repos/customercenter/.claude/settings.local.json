@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(java:*)",
+      "Bash(mvn compiler:testCompile:*)",
+      "Bash(test -f /Users/linxuanwei/shkj/customercenter/customercenter-operation/src/test/java/cn/caijiajia/customercenter/operation/service/CustomerViewServiceTest.java)",
+      "Bash(mvn test-compile:*)",
+      "Bash(xargs -I {} sh -c 'jar -tf {} 2>/dev/null | grep -q \"\"\"\"UserCancellationCheckResp.class\"\"\"\" && echo {}')",
+      "Bash(mvn clean compile test-compile:*)",
+      "Bash(test:*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(mvn surefire:test:*)",
+      "Bash(echo:*)",
+      "Bash(paste:*)",
+      "Bash(awk:*)",
+      "Read(///**)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(mvn clean install:*)",
+      "Bash(mkdir:*)",
+      "Bash(mvn clean test:*)",
+      "Bash(mvn compiler:compile:*)",
+      "Bash(javac:*)",
+      "Bash(mvn compile:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

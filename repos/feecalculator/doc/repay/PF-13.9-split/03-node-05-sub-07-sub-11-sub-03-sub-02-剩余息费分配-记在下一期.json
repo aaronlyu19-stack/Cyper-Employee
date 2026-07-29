@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_scnfpvyj",
+  "nodeName": "剩余息费分配-记在下一期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_scnfpvyj",
+      "ruleList": [
+        {
+          "action": "// 保费、利息调增；调增为负\n\n// 剩余利息调整值\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjFee = -INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt;\n// 剩余保费调整值\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjWarrantyFee = -(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDayInt - INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.nextAdjFee);",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_teuzbnjc",
+          "ruleName": "剩余息费",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_woxfozby",
+      "rulesetName": "剩余息费",
+      "status": 1
+    }
+  ]
+}

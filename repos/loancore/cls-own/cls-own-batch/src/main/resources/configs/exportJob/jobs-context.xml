@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<beans default-lazy-init="false"
+		xmlns="http://www.springframework.org/schema/beans"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xmlns:batch="http://www.springframework.org/schema/batch"
+		xmlns:task="http://www.springframework.org/schema/task"
+		xsi:schemaLocation="http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+
+		http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd">
+
+
+	<!-- 导入步骤定义 -->
+	<!-- 批量步骤模版，目前用于定义一组listener -->
+	<batch:step id="stepTemplate" abstract="true">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+			<batch:listener>
+				<bean class="cn.sunline.batch.DebugSupportListener"/>
+			</batch:listener>
+			<batch:listener>
+				<bean class="cn.sunline.cls.base.batch.listener.BatchStepOrgInit"/>
+			</batch:listener>
+		</batch:listeners>
+	</batch:step>
+
+	<!-- 用于支持并发批量的线程池 -->
+	<task:executor id="asyncTaskExecutor" pool-size="#{env['batchTaskPoolSize'] ?: 16}"/>
+
+	<batch:job id="clsExportJob" >
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+		</batch:listeners>
+		<batch:validator>
+			<bean class="cn.sunline.acm.service.sdk.BatchDateJobParametersValidator"/>
+		</batch:validator>
+
+
+		<!-- 等待作业 -->
+		<batch:step parent="stepTemplate" id="exp0000" next="exp1000">
+			<batch:tasklet ref="t0000DailyJobWait"></batch:tasklet>
+		</batch:step>
+
+		<!-- 卸数文件 -->
+		<batch:step parent="stepTemplate" id="exp1000" next="exp2000">
+			<batch:tasklet>
+				<batch:chunk reader="r1000OverDueDateExp" processor="p1000OverDueDateExp" writer="w1000OverDueDateExp" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+
+		<!-- 核算数据 -->
+		<batch:step parent="stepTemplate" id="exp2000" next="exp7000">
+			<batch:tasklet>
+				<batch:chunk reader="r2001TxnGl" writer="w2001TxnGl" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+
+		
+		<!-- 核算文件上传 -->
+		<batch:step parent="stepTemplate" id="exp7000" next="exp8001">
+			<batch:tasklet ref="gl7000FileUpload" />
+		</batch:step>
+		
+		<!-- 约定还款短信提醒 -->
+		<batch:step parent="stepTemplate" id="exp8001" next="exp8002">
+			<batch:tasklet>
+				<batch:chunk reader="r8001DdRepayNoticeMsgSend" writer="w8000NullItemWriter" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		
+		<batch:step parent="stepTemplate" id="exp8002">
+			<batch:tasklet>
+				<batch:chunk reader="r8002OverDueRepayNoticeMsgSend" writer="w8000NullItemWriter" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		
+	</batch:job>
+</beans>
+

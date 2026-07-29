@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- payment扣款成功消息 -->
+    <cjjrabbit:queue name="fundcore.aibank.queue.repaySuccessInfoNew"/>
+    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.aibank.queue.repaySuccessInfoNew" key="AIBANK"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!-- 核心入账消息 -->
+    <cjjrabbit:queue name="fundcore.aibank.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.aibank.queue.tradeMsgNew" key="AIBANK"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!--  接收cardengine推送的客户更新还款卡信息的消息  -->
+    <cjjrabbit:queue name="fundcore.aibank.queue.updateRepayCardInfoNew"/>
+    <rabbit:fanout-exchange name="cardengine.exchange.defaultCard.updated">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.aibank.queue.updateRepayCardInfoNew" />
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.aibank.queue.repaySuccessInfoNew"
+                            method="receiveRepaySuccessInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.aibank.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.aibank.queue.updateRepayCardInfoNew"
+                            method="receiveCardEngineRepayCardInfo"/>
+
+    </cjjrabbit:listener-container>
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.aibank.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="aibank_jkedht" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_jkedht_zhx" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_jkjjpz" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_jkedhcode" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="ai_bankbxyhzxsqs" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_sfbzht" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_sfbzht_zhx" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_jkedentrust" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank_jkedentrust_zhx" queue="fundcore.aibank.queue.esign.signResult"/>
+            <rabbit:binding pattern="aibank.#" queue="fundcore.aibank.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回签结果接收 -->
+    <cjjrabbit:queue name="fundcore.aibank.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <!-- pattern 为协议名称 -->
+            <rabbit:binding pattern="aibank_jkedht" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="aibank_jkedht_zhx" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="aibank_jkjjpz" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="aibank_sfbzht" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="aibank_sfbzht_zhx" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="aibank.sfbzhtylc" queue="fundcore.aibank.queue.esign.secondSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.aibank.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.aibank.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+    </cjjrabbit:listener-container>
+
+</beans>

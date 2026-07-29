@@ -1,0 +1,194 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ylligpdy",
+  "nodeName": "等额本息 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_xcryozik",
+    "lineList": [
+      {
+        "lineKey": "line_xfjjhbwi",
+        "order": 1,
+        "sourceNodeKey": "node_jlohurun",
+        "targetNodeKey": "node_tbnksmke"
+      },
+      {
+        "lineKey": "line_tfdbdvlx",
+        "order": 1,
+        "sourceNodeKey": "node_tbnksmke",
+        "targetNodeKey": "node_akjuztxa"
+      },
+      {
+        "lineKey": "line_cyyqrrif",
+        "order": 1,
+        "sourceNodeKey": "node_akjuztxa",
+        "targetNodeKey": "node_ckullzvg"
+      },
+      {
+        "condition": "i != INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_prjkskqu",
+        "order": 1,
+        "sourceNodeKey": "node_ckullzvg",
+        "targetNodeKey": "node_zsuimebr"
+      },
+      {
+        "condition": "i == INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_kdzyqrwx",
+        "order": 2,
+        "sourceNodeKey": "node_ckullzvg",
+        "targetNodeKey": "node_sisjuwhr"
+      },
+      {
+        "lineKey": "line_rzwivtfe",
+        "order": 1,
+        "sourceNodeKey": "node_zsuimebr",
+        "targetNodeKey": "node_pvblnjiv"
+      },
+      {
+        "lineKey": "line_flabckcy",
+        "order": 1,
+        "sourceNodeKey": "node_pvblnjiv",
+        "targetNodeKey": "node_nfzietii"
+      },
+      {
+        "condition": "i <= INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_auocnqpy",
+        "order": 1,
+        "sourceNodeKey": "node_nfzietii",
+        "targetNodeKey": "node_ckullzvg"
+      },
+      {
+        "lineKey": "line_hrzduowf",
+        "order": 1,
+        "sourceNodeKey": "node_sisjuwhr",
+        "targetNodeKey": "node_pvblnjiv"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_jlohurun",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_tbnksmke",
+        "nodeName": "等额本息",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "action": "INNER.LEND_TRIAL.TEMP.i = 1;\nINNER.LEND_TRIAL.TEMP.leftPrincipal = INNER.LEND_TRIAL.principal;\nOUTPUT.LEND.trialPlans.Clear();\n\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iStageInterest = 0;\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = 0;",
+        "executionMode": "ALL",
+        "nodeKey": "node_akjuztxa",
+        "nodeName": "参数初始化",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_ckullzvg",
+        "nodeName": "分期循环处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zsuimebr",
+        "nodeName": "等额本息计算并赋值-非最后一期",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_zsuimebr",
+            "ruleList": [
+              {
+                "action": "// 剩余本金\nINNER.LEND_TRIAL.TEMP.leftPrincipal -= INNER.LEND_TRIAL.TEMP.iStagePrincipal;\n// 当期利息\nroundSupport = INNER.LEND_TRIAL.TEMP.leftPrincipal * INNER.LEND_TRIAL.monthRate;\nINNER.LEND_TRIAL.TEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期本金\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = INNER.LEND_TRIAL.TEMP.stageAmount - INNER.LEND_TRIAL.TEMP.iStageInterest;\n// 每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);\n\n",
+                "condition": "true",
+                "ruleKey": "rule_slkrunip",
+                "ruleName": "等额本息计算-非最后一期",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zohewjhb",
+            "rulesetName": "等额本息计算并赋值-非最后一期",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pvblnjiv",
+        "nodeName": "结果分期赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_pvblnjiv",
+            "ruleList": [
+              {
+                "action": "// 结果赋值\nOUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = iStagePrincipal,\n    interest = iStageInterest,\n    originalPrincipal = iStagePrincipal,\n    originalInterest = iStageInterest,\n    repaymentDate = iRepaymentDate,\n    stageNo = i\n});\n",
+                "condition": "true",
+                "ruleKey": "rule_ydynbokn",
+                "ruleName": "结果分期赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_mxxusepy",
+            "rulesetName": "结果分期赋值",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "INNER.LEND_TRIAL.TEMP.i += 1",
+        "executionMode": "ALL",
+        "nodeKey": "node_nfzietii",
+        "nodeName": "循环参数增加",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_sisjuwhr",
+        "nodeName": "等额本息计算赋值-最后一期",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_sisjuwhr",
+            "ruleList": [
+              {
+                "action": "// 剩余本金\nINNER.LEND_TRIAL.TEMP.leftPrincipal -= INNER.LEND_TRIAL.TEMP.iStagePrincipal;\n// 当期本金\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = INNER.LEND_TRIAL.TEMP.leftPrincipal;\n// 当期利息\nroundSupport = INNER.LEND_TRIAL.TEMP.leftPrincipal * INNER.LEND_TRIAL.monthRate;\nINNER.LEND_TRIAL.TEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);",
+                "condition": "true",
+                "ruleKey": "rule_upkyrllw",
+                "ruleName": "true",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_lgmdxfft",
+            "rulesetName": "等额本息赋值-最后一期",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

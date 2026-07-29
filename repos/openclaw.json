@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.4.15",
+    "lastTouchedAt": "2026-05-11T10:44:51.553Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-05T11:03:19.482Z",
+    "lastRunVersion": "2026.3.2",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "env": {
+    "vars": {
+      "ANTHROPIC_BASE_URL": "http://ai.caijj.net",
+      "ANTHROPIC_MODEL": "pub_deepseek_anthropic",
+      "ANTHROPIC_DEFAULT_HAIKU_MODEL": "pub_deepseek_anthropic",
+      "ANTHROPIC_DEFAULT_SONNET_MODEL": "pub_deepseek_anthropic",
+      "ANTHROPIC_SMALL_FAST_MODEL": "pub_deepseek_anthropic",
+      "ANTHROPIC_AUTH_TOKEN": "sk-0zbsGvy_S170sXph39wkLw"
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ai-caijj-net": {
+        "baseUrl": "http://ai.caijj.net",
+        "apiKey": "sk-0zbsGvy_S170sXph39wkLw",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "pub_deepseek_anthropic",
+            "name": "pub_deepseek_anthropic",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 384000
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ai-caijj-net/pub_deepseek_anthropic"
+      },
+      "models": {
+        "ai-caijj-net/pub_deepseek_anthropic": {
+          "alias": "pub_deepseek_anthropic"
+        }
+      },
+      "verboseDefault": "on",
+      "workspace": "/digital-employee/openclaw/bot00178/workspace",
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "heartbeat": {
+        "every": "30m"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "model": "ai-caijj-net/pub_deepseek_anthropic",
+        "skills": [
+          "mcporter",
+          "coding-agent",
+          "himalaya",
+          "skill-creator",
+          "clawhub",
+          "healthcheck",
+          "summarize",
+          "sh_aiassistant-hub_skill",
+          "sh_knowledge-extraction_skill",
+          "sh_java_skill",
+          "sh_clone-code-repo_skill",
+          "sh_data-analyzer_skill",
+          "sh_skill-vetter_skill",
+          "sh_daily-logger_skill",
+          "sh_strategy-advisor_skill",
+          "sh_morning-briefing_skill",
+          "sh_monthly-report_skill",
+          "sh_annual-report_skill"
+        ],
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
+        "id": "bot00178",
+        "name": "bot00178",
+        "model": "ai-caijj-net/pub_deepseek_anthropic",
+        "reasoningDefault": "on",
+        "skills": [
+          "mcporter",
+          "coding-agent",
+          "himalaya",
+          "skill-creator",
+          "clawhub",
+          "healthcheck",
+          "summarize",
+          "sh_aiassistant-hub_skill",
+          "sh_knowledge-extraction_skill",
+          "sh_java_skill",
+          "sh_clone-code-repo_skill",
+          "sh_data-analyzer_skill",
+          "sh_skill-vetter_skill",
+          "sh_daily-logger_skill",
+          "sh_strategy-advisor_skill",
+          "sh_morning-briefing_skill",
+          "sh_monthly-report_skill",
+          "sh_annual-report_skill"
+        ],
+        "workspace": "/digital-employee/openclaw/bot00178/workspace",
+        "agentDir": "/digital-employee/openclaw/.openclaw/agents/bot00178/agent",
+        "default": true
+      }
+    ]
+  },
+  "tools": {
+    "profile": "full",
+    "deny": []
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ]
+    }
+  },
+  "logging": {
+    "level": "info",
+    "consoleLevel": "info",
+    "consoleStyle": "pretty"
+  },
+  "browser": {
+    "enabled": true,
+    "evaluateEnabled": true,
+    "headless": false,
+    "noSandbox": true,
+    "attachOnly": true,
+    "executablePath": "/usr/bin/google-chrome",
+    "defaultProfile": "openclaw",
+    "profiles": {
+      "openclaw": {
+        "cdpPort": 18800,
+        "color": "#FF4500"
+      }
+    },
+    "ssrfPolicy": {
+      "dangerouslyAllowPrivateNetwork": true
+    }
+  },
+  "plugins": {
+    "entries": {
+      "browser": {
+        "enabled": true
+      },
+      "dingtalk": {
+        "enabled": true
+      },
+      "diagnostics-otel": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "dingtalk": {
+        "source": "path",
+        "sourcePath": "/digital-employee/openclaw/.openclaw/extensions/openclaw-channel-dingtalk",
+        "installPath": "/digital-employee/openclaw/.openclaw/extensions/openclaw-channel-dingtalk",
+        "version": "3.5.3",
+        "installedAt": "2026-04-23T06:36:25Z"
+      }
+    },
+    "load": {
+      "paths": [
+        "/digital-employee/openclaw/.openclaw/extensions/openclaw-channel-dingtalk"
+      ]
+    },
+    "allow": [
+      "diagnostics-otel",
+      "dingtalk",
+      "browser",
+      "memory-core"
+    ]
+  },
+  "channels": {
+    "dingtalk": {
+      "enabled": true,
+      "clientId": "ding4ev3xefbzxpq4sut",
+      "clientSecret": "gOcJYDCeDZLPc7p9XbNmNwLQfaEapanXrHNVYtOsuWEEvm5h9uAuInYn1jx0EDUB",
+      "corpId": "dinga4b3a353c34820a635c2f4657eb6378f",
+      "agentId": 4508285559,
+      "allowFrom": [
+        "179704422"
+      ],
+      "dmPolicy": "allowlist",
+      "groupPolicy": "open",
+      "ackReaction": "🤔思考中",
+      "messageType": "card",
+      "cardStreamingMode": "all",
+      "cardStreamInterval": 500,
+      "aicardDegradeMs": 300000
+    }
+  },
+  "diagnostics": {
+    "enabled": true,
+    "otel": {
+      "enabled": true,
+      "endpoint": "http://otel-collector.caijj.net",
+      "protocol": "http/protobuf",
+      "serviceName": "openclaw-bot00178-lvxudong",
+      "metrics": true,
+      "traces": false,
+      "logs": false,
+      "flushIntervalMs": 30000
+    }
+  }
+}

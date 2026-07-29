@@ -1,0 +1,108 @@
+{
+  "orderList": [
+    {
+      "orderNo": "CH202303021000018",
+      "uid": "254066e3-f0f9-4d13-bc0e-7ddf977da57a",
+      "principal": 50000,
+      "totalStage": 3,
+      "riskIntRate": 0.2399,
+      "annualFeeRate": 0.2399,
+      "fundCostIntRate": 0.0536,
+      "productCd": "CASH",
+      "productSubCd": "CASH_3",
+      "firstInterestDate": "2023-03-02",
+      "bank": "FOCUS_LOAN",
+      "assetId": "FOCUS_LOAN",
+      "channel": "",
+      "couponType": "",
+      "repayStagePlanList": [
+        {
+          "stagePlanNo": "CH2023030210000180300",
+          "stageNo": 1,
+          "repaymentDate": "2023-04-02",
+          "principal": 16593,
+          "fee": 223,
+          "warrantyFee": 521,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2023030210000180301",
+          "stageNo": 2,
+          "repaymentDate": "2023-05-02",
+          "principal": 16667,
+          "fee": 149,
+          "warrantyFee": 521,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2023030210000180302",
+          "stageNo": 3,
+          "repaymentDate": "2023-06-02",
+          "principal": 16740,
+          "fee": 75,
+          "warrantyFee": 524,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        }
+      ]
+    }
+  ],
+  "repayAmount": 100000,
+  "repayDate": "2023-04-25",
+  "trialType": "BY_ORDER",
+  "repayTrialConfigsMap": {
+    "CH202303021000018": {
+      "allowCouponComponents": [
+        "FEE"
+      ],
+      "capitalIrr": 0.0536,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.2399,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  }
+}

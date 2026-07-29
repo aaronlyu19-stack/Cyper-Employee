@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserPendingMessageMapper">
+
+    <select id="getUserPendingMessages" resultType="cn.caijiajia.user.domain.UserPendingMessage">
+        select `id`, `uid`, `app_name` as appName, content, msg_title, `type`, `jump_url` as jumpUrl, `view_url` as viewUrl, `item_meta` as itemMeta, `created_at` as createdAt
+        from user_pending_message
+        where uid = #{uid} and msg_status = 'init'
+        <if test="appName != null"> and app_name = #{appName}</if>
+    </select>
+    
+    <select id="cleanMessage" statementType="CALLABLE">
+    	CALL usp_clean_user_pending_message();
+    </select>
+    
+    <insert id="save" parameterType="cn.caijiajia.user.domain.UserPendingMessage">
+        insert into user_pending_message(`uid`, `app_name`, `content`, `msg_title`, `type`, `jump_url`, `view_url`, `item_meta`, `created_at`, `created_by`)
+        values (#{uid}, #{appName}, #{content}, #{msgTitle} , #{type}, #{jumpUrl}, #{viewUrl}, #{itemMeta}, #{createdAt}, #{createdBy})
+    </insert>
+
+    <update id="setNotified" parameterType="cn.caijiajia.user.domain.UserPendingMessage">
+        update user_pending_message set msg_status = 'done' where id = #{id}
+    </update>
+
+</mapper> 

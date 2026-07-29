@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.ThirdPartyWxFollowAndBindMapper">
+
+    <sql id="Base_Column_List" >
+        id as id,
+       open_id as openId,
+       union_id as unionId,
+       bind_from as bindFrom,
+       uid as uid ,
+       nickname as nickname,
+       user_info as userInfo,
+       created_at as createdAt,
+       updated_at as updatedAt,
+       status as status,
+       first_follow_at as firstFollowAt,
+       last_unfollow_at as lastUnfollowAt,
+       bind_at as bindAt,
+       bind_status as bindStatus
+    </sql>
+
+    <select id="getUidByUnionId" resultType="String">
+        select uid from (
+
+                            select
+                                third.union_id as union_id
+                                 ,usr.uid as uid
+                                 ,if(usr.bind_status = 'BIND',1,0) as bind_status
+                                 ,third.created_at as created_at
+                            from third_party_platform_info third
+                                     left join user_bind_third_party_platform_user usr
+                                               on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                   and third.union_id = #{unionId}
+                            where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                        ) a where union_id = #{unionId} and bind_status = #{bindStatus} and uid is not null order by created_at desc limit 1;
+    </select>
+
+    <select id="getOpenIdByUnionIdAndBindFrom" resultType="String">
+        select open_id from (
+
+                                select
+                                    third.open_id as open_id
+                                     ,third.union_id as union_id
+                                     ,third.app_id as bind_from
+                                     ,third.created_at as created_at
+                                from third_party_platform_info third
+                                where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+
+                                  and third.union_id = #{unionId}
+                            )a where union_id = #{unionId} and bind_from = #{bindFrom} order by created_at desc limit 1;
+    </select>
+
+    <select id="getOpenIdByUidAndBindFrom" resultType="String">
+        select open_id from (
+
+                                select third.open_id as open_id
+                                     ,third.app_id as bind_from
+                                     ,usr.uid as uid
+                                     ,third.created_at as created_at
+                                from third_party_platform_info third
+                                         left join user_bind_third_party_platform_user usr
+                                                   on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                       and usr.uid = #{uid}
+                                where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                            )a where  uid = #{uid} and bind_from = #{bindFrom} order by created_at desc limit 1;
+    </select>
+
+    <select id="getByOpenId" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select uid, nickname,status from (
+                                             select third.open_id as open_id
+                                                  ,third.union_id as union_id
+                                                  ,usr.uid as uid
+                                                  ,third.nickname as nickname
+                                                  ,follow.follow_status as status
+                                                 ,third.created_at as created_at
+                                             from third_party_platform_info third
+                                                      left join user_bind_third_party_platform_user usr
+                                                                on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+                                                      left join third_party_platform_user_follow follow
+                                                                on third.open_id = follow.open_id
+                                             where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                                         )a
+        where union_id = (select union_id from (
+                                                   select third.open_id as open_id
+                                                        ,third.union_id as union_id
+                                                   from third_party_platform_info third where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+
+                                               )b where open_id = #{openId}) and uid is not null order by created_at desc limit 1;
+    </select>
+
+    <select id="getWinxinUserByOpenId" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select uid , union_id from (
+
+                                       select third.open_id as open_id
+                                            ,third.union_id as union_id
+                                            ,usr.uid as uid
+                                       from third_party_platform_info third
+                                                left join user_bind_third_party_platform_user usr
+                                                          on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                              and third.open_id = #{openId}
+                                       where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                                   )a where open_id = #{openId}
+    </select>
+
+    <select id="getBindFromByUid" resultType="String">
+        select bind_from from (
+
+                                  select third.app_id as bind_from
+                                       ,usr.uid as uid
+                                       ,if(usr.bind_status = 'BIND',1,0) as bind_status
+                                  from third_party_platform_info third
+                                           left join user_bind_third_party_platform_user usr
+                                                     on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                         and usr.uid =  #{uid}
+                                  where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                              )a where uid = #{uid} and bind_status = #{bindStatus}
+    </select>
+
+    <select id="getBindFollowFromByUid" resultType="Map">
+        select bind_from as bindFrom, `status` as status from (
+
+                                                                  select third.app_id as bind_from
+                                                                       ,usr.uid as uid
+                                                                       ,follow.follow_status as status
+                                                                  from third_party_platform_info third
+                                                                           left join user_bind_third_party_platform_user usr
+                                                                                     on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+                                                                           left join third_party_platform_user_follow follow
+                                                                                     on third.open_id = follow.open_id
+
+                                                                                         and usr.uid = #{uid}
+                                                                  where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                                                              )a where uid = #{uid}
+    </select>
+
+    <select id="countBindByUidAndBindFrom" resultType="int">
+        select count(*) from (
+
+                                 select
+                                     third.app_id as bind_from
+                                      ,usr.uid as uid
+                                      ,if(usr.bind_status = 'BIND',1,0) as bind_status
+                                 from third_party_platform_info third
+                                          left join user_bind_third_party_platform_user usr
+                                                    on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                        and usr.uid = #{uid}
+                                 where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                             )a  where uid = #{uid} and bind_from = #{bindFrom} and bind_status = #{bindStatus}
+    </select>
+
+    <select id="countHbBindByUidAndBindFrom" resultType="int">
+        select count(*) from (
+
+        select
+        third.app_id as bind_from
+        ,usr.uid as uid
+        ,if(usr.bind_status = 'BIND',1,0) as bind_status
+        from third_party_platform_info third
+        left join user_bind_third_party_platform_user usr
+        on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+        and usr.uid = #{uid}
+        where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+        )a  where uid = #{uid}
+        and bind_from in
+        <foreach item="item" collection="bindFroms" separator="," open="(" close=")" index="">
+            #{item}
+        </foreach>
+        and bind_status = #{bindStatus}
+    </select>
+
+    <select id="countFollowedHbWeixin" resultType="int">
+        select count(*) from  (
+
+                                  select third.app_id as bind_from
+                                       ,usr.uid as uid
+                                       ,follow.follow_status as status
+                                  from third_party_platform_info third
+                                           left join user_bind_third_party_platform_user usr
+                                                     on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+                                           left join third_party_platform_user_follow follow
+                                                     on third.open_id = follow.open_id
+
+                                                         and usr.uid = #{uid}
+                                  where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                              )a  where uid = #{uid} and bind_from = #{bindFrom} and status ='FOLLOWING'
+    </select>
+
+    <select id="countWxBindStatus" resultType="java.lang.Integer">
+        select count(*) from (
+
+                                 select usr.uid as uid
+                                      ,if(usr.bind_status = 'BIND',1,0) as bind_status
+                                 from third_party_platform_info third
+                                          left join user_bind_third_party_platform_user usr
+                                                    on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+
+                                                        and usr.uid = #{uid}
+                                 where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                             )a where uid = #{uid} and bind_status = #{bindStatus}
+    </select>
+
+    <select id="getOpenidByUid" resultType="String">
+        select open_id from  (
+                                 select
+                                     third.open_id as open_id
+                                      ,usr.uid as uid
+                                 from third_party_platform_info third
+                                          left join user_bind_third_party_platform_user usr
+                                                    on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+                                                        and usr.uid = #{uid}
+                                 where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                             )a  where uid = #{uid}
+    </select>
+
+    <select id="selectByUnionIds" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select
+        <include refid="Base_Column_List" />
+        from (
+
+        select
+        third.id as id
+        ,third.open_id as open_id
+        ,third.union_id as union_id
+        ,third.app_id as bind_from
+        ,usr.uid as uid
+        ,third.nickname as nickname
+        ,third.user_info as user_info
+        ,third.created_at as created_at
+        ,third.updated_at as updated_at
+        ,follow.follow_status as status
+        ,follow.first_follow_at as first_follow_at
+        ,follow.last_unfollow_at as last_unfollow_at
+        ,usr.bind_at as bind_at
+        ,if(usr.bind_status = 'BIND',1,0) as bind_status
+        from third_party_platform_info third
+        left join user_bind_third_party_platform_user usr
+        on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+        left join third_party_platform_user_follow follow
+        on third.open_id = follow.open_id
+        where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+        )a where 1=1
+        and union_id in
+        <foreach item="item" collection="unionIds" separator="," open="(" close=")" index="">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="selectByUid" resultType="cn.caijiajia.user.domain.WeixinUser">
+        select
+        <include refid="Base_Column_List" />
+        from (
+
+        select
+        third.id as id
+        ,third.open_id as open_id
+        ,third.union_id as union_id
+        ,third.app_id as bind_from
+        ,usr.uid as uid
+        ,third.nickname as nickname
+        ,third.user_info as user_info
+        ,third.created_at as created_at
+        ,third.updated_at as updated_at
+        ,follow.follow_status as status
+        ,follow.first_follow_at as first_follow_at
+        ,follow.last_unfollow_at as last_unfollow_at
+        ,usr.bind_at as bind_at
+        ,if(usr.bind_status = 'BIND',1,0) as bind_status
+        from third_party_platform_info third
+        left join user_bind_third_party_platform_user usr
+        on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+        left join third_party_platform_user_follow follow
+        on third.open_id = follow.open_id
+
+        and usr.uid = #{uid}
+        where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+        )a where uid = #{uid}
+    </select>
+    <select id="getFollowInfoByOpenidAndAppId" resultType="java.lang.String">
+        select status from (
+
+                               select
+                                   third.open_id as open_id
+                                    ,third.app_id as bind_from
+                                    ,third.updated_at as updated_at
+                                    ,follow.follow_status as status
+                               from third_party_platform_info third
+                                        left join user_bind_third_party_platform_user usr
+                                                  on third.open_id = usr.open_id and third.third_party_platform = usr.third_party_platform and third.app_type = usr.app_type
+                                        left join third_party_platform_user_follow follow
+                                                  on third.open_id = follow.open_id
+
+                                                      and third.open_id = #{openId}
+                               where third.third_party_platform = 'WEIXIN' and third.app_type = 'GZH'
+                           )a where open_id = #{openId} and bind_from = #{appId} order by updated_at desc limit 1
+    </select>
+</mapper>

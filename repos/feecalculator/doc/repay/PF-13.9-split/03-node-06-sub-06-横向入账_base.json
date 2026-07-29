@@ -1,0 +1,85 @@
+{
+  "decisionFlowKey": "subFlow_coiteroh",
+  "lineList": [
+    {
+      "condition": "INNER.REPAY_DEDUCT.strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.ALL_RECHARGE",
+      "lineKey": "line_gixyeyif",
+      "order": 1,
+      "sourceNodeKey": "node_nnnpcmsd",
+      "targetNodeKey": "node_xzmnqzev"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.freePayStrategyEnums.Contains(INNER.REPAY_DEDUCT.strategyEnum)",
+      "lineKey": "line_dceumwqu",
+      "order": 2,
+      "sourceNodeKey": "node_nnnpcmsd",
+      "targetNodeKey": "node_jskageaq"
+    },
+    {
+      "lineKey": "line_drwrncom",
+      "order": 1,
+      "sourceNodeKey": "node_enivqoxj",
+      "targetNodeKey": "node_fxteginv"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.stageIndex < INNER.REPAY_DEDUCT.stageCount\n//and INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt > 0",
+      "lineKey": "line_oejmxdrz",
+      "order": 1,
+      "sourceNodeKey": "node_fxteginv",
+      "targetNodeKey": "node_nnnpcmsd"
+    },
+    {
+      "lineKey": "line_iiutqszg",
+      "order": 1,
+      "sourceNodeKey": "node_xzmnqzev",
+      "targetNodeKey": "node_fxteginv"
+    },
+    {
+      "lineKey": "line_kujigwyh",
+      "order": 1,
+      "sourceNodeKey": "node_jskageaq",
+      "targetNodeKey": "node_fxteginv"
+    },
+    {
+      "lineKey": "line_tdjryfwx",
+      "order": 1,
+      "sourceNodeKey": "node_wyukdcnu",
+      "targetNodeKey": "node_wmtponof"
+    },
+    {
+      "condition": "",
+      "lineKey": "line_xxetuhwp",
+      "order": 1,
+      "sourceNodeKey": "node_wmtponof",
+      "targetNodeKey": "node_nnnpcmsd"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.SH_NORMAL || INNER.REPAY_DEDUCT.strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE_NORMAL",
+      "lineKey": "line_mtpqdfrj",
+      "order": 3,
+      "sourceNodeKey": "node_nnnpcmsd",
+      "targetNodeKey": "node_spghszcv"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.repayTxnModel != \"EARLY_SINGLE_FULL\"",
+      "lineKey": "line_apjyvkcc",
+      "order": 1,
+      "sourceNodeKey": "node_spghszcv",
+      "targetNodeKey": "node_enivqoxj"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.repayTxnModel == \"EARLY_SINGLE_FULL\"",
+      "lineKey": "line_ecspkjrp",
+      "order": 2,
+      "sourceNodeKey": "node_spghszcv",
+      "targetNodeKey": "node_nuwmuugg"
+    },
+    {
+      "condition": "",
+      "lineKey": "line_oqobltqp",
+      "order": 1,
+      "sourceNodeKey": "node_nuwmuugg",
+      "targetNodeKey": "node_fxteginv"
+    }
+  ]
+}

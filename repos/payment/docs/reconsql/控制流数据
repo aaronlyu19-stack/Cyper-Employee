@@ -1,0 +1,134 @@
+--- 初始化主商户号与分账商户号映射关系
+insert overwrite TABLE cas.cas_i_payment_mer_info partition (day, tra_typ, pay_cha, mer_id)
+select
+  c.merchantId,
+  date_add(current_date,-1),
+  (CASE a.channel_biz_type WHEN 'CONTRACT_WITHHOLD' THEN 'USER_PAY'
+   WHEN 'WITHHOLD' THEN 'USER_PAY'
+  END) channel_biz_type,
+  a.pay_channel,
+  a.merchant_id
+from
+  ods_latte.ods_latte_dspayment_payment_biz_code_config a
+  lateral view explode(
+  default.json_to_array(
+  get_json_object(share_merch_infos, '$.mulShareInfos')
+  )
+  ) b as sub_json
+  lateral view json_tuple(
+  default.to_json(b.sub_json),
+  'shareCode',
+  'merchantId'
+  ) c as shareCode,
+  merchantId
+where
+  length(share_merch_infos) > 5
+
+
+
+-- 初始化-INIT
+insert overwrite TABLE cas.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select
+  'INIT',"",current_timestamp, date_add(current_date,-1), tra_typ, pay_cha,  mer_id,sha_mer_id
+from cas.cas_i_payment_mer_info
+where pay_cha = 'ALIPAY' and tra_typ = 'USER_PAY' and day = date_add(current_date,-1)
+group by tra_typ, pay_cha,mer_id,sha_mer_id;
+
+
+
+-- 对账文件数据同步-PROCESSING_DATA_SYNC
+-- oss 文件同步到 hive
+msck repair table dbank.dbank_channelrecon_userpay_alipay_payment_clean;
+
+-- 对账文件数据同步-PROCESSING_DATA_SYNC
+insert overwrite TABLE cas.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'PROCESSING_DATA_SYNC',
+       cast(current_timestamp as bigint),
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from cas.cas_i_payment_recon_flow
+where day = current_date
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALIPAY'
+  and sha_mer_id in (select a.merchant_identification_number
+                            from dbank.dbank_channelrecon_userpay_alipay_payment_clean a
+                            where a.day = date_add(current_date, -1)
+                            group by a.merchant_identification_number
+           )
+  and rcn_stt = 'INIT';
+
+
+
+
+-- 大宽表数据清洗-PROCESSING_DATA_CLEAN
+insert overwrite TABLE cas.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'PROCESSING_DATA_CLEAN',
+       bat_no,
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from cas.cas_i_payment_recon_flow
+where day = current_date
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALIPAY'
+  and sha_mer_id in (select sha_mer_id
+                 from cas.cas_f_payment_recon_trans
+                 where day = current_date
+                   and tra_typ = 'USER_PAY'
+                   and pay_cha = 'ALIPAY'
+                   group by sha_mer_id)
+  and rcn_stt = 'PROCESSING_DATA_SYNC';
+
+-- 对账成功
+insert overwrite TABLE cas.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'SUCCESS',
+       bat_no,
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from cas.cas_i_payment_recon_flow f
+where day = current_date
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALIPAY'
+  and sha_mer_id in (select sha_mer_id
+                   from cas.cas_f_payment_recon_summary
+                   where day = current_date
+                     and tra_typ = 'USER_PAY'
+                     and pay_cha = 'ALIPAY'
+                     group by sha_mer_id)
+  and f.rcn_stt = 'PROCESSING_DATA_CLEAN'
+
+
+
+-- 差异数据归档到历史表中
+insert overwrite TABLE cas.cas_h_payment_recon_diff_detail partition (day, tra_typ, pay_cha, mer_id,bat_no)
+select rcn_no, sum_rcn_no, sha_mer_id,
+hb_amo, cha_amo, dif_amo, hb_fee,
+cha_fee, dif_fee, hb_res, cha_sta, tra_ser,
+mer_ser, biz_cod, dif_rsn, dif_dsc,
+mer_dat, rcn_tim,
+day,tra_typ,pay_cha, mer_id,bat_no
+from cas.cas_f_payment_recon_diff_detail
+where day = current_date;
+
+--- 差异汇总归档到历史表中
+insert overwrite TABLE cas.cas_h_payment_recon_summary partition (day, tra_typ, pay_cha, mer_id,bat_no)
+select rcn_no, sha_mer_id,
+hb_sum_num, cha_sum_num, dif_sum_num,
+hb_sum_amo, cha_sum_amo, dif_sum_amo,
+hb_sum_fee, cha_sum_fee, dif_sum_fee,
+rcn_rst, mer_dat, rcn_tim,
+day,tra_typ,pay_cha,mer_id, bat_no
+from cas.cas_f_payment_recon_summary
+where day = current_date;
+

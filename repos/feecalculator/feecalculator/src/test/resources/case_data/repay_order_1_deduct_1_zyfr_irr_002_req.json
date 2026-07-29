@@ -1,0 +1,99 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [
+        {
+          "componentAmountMap": {
+            "COMPOUND_INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 23104,
+              "repayAmount": 0
+            },
+            "WARRANTY_FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "FEE": {
+              "amount": 4585,
+              "repayAmount": 3947
+            },
+            "AMOUNT": {
+              "amount": 27689,
+              "repayAmount": 3947
+            }
+          },
+          "stageNo": 1
+        }
+      ],
+      "orderNo": "CH202107021053777",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021070210537770600"
+        }
+      ],
+      "uid": "c5a20757-2a96-4a81-8ec1-d953e9f84638"
+    }
+  ],
+  "repayAmount": 3947,
+  "repayDate": "2021-08-02 06:40:07",
+  "repayTrialConfigsMap": {
+    "CH202107021053777": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "6ae12da1-be29-4085-ac40-3a4dbc394c16",
+      "order": 1,
+      "trialAmount": 3947,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT"
+}

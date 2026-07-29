@@ -1,0 +1,133 @@
+{
+  "earlyRepayPlanParameter": {
+    "maxBaffleRate": 0.2399,
+    "minBaffleRate": 0,
+    "orderRateCalType": "CALC_NEXT_TERM",
+    "parameterDescription": "通用提前还当前",
+    "parameterName": "通用提前还当前",
+    "parameterNo": "PrepayCurrent001",
+    "supportBaffleRate": "N",
+    "supportFull": "N",
+    "supportOrderRate": "Y"
+  },
+  "earlySettleParameter": {
+    "earlySettleType": "ORDER_RATE",
+    "parameterDescription": "通用提前结清方式",
+    "parameterName": "通用提前结清方式",
+    "parameterNo": "AdvancePayoff001"
+  },
+  "repayOrderParameterNos": [
+    {
+      "defaultOrder": true,
+      "order": 0,
+      "parameterNo": "RepayOrder001"
+    },
+    {
+      "order": 10,
+      "earlySettle": true,
+      "parameterNo": "RepayOrder002"
+    }
+  ],
+  "repayOrderParameters": {
+    "RepayOrder001": {
+      "parameterDescription": "适用常规还款方式的冲销顺序",
+      "parameterName": "通用还款冲销顺序",
+      "parameterNo": "RepayOrder001",
+      "repayIncomeType": "TERM",
+      "repayOrderIncomeList": [
+        {
+          "componentType": "PRINCIPAL",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 1
+        },
+        {
+          "componentType": "INTEREST",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 5
+        },
+        {
+          "componentType": "GUARANTEE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 10
+        },
+        {
+          "componentType": "ADV_SETTLE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 15
+        },
+        {
+          "componentType": "PENALTY",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 20
+        },
+        {
+          "componentType": "LATE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 25
+        },
+        {
+          "componentType": "COMPOUND",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 30
+        }
+      ]
+    },
+    "RepayOrder002": {
+      "parameterDescription": "适用提前结清时的纵向冲销顺序",
+      "parameterName": "纵向还款冲销顺序",
+      "parameterNo": "RepayOrder002",
+      "repayIncomeType": "COMPONENT",
+      "repayOrderIncomeList": [
+        {
+          "componentType": "PRINCIPAL",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 1
+        },
+        {
+          "componentType": "INTEREST",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 5
+        },
+        {
+          "componentType": "GUARANTEE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 10
+        },
+        {
+          "componentType": "ADV_SETTLE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 15
+        },
+        {
+          "componentType": "PENALTY",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 20
+        },
+        {
+          "componentType": "LATE_FEE",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 25
+        },
+        {
+          "componentType": "COMPOUND",
+          "maxOverDueStage": "M7",
+          "minOverDueStage": "M0",
+          "priority": 30
+        }
+      ]
+    }
+  }
+}

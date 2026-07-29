@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserFirstTempMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserFirstTemp">
+    <!--@mbg.generated-->
+    <!--@Table user_first_temp-->
+    <id column="uid" jdbcType="CHAR" property="uid" />
+    <result column="province" jdbcType="VARCHAR" property="province" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="from_app_name" jdbcType="VARCHAR" property="fromAppName" />
+    <result column="first_cjj_id" jdbcType="VARCHAR" property="firstCjjId" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    `uid`, province, city, from_app_name, first_cjj_id, `status`, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from user_first_temp
+    where `uid` = #{uid,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from user_first_temp
+    where `uid` = #{uid,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="cn.caijiajia.user.domain.UserFirstTemp">
+    <!--@mbg.generated-->
+    insert into user_first_temp (`uid`, province, city, 
+      from_app_name, first_cjj_id, `status`, 
+      created_at, updated_at)
+    values (#{uid,jdbcType=CHAR}, #{province,jdbcType=VARCHAR}, #{city,jdbcType=VARCHAR}, 
+      #{fromAppName,jdbcType=VARCHAR}, #{firstCjjId,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="cn.caijiajia.user.domain.UserFirstTemp">
+    <!--@mbg.generated-->
+    insert into user_first_temp
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="province != null">
+        province,
+      </if>
+      <if test="city != null">
+        city,
+      </if>
+      <if test="fromAppName != null">
+        from_app_name,
+      </if>
+      <if test="firstCjjId != null">
+        first_cjj_id,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        #{uid,jdbcType=CHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAppName != null">
+        #{fromAppName,jdbcType=VARCHAR},
+      </if>
+      <if test="firstCjjId != null">
+        #{firstCjjId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserFirstTemp">
+    <!--@mbg.generated-->
+    update user_first_temp
+    <set>
+      <if test="province != null">
+        province = #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        city = #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="fromAppName != null">
+        from_app_name = #{fromAppName,jdbcType=VARCHAR},
+      </if>
+      <if test="firstCjjId != null">
+        first_cjj_id = #{firstCjjId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where `uid` = #{uid,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.domain.UserFirstTemp">
+    <!--@mbg.generated-->
+    update user_first_temp
+    set province = #{province,jdbcType=VARCHAR},
+      city = #{city,jdbcType=VARCHAR},
+      from_app_name = #{fromAppName,jdbcType=VARCHAR},
+      first_cjj_id = #{firstCjjId,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where `uid` = #{uid,jdbcType=CHAR}
+  </update>
+  <insert id="batchInsert" parameterType="map">
+    <!--@mbg.generated-->
+    insert into user_first_temp
+    (`uid`, province, city, from_app_name, first_cjj_id, `status`, created_at, updated_at
+      )
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.uid,jdbcType=CHAR}, #{item.province,jdbcType=VARCHAR}, #{item.city,jdbcType=VARCHAR}, 
+        #{item.fromAppName,jdbcType=VARCHAR}, #{item.firstCjjId,jdbcType=VARCHAR}, #{item.status,jdbcType=VARCHAR}, 
+        #{item.createdAt,jdbcType=TIMESTAMP}, #{item.updatedAt,jdbcType=TIMESTAMP})
+    </foreach>
+  </insert>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-18-->
+  <select id="selectByStatusNot" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from user_first_temp
+    where (`status` <![CDATA[<>]]> #{status,jdbcType=VARCHAR} or `status` is null) limit #{limit}
+  </select>
+</mapper>

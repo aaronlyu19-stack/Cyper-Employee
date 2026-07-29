@@ -1,0 +1,63 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_oiqbfywj",
+  "nodeName": "分期重算-对资",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_oiqbfywj",
+      "ruleList": [
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.trialPlans.Clear();\nINNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Clear();\nINNER.LEND_TRIAL.totalStage = 1;",
+          "condition": "true",
+          "ruleKey": "rule_kpbhrswg",
+          "ruleName": "初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+          "ruleKey": "rule_upghbnjb",
+          "ruleName": "获取还款日期",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate);\nINNER.LEND_TRIAL.lendDate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo == 1",
+          "ruleKey": "rule_wslenlrc",
+          "ruleName": "第一期还款",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);\nINNER.LEND_TRIAL.lendDate = plan.repaymentDate",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo - 1",
+          "ruleKey": "rule_eemfapqq",
+          "ruleName": "非第一期还款",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.totalStage += 1;",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) > INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+          "ruleKey": "rule_xiiwsovy",
+          "ruleName": "获取还款总分期数",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.calcAnnualFeeRate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.capitalIrr\nINNER.LEND_TRIAL.principal = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.leftTotPrincipal",
+          "condition": "true",
+          "ruleKey": "rule_oyqgifit",
+          "ruleName": "等额本息按日计息-入参组装",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_usxviowj",
+      "rulesetName": "成分调整-分期重算",
+      "status": 1
+    }
+  ]
+}

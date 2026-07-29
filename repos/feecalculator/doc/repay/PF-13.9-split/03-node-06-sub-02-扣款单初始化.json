@@ -1,0 +1,44 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_nbfgqjoq",
+  "nodeName": "扣款单初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nbfgqjoq",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList.Clear()\n",
+          "condition": "true",
+          "ruleKey": "rule_iccsdqpm",
+          "ruleName": "分期初清空",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].bizSerial = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].bizSerial\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialAmount = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].trialAmount\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].order = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].order\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialDeductType = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].type\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].trialAmount\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].trialComponents\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialSubComponents = \nINPUT.REPAY.trialDeducts[INNER.REPAY_DEDUCT.deductIndex].trialSubComponents",
+          "condition": "true",
+          "ruleKey": "rule_qmumotpe",
+          "ruleName": "扣款单初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.orderCount = INNER.REPAY_DEDUCT.incomeRepayOrderList.Count()\nINNER.REPAY_DEDUCT.orderIndex = 0",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_mdttohhb",
+          "ruleName": "订单遍历参数",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_brbtbqna",
+      "rulesetName": "扣款单初始化",
+      "status": 1
+    }
+  ]
+}

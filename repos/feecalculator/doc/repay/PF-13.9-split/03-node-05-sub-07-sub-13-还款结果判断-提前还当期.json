@@ -1,0 +1,96 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_tsymcezc",
+  "nodeName": "还款结果判断-提前还当期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_tsymcezc",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount += ToInteger(leftSum);\n// 暂不考虑本息、本息保结清场景",
+          "condition": "//基于提前结清逻辑重新计算订单应还金额\nfrom plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanList\nwhere INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayStagePlanNos.Contains(plan.stagePlanNo)\nlet leftPrin = plan.couponAdjustAmountInfoBo.PRINCIPAL.postLeftValue\nlet leftFee = plan.couponAdjustAmountInfoBo.FEE.postLeftValue\nlet leftW = plan.couponAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue\nlet leftE = plan.couponAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue\nlet leftInt = plan.couponAdjustAmountInfoBo.INTEREST.postLeftValue\nlet leftLate = plan.couponAdjustAmountInfoBo.LATE_FEE.postLeftValue\nlet leftComp = plan.couponAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue\nlet leftMerch = plan.couponAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue\n//金额汇总\nlet leftSum = ToInteger(leftPrin) + ToInteger(leftFee) + ToInteger(leftW) + ToInteger(leftE)\n + ToInteger(leftLate) + ToInteger(leftInt) + ToInteger(leftComp) + ToInteger(leftMerch)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_klrrnyne",
+          "ruleName": "计算应还金额-全收金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayPrincipalAndFee += ToInteger(leftSum)",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanList\nwhere INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayStagePlanNos.Contains(plan.stagePlanNo)\nlet leftPrin = plan.couponAdjustAmountInfoBo.PRINCIPAL.postLeftValue\nlet leftFee = plan.couponAdjustAmountInfoBo.FEE.postLeftValue\n//金额汇总\nlet leftSum = ToInteger(leftPrin) + ToInteger(leftFee)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ldglpgjr",
+          "ruleName": "计算应还金额-本息结清金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayPrincipalAndFeeAndWfIn += ToInteger(leftSum)",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanList\nwhere INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayStagePlanNos.Contains(plan.stagePlanNo)\nlet leftPrin = plan.couponAdjustAmountInfoBo.PRINCIPAL.postLeftValue\nlet leftFee = plan.couponAdjustAmountInfoBo.FEE.postLeftValue\nlet leftWarrantyIn = plan.subCouponAdjustAmountInfoBo.WARRANTY_FEE_IN.postLeftValue\n//金额汇总\nlet leftSum = ToInteger(leftPrin) + ToInteger(leftFee) + ToInteger(leftWarrantyIn)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_jrxpmtmz",
+          "ruleName": "计算应还金额-本息保1结清金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult = \"FULL\";\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.ALL_EARLY_SETTLE;",
+          "condition": "INNER.REPAY_EARLYSETTLE.repayAmount >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount",
+          "elseAction": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult = \"PART\";\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.NOT_EARLY_SETTLE",
+          "guard": "",
+          "ruleKey": "rule_gxteyqbn",
+          "ruleName": "还款结果判断-提前还当期-全结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult = \"FULL\";\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.ALL_EARLY_SETTLE;",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleJudgeType == CONSTANTS.REPAY.earlySettleJudgeType.PRINCIPAL_AND_FEE &&\nINNER.REPAY_EARLYSETTLE.repayAmount >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayPrincipalAndFee",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_tngzadzp",
+          "ruleName": "还款结果判断-提前还当期-本息结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult = \"FULL\";\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.ALL_EARLY_SETTLE;",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleJudgeType == CONSTANTS.REPAY.earlySettleJudgeType.PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE &&\nINNER.REPAY_EARLYSETTLE.repayAmount >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayPrincipalAndFeeAndWfIn",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_phakiqcf",
+          "ruleName": "还款结果判断-提前还当期-本息保1结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTxnModel = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayPeriod + \"_\" + INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayCount + \"_\" + INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult;",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_tfelxhss",
+          "ruleName": "还款模式",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleFeeDate = INPUT.REPAY.repayDate;",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult == \"FULL\" && INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal > 0",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ldyeexzo",
+          "ruleName": "还款结果判断-结息日期计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_kzwwmkng",
+      "rulesetName": "还款结果判断-提前还当期",
+      "status": 1
+    }
+  ]
+}

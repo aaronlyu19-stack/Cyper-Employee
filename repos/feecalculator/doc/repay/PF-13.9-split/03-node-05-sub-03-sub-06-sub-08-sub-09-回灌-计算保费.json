@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ljumlyie",
+  "nodeName": "回灌-计算保费",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ljumlyie",
+      "ruleList": [
+        {
+          "action": "from trialPlan in OUTPUT.LEND.trialPlans\nwhere ToInteger(trialPlan.stageNo) == 1\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\nupdate {\n\t\t//剩余保费计算\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidPrincipal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidFee\n}",
+          "condition": "true",
+          "ruleKey": "rule_lsphikkx",
+          "ruleName": "回灌-计算保费-当期",
+          "status": 1
+        },
+        {
+          "action": "from trialPlan in OUTPUT.LEND.trialPlans\nwhere ToInteger(trialPlan.stageNo) > 1\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\nupdate {\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal\n}",
+          "condition": "true",
+          "ruleKey": "rule_ntsdeakj",
+          "ruleName": "回灌-计算保费-未来期",
+          "status": 1
+        },
+        {
+          "action": "from freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere freePlan.warrantyFee < 0\nupdate {\n\t\tfreePlan.warrantyFee = 0\n}",
+          "condition": "true",
+          "ruleKey": "rule_vvxgpqcn",
+          "ruleName": "回灌-计算保费-未来期(担保费负值特殊处理)",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_vvimnuio",
+      "rulesetName": "回灌-计算保费",
+      "status": 1
+    }
+  ]
+}

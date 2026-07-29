@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.user.mapper.UserBindThirdPartyPlatformUserMapper" >
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUser" >
+    <constructor >
+      <idArg column="id" jdbcType="BIGINT" javaType="java.lang.Long" />
+      <arg column="uid" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="third_party_platform" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="app_type" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="open_id" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="bind_status" jdbcType="VARCHAR" javaType="java.lang.String" />
+      <arg column="bind_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+      <arg column="created_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+      <arg column="updated_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+    </constructor>
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    `id`, `uid`, `third_party_platform`, `app_type`, `open_id`, `bind_status`, `bind_at`,
+    `created_at`, `updated_at`
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUserExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from `user_bind_third_party_platform_user`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <delete id="deleteByExample" parameterType="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUserExample" >
+    delete from `user_bind_third_party_platform_user`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insertSelective" parameterType="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUser" useGeneratedKeys="true" keyProperty="id" >
+    insert into `user_bind_third_party_platform_user`
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="uid != null" >
+        `uid`,
+      </if>
+      <if test="thirdPartyPlatform != null" >
+        `third_party_platform`,
+      </if>
+      <if test="appType != null" >
+        `app_type`,
+      </if>
+      <if test="openId != null" >
+        `open_id`,
+      </if>
+      <if test="bindStatus != null" >
+        `bind_status`,
+      </if>
+      <if test="bindAt != null" >
+        `bind_at`,
+      </if>
+      <if test="createdAt != null" >
+        `created_at`,
+      </if>
+      <if test="updatedAt != null" >
+        `updated_at`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="uid != null" >
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdPartyPlatform != null" >
+        #{thirdPartyPlatform,jdbcType=VARCHAR},
+      </if>
+      <if test="appType != null" >
+        #{appType,jdbcType=VARCHAR},
+      </if>
+      <if test="openId != null" >
+        #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="bindStatus != null" >
+        #{bindStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="bindAt != null" >
+        #{bindAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null" >
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUserExample" resultType="java.lang.Integer" >
+    select count(*) from `user_bind_third_party_platform_user`
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update `user_bind_third_party_platform_user`
+    <set >
+      <if test="record.id != null" >
+        `id` = #{record.id,jdbcType=BIGINT},
+      </if>
+      <if test="record.uid != null" >
+        `uid` = #{record.uid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.thirdPartyPlatform != null" >
+        `third_party_platform` = #{record.thirdPartyPlatform,jdbcType=VARCHAR},
+      </if>
+      <if test="record.appType != null" >
+        `app_type` = #{record.appType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.openId != null" >
+        `open_id` = #{record.openId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.bindStatus != null" >
+        `bind_status` = #{record.bindStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.bindAt != null" >
+        `bind_at` = #{record.bindAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.createdAt != null" >
+        `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.updatedAt != null" >
+        `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update `user_bind_third_party_platform_user`
+    set `id` = #{record.id,jdbcType=BIGINT},
+    `uid` = #{record.uid,jdbcType=VARCHAR},
+    `third_party_platform` = #{record.thirdPartyPlatform,jdbcType=VARCHAR},
+    `app_type` = #{record.appType,jdbcType=VARCHAR},
+    `open_id` = #{record.openId,jdbcType=VARCHAR},
+    `bind_status` = #{record.bindStatus,jdbcType=VARCHAR},
+    `bind_at` = #{record.bindAt,jdbcType=TIMESTAMP},
+    `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+    `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserBindThirdPartyPlatformUser" >
+    update `user_bind_third_party_platform_user`
+    <set >
+      <if test="uid != null" >
+        `uid` = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="thirdPartyPlatform != null" >
+        `third_party_platform` = #{thirdPartyPlatform,jdbcType=VARCHAR},
+      </if>
+      <if test="appType != null" >
+        `app_type` = #{appType,jdbcType=VARCHAR},
+      </if>
+      <if test="openId != null" >
+        `open_id` = #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="bindStatus != null" >
+        `bind_status` = #{bindStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="bindAt != null" >
+        `bind_at` = #{bindAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null" >
+        `created_at` = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null" >
+        `updated_at` = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where `id` = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectBindInfoByAppTypeAndUid" resultType="cn.caijiajia.user.common.resp.WeixinUserInfoResp">
+    select bind.id as id
+         ,bind.open_id as openId
+         ,third.union_id as unionId
+         ,bind.uid as uid
+         ,third.user_info as userInfo
+         ,bind.created_at as createdAt
+         ,bind.updated_at as updatedAt
+         ,bind.bind_at as bindAt
+         ,if(bind.bind_status = 'BIND',true,false) as bindStatus
+    from user_bind_third_party_platform_user bind
+           join third_party_platform_info third
+                on bind.open_id = third.open_id and bind.third_party_platform = third.third_party_platform and bind.app_type = third.app_type
+    where third.third_party_platform = #{thirdPartyPlatform,jdbcType=VARCHAR} and  third.app_type = #{appType,jdbcType=VARCHAR} and  bind.uid = #{uid,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectBindInfoByAppTypeAndUnionId" resultType="cn.caijiajia.user.common.resp.WeixinUserInfoResp">
+    select bind.id as id
+         ,bind.open_id as openId
+         ,third.union_id as unionId
+         ,bind.uid as uid
+         ,third.user_info as userInfo
+         ,bind.created_at as createdAt
+         ,bind.updated_at as updatedAt
+         ,bind.bind_at as bindAt
+         ,if(bind.bind_status = 'BIND',true,false) as bindStatus
+    from user_bind_third_party_platform_user bind
+           join third_party_platform_info third
+                on bind.open_id = third.open_id and bind.third_party_platform = third.third_party_platform and bind.app_type = third.app_type
+    where third.third_party_platform = #{thirdPartyPlatform,jdbcType=VARCHAR} and third.app_type = #{appType,jdbcType=VARCHAR} and  third.union_id = #{unionId,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectBindInfoByAppTypeAndUnionIds" resultType="cn.caijiajia.user.common.resp.WeixinUserInfoResp">
+    select bind.id as id
+    ,bind.open_id as openId
+    ,third.union_id as unionId
+    ,bind.uid as uid
+    ,third.user_info as userInfo
+    ,bind.created_at as createdAt
+    ,bind.updated_at as updatedAt
+    ,bind.bind_at as bindAt
+    ,if(bind.bind_status = 'BIND',true,false) as bindStatus
+    from user_bind_third_party_platform_user bind
+    join third_party_platform_info third
+    on bind.open_id = third.open_id and bind.third_party_platform = third.third_party_platform and bind.app_type = third.app_type
+    where third.third_party_platform = #{thirdPartyPlatform,jdbcType=VARCHAR} and third.app_type = #{appType,jdbcType=VARCHAR}
+    and  third.union_id in
+    <foreach item="item" collection="unionIds" separator="," open="(" close=")" index="">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectBindInfoByAppTypeAndUnionidAndUid" resultType="cn.caijiajia.user.common.resp.WeixinUserInfoResp">
+    select bind.id as id
+         ,bind.open_id as openId
+         ,third.union_id as unionId
+         ,bind.uid as uid
+         ,third.user_info as userInfo
+         ,bind.created_at as createdAt
+         ,bind.updated_at as updatedAt
+         ,bind.bind_at as bindAt
+         ,if(bind.bind_status = 'BIND',true,false) as bindStatus
+    from user_bind_third_party_platform_user bind
+           join third_party_platform_info third
+                on bind.open_id = third.open_id and bind.third_party_platform = third.third_party_platform and bind.app_type = third.app_type
+    where third.third_party_platform = #{thirdPartyPlatform,jdbcType=VARCHAR} and  third.app_type = #{appType,jdbcType=VARCHAR}
+    <if test="uid != null and uid != ''" >
+      and  bind.uid = #{uid,jdbcType=VARCHAR}
+    </if>
+
+    <if test="unionId != null and unionId != ''" >
+      and  third.union_id = #{unionId,jdbcType=VARCHAR}
+    </if>
+  </select>
+
+</mapper>

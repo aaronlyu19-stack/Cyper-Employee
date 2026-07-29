@@ -1,0 +1,130 @@
+{
+  "extraInfo": {},
+  "orderList": [
+    {
+      "bankRepayPlans": [
+        {
+          "componentAmountMap": {
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 60100,
+              "repayAmount": 59101
+            },
+            "FEE": {
+              "amount": 300,
+              "repayAmount": 300
+            }
+          },
+          "stageNo": 1
+        },
+        {
+          "componentAmountMap": {
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            }
+          },
+          "stageNo": 2
+        },
+        {
+          "componentAmountMap": {
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            }
+          },
+          "stageNo": 3
+        }
+      ],
+      "orderNo": "CH202210101000013",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2022101010000130300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2022101010000130301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2022101010000130302"
+        }
+      ],
+      "uid": "f23f0c6b-4fbe-4de7-b9da-104f0bbacc14"
+    }
+  ],
+  "repayAmount": 59360,
+  "repayDate": "2022-10-18",
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202210101000013": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.065,
+      "couponEffectiveType": "",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "endStage": 9,
+            "percent": 0,
+            "startStage": 1
+          },
+          {
+            "endStage": 24,
+            "percent": 0,
+            "startStage": 10
+          }
+        ]
+      }
+    }
+  }
+}

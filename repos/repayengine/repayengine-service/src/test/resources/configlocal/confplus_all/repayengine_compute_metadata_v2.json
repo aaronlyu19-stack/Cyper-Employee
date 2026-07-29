@@ -1,0 +1,36 @@
+{
+	"r_cncharge_r_hasDeductFee_API":{
+		"computeType":"API",
+		"relevantKeys":"",
+		"computeKeyContext":"repayengine",
+		"computeKeyReadWriteType":"READ",
+		"detailConfig":{
+			"apiSource":"OTHER_API",
+			"apiHttpclientParams":{
+				"readTimeout":2000,
+				"connectTimeout":2000
+			},
+			"apiRequestMethod":"GET",
+			"apiRequestUrl":"/cncharge/getIsFeeDeduction",
+			"id":23576,
+			"serviceName":"cncharge",
+			"apiRequestParams":{
+				"borrowOrderNo":"borrowOrderNo",
+				"stageNo":"stageNo"
+			},
+			"computeKey":"r_cncharge_r_hasDeductFee_API",
+			"apiComputeFunction":"",
+			"computeKeyVersion":"1"
+		},
+		"computeKeyType":"",
+		"computeKey":"r_cncharge_r_hasDeductFee_API",
+		"cacheTime":"",
+		"computeKeyVersion":1,
+		"computeFunction":"",
+		"aliveTime":"",
+		"computeStorage":"",
+		"dataSource":"API",
+		"computeFunctionType":"",
+		"computeSource":""
+	}
+}

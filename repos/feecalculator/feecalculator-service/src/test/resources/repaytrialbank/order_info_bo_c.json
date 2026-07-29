@@ -1,0 +1,130 @@
+{
+  "orderNo": "orderNo_b1587f803ee8",
+  "annualFeeRate": 0.00,
+  "riskFeeRate": 0.00,
+  "firstInterestDate": "2023-12-18 14:04:03",
+  "totalStage": 0,
+  "principal": 0,
+  "repayStagePlanNos": [
+    "stagePlanNo_9fcdd6061d10"
+  ],
+  "repayTrialOrderConfigs": {
+    "earlySettleFeeRule": "EARLY_SETTLE_BY_DAY",
+    "highestIrr": 0.00,
+    "capitalIrr": 0.00,
+    "earlySettleJudgeTypeEnum": "ALL",
+    "allowCouponComponents": [
+      "PRINCIPAL"
+    ],
+    "bankEarlySettleInfo": {
+      "bankEarlySettle": false,
+      "bankAdjustedComponents": {}
+    },
+    "incomeOrder": [{
+      "element": "PRINCIPAL",
+      "order": 0
+    }],
+    "principalEarlySettleConfig": {
+      "feeRateConfigs": [{
+        "startStage": 0,
+        "endStage": 0,
+        "percent": 0.00
+      }]
+    },
+    "amountItemChangeBo": {
+      "stageCycle": "DAY",
+      "val": 0,
+      "componentsEnumList": [
+        "PRINCIPAL"
+      ],
+      "valType": "ADJUST"
+    },
+    "couponEffectiveType": "couponEffectiveType_8694c8d8934c"
+  },
+  "originalStagePlanList": [{
+    "orderNo": "orderNo_04d9619ea0f0",
+    "stagePlanNo": "stagePlanNo_9fcdd6061d10",
+    "stmtNo": "stmtNo_0d3749b7963f",
+    "stageNo": 0,
+    "repaymentDate": "2023-12-18 14:04:03",
+    "repaidAt": "2023-12-18 14:04:03",
+    "couponFee": 0,
+    "couponGuarFee": 0,
+    "couponGuarFeeIn": 0,
+    "couponGuarFeeOut": 0,
+    "payFlag": "payFlag_c31d816a9d29",
+    "componentAmountMap": {},
+    "adjustAmountInfoBo": {
+      "PRINCIPAL": {
+        "preValue": 0,
+        "postValue": 0,
+        "changeValue": 0,
+        "preLeftValue": 0,
+        "postLeftValue": 269225,
+        "changeLeftValue": 0,
+        "repayCouponDownValue": 0,
+        "repayCouponReverseValue": 0,
+        "preRebateValue": 0,
+        "postRebateValue": 0,
+        "changeRebateValue": 0,
+        "reduceValue": 0,
+        "repayValue": 0
+      }
+    },
+    "subAdjustAmountInfoBo": {}
+  }],
+  "earlySettleType": "PRINCIPAL_AND_FEE_EARLY_SETTLE",
+  "rechargeType": "NORMAL",
+  "isEarlySettle": false,
+  "bank": "bank_2c12b3d02af5",
+  "assetId": "assetId_36c9df9484fa",
+  "productCd": "productCd_7d00cb0970c7",
+  "uid": "uid_d7f53aa4fbb9",
+  "settleConfigs": {
+    "settlementCalculationMethod": "DAY",
+    "costBaffleType": "APR",
+    "configCostBaffleRate": 0.00,
+    "costBaffleRate": 0.00,
+    "earlySettleJudgeType": "ALL",
+    "incomeOrder": [{
+      "element": "PRINCIPAL",
+      "order": 0
+    }],
+    "allowCouponComponents": [
+      "PRINCIPAL"
+    ],
+    "overchargeRefund": false,
+    "minRefundAmount": 0.00,
+    "freeFeeBo": {
+      "stageCycle": "DAY",
+      "val": 0,
+      "componentsEnumList": [
+        "PRINCIPAL"
+      ],
+      "valType": "ADJUST"
+    },
+    "couponEffectiveType": "couponEffectiveType_73d55e26bcb8"
+  },
+  "calculatorVersion": "ALL_IRR",
+  "lastSettleDate": "2023-12-18 14:04:03",
+  "couponType": "couponType_7a36ced35b07",
+  "lastSettlePaidInt": 0,
+  "lastSettlePaidGuarFee": 0,
+  "subComponentType": [
+    "subComponentType_2c06eef8946c"
+  ],
+  "warrantyPointcut": 0.00,
+  "freePayStartegyEnum": "freePayStartegyEnum_1a3331dbbd8d",
+  "strategyEnum": "SH_NORMAL",
+  "loanStatus": "loanStatus_f4658bb6cbd7",
+  "coupNoRecovery": false,
+  "repayFreeIntInd": "repayFreeIntInd_e5af76f3b5c7",
+  "repFreePeriodType": "repFreePeriodType_85230fbcc350",
+  "repFreePeriodValue": 0,
+  "retrieveAfterAdvSettle": "retrieveAfterAdvSettle_559da9b8b912",
+  "incomeDirection": "incomeDirection_54f5d32f13f6",
+  "bankRepayPlans": [{
+    "stageNo": 0,
+    "componentAmountMap": {}
+  }]
+}

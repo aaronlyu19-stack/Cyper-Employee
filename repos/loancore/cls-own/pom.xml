@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls</groupId>
+		<artifactId>cls-parent</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<groupId>cn.sunline.cls.own</groupId>
+	<artifactId>cls-own</artifactId>
+	<name>cls-own - 自营（主动核算）parent</name>
+	<packaging>pom</packaging>
+	<modules>
+		<module>cls-own-facility</module>
+		<module>cls-own-batch</module>
+		<module>cls-own-service-api</module>
+		<module>cls-own-service</module>
+		<module>cls-own-surface-api</module>
+		<module>cls-own-surface</module>
+		<!-- <module>cls-own-controller</module> -->
+  </modules>
+	
+	<dependencyManagement>
+		<dependencies>
+		</dependencies>
+	</dependencyManagement>
+	<version>1.0.0.RELEASE</version>
+
+	<properties>
+		<sonar.exclusions>
+			src/main/java/cn/sunline/cls/own/facility/**/*,
+			src/main/java/cn/sunline/cls/own/surface/**/*
+		</sonar.exclusions>
+	</properties>
+</project>

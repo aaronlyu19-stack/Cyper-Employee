@@ -1,0 +1,109 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_yslmbkbw",
+  "nodeName": "前置处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_yslmbkbw",
+      "ruleList": [
+        {
+          "action": "INNER.LEND_TRIAL.principal = INPUT.LEND.principal;\nINNER.LEND_TRIAL.totalStage = INPUT.LEND.totalStage;\nINNER.LEND_TRIAL.lendDate = INPUT.LEND.lendDate;\nINNER.LEND_TRIAL.annualFeeRate = INPUT.LEND.annualFeeRate;\nINNER.LEND_TRIAL.calcAnnualFeeRate = Max(INPUT.LEND.annualFeeRate,INPUT.LEND.fundConfigs.capitalIRR);\nINNER.LEND_TRIAL.bank =  INPUT.LEND.bank;\nINNER.LEND_TRIAL.assetId =  INPUT.LEND.assetId;\nINNER.LEND_TRIAL.businessType =  INPUT.LEND.businessType;\nINNER.LEND_TRIAL.uid =  INPUT.LEND.uid;\nINNER.LEND_TRIAL.bizSerial = INPUT.LEND.bizSerial;",
+          "condition": "true",
+          "ruleKey": "rule_zonjcuss",
+          "ruleName": "参数初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.bankStagePlans.Append(INNER.LEND_TRIAL.bankStagePlans with{\n    principal = bankPlan.principal,\n    interest = bankPlan.interest,\n    warrantyFee = bankPlan.warrantyFee,\n    stageNo = bankPlan.stageNo,\n    repaymentDate = bankPlan.repaymentDate\n});",
+          "condition": "// 外部回灌计划按期数排序\nfrom bankPlan in INPUT.LEND.bankStagePlans orderby bankPlan.stageNo",
+          "ruleKey": "rule_kwbdckti",
+          "ruleName": "资方回灌计划赋值中间变量",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.lendTrialScene = INPUT.LEND.lendTrialScene",
+          "condition": "true",
+          "elseAction": "",
+          "ruleKey": "rule_rlyuwcjr",
+          "ruleName": "试算场景",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_effilamh",
+      "rulesetName": "参数初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_yslmbkbw",
+      "ruleList": [
+        {
+          "action": "CONFIGS.LEND.extraDealBankConfig.Append(CONFIGS.LEND.extraDealBankConfig with{\n    bank = \"XZTRUST\",\n    value = 0.24,\n    valType = CONSTANTS.LEND.loanCalcType.APR\n});",
+          "condition": "true",
+          "ruleKey": "rule_sfsoevra",
+          "ruleName": "配置初始化",
+          "status": 1
+        },
+        {
+          "action": "CONFIGS.LEND.extraDealBankConfig.Append(CONFIGS.LEND.extraDealBankConfig with{\n    bank = INPUT.LEND.bank,\n\tassetId = INPUT.LEND.assetId,\n    value = INPUT.LEND.fundConfigs.maxRate,\n    valType = INPUT.LEND.fundConfigs.rateCaliber\n});",
+          "condition": "INPUT.LEND.fundConfigs.maxRate >0 && INPUT.LEND.fundConfigs.rateCaliber != \"\"",
+          "ruleKey": "rule_xxfnalvl",
+          "ruleName": "配置赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_uqgdouor",
+      "rulesetName": "配置初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_yslmbkbw",
+      "ruleList": [
+        {
+          "action": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Clear();\nINPUT.LEND.coupon.useConditions.effectiveComponentList.Append(\"WARRANTY_FEE\");\nTEMP.logRecords.Append(\"老利率折扣券兜底，有保费，bank:\"+INPUT.LEND.bank+\",assetId:\"+INPUT.LEND.assetId);",
+          "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT_COUPON\n&&\nINPUT.LEND.fundConfigs.containWarrantyFee",
+          "elseAction": "",
+          "ruleKey": "rule_vjdyrqqx",
+          "ruleName": "老利率折扣券解耦兼容-有保费",
+          "status": 1
+        },
+        {
+          "action": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Clear();\nINPUT.LEND.coupon.useConditions.effectiveComponentList.Append(\"FEE\");\nTEMP.logRecords.Append(\"老利率折扣券兜底，无保费，bank:\"+INPUT.LEND.bank+\",assetId:\"+INPUT.LEND.assetId);",
+          "condition": "INPUT.LEND.coupon.couponType == CONSTANTS.LEND.coupon.couponTypeEnum.INTEREST_DISCOUNT_COUPON\n&&\n!INPUT.LEND.fundConfigs.containWarrantyFee",
+          "ruleKey": "rule_cuauvnmv",
+          "ruleName": "老利率折扣券解耦兼容-无保费",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_lxjribqq",
+      "rulesetName": "老利率折扣券解耦兼容",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_yslmbkbw",
+      "ruleList": [
+        {
+          "action": "INPUT.LEND.coupon.useConditions.effectiveComponentList =\nINPUT.LEND.fundConfigs.couponEffectiveBalance;",
+          "condition": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Count() == 0",
+          "ruleKey": "rule_kpxyodhj",
+          "ruleName": "券生效方案兼容方案（生产环境临时处理）",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zhjiukni",
+      "rulesetName": "券生效方案兼容方案（生产环境临时处理）",
+      "status": 1
+    }
+  ]
+}

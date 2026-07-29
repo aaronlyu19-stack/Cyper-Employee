@@ -1,0 +1,362 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_tojzpmcy",
+  "nodeName": "策略二",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_pzzsofuj",
+    "lineList": [
+      {
+        "lineKey": "line_kuuubnqw",
+        "order": 1,
+        "sourceNodeKey": "node_ildokcfh",
+        "targetNodeKey": "node_rfwhzihp"
+      },
+      {
+        "lineKey": "line_brctripi",
+        "order": 1,
+        "sourceNodeKey": "node_rfwhzihp",
+        "targetNodeKey": "node_kzebzgcp"
+      },
+      {
+        "lineKey": "line_qdhakqmu",
+        "order": 1,
+        "sourceNodeKey": "node_kzebzgcp",
+        "targetNodeKey": "node_nqamrrqr"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ildokcfh",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_rfwhzihp",
+        "nodeName": "公共参数（提前结清） 决策流",
+        "nodeType": "SUB_FLOW",
+        "subFlowConfig": {
+          "decisionFlowKey": "subFlow_uakzftqt",
+          "lineList": [
+            {
+              "lineKey": "line_zmsnayxz",
+              "order": 1,
+              "sourceNodeKey": "node_lloslsoc",
+              "targetNodeKey": "node_icychakq"
+            },
+            {
+              "lineKey": "line_inufbtkw",
+              "order": 1,
+              "sourceNodeKey": "node_icychakq",
+              "targetNodeKey": "node_pvjicxlx"
+            },
+            {
+              "lineKey": "line_zhhpmjar",
+              "order": 2,
+              "sourceNodeKey": "node_icychakq",
+              "targetNodeKey": "node_erfasjif"
+            },
+            {
+              "lineKey": "line_iydrxken",
+              "order": 3,
+              "sourceNodeKey": "node_icychakq",
+              "targetNodeKey": "node_ofmfejxv"
+            }
+          ],
+          "nodeList": [
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_lloslsoc",
+              "nodeName": "开始节点",
+              "nodeType": "START"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_icychakq",
+              "nodeName": "基础参数",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_icychakq",
+                  "ruleList": [
+                    {
+                      "action": "//对客利率-券后利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.annualFeeRate = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].annualFeeRate\n//风险利率-原始利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.riskFeeRate = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].riskFeeRate\n//挡板利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.highestIrr = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.highestIrr\n//对资利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.capitalIrr = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.capitalIrr\n//默认提前结清的计息日\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate =  \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate\n",
+                      "condition": "true",
+                      "ruleKey": "rule_eltdxidh",
+                      "ruleName": "费率初始化",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_qwtgouxd",
+                  "rulesetName": "费率初始化",
+                  "status": 1
+                },
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_icychakq",
+                  "ruleList": [
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo = \nfrom plan in order.originalStagePlanList\nwhere plan.repaymentDate >= INPUT.REPAY.repayDate\ncompute Min(ToInteger(plan.stageNo))\n\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo = \nfrom plan in order.originalStagePlanList\nwhere order.repayStagePlanNos.Contains(plan.stagePlanNo)\ncompute Min(ToInteger(plan.stageNo))",
+                      "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo",
+                      "ruleKey": "rule_vjmdyucs",
+                      "ruleName": "获取分期提前结清分期数",
+                      "status": 1
+                    },
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate = plan.repaymentDate\n",
+                      "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo-1",
+                      "ruleKey": "rule_iucxwcwz",
+                      "ruleName": "获取提前结清分期信息",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ftdeiurh",
+                  "rulesetName": "获取提前结清分期",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_pvjicxlx",
+              "nodeName": "计算使用天数",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_pvjicxlx",
+                  "ruleList": [
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate,INPUT.REPAY.repayDate)+1\n",
+                      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+                      "ruleKey": "rule_oqcskltm",
+                      "ruleName": "首期计算",
+                      "status": 1
+                    },
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate,INPUT.REPAY.repayDate)\n",
+                      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo > 1",
+                      "ruleKey": "rule_xjnfkmzg",
+                      "ruleName": "非首期计算",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_yggzexrh",
+                  "rulesetName": "计算使用天数",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_erfasjif",
+              "nodeName": "计算免息天数",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_erfasjif",
+                  "ruleList": [
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freeDay = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.val",
+                      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.val > 0\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.amountItemChangeBo.componentsEnumList.Count() > 0\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+                      "ruleKey": "rule_abuyzkuo",
+                      "ruleName": "计算免息天数",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_jatrqqfw",
+                  "rulesetName": "计算免息天数",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ofmfejxv",
+              "nodeName": "资方试算初始化",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ofmfejxv",
+                  "ruleList": [
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankEarlySettleFlag = false",
+                      "condition": "true",
+                      "ruleKey": "rule_ydgjheiu",
+                      "ruleName": "资方试算提前结清标示初始化",
+                      "status": 1
+                    },
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankFee = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.bankEarlySettleInfo.bankAdjustedComponents.FEE\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankEarlySettleFlag = true",
+                      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.bankEarlySettleInfo.bankEarlySettle",
+                      "ruleKey": "rule_qgxvupch",
+                      "ruleName": "资方试算初始化",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_atnogitp",
+                  "rulesetName": "资方试算初始化",
+                  "status": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_kzebzgcp",
+        "nodeName": "初始化-参数",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_kzebzgcp",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList.Clear()\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList.Count()\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate = false\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.isPrincipalOver = false\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.isCurPayOff = false\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.adjustPrincipal = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdRepayPrincipal = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.unPaidCalDay = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdRepayFee = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueRepayAmt = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.overDueTotalPrincipal = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotAmt = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotPrincipal = 0",
+                "condition": "true",
+                "ruleKey": "rule_eivdonkk",
+                "ruleName": "初始化-参数",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_tsaquqdz",
+            "rulesetName": "参数-初始化",
+            "status": 1
+          },
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_kzebzgcp",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo =\nfrom plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere INPUT.REPAY.repayDate <= plan.repaymentDate\ncompute Min(ToInteger(plan.stageNo))",
+                "condition": "true",
+                "ruleKey": "rule_bvhkxunz",
+                "ruleName": "获取到期还款分期号",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage",
+                "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList[INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage-1].repaymentDate < INPUT.REPAY.repayDate",
+                "ruleKey": "rule_cacoriwi",
+                "ruleName": "获取到期还款分期号-所有分期都逾期",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo = \nfrom plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere INPUT.REPAY.repayDate > plan.repaymentDate\ncompute Max(ToInteger(plan.stageNo))",
+                "condition": "true",
+                "ruleKey": "rule_fgnoseni",
+                "ruleName": "获取逾期还款分期号",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].overRepayStageNo = 0",
+                "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList[0].repaymentDate > INPUT.REPAY.repayDate",
+                "ruleKey": "rule_aligumuk",
+                "ruleName": "获取到期还款分期号-未逾期",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate = true",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo == ToInteger(plan.stageNo)\nand getDiffDays(INPUT.REPAY.repayDate, plan.repaymentDate) == 0",
+                "ruleKey": "rule_ebpyppix",
+                "ruleName": "是否到期还款判断",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_kyvwbgqz",
+            "rulesetName": "分期号-初始化",
+            "status": 1
+          },
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_kzebzgcp",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponFee = plan.couponFee",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+                "ruleKey": "rule_tzsjccaj",
+                "ruleName": "分期利息优惠值初始化",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_gaqlkytw",
+            "rulesetName": "优惠比例初始化",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_nqamrrqr",
+        "nodeName": "初始化-分期列表",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_nqamrrqr",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList.Append(freePayPlansList with {\n    stageNo = plan.stageNo,\n\tstagePlanNo = plan.stagePlanNo,\n    freePaycomponentMap = freePaycomponentMap with {\n        FEE = FEE with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.FEE.postValue,\n\t\t\tcoupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.FEE.postLeftValue\n        },\n        WARRANTY_FEE = WARRANTY_FEE with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue\n        },\n        EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue\n        },\n        PRINCIPAL = PRINCIPAL with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.PRINCIPAL.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.PRINCIPAL.postLeftValue\n        },\n        INTEREST = INTEREST with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.INTEREST.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.INTEREST.postLeftValue\n        },\n        LATE_FEE = LATE_FEE with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.LATE_FEE.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.LATE_FEE.postLeftValue\n        },\n        MERCHANT_FEE = MERCHANT_FEE with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue\n        },\n        COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\t\torigAmount = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postValue,\n            coupAmount = 0,\n            adjustAmount = 0,\n            repayAmount = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue\n        }\n\t}\n})",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList",
+                "ruleKey": "rule_iygybccf",
+                "ruleName": "分期成分变动明细列表-初始化",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.adjustRepayPlanList.Append(adjustRepayPlanList with {\n    orderNo = plan.orderNo,\n    stageNo = plan.stageNo,\n    stmtNo = plan.stmtNo,\n    stagePlanNo = plan.stagePlanNo,\n    repaymentDate = plan.repaymentDate,\n\tcouponFee = plan.couponFee,\n    adjustAdjustAmountInfoBo = adjustAdjustAmountInfoBo with {\n        FEE = FEE with {\n            preValue = plan.baseAdjustAmountInfoBo.FEE.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.FEE.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.FEE.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.FEE.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.FEE.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.FEE.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.FEE.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.FEE.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.FEE.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.FEE.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.FEE.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.FEE.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.FEE.repayValue     \n        },\n        WARRANTY_FEE = WARRANTY_FEE with {\n            preValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.WARRANTY_FEE.repayValue     \n        },\n        EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n            preValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.repayValue        \n        },\n        PRINCIPAL = PRINCIPAL with {\n            preValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.PRINCIPAL.repayValue\n        },\n        INTEREST = INTEREST with {\n            preValue = plan.baseAdjustAmountInfoBo.INTEREST.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.INTEREST.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.INTEREST.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.INTEREST.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.INTEREST.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.INTEREST.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.INTEREST.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.INTEREST.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.INTEREST.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.INTEREST.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.INTEREST.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.INTEREST.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.INTEREST.repayValue\n        },\n        LATE_FEE = LATE_FEE with {\n            preValue = plan.baseAdjustAmountInfoBo.LATE_FEE.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.LATE_FEE.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.LATE_FEE.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.LATE_FEE.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.LATE_FEE.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.LATE_FEE.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.LATE_FEE.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.LATE_FEE.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.LATE_FEE.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.LATE_FEE.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.LATE_FEE.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.LATE_FEE.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.LATE_FEE.repayValue\n        },\n        MERCHANT_FEE = MERCHANT_FEE with {\n            preValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.MERCHANT_FEE.repayValue\n        },\n        AMOUNT = AMOUNT with {\n            preValue = plan.baseAdjustAmountInfoBo.AMOUNT.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.AMOUNT.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.AMOUNT.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.AMOUNT.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.AMOUNT.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.AMOUNT.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.AMOUNT.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.AMOUNT.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.AMOUNT.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.AMOUNT.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.AMOUNT.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.AMOUNT.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.AMOUNT.repayValue\n        },\n        COMPOUND_INTEREST = COMPOUND_INTEREST with {\n            preValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.preValue,\n            postValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postValue,\n            changeValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.changeValue,\n            preLeftValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.preLeftValue,\n            postLeftValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue,\n            changeLeftValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.changeLeftValue,\n            repayCouponDownValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.repayCouponDownValue,\n            repayCouponReverseValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.repayCouponReverseValue,\n            preRebateValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.preRebateValue,\n            postRebateValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postRebateValue,\n            changeRebateValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.changeRebateValue,\n            reduceValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.reduceValue,\n            repayValue = plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.repayValue\n        }\n\t}\n})",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList",
+                "ruleKey": "rule_tmmqygew",
+                "ruleName": "调整分期变动明细-初始化",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Append(baseBankRepayPlans with {\n    stageNo = bank.stageNo,\n    componentAmountMap = componentAmountMap with {\n        PRINCIPAL = PRINCIPAL with {\n            amount = bank.componentAmountMap.PRINCIPAL.amount,\n            repayAmount = bank.componentAmountMap.PRINCIPAL.repayAmount\n        },\n        FEE = FEE with {\n            amount = bank.componentAmountMap.FEE.amount,\n            repayAmount = bank.componentAmountMap.FEE.repayAmount\n        },\n        WARRANTY_FEE = WARRANTY_FEE with {\n            amount = bank.componentAmountMap.WARRANTY_FEE.amount,\n            repayAmount = bank.componentAmountMap.WARRANTY_FEE.repayAmount\n        },\n        INTEREST = INTEREST with {\n            amount = bank.componentAmountMap.INTEREST.amount,\n            repayAmount = bank.componentAmountMap.INTEREST.repayAmount\n        },\n        LATE_FEE = LATE_FEE with {\n            amount = bank.componentAmountMap.LATE_FEE.amount,\n            repayAmount = bank.componentAmountMap.LATE_FEE.repayAmount\n        },\n\t\tEARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n            amount = bank.componentAmountMap.EARLY_SETTLE_FEE.amount,\n            repayAmount = bank.componentAmountMap.EARLY_SETTLE_FEE.repayAmount\n        },\n        AMOUNT = AMOUNT with {\n            amount = bank.componentAmountMap.AMOUNT.amount,\n            repayAmount = bank.componentAmountMap.AMOUNT.repayAmount\n        },\n        COMPOUND_INTEREST = COMPOUND_INTEREST with {\n            amount = bank.componentAmountMap.COMPOUND_INTEREST.amount,\n            repayAmount = bank.componentAmountMap.COMPOUND_INTEREST.repayAmount\n        },\n        MERCHANT_FEE = MERCHANT_FEE with {\n            amount = bank.componentAmountMap.MERCHANT_FEE.amount,\n            repayAmount = bank.componentAmountMap.MERCHANT_FEE.repayAmount\n        }\n    }\n}\n)",
+                "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom bank in order.bankRepayPlans",
+                "ruleKey": "rule_ilhpwslq",
+                "ruleName": "初始化-资方回灌计划",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_uunnxshm",
+            "rulesetName": "初始化-分期列表",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

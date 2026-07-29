@@ -1,0 +1,170 @@
+{
+  "orderList": [
+    {
+      "orderNo": "CH202206111000005",
+      "uid": "254066e3-f0f9-4d13-bc0e-7ddf977da57a",
+      "principal": 50000,
+      "totalStage": 6,
+      "riskIntRate": 0.16,
+      "annualFeeRate": 0.16,
+      "fundCostIntRate": 0.16,
+      "productCd": "CASH_FREE_REPAY",
+      "productSubCd": "CASH_FREE_REPAY_6",
+      "firstInterestDate": "2022-06-11",
+      "bank": "FOCUS_LOAN",
+      "assetId": "FOCUS_LOAN_LHHK",
+      "channel": "",
+      "couponType": "",
+      "repayStagePlanList": [
+        {
+          "stagePlanNo": "CH2022061110000050600",
+          "stageNo": 1,
+          "repaymentDate": "2022-07-11",
+          "principal": 32239,
+          "fee": 2667,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022061110000050601",
+          "stageNo": 2,
+          "repaymentDate": "2022-08-11",
+          "principal": 32595,
+          "fee": 2311,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022061110000050602",
+          "stageNo": 3,
+          "repaymentDate": "2022-09-11",
+          "principal": 33044,
+          "fee": 1862,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022061110000050603",
+          "stageNo": 4,
+          "repaymentDate": "2022-10-11",
+          "principal": 33544,
+          "fee": 1362,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022061110000050604",
+          "stageNo": 5,
+          "repaymentDate": "2022-11-11",
+          "principal": 33961,
+          "fee": 945,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022061110000050605",
+          "stageNo": 6,
+          "repaymentDate": "2022-12-11",
+          "principal": 34617,
+          "fee": 462,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        }
+      ]
+    }
+  ],
+  "repayAmount": 32595,
+  "repayDate": "2022-06-15",
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202206111000005": {
+      "allowCouponComponents": [
+      ],
+      "capitalIrr": 0.16,
+      "couponEffectiveType": "",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.154,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "endStage": 9,
+            "percent": 0,
+            "startStage": 1
+          },
+          {
+            "endStage": 24,
+            "percent": 0,
+            "startStage": 10
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "BT202108201000018",
+      "repayStagePlanList": [
+        {
+          "stageNo": 2,
+          "stagePlanNo": "BT2021082010000180301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "BT2021082010000180302"
+        }
+      ],
+      "uid": "5ef72e95-29bc-46a2-908c-7ff620617693"
+    }
+  ],
+  "repayTrialConfigsMap": {
+    "BT202108201000018": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.3599,
+      "capitalIrr": 0.09,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": {
+        "stageCycle": "DAY",
+        "val": 30,
+        "componentsEnumList": [
+          "WARRANTY_FEE",
+          "FEE"
+        ],
+        "valType": "COUPON"
+      },
+      "couponEffectiveType": "REBATE"
+    }
+  },
+  "repayAmount": 200000,
+  "repayDate": 1629685332413,
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT"
+}

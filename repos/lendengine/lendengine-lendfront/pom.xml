@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>lendengine-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+
+    <artifactId>lendengine-lendfront</artifactId>
+    <version>${project.release.version}</version>
+
+    <properties>
+        <!--排除整个module不扫描-->
+        <sonar.skip>true</sonar.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>springboot-service-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>rabbitmq-starter</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>confplus-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>redis-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>framework-starter</artifactId>
+        </dependency>
+        <!--无状态bizflow-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>bizflow-client-stateless</artifactId>
+        </dependency>
+
+
+        <!--三方组件 -->
+        <dependency>
+            <groupId>org.modelmapper</groupId>
+            <artifactId>modelmapper</artifactId>
+        </dependency>
+
+
+        <!--内部依赖-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>realrisk-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>lendengine-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>cardengine-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>creditdata-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>fundconfig-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>campaignloan-feignclient</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>bankgateway-start-rpc</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>magicquery-api</artifactId>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>riskaccountengine-feignclient</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-util-boot-enum</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>raisecredit-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>lendengine-client</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-feignclient</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-feignclient</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>card-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>trade-base</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>*</artifactId>
+                    <groupId>*</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>lendengine-commonservice</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>logmonitor-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>customercenter-feignclient</artifactId>
+        </dependency>
+
+    </dependencies>
+
+
+
+
+
+</project>

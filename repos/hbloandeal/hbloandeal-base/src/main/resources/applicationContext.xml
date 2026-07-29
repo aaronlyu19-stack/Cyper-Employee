@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="http://www.springframework.org/schema/beans"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd http://www.caijiajia.cn/schema/cjjrabbit http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/aop
+        http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+    <!-- 消费者-->
+    <cjjrabbit:queue name="hbloandeal.queue.withDrawResult"/>
+    <!-- 溢缴款迁移新队列-->
+    <cjjrabbit:queue name="hbloandeal.queue.withDrawResultNew"/>
+    <cjjrabbit:queue name="hbloandeal.queue.qrCodeResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.qrCodeTradePassWordResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.repayResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.tradeResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.lendResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.setDefaultCardAfterLent"/>
+    <cjjrabbit:queue name="hbloandeal.queue.executableTradeResult"/>
+    <cjjrabbit:queue name="hbloandeal.queue.dealUpdateLightBankCache"/>
+    <cjjrabbit:queue name="hbloandeal.queue.loanSupplementComplete"/>
+    <cjjrabbit:queue name="hbloandeal.queue.adjustAuditMessage"/>
+    <cjjrabbit:queue name="hbloandeal.queue.preciseRecovery"/>
+    <cjjrabbit:queue name="hbloandeal.queue.contractRecon"/>
+    <cjjrabbit:queue name="hbloandeal.queue.switchRoute"/>
+    <cjjrabbit:queue name="hbloandeal.queue.preLoanProcess"/>
+    <cjjrabbit:queue name="hbloandeal.queue.orderCacheDelete"/>
+
+    <!-- 接hold单结束消息删除缓存信息 -->
+    <rabbit:fanout-exchange name="lendengine.exchange.lendOrderHold">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.orderCacheDelete"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="hbapplycollector.exchange.supplementCompleted">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.loanSupplementComplete"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="tradeorder.exchange.tradeResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.withDrawResult"/>
+            <rabbit:binding queue="hbloandeal.queue.tradeResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="cashier.exchange.transResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.withDrawResultNew"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="debitaccountengine.exchange.transNotice">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.qrCodeResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="debitaccountengine.exchange.pwdNotice">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.qrCodeTradePassWordResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.lendResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.lendResult"/>
+            <rabbit:binding queue="hbloandeal.queue.setDefaultCardAfterLent"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="tradeorder.exchange.executableTradeResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.executableTradeResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="repayengine.exchange.repayResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="hbloandeal.exchange.repayRedressResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.repayResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="riskaccountengine.exchange.creditlimitchanges">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.dealUpdateLightBankCache"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="riskbizcore.exchange.adjustAuditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.adjustAuditMessage"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="riskbizcore.exchange.fastLendResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.preciseRecovery"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:topic-exchange name="contract.exchange.recon">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.contractRecon" pattern="contract_recon_app"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.switchoverRouteBank">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.switchRoute"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.preLoanProcess">
+        <rabbit:bindings>
+            <rabbit:binding queue="hbloandeal.queue.preLoanProcess"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory"
+                                  concurrency="3"
+                                  max-concurrency="20"
+                                  prefetch="5"
+                                  message-converter="jsonConverter">
+        <cjjrabbit:listener ref="enjoyPayOverPaymentResultConsumer" queues="hbloandeal.queue.withDrawResult"
+                            method="dealWithDrawResult"/>
+        <!--还享花溢缴款提现迁移-->
+        <cjjrabbit:listener ref="enjoyPayOverPaymentResultConsumer" queues="hbloandeal.queue.withDrawResultNew"
+                            method="dealWithDrawResultFromCashier"/>
+        <cjjrabbit:listener ref="enjoyPayQrCodeResultConsumer" queues="hbloandeal.queue.qrCodeResult"
+                            method="dealQrCodePayResult"/>
+        <cjjrabbit:listener ref="enjoyPayQrCodePwdConsumer" queues="hbloandeal.queue.qrCodeTradePassWordResult"
+                            method="dealTradePassWordResult"/>
+        <cjjrabbit:listener ref="tradeOrderConsumer" queues="hbloandeal.queue.tradeResult"
+                            method="dealTradeResult"/>
+        <cjjrabbit:listener ref="lendResultMsgConsumer" queues="hbloandeal.queue.lendResult"
+                            method="receiveLendResultMsg"/>
+        <cjjrabbit:listener ref="lendResultMsgConsumer" queues="hbloandeal.queue.setDefaultCardAfterLent"
+                            method="setDefaultCardAfterLent"/>
+        <cjjrabbit:listener ref="tradeOrderConsumer" queues="hbloandeal.queue.executableTradeResult"
+                            method="dealExecutableTradeResult"/>
+        <cjjrabbit:listener ref="repayEngineConsumer" queues="hbloandeal.queue.repayResult"
+                            method="dealRepayResult"/>
+        <cjjrabbit:listener ref="dealUpdateLightBankCacheConsumer" queues="hbloandeal.queue.dealUpdateLightBankCache"
+                            method="dealUpdateLightBankCache"/>
+        <cjjrabbit:listener ref="loanSupplementConsumer" queues="hbloandeal.queue.loanSupplementComplete"
+                            method="loanSupplementComplete"/>
+        <cjjrabbit:listener ref="adjustAuditResultConsumer" queues="hbloandeal.queue.adjustAuditMessage"
+                            method="dealAdjustAuditResult"/>
+        <cjjrabbit:listener ref="preciseRecoveryConsumer" queues="hbloandeal.queue.preciseRecovery"
+                            method="convenientPreciseRecovery"/>
+        <cjjrabbit:listener ref="contractReconResultConsumer" queues="hbloandeal.queue.contractRecon"
+                            method="contractReconResult"/>
+        <cjjrabbit:listener ref="switchRouteBankConsumer" queues="hbloandeal.queue.switchRoute"
+                            method="receiveSwitchBankMsg"/>
+        <cjjrabbit:listener ref="preLoanProcessConsumer" queues="hbloandeal.queue.preLoanProcess"
+                            method="dealProcessResult"/>
+        <cjjrabbit:listener ref="lendOrderConsumer" queues="hbloandeal.queue.orderCacheDelete"
+                            method="orderCacheDelete"/>
+    </cjjrabbit:listener-container>
+
+    <cjjrabbit:listener-container connection-factory="cluster3ConnectionFactory"
+                                  concurrency="3"
+                                  max-concurrency="20"
+                                  prefetch="5"
+                                  message-converter="jsonConverter"
+                                  advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="repayEngineConsumer"
+                            method="dealRepayResult"
+                            queues="hbloandeal.queue.repayResult"
+                            admin="cluster3RabbitAdmin"/>
+        <cjjrabbit:listener ref="tradeOrderConsumer"
+                            queues="hbloandeal.queue.executableTradeResult"
+                            method="dealExecutableTradeResult"
+                            admin="cluster3RabbitAdmin"/>
+        <cjjrabbit:listener ref="enjoyPayOverPaymentResultConsumer"
+                            queues="hbloandeal.queue.withDrawResult"
+                            method="dealWithDrawResult"
+                            admin="cluster3RabbitAdmin"/>
+        <cjjrabbit:listener ref="enjoyPayOverPaymentResultConsumer"
+                            queues="hbloandeal.queue.withDrawResultNew"
+                            method="dealWithDrawResultFromCashier"
+                            admin="cluster3RabbitAdmin"/>
+        <cjjrabbit:listener ref="tradeOrderConsumer"
+                            queues="hbloandeal.queue.tradeResult"
+                            method="dealTradeResult"
+                            admin="cluster3RabbitAdmin"/>
+    </cjjrabbit:listener-container>
+
+    <!-- 生产者-->
+    <rabbit:fanout-exchange name="hbloandeal.exchange.withDrawPushMsg"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.interval"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.lendException"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.preLoanMsg"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.loadRepayDetailSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.loadPackRepayListSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.detailRepayCheckSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.packRepayCheckSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.detailRepaySubmitSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.packRepaySubmitSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.detailRepayResultSensorStats"/>
+    <rabbit:fanout-exchange name="hbfront.exchange.packRepayResultSensorStats"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.simpleInsure"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.calcuAnnualRateFail"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.moreThanMaxAnnualRate"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.noticeRepayResult"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.successRateResult"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.repayV2ResultMsg"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.settleCertificate"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.settleCertificateCustomerService"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.payNotify"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.settleCertificateSensor"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.vCodeShenCeInfo"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.enterLendPage"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.vipTyingOpen"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.h5RepaySubmitSuccess"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.h5LendSubmitSuccess"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.sendAgreementEmail"/>
+    <!-- 消息相关 end -->
+
+    <!-- 执行或重试线程池 需要应用方根据自己实际业务数量灵活配置-->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="hbloandealRedisClient"/>
+    </bean>
+
+</beans>

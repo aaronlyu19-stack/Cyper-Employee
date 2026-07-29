@@ -1,0 +1,131 @@
+{
+  "extraInfo": {
+    "trialMode": ""
+  },
+  "orderList": [
+    {
+      "orderNo": "CH2023***84",
+      "repayStagePlanList": [
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2023011412025840302"
+        }
+      ],
+      "uid": "e4c943c8-7f2c-4030-8f90-10d45a416318"
+    }
+  ],
+  "repayAmount": 360596,
+  "repayDate": 1678830320881,
+  "repayTrialConfigsMap": {
+    "CH2023***84": {
+      "allowCouponComponents": [],
+      "couponEffectiveType": "",
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.1072,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "9030a1d0-fc45-4a90-a012-f27530d3b1d7",
+      "order": 2,
+      "trialAmount": 17568,
+      "trialComponents": [
+        "EARLY_SETTLE_FEE",
+        "LATE_FEE",
+        "INTEREST",
+        "WARRANTY_FEE"
+      ],
+      "trialSubComponents": [
+        "WARRANTY_FEE_OUT"
+      ]
+    },
+    {
+      "bizSerial": "45adc42d-d9ae-4990-aa26-45f8da35c41a",
+      "order": 1,
+      "trialAmount": 343028,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "trialSubComponents": [
+        "WARRANTY_FEE_IN"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH2023***84": {
+      "highestIrr": 0.3599,
+      "capitalIrr": 0.1072,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE_AND_WARRANTY_IN_SETTLE",
+      "allowCouponComponents": [],
+      "couponEffectiveType": "",
+      "bankEarlySettleInfo": {
+        "bankEarlySettle": false,
+        "bankAdjustedComponents": {
+          "FEE": 0
+        }
+      },
+      "amountItemChangeBo": {
+        "val": 0,
+        "componentsEnumList": []
+      },
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  }
+}

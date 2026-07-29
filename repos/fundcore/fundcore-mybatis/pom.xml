@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>fundcore-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <name>fundcore mybatis</name>
+    <artifactId>fundcore-mybatis</artifactId>
+    <version>${project.release.version}</version>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <!-- 数据库 -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>mybatis-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>

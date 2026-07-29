@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.ChannelUserMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.channeluser.domain.ChannelUser">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="channel" jdbcType="VARCHAR" property="channel" />
+    <result column="mobile" jdbcType="VARCHAR" property="mobile" />
+    <result column="mobile_md5" jdbcType="VARCHAR" property="mobileMd5" />
+    <result column="channel_mobile_md5" jdbcType="VARCHAR" property="channelMobileMd5" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="register_at" jdbcType="TIMESTAMP" property="registerAt" />
+    <result column="close_at" jdbcType="TIMESTAMP" property="closeAt" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, `uid`, channel, mobile, mobile_md5, channel_mobile_md5, `status`, register_at, close_at, created_at, updated_at
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from channel_user
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from channel_user
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.channeluser.domain.ChannelUser" useGeneratedKeys="true">
+    insert into channel_user (`uid`, channel, mobile, mobile_md5, channel_mobile_md5,
+      `status`, register_at, close_at, created_at, updated_at
+      )
+    values (#{uid,jdbcType=VARCHAR}, #{channel,jdbcType=VARCHAR}, #{mobile,jdbcType=VARCHAR}, #{mobileMd5,jdbcType=VARCHAR}, #{channelMobileMd5,jdbcType=VARCHAR},
+      #{status,jdbcType=VARCHAR}, #{registerAt,jdbcType=TIMESTAMP}, #{closeAt,jdbcType=TIMESTAMP}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}
+      )
+  </insert>
+
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.channeluser.domain.ChannelUser" useGeneratedKeys="true">
+    insert into channel_user
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="channel != null">
+        channel,
+      </if>
+      <if test="mobile != null">
+        mobile,
+      </if>
+      <if test="mobileMd5 != null">
+        mobile_md5,
+      </if>
+      <if test="channelMobileMd5 != null">
+        channel_mobile_md5,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="registerAt != null">
+        register_at,
+      </if>
+      <if test="closeAt != null">
+        close_at,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null">
+        #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="mobileMd5 != null">
+        #{mobileMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="channelMobileMd5 != null">
+        #{channelMobileMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="registerAt != null">
+        #{registerAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="closeAt != null">
+        #{closeAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.channeluser.domain.ChannelUser">
+    update channel_user
+    <set>
+      <if test="uid != null">
+        `uid` = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        channel = #{channel,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null">
+        mobile = #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="mobileMd5 != null">
+        mobile_md5 = #{mobileMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="channelMobileMd5 != null">
+        channel_mobile_md5 = #{channelMobileMd5,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="registerAt != null">
+        register_at = #{registerAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="closeAt != null">
+        close_at = #{closeAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.channeluser.domain.ChannelUser">
+    update channel_user
+    set `uid` = #{uid,jdbcType=VARCHAR},
+      channel = #{channel,jdbcType=VARCHAR},
+      mobile = #{mobile,jdbcType=VARCHAR},
+      mobile_md5 = #{mobileMd5,jdbcType=VARCHAR},
+      channel_mobile_md5 = #{channelMobileMd5,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=VARCHAR},
+      register_at = #{registerAt,jdbcType=TIMESTAMP},
+      close_at = #{closeAt,jdbcType=TIMESTAMP},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!-- 根据渠道和UID查询 -->
+  <select id="selectByChannelAndUid" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where channel=#{channel,jdbcType=VARCHAR} and `uid`=#{uid,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 根据渠道和手机号查询 -->
+  <select id="selectByChannelAndMobile" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where channel=#{channel,jdbcType=VARCHAR} and mobile=#{mobile,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 根据渠道和手机号查询正常状态的用户 -->
+  <select id="selectNormalByChannelAndMobile" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where channel=#{channel,jdbcType=VARCHAR} and mobile=#{mobile,jdbcType=VARCHAR}
+      and (`status` IS NULL OR `status` IN ('NO_PASSWORD', 'CREATED', 'NORMAL'))
+  </select>
+
+  <!-- 更新状态 -->
+  <update id="updateStatusByChannelAndUid">
+    update channel_user
+    set `status`=#{updatedStatus,jdbcType=VARCHAR}
+    <if test="closeAt != null">
+      , close_at=#{closeAt,jdbcType=TIMESTAMP}
+    </if>
+    where `uid`=#{uid,jdbcType=VARCHAR}
+    <if test="channel != null and channel != ''">
+      and channel=#{channel,jdbcType=VARCHAR}
+    </if>
+  </update>
+
+  <!-- 更新手机号和MD5(包括mobile_md5和channel_mobile_md5) -->
+  <update id="updateMobileAndMobileMd5ByChannelAndUid">
+    update channel_user
+    set mobile=#{updatedMobile,jdbcType=VARCHAR},
+        mobile_md5=#{updatedMobileMd5,jdbcType=VARCHAR},
+        channel_mobile_md5=#{updatedChannelMobileMd5,jdbcType=VARCHAR}
+    where channel=#{channel,jdbcType=VARCHAR} and `uid`=#{uid,jdbcType=VARCHAR}
+  </update>
+
+  <select id="selectByMobile" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where mobile=#{mobile,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 根据手机号查询正常状态的用户 -->
+  <select id="selectNormalByMobile" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where mobile=#{mobile,jdbcType=VARCHAR}
+      and (`status` IS NULL OR `status` IN ('NO_PASSWORD', 'CREATED', 'NORMAL'))
+  </select>
+
+  <!-- 根据UID查询所有渠道的用户 -->
+  <select id="selectByUid" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from channel_user
+    where `uid`=#{uid,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 更新注销时间(不更新updated_at) -->
+  <update id="updateCloseAtByChannelAndUid">
+    update channel_user
+    set close_at=#{closeAt,jdbcType=TIMESTAMP},
+        updated_at=#{currentUpdatedAt,jdbcType=TIMESTAMP}
+    where channel=#{channel,jdbcType=VARCHAR} and `uid`=#{uid,jdbcType=VARCHAR}
+  </update>
+
+  <!-- 根据渠道和UID删除用户 -->
+  <delete id="deleteByChannelAndUid">
+    delete from channel_user
+    where channel=#{channel,jdbcType=VARCHAR} and `uid`=#{uid,jdbcType=VARCHAR}
+  </delete>
+
+  <!-- 更新手机号和相关MD5值(不更新updated_at) -->
+  <update id="updateMobileWithoutUpdatingTime">
+    update channel_user
+    set mobile=#{newMobile,jdbcType=VARCHAR},
+        mobile_md5=#{newMobileMd5,jdbcType=VARCHAR},
+        channel_mobile_md5=#{newChannelMobileMd5,jdbcType=VARCHAR},
+        updated_at=#{currentUpdatedAt,jdbcType=TIMESTAMP}
+    where channel=#{channel,jdbcType=VARCHAR} and `uid`=#{uid,jdbcType=VARCHAR}
+  </update>
+</mapper>

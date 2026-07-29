@@ -1,0 +1,108 @@
+{
+  "orderList": [
+    {
+      "orderNo": "BT202103081000133",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "BT2021030810001330300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "BT2021030810001330301"
+        }
+      ],
+      "uid": "84f2eb01-500c-4e01-b747-97bab71c19eb"
+    },
+    {
+      "orderNo": "CH202103081000132",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021030810001320300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2021030810001320301"
+        }
+      ],
+      "uid": "84f2eb01-500c-4e01-b747-97bab71c19eb"
+    }
+  ],
+  "repayDate": 1622995200000,
+  "repayTrialConfigsMap": {
+    "BT202103081000133": {
+      "allowCouponComponents": [
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.06700000,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.360000000000000,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    },
+    "CH202103081000132": {
+      "allowCouponComponents": [
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.06700000,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.360000000000000,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialType": "BY_ORDER"
+}

@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_knosoibz",
+  "nodeName": "计算罚息-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_knosoibz",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.INTEREST.postLeftValue, 0)",
+          "condition": "true",
+          "ruleKey": "rule_shahlfbi",
+          "ruleName": "计算罚息剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(INNER.REPAY_DEDUCT.incomeComponent)",
+          "ruleKey": "rule_tdmsgewf",
+          "ruleName": "计算罚息入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_jxythogg",
+      "rulesetName": "计算罚息",
+      "status": 1
+    }
+  ]
+}

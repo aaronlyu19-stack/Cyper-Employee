@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.param</groupId>
+		<artifactId>cls-param</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-param-sdk</artifactId>
+	<name>cls-param-sdk - 参数工具类开发包</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>cn.sunline.kite.config</groupId>
+			<artifactId>kite-config-shuhe</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-service-api</artifactId>
+		</dependency>
+		<!-- xml解析 -->
+		<dependency>
+			<groupId>com.thoughtworks.xstream</groupId>
+			<artifactId>xstream</artifactId>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

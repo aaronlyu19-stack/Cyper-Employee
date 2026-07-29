@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.yillion.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="ylyh_grjkedht" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_grjkjj" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_grxxcxsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_grzxkhsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_fxscnh" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_dbh" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_zxtzs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_ylc" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtkkxys" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_zsph" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_dbh_ylc" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_dbh_zhx" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_dbh_zsph" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_ylc24" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_ylc12" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_zsph24" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_wtdbht_zsph12" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_mggrxxclsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grjkedht" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grjkjj" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grxxcxsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grzxkhsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_fxscnh" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_wtkkxys" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_wtdbht" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_dbh" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_mggrxxclsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyh_jkrzyxxts" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_jkrzyxxts" queue="fundcore.yillion.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回签结果接收 -->
+    <cjjrabbit:queue name="fundcore.yillion.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="ylyh_grjkedht" queue="fundcore.yillion.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="ylyh_grjkjj" queue="fundcore.yillion.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="ylyh_grxxcxsqs" queue="fundcore.yillion.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="ylyh_grzxkhsqs" queue="fundcore.yillion.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="ylyh_wtkkxys" queue="fundcore.yillion.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="ylyxbank_grjkedht" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grjkjj" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grxxcxsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_grzxkhsqs" queue="fundcore.yillion.queue.esign.signResult"/>
+            <rabbit:binding pattern="ylyxbank_wtkkxys" queue="fundcore.yillion.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- payment扣款成功消息 -->
+    <cjjrabbit:queue name="fundcore.yillion.queue.repaySuccessInfoNew"/>
+    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.yillion.queue.repaySuccessInfoNew" key="YILLION"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!-- 核心入账消息 -->
+    <cjjrabbit:queue name="fundcore.yillion.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.yillion.queue.tradeMsgNew" key="YILLION"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.yillion.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.yillion.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.yillion.queue.repaySuccessInfoNew"
+                            method="receiveRepaySuccessInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.yillion.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+    </cjjrabbit:listener-container>
+
+</beans>

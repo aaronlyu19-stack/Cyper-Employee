@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_uohrzrsj",
+  "nodeName": "计算复利-回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_uohrzrsj",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestLeftAmount = \nMax(ToInteger(compInterestIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestAdjustAmount = \nToInteger(compInterestAdjustAmt)",
+          "condition": "from bank in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductBankRepayPlans\nwhere bank.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额，资方回灌计划获取\nlet compInterestIncomeAmt = bank.componentAmountMap.COMPOUND_INTEREST.repayAmount\nlet compInterestAdjustAmt = bank.componentAmountMap.COMPOUND_INTEREST.adjustAmount",
+          "ruleKey": "rule_vtgldcfc",
+          "ruleName": "计算复利剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.compInterestLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.COMPOUND_INTEREST)",
+          "ruleKey": "rule_ipgcmnhm",
+          "ruleName": "计算复利入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_eumpahhk",
+      "rulesetName": "计算复利",
+      "status": 1
+    }
+  ]
+}

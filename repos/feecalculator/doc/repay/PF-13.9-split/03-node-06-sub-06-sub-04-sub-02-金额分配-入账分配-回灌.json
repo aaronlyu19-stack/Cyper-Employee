@@ -1,0 +1,28 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_ggzvssss",
+  "nodeName": "金额分配-入账分配-回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ggzvssss",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeComponent =\nINNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder[INNER.REPAY_DEDUCT.incomeIndex].element\n",
+          "condition": "true",
+          "ruleKey": "rule_hdislydd",
+          "ruleName": "获取入账成分",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_mcweqwzu",
+      "rulesetName": "金额分配-入账分配",
+      "status": 1
+    }
+  ]
+}

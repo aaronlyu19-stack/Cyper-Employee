@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd">
+	<!-- 借据信息同步 -->
+	<bean id="res3001SynLoanExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncLoan_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}" />
+	</bean>
+	<!-- 交易流水同步 -->
+	<bean id="res3002SynTxnExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncTxn_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}" />
+	</bean>
+	<!-- 期供费用信息同步 -->
+	<bean id="res3005SynTermFeeExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncTermFee_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}" />
+	</bean>
+	<!-- 期供信息同步 -->
+	<bean id="res3003SynTermExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncTerm_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}.#{env.OrgCodeSuffix}.ark/SyncTermTemp01" />
+	</bean>
+	<!-- 期供费用信息同步 -->
+	<bean id="res3004SynOvdTermExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncTerm_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}.#{env.OrgCodeSuffix}.ark/SyncTermTemp02" />
+	</bean>
+	<!-- 期供费用信息同步(总文件) -->
+	<bean id="res3010SynTermExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/SyncTerm_#{env.OrgCode}_#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}.#{env.OrgCodeSuffix}" />
+	</bean>
+</beans>

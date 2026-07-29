@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+	xmlns:rabbit="http://www.springframework.org/schema/rabbit" xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.caijiajia.cn/schema/cjjrabbit
+                           http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+                           http://www.springframework.org/schema/rabbit
+                           http://www.springframework.org/schema/rabbit/spring-rabbit.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+		
+	<!-- 路由模式 -->
+	<cjjrabbit:queue name="accountingoperation.queue.receiveBpmMessage"/>
+    <rabbit:fanout-exchange name="loan.exchange.userExceed">
+        <rabbit:bindings>
+            <rabbit:binding queue="accountingoperation.queue.receiveBpmMessage" />
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3" acknowledge="auto"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener  ref="queueConsumer" 
+					         queues="accountingoperation.queue.receiveBpmMessage" 
+					         method="receveMsg"/>
+		<cjjrabbit:listener  ref="queueConsumer" 
+					         queues="bpmtest.queue.receiveRefundMessage" 
+					         method="receveFrontMsg"/>
+					         
+    </cjjrabbit:listener-container>
+	
+</beans>

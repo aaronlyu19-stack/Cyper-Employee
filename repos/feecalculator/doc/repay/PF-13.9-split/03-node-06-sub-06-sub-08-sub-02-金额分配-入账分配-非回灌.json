@@ -1,0 +1,28 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_jzidgdbe",
+  "nodeName": "金额分配-入账分配-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_jzidgdbe",
+      "ruleList": [
+        {
+          "action": "//入账成分分支临时变量\nINNER.REPAY_DEDUCT.incomeComponent =\nINNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder[INNER.REPAY_DEDUCT.incomeIndex].element",
+          "condition": "true",
+          "ruleKey": "rule_gzjtoyfz",
+          "ruleName": "获取入账成分",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_iaelrewe",
+      "rulesetName": "金额分配-入账分配",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_wmtponof",
+  "nodeName": "分期索引初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_wmtponof",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.stageIndex = 0\nINNER.REPAY_DEDUCT.stageCount = 0",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_gzcfjafd",
+          "ruleName": "分期索引清空",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].stageIndex = 0\nINNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].stageCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList.Count()",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_engxtpbl",
+          "ruleName": "分期索引初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.stageIndex = 0\nINNER.REPAY_DEDUCT.stageCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList.Count()",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ysruyrhd",
+          "ruleName": "分期索引初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_afunaigh",
+      "rulesetName": "决策节点1",
+      "status": 1
+    }
+  ]
+}

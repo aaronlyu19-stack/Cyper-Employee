@@ -1,0 +1,1 @@
+ALTER TABLE app_channel ADD `click_time` timestamp NULL DEFAULT NULL COMMENT '点击时间' AFTER `activated_at`;

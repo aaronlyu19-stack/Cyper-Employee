@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.caijiajia</groupId>
+        <artifactId>paymentengine-parent</artifactId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+    <artifactId>paymentengine</artifactId>
+    <version>${project.service.release.version}</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>paymentengine-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>paymentengine-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>paymentengine-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>paymentengine-util</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>springboot-service-dependencies</artifactId>
+            <type>pom</type>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>ribbon-core</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>switch-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>rabbitmq-starter</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>commons-collections4</artifactId>
+                    <groupId>org.apache.commons</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>distributed-lock-redis-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>schedulerplus-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${jar.name}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <jvmArguments>
+                        -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8080
+                    </jvmArguments>
+                    <mainClass>cn.caijiajia.paymentengine.Application</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <testFailureIgnore>true</testFailureIgnore>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,45 @@
+@startuml
+
+participant 用户
+participant APP
+participant 用户中心前置
+participant 用户中心
+
+APP -> 用户中心前置: 提交忘记密码请求(POST /userauth/loginpassword/manage/precheck)
+用户中心前置 -> 用户中心: 查询用户信息
+return
+用户中心前置 -> 用户中心前置: <b> 检查用户状态
+alt 用户不存在
+用户中心前置 -> APP: 账号不存在
+end
+alt 用户已注销
+用户中心前置 -> APP: 账号已注销
+end
+
+用户中心前置 -> 客户中心: <b> 检查用户是否实名
+return
+alt 已实名
+用户中心 -> APP: 跳转到身份认证页面
+end
+
+alt 未实名
+用户中心前置 -> 动码: 发送验证码
+return
+用户中心 -> APP: 跳转到验证码验证页面
+end
+
+用户 -> APP : 输入新密码
+APP -> 用户中心前置: 提交新的登录密码 POST /userauth/loginpassword/manage/newPassword/submit
+用户中心前置 -> 用户中心: 查询用户信息
+return
+用户中心前置 -> 用户中心前置: <b> 检查用户状态
+alt 用户不存在
+用户中心前置 -> APP: 账号不存在
+end
+用户中心前置 -> 密码系统: 修改密码
+return
+用户中心前置 -> 用户中心: 更新用户密码状态
+用户中心 -> 用户中心: <b> 检查用户状态
+用户中心 -> 用户中心: <b> 更新用户密码状态
+
+@enduml

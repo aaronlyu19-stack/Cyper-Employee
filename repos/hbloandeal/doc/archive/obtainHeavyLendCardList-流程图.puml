@@ -1,0 +1,287 @@
+@startuml obtainHeavyLendCardList执行流程
+!theme plain
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+
+title obtainHeavyLendCardList 重资产试算银行卡列表处理方法执行流程
+
+actor "调用方" as Client
+participant "LendV2CardRebuildService\n卡列表重构服务" as Main
+participant "CustomerCardFeignClient\n客户中心" as CC
+participant "BankGatewayProxyService\n资方网关" as BGW
+participant "QuerySupportCardList\n还呗支持卡查询" as QSC
+participant "LendV2CardService\n卡服务" as LV2
+
+== 步骤1: 从客户中心获取银行卡列表 ==
+Client -> Main: obtainHeavyLendCardList(cardBuildParam)
+activate Main
+
+Main -> Main: queryCardList(cardBuildParam)
+activate Main
+Main -> CC: queryCardBindRelation(req)
+activate CC
+note right of CC
+  查询条件:
+  • uid: 用户ID
+  • assetBank: 资方银行
+  • assetId: 资方ID
+  • bindChannel: HB (还呗)
+  • queryAssetDefaultCard: true
+end note
+CC --> Main: ResponseData<List<CardBindRelationBo>>
+deactivate CC
+Main --> Main: List<CardBindRelationBo> cardList
+deactivate Main
+
+== 步骤2: 银行卡列表获取为空处理 ==
+Main -> Main: dealCardEmpty(cardBuildParam, cardList)
+activate Main
+
+alt 卡列表为空
+    Main -> Main: 构造空卡提示信息
+    note right of Main
+      设置空卡返回信息:
+      • operateType = ADD
+      • addCardMsg = "请添加卡"
+      • lackCardSubmitToast
+      • oneKeyBindGuide (一键绑卡引导)
+      • switchCardNoTrial (灰度开关)
+      • lendV2PageBo (页面配置)
+    end note
+    Main --> Main: LendAndRepayCardDto (空卡提示)
+    Main --> Client: LendAndRepayCardDto\n(包含添加卡引导信息)
+    deactivate Main
+    [<-- Client
+
+else 卡列表不为空 (继续后续流程)
+    Main --> Main: return null
+    deactivate Main
+end
+
+== 步骤3: 卡对象转换 ==
+Main -> Main: convertCardDto(cardList)
+activate Main
+
+loop 遍历每张卡 CardBindRelationBo
+    Main -> Main: cardBindRelation2CardInfo(cardBo)
+    activate Main
+    note right of Main
+      字段映射:
+      • bankName, cardId, cardNo
+      • cardType, createdAt, updatedAt
+      • shortCardNo = 卡号后4位
+      • selected = false
+      • available = true
+      • hbDefaultCard (还呗默认卡标识)
+      • assetDefault (资方默认卡标识)
+      • bankLogo (从配置获取)
+      • msg (提示信息)
+    end note
+    Main --> Main: CardInfo
+    deactivate Main
+end
+
+Main --> Main: List<CardInfo> cardInfoList
+deactivate Main
+
+== 步骤4: 资方支持卡获取 ==
+Main -> Main: getAssetSupportBankMap(cardBuildParam, cardInfoList)
+activate Main
+
+alt 需要从资金获取支持卡
+    Main -> Main: 构造 QuerySupportBankReq
+    note right of Main
+      包含:
+      • List<CardBo> (cardNo, cardType, bankName)
+      • BankEnum (资方枚举)
+    end note
+
+    Main -> BGW: querySupportBank(req)
+    activate BGW
+    BGW --> Main: QuerySupportBankResp\n(包含支持的银行列表)
+    deactivate BGW
+
+    Main -> Main: 构造 Map<cardNo, isSupport>
+
+else 不需要从资金获取
+    Main -> Main: 默认所有卡标记为支持\nMap<cardNo, true>
+end
+
+Main --> Main: Map<String, Boolean> assetSupportBankMap
+deactivate Main
+
+== 步骤5: 还呗支持卡列表获取 ==
+Main -> QSC: get(new Req())
+activate QSC
+QSC --> Main: List<String> supportCardList\n(还呗支持的银行名称列表)
+deactivate QSC
+
+== 步骤6: 二类户卡过滤打标 ==
+Main -> LV2: handleFilterCardByHengine(cardInfoList, lendAmt, loanLifeToken, lendScene, assetBank, assetId)
+activate LV2
+note right of LV2
+  调用 hengine 接口识别二类户卡
+  将二类户卡标记为不可用
+  (原地修改 cardInfoList)
+end note
+LV2 --> Main: void
+deactivate LV2
+
+== 步骤7: 银行卡列表数据过滤 (不可用打标) ==
+Main -> Main: cardInfoListFilter(cardInfoList, assetSupportBankMap, supportCardList)
+activate Main
+
+loop 遍历每张可用卡 (available=true)
+    alt 资方不支持该卡
+        Main -> Main: available = false\ncardAvailableTips = 资方不支持提示
+    else 还呗平台不支持该银行
+        Main -> Main: available = false\ncardAvailableTips = 平台不支持提示\nunSupportCardFlag = true
+    end
+end
+
+note right of Main
+  过滤规则 (按优先级):
+  1. 资方支持性检查
+     assetSupportBankMap.get(cardNo) != true
+  2. 平台支持性检查
+     supportCardList 不包含 bankName
+  (原地修改 cardInfoList)
+end note
+
+Main --> Main: void
+deactivate Main
+
+== 步骤8: 排序&组装结果返回 ==
+Main -> Main: buildCardListResp(cardInfoList, cardBuildParam)
+activate Main
+
+=== 步骤8.1: 筛选默认卡 ===
+Main -> Main: filterDefaultCardId(cardInfoList, cardBuildParam)
+activate Main
+note right of Main
+  默认卡选择优先级:
+  1. 传入的 lendCardId (需可用)
+  2. 资方默认卡 (assetDefault=true)
+  3. 还呗默认卡 (hbDefaultCard=true)
+  4. 更新时间最近的可用卡
+end note
+Main --> Main: String defaultCardId
+deactivate Main
+
+=== 步骤8.2: 默认卡选中标记 ===
+Main -> Main: 设置 selected 标记
+note right of Main
+  cardInfo.selected = (cardId == defaultCardId)
+end note
+
+=== 步骤8.3: 卡列表排序 ===
+Main -> Main: sortCardList(cardInfoList)
+activate Main
+note right of Main
+  排序策略:
+  1. 分离可用卡、不可用卡
+  2. 分别按更新时间倒序排序
+     (最近更新的在前, null 在后)
+  3. 重新组装: 可用卡 → 不可用卡
+end note
+Main --> Main: List<CardInfo> sortedCardList
+deactivate Main
+
+=== 步骤8.4: 构建卡列表响应 ===
+Main -> Main: buildCardList(sortedCardList, defaultCardId, cardBuildParam)
+activate Main
+
+' 步骤8.4.1: 获取配置
+Main -> Main: getCardListConfig(cardBuildParam)
+activate Main
+note right of Main
+  获取配置信息:
+  • switchCardNoTrial (切换卡不试算灰度开关)
+  • pageConfig (页面配置: lendV2PageBo)
+  • oneKeyBindGuide (一键绑卡引导)
+end note
+Main --> Main: CardListConfig config
+deactivate Main
+
+' 步骤8.4.2: 获取默认卡展示信息
+Main -> Main: getDefaultCardInfo(sortedCardList, defaultCardId, cardBuildParam)
+activate Main
+
+Main -> LV2: getDefaultCardInfo(sortedCardList, defaultCardId, trialSchemeSubScene)
+activate LV2
+LV2 --> Main: CardInfo defaultCard (可能为 null)
+deactivate LV2
+
+alt defaultCard == null (无默认卡 - 引导添加卡)
+    Main -> Main: buildAddCardInfo(sortedCardList, cardMsgConfig, isOptimizeSwitchOn)
+    activate Main
+    note right of Main
+      设置添加卡场景信息:
+      • operateType = ADD
+      • available = false
+      • addCardMsg (根据灰度开关选择文案)
+        - 开关开启: noCardAddCardMsg (优化文案)
+        - 开关关闭: addOperationDebitCardTips (默认文案)
+      • lackCardAvailableTips (缺卡提示)
+    end note
+    Main --> Main: DefaultCardInfo (添加卡提示)
+    deactivate Main
+
+else defaultCard != null (有默认卡 - 展示卡信息)
+    Main -> Main: buildSetCardInfo(defaultCard, sortedCardList, cardMsgConfig, isOptimizeSwitchOn)
+    activate Main
+    note right of Main
+      设置换卡场景信息:
+      • operateType = SET
+      • 复制 defaultCard 基本信息:
+        bankLogo, bankName, shortCardNo, available, msg
+      • setCardMsg (根据灰度开关选择文案)
+        - 开关开启: haveCardAddCardMsg (优化文案)
+        - 开关关闭: operationSetDebitCardTips (默认文案)
+      • lackCardAvailableTips (缺卡提示)
+      • cardId (仅当 available=true 时设置)
+    end note
+    Main --> Main: DefaultCardInfo (设置卡提示)
+    deactivate Main
+end
+
+Main --> Main: DefaultCardInfo defaultCardInfo
+deactivate Main
+
+' 步骤8.4.3: 构建借款卡信息
+Main -> Main: buildLendCardDto(sortedCardList, defaultCardInfo, config)
+activate Main
+note right of Main
+  组装借款卡信息:
+  • 清空 sortedCardList 中每张卡的 cardNo (安全考虑)
+  • lendCardKey, lendCardNotice (页面配置)
+  • lendCardInfo (默认卡展示信息)
+  • lendCardList (完整卡列表)
+  • oneKeyBindGuideText (一键绑卡引导文案)
+  • useLendCardAsRepayCard = true (借还款同卡)
+  • addCardAutoJump (一键绑卡自动跳转)
+end note
+Main --> Main: LendCardDto lendCardDto
+deactivate Main
+
+' 步骤8.4.4: 构建最终响应
+Main -> Main: 构建 LendAndRepayCardDto
+note right of Main
+  最终响应对象:
+  • lendCardDto (借款卡信息)
+  • cardListSwitch (switchCardNoTrial)
+  • lendCardId = defaultCardId
+  • repayCardId = defaultCardId (借还款同卡)
+end note
+
+Main --> Main: LendAndRepayCardDto result
+deactivate Main
+
+Main --> Main: LendAndRepayCardDto result
+deactivate Main
+
+Main --> Client: LendAndRepayCardDto\n(完整卡列表响应)
+deactivate Main
+
+@enduml

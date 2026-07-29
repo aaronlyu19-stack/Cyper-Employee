@@ -1,0 +1,27 @@
+--- 大宽表洗数据
+insert overwrite TABLE cas.cas_f_payment_recon_trans partition (day, tra_typ, pay_cha, mer_id)
+select * from (
+select p.merchant_order_no                   as mer_ser,
+       cast(cast(cast(positive(p.order_amount) as double) as decimal(20,2))*100 as int) as amt,
+       cast(cast(cast(negative(p.service_fee) as double) as decimal(20,2))*100 as int)  as fee,
+       'SUCCESS'                             as tra_sta,
+       f.sha_mer_id                          as sha_mer_id,
+       cast(cast(cast(negative(p.share_profit) as double) as decimal(20,2))*100 as int) as sha_amt,
+       p.alipay_transaction_number           as cha_inn_ser,
+       p.day                                 as mer_dat,
+       p.complete_time                       as set_tim,
+       current_timestamp                     as dea_tim,
+       f.day                                 as day,
+       f.tra_typ                             as tra_typ,
+       f.pay_cha                             as pay_cha,
+       f.mer_id                              as mer_id
+from cas.cas_i_payment_recon_flow f
+            left join dbank.dbank_channelrecon_userpay_alipay_payment_clean p
+                      on f.day = p.day
+                       and f.tra_typ = 'USER_PAY'
+                       and f.pay_cha = 'ALIPAY'
+                       and f.sha_mer_id = p.merchant_identification_number
+where f.day = date_add(current_date, -1)
+  and f.rcn_stt = 'PROCESSING_DATA_SYNC') as tmp
+where mer_ser is not null;
+

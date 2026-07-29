@@ -1,0 +1,22 @@
+package cn.caijiajia.lendengine.lendapply.bizflow.process.commit.stageordertry;
+
+import cn.caijiajia.lendengine.lendapply.bizflow.constants.BizFlowDeclarationEnum;
+import cn.caijiajia.lendengine.lendapply.bizflow.definition.BizFlowModule;
+import cn.caijiajia.lendengine.lendapply.bizflow.dto.context.LendApplyBo;
+import cn.caijiajia.lendengine.lendapply.bizflow.dto.input.LendApplyCommitInput;
+import cn.caijiajia.lendengine.lendapply.bizflow.process.commit.stageordertry.base.BfLendApplyStageOrderTryCommonModule;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * @author liMingLiang
+ */
+@Slf4j
+@BizFlowModule(value = BizFlowDeclarationEnum.LEND_APPLY_STAGE_ORDER_TRY_ECOM_PAY)
+public class BfLendApplyStageOrderTryEcomPayModule extends BfLendApplyStageOrderTryCommonModule {
+
+    @Override
+    protected boolean stageOrderTryForStageOrder(LendApplyCommitInput input, LendApplyBo lendApplyBo) {
+        loanCoreStageOrderTryService.createOrderForBill(input, lendApplyBo);
+        return true;
+    }
+}

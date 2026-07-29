@@ -1,0 +1,180 @@
+{
+  "bizflowResp": {
+    "achieveEventCodes": {},
+    "bizFlowStackTraces": [],
+    "bizKey": "PF-tradebiz-userpay-channelrouter-v100",
+    "bizSerial": "ae7e98ec-9be0-4e82-9ab5-aca97cccd990",
+    "code": 200,
+    "executeId": "3ebcc806-b201-4bec-96cc-ff1154c4d733",
+    "facts": {
+      "isAvailableBank": true,
+      "runUsingHistoryData": false,
+      "inn_arraya": [],
+      "dayOfYear": "20240408",
+      "businessId": "ae7e98ec-9be0-4e82-9ab5-aca97cccd990",
+      "noAvailableBank": "1003",
+      "currentDate": "2024-04-08",
+      "bankName": "工商银行",
+      "bizSerial": "ae7e98ec-9be0-4e82-9ab5-aca97cccd990",
+      "extendedVersion": "null",
+      "noChannel": "0001",
+      "TRIGGER_METHOD-nodeKey98283146trigger_method": {
+        "nodeName": "系统触发",
+        "nodeKey": "nodeKey98283146trigger_method",
+        "triggerType": "SYSTEM_TRIGGER"
+      },
+      "uid": "c6922397-7d25-4913-86a0-af62d3bdf66c",
+      "bank": "AIBANK",
+      "payAmount": 100,
+      "rate": "按比例收费",
+      "designateChannelList": [
+        "ALLINPAY",
+        "XLPAY"
+      ],
+      "reject": "reject",
+      "weekDay": "1",
+      "availableChannelInfoNew": [
+        {
+          "minPrice": 0.0,
+          "chargeType": "按比例",
+          "channelName": "通联",
+          "maxPrice": 999999.0,
+          "chargeValue": 0.0025,
+          "channelCode": "ALLINPAY",
+          "channelCost": 0.0
+        }
+      ],
+      "remoteAddr": "0:0:0:0:0:0:0:1",
+      "order": "stageOrderNo---001",
+      "decisionMessage": "成功",
+      "settings": {
+        "chargeType": {
+          "rate": "按比例收费",
+          "count": "按笔收费"
+        },
+        "decisionCode": {
+          "success": "0000",
+          "noAvailableBank": "1003",
+          "noChannel": "0001",
+          "paramError": "1001"
+        },
+        "decisionResult": {
+          "reject": "reject",
+          "accept": "accept"
+        }
+      },
+      "OUTPUT": {
+        "decisionMessage": "成功",
+        "availableChannels": "",
+        "decisionCode": "0000",
+        "decisionResult": "accept",
+        "channelCostInfo": [
+          {
+            "channelCode": "ALLINPAY",
+            "channelCost": 0.0
+          }
+        ]
+      },
+      "bankCardType": "DEBIT",
+      "availableChannels": "",
+      "count": "按笔收费",
+      "apiChannel": "JDJR",
+      "decisionCode": "0000",
+      "signContractSuccessChannelList": [
+        "FUYOUPAY",
+        "ALLINPAY",
+        "XLPAY"
+      ],
+      "iv": "null",
+      "paramError": "1001",
+      "channelCostInfo": [
+        {
+          "$ref": "$.bizflowResp.facts.OUTPUT.channelCostInfo[0]"
+        }
+      ],
+      "accept": "accept",
+      "currentTime": "17:23:24",
+      "availableChannelInfo": [
+        {
+          "minPrice": 0.0,
+          "chargeType": "按比例",
+          "channelName": "通联",
+          "maxPrice": 999999.0,
+          "chargeValue": "0.0025",
+          "channelCode": "ALLINPAY"
+        }
+      ],
+      "success": "0000",
+      "bizKey": "PF-tradebiz-userpay-channelrouter-v100",
+      "hourOfDay": "17",
+      "asset": "AIBANK",
+      "taskId": 110934,
+      "platformCode": "tradebiz",
+      "decisionResult": "accept"
+    },
+    "lastExecuteNodes": [
+      {
+        "end": true,
+        "executedNodeKeys": [
+          "node_1712114088138_698980",
+          "node_1712114175501_719961",
+          "node_1712114139205_636450",
+          "nodeKey54083004",
+          "nodeKey98283146trigger_method",
+          "node_1712114558373_849293",
+          "nodeKey98283146"
+        ],
+        "executionKey": "DEFAULT",
+        "flowKey": "PF-tradebiz-userpay-channelrouter-v100",
+        "nodeKey": "nodeKey54083004",
+        "nodeType": "END"
+      }
+    ],
+    "message": "",
+    "pageNodeResps": [],
+    "requestParam": {
+      "bankCardInfo": {
+        "bankName": "工商银行",
+        "cardNo": "6228482099360132586",
+        "cardType": "DEBIT",
+        "signContractSuccessChannelListFullParam": [
+          "FUYOUPAY",
+          "ALLINPAY",
+          "XLPAY"
+        ]
+      },
+      "orderInfoBo": {
+        "assetId": "AIBANK",
+        "bankId": "AIBANK",
+        "orderChannel": "JDJR",
+        "stageOrderNo": "stageOrderNo---001"
+      },
+      "payRouterResultFullParam": {
+        "availableChannelList": [],
+        "channelCostInfoMap": {
+          "ALLINPAY": 0.0
+        },
+        "decisionCode": "0000",
+        "decisionMessage": "成功",
+        "decisionResult": "accept"
+      },
+      "transInfo": {
+        "amount": 100,
+        "designatedChannelList": [
+          "ALLINPAY",
+          "XLPAY"
+        ]
+      },
+      "userInfo": {
+        "name": "许吉",
+        "uid": "c6922397-7d25-4913-86a0-af62d3bdf66c"
+      }
+    },
+    "result": "SUCCESS",
+    "storeSuccess": true,
+    "times": 2315,
+    "versionNo": "1"
+  },
+  "execVersion": "1",
+  "stateless": false
+}

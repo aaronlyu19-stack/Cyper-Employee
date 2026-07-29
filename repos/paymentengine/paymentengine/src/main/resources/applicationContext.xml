@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd">
+    <!-- 消息生产者配置 -->
+    <rabbit:fanout-exchange name="paymentengine.exchange.cardbin.result"/>
+    <rabbit:fanout-exchange name="paymentengine.exchange.bind.defaultCard"/>
+
+    <!-- 消费者 -->
+    <cjjrabbit:queue name="paymentengine.queue.pay.notify"/>
+    <rabbit:fanout-exchange name="hbloandeal.exchange.payNotify">
+        <rabbit:bindings>
+            <rabbit:binding queue="paymentengine.queue.pay.notify"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="paymentEngineConsumer" queues="paymentengine.queue.pay.notify"
+                            method="receivePayNotify"/>
+    </cjjrabbit:listener-container>
+
+    <!-- 消费者 -->
+    <cjjrabbit:queue name="paymentengine.queue.bindCardResult"/>
+    <rabbit:fanout-exchange name="fundcore.verify.card.changeMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="paymentengine.queue.bindCardResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="paymentEngineConsumer" queues="paymentengine.queue.bindCardResult"
+                            method="receiveBindCardResult"/>
+    </cjjrabbit:listener-container>
+</beans>

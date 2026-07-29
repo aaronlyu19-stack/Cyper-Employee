@@ -1,0 +1,526 @@
+{
+  "1000": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 95,
+    "jpaVersion": 0,
+    "loanCode": "1000",
+    "loanCodeName": "请款",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "1001": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 101,
+    "jpaVersion": 0,
+    "loanCode": "1001",
+    "loanCodeName": "请款冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "1100": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 96,
+    "jpaVersion": 0,
+    "loanCode": "1100",
+    "loanCodeName": "汇款",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "1101": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 102,
+    "jpaVersion": 0,
+    "loanCode": "1101",
+    "loanCodeName": "汇款冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "1200": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 97,
+    "jpaVersion": 0,
+    "loanCode": "1200",
+    "loanCodeName": "放款入账",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{\"ORIG\":\"PLUS\",\"UNPAID\":\"PLUS\",\"SCHD\":\"PLUS\"}",
+    "targetAmtTypeMap": {
+      "SCHD": "PLUS",
+      "UNPAID": "PLUS",
+      "ORIG": "PLUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "1201": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 103,
+    "jpaVersion": 0,
+    "loanCode": "1201",
+    "loanCodeName": "放款入账冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "2010": {
+    "codeType": "AMOUNT",
+    "components": "PENALTY",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 100,
+    "jpaVersion": 0,
+    "loanCode": "2010",
+    "loanCodeName": "出息出费",
+    "reverseLoanCode": "",
+    "sourceAmtType": "SCHD",
+    "targetAmtType": "{\"ORIG\":\"PLUS\",\"UNPAID\":\"PLUS\",\"SCHD\":\"PLUS\"}",
+    "targetAmtTypeMap": {
+      "SCHD": "PLUS",
+      "UNPAID": "PLUS",
+      "ORIG": "PLUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "2011": {
+    "codeType": "AMOUNT",
+    
+    "components": "PENALTY",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 104,
+    "jpaVersion": 0,
+    "loanCode": "2011",
+    "loanCodeName": "出息出费冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "SCHD",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "2020": {
+    "codeType": "STATUS",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 112,
+    "jpaVersion": 0,
+    "loanCode": "2020",
+    "loanCodeName": "出账",
+    "reverseLoanCode": "",
+    "sourceAmtType": "SCHD",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "2021": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 105,
+    "jpaVersion": 0,
+    "loanCode": "2021",
+    "loanCodeName": "出账冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "UNPAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "3010": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 111,
+    "jpaVersion": 0,
+    "loanCode": "3010",
+    "loanCodeName": "调减息费",
+    "reverseLoanCode": "3011",
+    "sourceAmtType": "ADJUST",
+    "targetAmtType": "{\"ADJUST\":\"PLUS\",\"UNPAID\":\"MINUS\",\"SCHD\":\"MINUS\"}",
+    "targetAmtTypeMap": {
+      "SCHD": "MINUS",
+      "UNPAID": "MINUS",
+      "ADJUST": "PLUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "3011": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 110,
+    "jpaVersion": 0,
+    "loanCode": "3011",
+    "loanCodeName": "调增息费",
+    "reverseLoanCode": "3010",
+    "sourceAmtType": "ADJUST",
+    "targetAmtType": "{\"ADJUST\":\"MINUS\",\"UNPAID\":\"PLUS\",\"SCHD\":\"PLUS\"}",
+    "targetAmtTypeMap": {
+      "SCHD": "PLUS",
+      "UNPAID": "PLUS",
+      "ADJUST": "MINUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "8001": {
+    "codeType": "STATUS",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 115,
+    "jpaVersion": 0,
+    "loanCode": "8001",
+    "loanCodeName": "逾期向后结转",
+    "reverseLoanCode": "",
+    "sourceAmtType": "SCHD",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "8002": {
+    "codeType": "STATUS",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 106,
+    "jpaVersion": 0,
+    "loanCode": "8002",
+    "loanCodeName": "逾期向前结转",
+    "reverseLoanCode": "",
+    "sourceAmtType": "UNPAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9010": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 99,
+    "jpaVersion": 0,
+    "loanCode": "9010",
+    "loanCodeName": "还款入账",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{\"UNPAID\":\"MINUS\",\"PAID\":\"PLUS\"}",
+    "targetAmtTypeMap": {
+      "UNPAID": "MINUS",
+      "PAID": "PLUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9011": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 108,
+    "jpaVersion": 0,
+    "loanCode": "9011",
+    "loanCodeName": "还款入账冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9020": {
+    "codeType": "AMOUNT",
+    
+    "components": "AMOUNT",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "id": 98,
+    "jpaVersion": 0,
+    "loanCode": "9020",
+    "loanCodeName": "扣款",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9021": {
+    "codeType": "AMOUNT",
+    
+    "components": "AMOUNT",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 109,
+    "jpaVersion": 0,
+    "loanCode": "9021",
+    "loanCodeName": "扣款冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9022": {
+    "codeType": "AMOUNT",
+    
+    "components": "AMOUNT",
+    "createdAt": "2024-12-13T14:49:18",
+    "createdBy": "SYS_AUTO",
+    "id": 123,
+    "jpaVersion": 0,
+    "loanCode": "9022",
+    "loanCodeName": "扣款分账",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-13T14:49:18",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9030": {
+    "codeType": "AMOUNT",
+    
+    "components": "AMOUNT",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 113,
+    "jpaVersion": 1,
+    "loanCode": "9030",
+    "loanCodeName": "代偿扣款",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-13T17:32:47",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9031": {
+    "codeType": "AMOUNT",
+    
+    "components": "AMOUNT",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "BILL",
+    "id": 117,
+    "jpaVersion": 0,
+    "loanCode": "9031",
+    "loanCodeName": "代偿扣款冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "ORIG",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "VIRTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9040": {
+    "codeType": "AMOUNT",
+    
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY,ADV_SETTLE_FEE",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 114,
+    "jpaVersion": 3,
+    "loanCode": "9040",
+    "loanCodeName": "代偿入账",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{\"UNPAID\":\"MINUS\",\"PAID\":\"PLUS\"}",
+    "targetAmtTypeMap": {
+      "UNPAID": "MINUS",
+      "PAID": "PLUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-18T11:57:09",
+    "updatedBy": "SYS_AUTO"
+  },
+  "9041": {
+    "codeType": "AMOUNT",
+    "components": "PRINCIPAL,LEGAL_INTEREST,GUARANTEE_FEE,PENALTY",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 118,
+    "jpaVersion": 0,
+    "loanCode": "9041",
+    "loanCodeName": "代偿入账冲销",
+    "reverseLoanCode": "",
+    "sourceAmtType": "PAID",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-06T15:45:24",
+    "updatedBy": "SYS_AUTO"
+  },
+  "0006": {
+    "codeType": "AMOUNT",
+    "components": "LEGAL_INTEREST",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 107,
+    "jpaVersion": 2,
+    "loanCode": "0006",
+    "loanCodeName": "计提利息冲销",
+    "reverseLoanCode": "0005",
+    "sourceAmtType": "ACCTING",
+    "targetAmtType": "{\"ACCTING\":\"MINUS\"}",
+    "targetAmtTypeMap": {
+      "ACCTING": "MINUS"
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-18T11:57:09",
+    "updatedBy": "SYS_AUTO"
+  },
+  "0005": {
+    "codeType": "AMOUNT",
+    "components": "LEGAL_INTEREST",
+    "createdAt": "2024-12-06T15:45:24",
+    "createdBy": "SYS_AUTO",
+    "dimension": "TERM",
+    "id": 116,
+    "jpaVersion": 2,
+    "loanCode": "0005",
+    "loanCodeName": "计提利息",
+    "reverseLoanCode": "0006",
+    "sourceAmtType": "ACCTING",
+    "targetAmtType": "{}",
+    "targetAmtTypeMap": {
+
+    },
+    "transAttribute": "ACTUAL",
+    "updatedAt": "2024-12-18T11:57:09",
+    "updatedBy": "SYS_AUTO"
+  }
+}

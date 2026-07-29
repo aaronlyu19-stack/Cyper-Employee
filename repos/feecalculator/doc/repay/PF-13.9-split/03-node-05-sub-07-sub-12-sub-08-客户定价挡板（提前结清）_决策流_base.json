@@ -1,0 +1,55 @@
+{
+  "decisionFlowKey": "subFlow_kgdxwevi",
+  "lineList": [
+    {
+      "lineKey": "line_lkpechzj",
+      "order": 1,
+      "sourceNodeKey": "node_vxeprhqk",
+      "targetNodeKey": "node_imtmzhyi"
+    },
+    {
+      "lineKey": "line_vhpldmsh",
+      "order": 1,
+      "sourceNodeKey": "node_imtmzhyi",
+      "targetNodeKey": "node_zpxxraux"
+    },
+    {
+      "condition": "INPUT.REPAY.isBill\n",
+      "lineKey": "line_rticaxsu",
+      "order": 1,
+      "sourceNodeKey": "node_zpxxraux",
+      "targetNodeKey": "node_wreeocqg"
+    },
+    {
+      "condition": "!INPUT.REPAY.isBill",
+      "lineKey": "line_pljnvgkn",
+      "order": 2,
+      "sourceNodeKey": "node_zpxxraux",
+      "targetNodeKey": "node_edjpawvj"
+    },
+    {
+      "lineKey": "line_knvltfqj",
+      "order": 1,
+      "sourceNodeKey": "node_wreeocqg",
+      "targetNodeKey": "node_tgdmxinp"
+    },
+    {
+      "lineKey": "line_omoctrms",
+      "order": 1,
+      "sourceNodeKey": "node_tgdmxinp",
+      "targetNodeKey": "node_tkgeyydz"
+    },
+    {
+      "lineKey": "line_mkkzagie",
+      "order": 1,
+      "sourceNodeKey": "node_tkgeyydz",
+      "targetNodeKey": "node_nthjqnaj"
+    },
+    {
+      "lineKey": "line_immwufvu",
+      "order": 1,
+      "sourceNodeKey": "node_edjpawvj",
+      "targetNodeKey": "node_tgdmxinp"
+    }
+  ]
+}

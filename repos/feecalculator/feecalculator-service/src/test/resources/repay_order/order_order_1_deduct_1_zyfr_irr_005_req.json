@@ -1,0 +1,92 @@
+{
+  "repayDate": "2023-04-07",
+  "trialType": "BY_ORDER",
+  "trialDeducts": [],
+  "repayAmount": 200,
+  "orderList": [
+    {"bankRepayPlans": [
+      {
+        "componentAmountMap": {
+          "FEE": {
+            "amount": 2958,
+            "repayAmount": 2958
+          },
+          "WARRANTY_FEE": {
+            "amount": 0,
+            "repayAmount": 0
+          },
+          "PRINCIPAL": {
+            "amount": 21046,
+            "repayAmount": 21046
+          },
+          "COMPOUND_INTEREST": {
+            "amount": 0,
+            "repayAmount": 0
+          },
+          "AMOUNT": {
+            "amount": 24004,
+            "repayAmount": 24004
+          },
+          "EARLY_SETTLE_FEE": {
+            "amount": 0,
+            "repayAmount": 0
+          },
+          "INTEREST": {
+            "amount": 0,
+            "repayAmount": 0
+          }
+        },
+        "stageNo": 6
+      }
+    ],
+      "orderNo": "CH202303011000013",
+      "uid": "9fe06ab4-24c2-405a-bada-5f30c29df872",
+      "repayStagePlanList": [
+        {
+          "stagePlanNo": "CH2023030110000130605",
+          "stageNo": 6
+        }
+      ]
+    }
+  ],
+  "repayTrialConfigsMap": {
+    "CH202303011000013": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.239900000000000,
+      "capitalIrr": 0.23990000,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": null,
+      "couponEffectiveType": "",
+      "bankRepayPlans": null
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_sbmoayts",
+  "nodeName": "中间期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_sbmoayts",
+      "ruleList": [
+        {
+          "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期本金 = 首期总金额 - 当期利息\nTEMP.iStagePrincipal = TEMP.iStageAmount - TEMP.iStageInterest;\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+          "condition": "true",
+          "ruleKey": "rule_ojntyfuy",
+          "ruleName": "中间期",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_conpvcxn",
+      "rulesetName": "中间期",
+      "status": 1
+    }
+  ]
+}

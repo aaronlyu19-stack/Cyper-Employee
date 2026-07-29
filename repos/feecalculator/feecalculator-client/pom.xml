@@ -1,0 +1,62 @@
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>feecalculator-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+    <name>feecalculator client</name>
+    <artifactId>feecalculator-client</artifactId>
+    <version>${project.release.version}</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>confplus-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>feecalculator-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign2-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>feecalculator-domain</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>bankgateway-start-rpc</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>cn.caijiajia</groupId>
+                    <artifactId>aws-service-s3-starter</artifactId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>fundconfig-common</artifactId>
+        </dependency>
+    </dependencies>
+
+    <properties>
+        <sonar.skip>true</sonar.skip>
+    </properties>
+</project>

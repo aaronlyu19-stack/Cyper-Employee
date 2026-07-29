@@ -1,0 +1,34 @@
+{
+  "contrNo": "con0000056",
+  "withdrawReq": {
+    "billNo": "bil000056",
+    "cusOrderNo": "12345",
+    "bank": "ZBANK",
+    "assetId": "ZBANK",
+    "lendFundCode": "001",
+    "productCd": "FLASH_PAY",
+    "productSubCd": "FLASH_PAY_1",
+    "bussinessType": "CASH",
+    "bankCardId": "33442",
+    "exBizOrderId": "exb00056",
+    "repayMethod": "OT",
+    "loanTerm": "1",
+    "withdrawAmt": "30000",
+    "tag": "334",
+    "cycleInterval": "1",
+    "extOrderType": "0001"
+  },
+  "agreementRateReq": {
+    "interestRatePeriod": "M",
+    "interestRate": "0.36",
+    "riskIntRate":"0.33",
+    "fundDepIntRate": "0.24",
+    "fundCostIntRate": "0.12"
+  },
+  "coupon": {
+    "couponId": " 123",
+    "couponTypeEnum": "INTEREST_DISCOUNT_COUPON",
+    "value": "100",
+    "useConditions": "ffff"
+  }
+}

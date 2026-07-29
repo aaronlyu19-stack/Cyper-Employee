@@ -1,0 +1,38 @@
+{
+  "bucketName": "example-bucket",
+  "nextMarker": "marker-12345",
+  "isTruncated": true,
+  "prefix": "logs/2023/",
+  "marker": "marker-001",
+  "maxKeys": 1000,
+  "delimiter": "/",
+  "encodingType": "url",
+  "commonPrefixes": [
+    "logs/2023/app/",
+    "logs/2023/db/",
+    "logs/2023/web/"
+  ],
+  "objectSummaries": [
+    {
+      "bucketName": "example-bucket",
+      "key": "lend.txt",
+      "eTag": "\"ABCDEF1234567890\"",
+      "size": 1024,
+      "lastModified": "2023-09-15T10:30:00Z"
+    },
+    {
+      "bucketName": "example-bucket",
+      "key": "term_plan.txt",
+      "eTag": "\"GHIJKL2345678901\"",
+      "size": 204800,
+      "lastModified": "2023-09-15T11:45:00Z"
+    },
+    {
+      "bucketName": "example-bucket",
+      "key": "repay.txt",
+      "eTag": "\"GHIJKL2345678901\"",
+      "size": 204800,
+      "lastModified": "2023-09-15T11:45:00Z"
+    }
+  ]
+}

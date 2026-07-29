@@ -1,0 +1,100 @@
+[
+  // 0无保费
+  {
+    "stagePlanList": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1,
+        "warrantyFee": 0
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2,
+        "warrantyFee": 0
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3,
+        "warrantyFee": 0
+      }
+    ]
+  },
+  // 1有保费
+  {
+    "stagePlanList": [
+      {
+        "interest": 583,
+        "principal": 33140,
+        "repaymentDate": 1621008000000,
+        "stageNo": 1,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 390,
+        "principal": 33333,
+        "repaymentDate": 1623686400000,
+        "stageNo": 2,
+        "warrantyFee": 728
+      },
+      {
+        "interest": 196,
+        "principal": 33527,
+        "repaymentDate": 1626278400000,
+        "stageNo": 3,
+        "warrantyFee": 728
+      }
+    ]
+  },
+  // 2 模拟跨日场景，还款日与回灌不一致
+  {
+    "assetId":"HAIERCFC_FR",
+    "interest":63456,
+    "principal":590000,
+    "repaymentTot":653456,
+    "stageAmount":6,
+    "stagePlans":[
+      {
+        "amount":108910,
+        "interest":17695,
+        "principal":91215,
+        "repayDate":"20211030"
+      },
+      {
+        "amount":108910,
+        "interest":14959,
+        "principal":93951,
+        "repayDate":"20211130"
+      },
+      {
+        "amount":108910,
+        "interest":12142,
+        "principal":96768,
+        "repayDate":"20211230"
+      },
+      {
+        "amount":108910,
+        "interest":9239,
+        "principal":99671,
+        "repayDate":"20220130"
+      },
+      {
+        "amount":108910,
+        "interest":6250,
+        "principal":102660,
+        "repayDate":"20220228"
+      },
+      {
+        "amount":108906,
+        "interest":3171,
+        "principal":105735,
+        "repayDate":"20220330"
+      }
+    ]
+  }
+]

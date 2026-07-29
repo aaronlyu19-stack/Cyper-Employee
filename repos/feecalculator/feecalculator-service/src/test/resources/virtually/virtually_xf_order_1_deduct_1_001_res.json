@@ -1,0 +1,299 @@
+{
+  "orderResultMap": {
+    "BT202209231000010": {
+      "couponReduceValue": 0,
+      "earlySettleType": "NOT_EARLY_SETTLE",
+      "orderNo": "BT202209231000010",
+      "realTotCompoundInterest": 0,
+      "realTotEarlySettleFee": 0,
+      "realTotFee": 3345,
+      "realTotInterest": 0,
+      "realTotLateFee": 0,
+      "realTotMerchantFee": 0,
+      "realTotPrincipal": 66005,
+      "realTotWarrantyFee": 0,
+      "rebateValue": 2000,
+      "refundAmount": 0,
+      "repayAmount": 69350,
+      "repaymentPlanResults": [
+        {
+          "adjustAmountInfoBo": {
+            "FEE": {
+              "changeLeftValue": -1999,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 1000,
+              "postValue": 1999,
+              "preLeftValue": 1999,
+              "preRebateValue": 1000,
+              "preValue": 1999,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 1999
+            },
+            "AMOUNT": {
+              "changeLeftValue": -34675,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 1000,
+              "postValue": 34675,
+              "preLeftValue": 34675,
+              "preRebateValue": 1000,
+              "preValue": 34675,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 34675
+            },
+            "PRINCIPAL": {
+              "changeLeftValue": -32676,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 32676,
+              "preLeftValue": 32676,
+              "preRebateValue": 0,
+              "preValue": 32676,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 32676
+            }
+          },
+          "amount": 34675,
+          "leftAmount": 0,
+          "planStatus": "ONCE_PAY_OFF",
+          "pmtDueDate": 2373379200000,
+          "repayAmount": 34675,
+          "stageNo": 1,
+          "stagePlanNo": "BT2022092310000100300"
+        },
+        {
+          "adjustAmountInfoBo": {
+            "FEE": {
+              "changeLeftValue": -1346,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 1000,
+              "postValue": 1346,
+              "preLeftValue": 1346,
+              "preRebateValue": 1000,
+              "preValue": 1346,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 1346
+            },
+            "AMOUNT": {
+              "changeLeftValue": -34675,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 1000,
+              "postValue": 34675,
+              "preLeftValue": 34675,
+              "preRebateValue": 1000,
+              "preValue": 34675,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 34675
+            },
+            "PRINCIPAL": {
+              "changeLeftValue": -33329,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 33329,
+              "preLeftValue": 33329,
+              "preRebateValue": 0,
+              "preValue": 33329,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 33329
+            }
+          },
+          "amount": 34675,
+          "leftAmount": 0,
+          "planStatus": "ONCE_PAY_OFF",
+          "pmtDueDate": 2376057600000,
+          "repayAmount": 34675,
+          "stageNo": 2,
+          "stagePlanNo": "BT2022092310000100301"
+        }
+      ],
+      "totalStage": 3
+    }
+  },
+  "repayTrialConfigsMap": {
+    "BT202209231000010": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.3599,
+      "couponEffectiveType": "REBATE",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repaymentDetailByDeducts": [
+    {
+      "bizSerial": "b350e1f5-82b4-450e-9544-5b38160a217f",
+      "couponUseAmount": 0,
+      "incomeOrder": 1,
+      "repaymentOrderInfos": [
+        {
+          "amount": 104025,
+          "billNo": "BT202209231000010",
+          "earlySettleAmount": 0,
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -34675,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 1000,
+                  "postValue": 34675,
+                  "preLeftValue": 34675,
+                  "preRebateValue": 1000,
+                  "preValue": 34675,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 34675
+                },
+                "FEE": {
+                  "changeLeftValue": -1999,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 1000,
+                  "postValue": 1999,
+                  "preLeftValue": 1999,
+                  "preRebateValue": 1000,
+                  "preValue": 1999,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1999
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -32676,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 32676,
+                  "preLeftValue": 32676,
+                  "preRebateValue": 0,
+                  "preValue": 32676,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 32676
+                }
+              },
+              "amount": 34675,
+              "leftAmount": 0,
+              "repayAmount": 34675,
+              "termId": "BT2022092310000100300",
+              "termNo": "1"
+            },
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -34675,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 1000,
+                  "postValue": 34675,
+                  "preLeftValue": 34675,
+                  "preRebateValue": 1000,
+                  "preValue": 34675,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 34675
+                },
+                "FEE": {
+                  "changeLeftValue": -1346,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 1000,
+                  "postValue": 1346,
+                  "preLeftValue": 1346,
+                  "preRebateValue": 1000,
+                  "preValue": 1346,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1346
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -33329,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 33329,
+                  "preLeftValue": 33329,
+                  "preRebateValue": 0,
+                  "preValue": 33329,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 33329
+                }
+              },
+              "amount": 34675,
+              "leftAmount": 0,
+              "repayAmount": 34675,
+              "termId": "BT2022092310000100301",
+              "termNo": "2"
+            }
+          ],
+          "leftAmount": 34675,
+          "loanTerm": 3,
+          "repayAmount": 69350
+        }
+      ],
+      "type": "CASH_PAY"
+    }
+  ]
+}

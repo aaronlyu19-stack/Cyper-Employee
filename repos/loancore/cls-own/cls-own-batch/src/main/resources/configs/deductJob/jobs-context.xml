@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<beans default-lazy-init="false"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:jms="http://www.springframework.org/schema/jms"
+	xmlns:batch="http://www.springframework.org/schema/batch"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee-3.1.xsd
+		http://www.springframework.org/schema/jms http://www.springframework.org/schema/jms/spring-jms-3.1.xsd
+		http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.1.xsd
+		http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.1.xsd">
+
+
+	<!-- 导入步骤定义 -->
+	<!-- 批量步骤模版，目前用于定义一组listener -->
+	<batch:step id="stepTemplate" abstract="true">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+			<batch:listener>
+				<bean class="cn.sunline.batch.DebugSupportListener"/>
+			</batch:listener>
+			<batch:listener>
+				<bean class="cn.sunline.cls.base.batch.listener.BatchStepOrgInit"/>
+			</batch:listener>
+		</batch:listeners>
+	</batch:step>
+
+	<batch:job id="clsDeductJob" >
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+		</batch:listeners>
+		<batch:validator>
+			<bean class="cn.sunline.acm.service.sdk.BatchDateJobParametersValidator"/>
+		</batch:validator>
+		
+		
+		<!-- 逾期划扣 -->
+		<batch:step parent="stepTemplate" id="deduct2000" next="deduct3000">
+			<batch:tasklet>
+				<batch:chunk reader="r2001OverDueOrder" processor="p2001OverDueOrder" writer="w2001OverDueOrder" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		
+		<!-- 约定扣款 -->
+		<batch:step parent="stepTemplate" id="deduct3000" next="deduct6000">
+			<batch:tasklet>
+				<batch:chunk reader="r3001DdOrder" processor="p3001DdOrder" writer="w3001DdOrder" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		
+		<!-- 代收订单支付 -->
+		<batch:step parent="stepTemplate" id="deduct6000" >
+			<batch:tasklet ref="t6001OnlineDeduct"/>
+		</batch:step>
+		
+	</batch:job>
+</beans>

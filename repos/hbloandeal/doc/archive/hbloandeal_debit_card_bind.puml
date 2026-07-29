@@ -1,0 +1,36 @@
+@startuml
+title:储蓄卡绑定
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant cardengine
+participant card
+app -> hbapplycollector: 获取用户姓名
+activate app
+activate hbapplycollector
+app <- hbapplycollector: 返回用户姓名(/user/base/info)
+deactivate app
+deactivate hbapplycollector
+app -> app: 根据用户姓名返回判断，\n 如果用户姓名没返回,展示用户姓名和身份证栏位 \n 否则只展示用户姓名
+app -> hbloandeal: 绑定储蓄卡（/card/vcode/send）
+hbloandeal -> card: 根据uid，获取卡系统实名信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户实名信息(/users/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 如果卡系统有实名信息，以卡系统为准 \n 否则去hbapplycolector查询
+hbloandeal -> hbapplycollector: 根据uid，获取用户信息
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户信息(/query/users/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> cardengine: 根据用户信息进行绑卡
+activate hbloandeal
+activate cardengine
+hbloandeal <- cardengine: 返回动码流水号等信息(/card/debit/pre_bind)
+deactivate hbloandeal
+deactivate cardengine
+app <- hbloandeal: 返回动码流水号等信息
+@enduml

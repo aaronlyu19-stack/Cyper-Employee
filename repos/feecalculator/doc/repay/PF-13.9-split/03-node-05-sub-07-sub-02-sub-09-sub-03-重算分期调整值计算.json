@@ -1,0 +1,52 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dddfxigl",
+  "nodeName": "重算分期调整值计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dddfxigl",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_ntfxetoo",
+          "ruleName": "重算分期备份清空",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Append(freePayTrialPlans with {\n\t\tprincipal = trialPlan.principal,\n\t\tinterest = trialPlan.interest,\n\t\twarrantyFee = trialPlan.warrantyFee,\n\t\tstageNo = trialPlan.stageNo,\n\t\trepaymentDate = trialPlan.repaymentDate\n\t}\n)",
+          "condition": "from trialPlan in OUTPUT.LEND.trialPlans",
+          "ruleKey": "rule_yauepmdx",
+          "ruleName": "重算分期备份",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_sxrrxefu",
+      "rulesetName": "重算分期备份",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dddfxigl",
+      "ruleList": [
+        {
+          "action": "from trialPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nfrom plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(trialPlan.stageNo) == ToInteger(plan.stageNo) - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount - trialPlan.principal,\n        repayAmount = 0\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = plan.freePaycomponentMap.FEE.coupAmount,\n        adjustCoupAmount = plan.freePaycomponentMap.FEE.adjustCoupAmount,\n        adjustAmount = plan.freePaycomponentMap.FEE.origAmount - trialPlan.interest,\n        repayAmount = 0\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = plan.freePaycomponentMap.WARRANTY_FEE.coupAmount,\n        adjustCoupAmount = plan.freePaycomponentMap.WARRANTY_FEE.adjustCoupAmount,\n        adjustAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount - trialPlan.warrantyFee,\n        repayAmount = 0\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustCoupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+          "condition": "true",
+          "ruleKey": "rule_zfiosnlz",
+          "ruleName": "重算分期调整值计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_hmmqqegm",
+      "rulesetName": "重算分期调整值计算",
+      "status": 1
+    }
+  ]
+}

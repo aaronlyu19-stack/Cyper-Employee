@@ -1,0 +1,48 @@
+@startuml
+title:反欺诈前置流程
+participant 用户
+participant app
+participant hbloandeal
+participant lendengine
+participant cardengeine
+
+alt 用户绑卡
+用户-> app:绑卡
+app->hbloandeal:开始绑卡：hbloandeal/card/v2/sendVcode
+hbloandeal->cardengine:cardengeine/card/debit/pre_bind
+cardengine-->hbloandeal:返回是否已经协议支付
+hbloandeal->hbloandeal:记录协议支付结果，放入缓存
+end
+
+
+
+alt 借款提交
+用户-> app:借款提交
+app -> hbloandeal: 开始借款：hbloandeal/lend/v2/preLend
+hbloandeal->hbloandeal:准备各种输入项
+hbloandeal->lendengine:调用lenengine/lendfacade/lend_submit
+hbloandeal->hbloandeal:处理结果：人脸/设置交易密码/验证交易密码/人脸+设置交易密码/快捷交易指纹/快捷交易人脸
+hbloandeal-->app:返回验证组合
+alt if 人脸识别
+app->hbloandeal:进行人脸识别
+hbloandeal->hbloandeal:判断人脸识别失败成功次数
+hbloandeal-->app:借款提交成功
+end
+alt if 快捷交易指纹
+app->hbloandeal:进行快捷交易指纹
+hbloandeal->hbloandeal:判断人脸识别失败成功次数
+hbloandeal-->app:提醒唤起交易密码组件
+end
+alt if 快捷交易人脸
+app->hbloandeal:进行快捷交易人脸
+hbloandeal->hbloandeal:判断人脸识别失败成功次数
+hbloandeal-->app:提醒唤起交易密码组件
+end
+alt if 人脸+设置交易密码
+app->hbloandeal:进行人脸识别
+hbloandeal->hbloandeal:判断人脸识别失败成功次数
+hbloandeal-->app:提醒唤起设置交易密码组件
+end
+end
+
+@enduml

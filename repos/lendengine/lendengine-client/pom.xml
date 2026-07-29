@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>lendengine-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>lendengine-client</artifactId>
+    <version>${project.release.version}</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>user-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>card-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>raisecredit-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>adlink-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-util-boot-enum</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>creditdata-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>cardengine-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>feecalculator-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>magicquery-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>coupon-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>auditcore-feignclient</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,38 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_nxwriopu",
+  "nodeName": "提前还款-全收",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_ryjnfcrs",
+    "lineList": [
+      {
+        "lineKey": "line_qszswfcv",
+        "order": 1,
+        "sourceNodeKey": "node_eedzehmo",
+        "targetNodeKey": "node_sqpvrquu"
+      }
+    ],
+    "nodeList": [
+      {
+        "exceptionAction": "",
+        "executionMode": "ALL",
+        "nodeKey": "node_eedzehmo",
+        "nodeName": "开始",
+        "nodeType": "START"
+      },
+      {
+        "exceptionAction": "",
+        "executionMode": "ALL",
+        "nodeKey": "node_sqpvrquu",
+        "nodeName": "决策节点",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dkqrinvg",
+  "nodeName": "全回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dkqrinvg",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = d.principal,\n    interest = d.interest,\n    originalPrincipal = d.principal,\n    originalInterest = d.interest,\n    repaymentDate = d.repaymentDate,\n    stageNo = d.stageNo\n});",
+          "condition": "from d in INNER.LEND_TRIAL.bankStagePlans\nwhere !INPUT.LEND.fundConfigs.containWarrantyFee",
+          "ruleKey": "rule_pdfpcnnx",
+          "ruleName": "回灌本息",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_cbptmsdt",
+      "rulesetName": "资方无保费",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dkqrinvg",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = d.principal,\n    interest = d.interest,\n    warrantyFee = d.warrantyFee,\n    originalPrincipal = d.principal,\n    originalInterest = d.interest,\n    originalWarrantyFee = d.warrantyFee,\n    repaymentDate = d.repaymentDate,\n    stageNo = d.stageNo\n});",
+          "condition": "from d in INNER.LEND_TRIAL.bankStagePlans\nwhere INPUT.LEND.fundConfigs.containWarrantyFee",
+          "ruleKey": "rule_sxykydlg",
+          "ruleName": "资方有保费",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_ykbyhosg",
+      "rulesetName": "资方有保费",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.fundcore.mapper.LendAmountMapper">
+    <resultMap id="BaseResultMap" type="cn.caijiajia.fundcore.bo.common.LendSuccessAmountBo">
+        <result column="asset_id" property="assetId" jdbcType="VARCHAR"/>
+        <result column="amount" property="amount" jdbcType="INTEGER"/>
+    </resultMap>
+    <select id="getLendSuccessTotalAmount" resultMap="BaseResultMap" parameterType="java.lang.String">
+    SELECT asset_id,ifnull(sum(amount),0)/100 as amount
+    FROM `stage_order`
+    WHERE created_at &gt; date_format(now(),'%y-%m-%d')
+    AND hb_status in ('LENDING','PAY_OFF')
+    AND fund=#{bank}
+    group by asset_id;
+  </select>
+</mapper>

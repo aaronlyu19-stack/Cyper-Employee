@@ -1,0 +1,35 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_boyaiedd",
+  "nodeName": "是否到期结清",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_boyaiedd",
+      "ruleList": [
+        {
+          "action": "//当期未还利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee = \nplan.baseAdjustAmountInfoBo.FEE.postLeftValue\n//当期未还保费\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarranty = \nplan.baseAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue\n//当期未还本金\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal = \nplan.baseAdjustAmountInfoBo.PRINCIPAL.postLeftValue",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+          "ruleKey": "rule_vylfvphc",
+          "ruleName": "当期未还金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.isCurPayOff = true",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate and\n//还款金额是否等于剩余未还。无需判断lastSettlePaidInt，如果利息有已还，减免是已追回的\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal +\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee == INNER.REPAY_EARLYSETTLE.repayAmount",
+          "ruleKey": "rule_askcxkli",
+          "ruleName": "是否到期日结清当期-特殊场景",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_hyyymicy",
+      "rulesetName": "是否到期日结清",
+      "status": 1
+    }
+  ]
+}

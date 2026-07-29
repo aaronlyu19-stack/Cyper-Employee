@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_spghszcv",
+  "nodeName": "常规-入账分配",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_spghszcv",
+      "ruleList": [
+        {
+          "action": "FlowLog.Append(\"【分期：\"+INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo+\"执行入账分配，repayTxnModel：\"+INNER.REPAY_DEDUCT.repayTxnModel+\"】\");",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_gvppwfhc",
+          "ruleName": "日志记录",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_euyeyfyy",
+      "rulesetName": "常规-入账分配1",
+      "status": 1
+    }
+  ]
+}

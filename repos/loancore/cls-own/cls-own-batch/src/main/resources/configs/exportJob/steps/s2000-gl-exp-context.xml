@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<bean id="r2001TxnGl" class="cn.sunline.cls.own.batch.export.s2000.R2001MakeTxnGlFile" scope="step" />
+	
+	<bean id="w2001TxnGl" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.yer.dictionary.exchange.gls.TxnTransFlowItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res2001TxnGlFile" />
+	</bean>
+	
+</beans>

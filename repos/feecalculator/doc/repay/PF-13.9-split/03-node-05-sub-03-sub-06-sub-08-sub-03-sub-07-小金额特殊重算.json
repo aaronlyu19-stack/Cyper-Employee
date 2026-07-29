@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_wzhxjpmg",
+  "nodeName": "小金额特殊重算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_wzhxjpmg",
+      "ruleList": [
+        {
+          "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期本金 = 剩余总本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 重算首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额 = 当期本金 + 当期利息\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 下一期总金额 = 0,金额全放第一期\nTEMP.iStageAmount = 0\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+          "condition": "true",
+          "ruleKey": "rule_pylzlcwg",
+          "ruleName": "小金额特殊重算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_mttkgzsk",
+      "rulesetName": "小金额特殊重算",
+      "status": 1
+    }
+  ]
+}

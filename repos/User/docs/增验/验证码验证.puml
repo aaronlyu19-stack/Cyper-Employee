@@ -1,0 +1,33 @@
+@startuml
+
+participant 用户
+participant APP
+participant userauth
+participant 用户中心
+participant 安全服务
+
+
+用户 -> APP: 输入手机号
+APP -> userauth: 提交发送验证码请求 /userauth/vcode/send
+userauth -> userauth: 更新验证码认证记录
+
+userauth -> userauth: 检查验证码验证限频
+return
+
+alt 已锁定
+    userauth -> APP: 提示：“访问太频繁了，请重试。”
+end
+
+userauth -> userauth: 根据业务场景获取短信模板
+userauth -> userauth: 组装参数
+
+userauth -> 动码: 发送动码 /vcode/send
+userauth -> APP: 返回动码发送结果
+
+用户 -> APP: 输入验证码
+APP -> userauth: 提交验证码验证 /userauth/vcode/verify
+userauth -> 动码: 验证动码 /vcode/verify
+
+userauth -> APP: 返回验证结果
+
+@enduml

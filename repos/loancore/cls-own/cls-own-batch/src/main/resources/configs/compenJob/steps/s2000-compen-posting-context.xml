@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- 等待回盘文件 -->
+    <bean id="c2000CompenRespFileWait" class="cn.sunline.acm.service.sdk.ResourceWaitingTask" scope="step">
+        <description>waitResources,必须存在，waitNoRequireResources，非必须，如果不存在自动创建</description>
+        <property name="waitResources">
+            <list>
+                <ref bean="res2000CompenRespItem" />
+            </list>
+        </property>
+        <property name="waitNoRequireResources">
+            <list>
+            </list>
+        </property>
+    </bean>
+
+    <!-- 代偿回盘 -->
+    <bean id="r2000CompenResp" class="cn.sunline.batch.VariableFileItemReader" scope="step">
+        <description>代偿回盘</description>
+        <property name="detailClass" value="cn.sunline.cls.own.batch.compen.s2000.CompenRespItem" />
+        <property name="resource" ref="res2000CompenRespItem" />
+        <property name="lineSperator" value="\|" />
+    </bean>
+    <!-- 更新代偿订单状态 -->
+    <bean id="p2000CompenFile" class="cn.sunline.cls.own.batch.compen.s2000.P2000CompenRespUpdate" scope="step"/>
+
+
+    <!-- 代偿入账 -->
+    <bean id="r2100CompenPosting" class="cn.sunline.cls.own.batch.compen.s2000.R2100CompenPosting" scope="step" />
+
+    <bean id="p2100CompenPosting" class="org.springframework.batch.item.support.CompositeItemProcessor" scope="step">
+        <property name="delegates">
+            <list>
+                <!-- 更新代偿入账 -->
+                <bean class="cn.sunline.cls.own.batch.compen.s2000.P2101CompenLoanPosting"/>
+                <bean class="cn.sunline.cls.own.batch.compen.s2000.P2102CompenTermPosting"/>
+            </list>
+        </property>
+    </bean>
+</beans>
+

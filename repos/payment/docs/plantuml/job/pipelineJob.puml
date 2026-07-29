@@ -1,0 +1,26 @@
+@startuml
+
+title 微信退款pipelineJob
+
+actor pipelineJob
+participant payment
+database MySQL
+
+pipelineJob -> payment : 触发pipelineJob
+activate payment
+
+payment -> MySQL : 查询微信退款未完成的事件
+
+payment -> paygw : 调用App渠道发起交易请求请求
+
+paygw -> 支付渠道 : 实际交易请求
+paygw <-- 支付渠道
+
+payment <-- paygw
+
+payment -> MySQL : 更新交易结果
+
+pipelineJob <-- payment : job执行结束
+deactivate payment
+
+@enduml

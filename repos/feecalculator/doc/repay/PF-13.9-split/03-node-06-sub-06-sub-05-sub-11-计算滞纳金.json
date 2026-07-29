@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ozynibsz",
+  "nodeName": "计算滞纳金",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ozynibsz",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount = \nMax(ToInteger(lateFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeAdjustAmount = \nToInteger(lateFeeAdjustAmt)",
+          "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet lateFeeIncomeAmt = freePlan.deductFreePaycomponentMap.LATE_FEE.repayAmount - freePlan.deductFreePaycomponentMap.LATE_FEE.deductAmount\nlet lateFeeAdjustAmt = freePlan.deductFreePaycomponentMap.LATE_FEE.adjustAmount",
+          "ruleKey": "rule_oibdihxc",
+          "ruleName": "计算滞纳金还款金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.lateFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.LATE_FEE)",
+          "ruleKey": "rule_lqwghaco",
+          "ruleName": "计算滞纳金入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_fbvgoewb",
+      "rulesetName": "计算滞纳金",
+      "status": 1
+    }
+  ]
+}

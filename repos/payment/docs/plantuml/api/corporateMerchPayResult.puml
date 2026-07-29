@@ -1,0 +1,20 @@
+@startuml
+
+title 上游查询对公打款结果
+
+actor  上游应用
+participant payment
+database MySQL
+
+上游应用 -> payment : 查询对公打款结果
+
+activate payment
+payment -> MySQL : 获取对公打款结果
+
+payment <-- MySQL
+
+上游应用 <-- payment : 返回对公打款结果
+
+deactivate payment
+
+@enduml

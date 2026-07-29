@@ -1,0 +1,56 @@
+@startuml
+
+participant 用户
+participant APP
+participant userauth
+participant 用户中心
+participant 资信
+participant 供应商
+participant 风险系统
+participant 影像系统
+participant 安全服务
+
+APP -> userauth: 获取当前场景人脸供应商列表 /userauth/face/precheckv2/{uid}
+userauth -> APP: 根据场景返回人脸供应商列表
+APP -> APP: 拉起对应的人脸供应商
+APP -> APP: 进行人脸采集
+APP -> userauth: 人脸认证 /userauth/authenticate/face
+userauth -> userauth: 记录人脸认证记录
+note right #DAE8FC : 业务对象:人脸认证记录
+
+userauth -> 资信: 根据人脸SDK提供的参数，从人脸供应商获取人脸照片
+资信 -> 供应商: 获取人脸照片
+APP -> APP:人脸认证锁定判断
+note left : 业务规则:用户人脸认证锁定检验规则
+alt 已锁定
+userauth -> APP: 提示：“您的账号异常已被锁定，请23小时后重试”
+end
+
+userauth -> userauth: 存储采集人脸照片
+userauth -> userauth: 组装人脸比对参数
+userauth -> 风险系统: 进行人脸比对 /riskbizcore/personSureV2
+return 人脸比对结果
+
+alt 分数低
+userauth -> userauth: 更新用户当日人脸比对失败次数
+userauth -> APP: 提示：“人脸认证未通过，请在光线充足的场景下按照提示重新认证”
+end
+
+userauth -> 影像系统: 存储比对通过的人脸照片 /imagedata/saveFacephoto/{uid}
+userauth -> userauth: 重置用户当日人脸比对失败次数
+
+userauth -> 安全服务: 生成一次性Token
+return 一次性Token
+
+userauth -> userauth: 更新人脸认证记录
+note right #DAE8FC : 业务对象:人脸认证记录
+
+userauth -> APP: 返回一次性Token
+
+APP -> userauth: 提交增验结果 /userauth/addCheck/verify
+userauth -> 安全服务: 验证一次性Token
+
+userauth -> APP: 返回验证结果
+
+
+@enduml

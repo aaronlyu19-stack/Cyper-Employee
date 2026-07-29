@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_gcrfierz",
+  "nodeName": "业务配置初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gcrfierz",
+      "ruleList": [
+        {
+          "action": "CONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.Clear();\nCONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.Append(feeRateConfigs with {\n      startStage=1,\n      endStage=9,\n      percent=0\n})\nCONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.Append(feeRateConfigs with {\n      startStage=10,\n      endStage=24,\n      percent=0\n})",
+          "condition": "true",
+          "ruleKey": "rule_ufudlfos",
+          "ruleName": "直销配置初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_xmyjobqv",
+      "rulesetName": "业务配置参数配置",
+      "status": 1
+    }
+  ]
+}

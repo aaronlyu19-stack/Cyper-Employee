@@ -1,0 +1,17 @@
+@startuml
+
+participant 用户
+participant APP
+participant userauth
+participant 用户中心
+
+
+用户 -> APP: 解除微信绑定
+APP -> userauth: 提交微信解绑请求 POST /userauth/safe/weixin/unbind
+userauth -> 用户中心: 提交微信解绑请求 POST /weixin/login/unbind
+
+用户中心 -> 用户中心: 验证会话
+
+用户中心 -> 用户中心: 解除微信绑定
+
+@enduml

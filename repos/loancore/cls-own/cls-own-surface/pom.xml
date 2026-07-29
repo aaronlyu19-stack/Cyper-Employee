@@ -1,0 +1,111 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.own</groupId>
+		<artifactId>cls-own</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-own-surface</artifactId>
+	<name>cls-own-surface － 联机服务</name>
+
+	<dependencies>
+		<!-- 本项目模块依赖 -->
+		<dependency>
+			<groupId>cn.sunline.cls.own</groupId>
+			<artifactId>cls-own-facility</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.own</groupId>
+			<artifactId>cls-own-service-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.own</groupId>
+			<artifactId>cls-own-surface-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-surface</artifactId>
+		</dependency>
+		<!-- 页面直接访问操作数据库中的参数 -->
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-service</artifactId>
+		</dependency>
+		
+		<!-- rpc依赖 -->
+		<dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-consul-starter</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- <dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-eureka</artifactId>
+			<optional>true</optional>
+		</dependency> -->
+		<!-- 公共模块依赖 -->
+		<dependency>
+			<groupId>cn.sunline.acm</groupId>
+			<artifactId>acm-service-sdk</artifactId>
+		</dependency>
+		<!-- 独立运行的daemon进程需要依赖 -->
+		<dependency>
+			<groupId>commons-daemon</groupId>
+			<artifactId>commons-daemon</artifactId>
+			<optional>true</optional>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- 数据库连接池和驱动 -->
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<optional>true</optional>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>druid</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		
+		<!-- 本机测试时 有时候回出现依赖不到该包 validation报错 -->
+		<dependency>
+			<groupId>javax.el</groupId>
+			<artifactId>javax.el-api</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<archive>
+						<manifest>
+							<useUniqueVersions>false</useUniqueVersions>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>${project.artifactId}-dependency/</classpathPrefix>
+							<mainClass>cn.sunline.common.spring.ServiceDaemon</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<configuration>
+					<includeScope>runtime</includeScope>
+					<useBaseVersion>true</useBaseVersion>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

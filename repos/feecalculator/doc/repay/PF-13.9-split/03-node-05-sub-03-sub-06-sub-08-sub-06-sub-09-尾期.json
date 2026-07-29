@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_pumduioc",
+  "nodeName": "尾期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_pumduioc",
+      "ruleList": [
+        {
+          "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n\n// 当期本金 = 剩余本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;\n",
+          "condition": "true",
+          "ruleKey": "rule_ngblymar",
+          "ruleName": "尾期",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_skpwatko",
+      "rulesetName": "尾期",
+      "status": 1
+    }
+  ]
+}

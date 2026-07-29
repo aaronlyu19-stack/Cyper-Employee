@@ -1,0 +1,92 @@
+{
+  "bizSerialNo": "88639616-1697-4024-9067-0446e40c2d8c",
+  "extraInfo": {
+    "GRAY_FLAG": "V4_FLOW"
+  },
+  "flowScene": "INCOME",
+  "orderList": [
+    {
+      "orderNo": "CH202312111000048",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2023121110000480300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2023121110000480301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2023121110000480302"
+        }
+      ],
+      "uid": "874b65dc-977b-41ba-b411-4b5f25bba1a3"
+    }
+  ],
+  "repayAmount": 17932,
+  "repayDate": "2030-01-19",
+  "repayTrialConfigsMap": {
+    "CH202405201000038": {
+      "allowCouponComponents": [
+
+      ],
+      "couponEffectiveType": "",
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "algorithmType": "NORMAL",
+      "capitalIrr": 0.076,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.3599,
+      "repayTxnModel": "OVERDUE_SINGLE_FULL",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "rechargeType": "PF_RECHARGE"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "552a4cd8-e641-460e-854d-5c035fa7968f",
+      "deductType": "FUND_TOTAL",
+      "order": 1,
+      "trialAmount": 60370
+    },
+    {
+      "bizSerial": "823aaff2-2571-4a5a-bc27-72ce7379c7ce",
+      "deductType": "CUSTOMER_24_LEFT",
+      "order": 2,
+      "trialAmount": 561
+    },
+    {
+      "bizSerial": "93ecaa3d-ef09-409e-894b-83dc8ae374f1",
+      "deductType": "CUSTOMER_LEFT",
+      "order": 3,
+      "trialAmount": 869
+    }
+  ],
+  "trialScene": "INCOME",
+  "trialType": "BY_AMOUNT"
+}

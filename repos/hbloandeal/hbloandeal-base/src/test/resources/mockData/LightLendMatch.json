@@ -1,0 +1,85 @@
+{
+  "appLayout": "Y",
+  "assetBank": "QHJT",
+  "assetProductId": "QHJT",
+  "banksInfo": [
+    {
+      "accountType": "TT_CASH",
+      "assetId": "QHJT",
+      "assetName": "360借条（新）",
+      "availableLimit": 133300,
+      "bank": "QHJT",
+      "bankName": "360借条（新）",
+      "cornerMark": "",
+      "enable": true,
+      "minLoanAmount": 50000,
+      "repayType": "PLAN_REPAY",
+      "stageBos": [
+        {
+          "defaultStage": false,
+          "enable": true,
+          "max": 4000000,
+          "min": 50000,
+          "stage": 6
+        },
+        {
+          "defaultStage": true,
+          "enable": true,
+          "max": 4000000,
+          "min": 50000,
+          "stage": 12
+        }
+      ]
+    },
+    {
+      "accountType": "TT_CASH",
+      "assetId": "MSXF_DL",
+      "assetName": "马上消金轻资产",
+      "availableLimit": 23281,
+      "bank": "MSXF",
+      "bankName": "马上消金轻资产",
+      "cornerMark": "",
+      "enable": false,
+      "refuseReason": "可用额度低于最低借款金额，重新申请可获得更多叠加额度",
+      "repayType": "PLAN_REPAY",
+      "status": "REFUSE"
+    }
+  ],
+  "lendBlockInfo": {
+    "executionItems": [
+      {
+        "code": "PEOPLE_CREDIT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "FACE_RECOGNITION",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "OPEN_ACCOUNT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "DYNAMIC_VERIFICATION_CODE",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "TRANSACTION_PWD",
+        "type": "BUSINESS"
+      }
+    ]
+  },
+  "loanAllow": "1",
+  "respCode": 200,
+  "resultNo": [
+    "D2003",
+    "D3003",
+    "D4003",
+    "D6005",
+    "D9002",
+    "D1102",
+    "D1303",
+    "D1403"
+  ],
+  "success": true
+}

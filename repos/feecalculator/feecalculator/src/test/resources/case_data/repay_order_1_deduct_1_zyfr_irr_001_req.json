@@ -1,0 +1,88 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [
+        {
+          "componentAmountMap": {
+            "AMOUNT": {
+              "amount": 51686,
+              "repayAmount": 28977
+            },
+            "FEE": {
+              "amount": 8559,
+              "repayAmount": 0
+            },
+            "WARRANTY_FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "PRINCIPAL": {
+              "amount": 43127,
+              "repayAmount": 20418
+            },
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 8559
+            },
+            "COMPOUND_INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            }
+          },
+          "stageNo": 1
+        }
+      ],
+      "orderNo": "CH202107011024310",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021070110243100600"
+        }
+      ],
+      "uid": "ad4798aa-fcf0-4c8f-8b9a-49b72235a9ca"
+    }
+  ],
+  "repayTrialConfigsMap": {
+    "CH202107011024310": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.3599,
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": null,
+      "couponEffectiveType": null
+    }
+  },
+  "repayAmount": 28977,
+  "repayDate": 1627818746942,
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT"
+}

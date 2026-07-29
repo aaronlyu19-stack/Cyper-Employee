@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_fudiowqu",
+  "nodeName": "剩余金额处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_fudiowqu",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.repayAmount -=\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_cpxihvmb",
+          "ruleName": "剩余金额处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_dzpgccwf",
+      "rulesetName": "剩余金额处理",
+      "status": 1
+    }
+  ]
+}

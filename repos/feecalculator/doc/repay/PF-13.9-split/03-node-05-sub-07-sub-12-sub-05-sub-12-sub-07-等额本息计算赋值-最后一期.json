@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_sisjuwhr",
+  "nodeName": "等额本息计算赋值-最后一期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_sisjuwhr",
+      "ruleList": [
+        {
+          "action": "// 剩余本金\nINNER.LEND_TRIAL.TEMP.leftPrincipal -= INNER.LEND_TRIAL.TEMP.iStagePrincipal;\n// 当期本金\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = INNER.LEND_TRIAL.TEMP.leftPrincipal;\n// 当期利息\nroundSupport = INNER.LEND_TRIAL.TEMP.leftPrincipal * INNER.LEND_TRIAL.monthRate;\nINNER.LEND_TRIAL.TEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);",
+          "condition": "true",
+          "ruleKey": "rule_upkyrllw",
+          "ruleName": "true",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_lgmdxfft",
+      "rulesetName": "等额本息赋值-最后一期",
+      "status": 1
+    }
+  ]
+}

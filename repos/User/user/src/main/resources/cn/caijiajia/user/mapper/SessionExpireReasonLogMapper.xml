@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.SessionExpireReasonLogMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.SessionExpireReasonLog">
+    <!--@mbg.generated-->
+    <!--@Table session_expire_reason_log-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="uid" jdbcType="VARCHAR" property="uid" />
+    <result column="cjj_id" jdbcType="VARCHAR" property="cjjId" />
+    <result column="open_id" jdbcType="VARCHAR" property="openId" />
+    <result column="expire_code" jdbcType="VARCHAR" property="expireCode" />
+    <result column="expire_info" jdbcType="VARCHAR" property="expireInfo" />
+    <result column="request_channel" jdbcType="VARCHAR" property="requestChannel" />
+    <result column="inner_app_version" jdbcType="VARCHAR" property="innerAppVersion" />
+    <result column="os_version" jdbcType="VARCHAR" property="osVersion" />
+    <result column="os_name" jdbcType="VARCHAR" property="osName" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, `uid`, cjj_id, open_id, expire_code, expire_info, request_channel, inner_app_version, 
+    os_version, os_name, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from session_expire_reason_log
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from session_expire_reason_log
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.SessionExpireReasonLog" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into session_expire_reason_log (`uid`, cjj_id, open_id, 
+      expire_code, expire_info, request_channel, 
+      inner_app_version, os_version, os_name, 
+      created_at, updated_at)
+    values (#{uid,jdbcType=VARCHAR}, #{cjjId,jdbcType=VARCHAR}, #{openId,jdbcType=VARCHAR}, 
+      #{expireCode,jdbcType=VARCHAR}, #{expireInfo,jdbcType=VARCHAR}, #{requestChannel,jdbcType=VARCHAR}, 
+      #{innerAppVersion,jdbcType=VARCHAR}, #{osVersion,jdbcType=VARCHAR}, #{osName,jdbcType=VARCHAR}, 
+      #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.SessionExpireReasonLog" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into session_expire_reason_log
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="cjjId != null">
+        cjj_id,
+      </if>
+      <if test="openId != null">
+        open_id,
+      </if>
+      <if test="expireCode != null">
+        expire_code,
+      </if>
+      <if test="expireInfo != null">
+        expire_info,
+      </if>
+      <if test="requestChannel != null">
+        request_channel,
+      </if>
+      <if test="innerAppVersion != null">
+        inner_app_version,
+      </if>
+      <if test="osVersion != null">
+        os_version,
+      </if>
+      <if test="osName != null">
+        os_name,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="cjjId != null">
+        #{cjjId,jdbcType=VARCHAR},
+      </if>
+      <if test="openId != null">
+        #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="expireCode != null">
+        #{expireCode,jdbcType=VARCHAR},
+      </if>
+      <if test="expireInfo != null">
+        #{expireInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="requestChannel != null">
+        #{requestChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="innerAppVersion != null">
+        #{innerAppVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="osVersion != null">
+        #{osVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="osName != null">
+        #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.SessionExpireReasonLog">
+    <!--@mbg.generated-->
+    update session_expire_reason_log
+    <set>
+      <if test="uid != null">
+        `uid` = #{uid,jdbcType=VARCHAR},
+      </if>
+      <if test="cjjId != null">
+        cjj_id = #{cjjId,jdbcType=VARCHAR},
+      </if>
+      <if test="openId != null">
+        open_id = #{openId,jdbcType=VARCHAR},
+      </if>
+      <if test="expireCode != null">
+        expire_code = #{expireCode,jdbcType=VARCHAR},
+      </if>
+      <if test="expireInfo != null">
+        expire_info = #{expireInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="requestChannel != null">
+        request_channel = #{requestChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="innerAppVersion != null">
+        inner_app_version = #{innerAppVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="osVersion != null">
+        os_version = #{osVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="osName != null">
+        os_name = #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.domain.SessionExpireReasonLog">
+    <!--@mbg.generated-->
+    update session_expire_reason_log
+    set `uid` = #{uid,jdbcType=VARCHAR},
+      cjj_id = #{cjjId,jdbcType=VARCHAR},
+      open_id = #{openId,jdbcType=VARCHAR},
+      expire_code = #{expireCode,jdbcType=VARCHAR},
+      expire_info = #{expireInfo,jdbcType=VARCHAR},
+      request_channel = #{requestChannel,jdbcType=VARCHAR},
+      inner_app_version = #{innerAppVersion,jdbcType=VARCHAR},
+      os_version = #{osVersion,jdbcType=VARCHAR},
+      os_name = #{osName,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="map" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into session_expire_reason_log
+    (`uid`, cjj_id, open_id, expire_code, expire_info, request_channel, inner_app_version, 
+      os_version, os_name, created_at, updated_at)
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.uid,jdbcType=VARCHAR}, #{item.cjjId,jdbcType=VARCHAR}, #{item.openId,jdbcType=VARCHAR}, 
+        #{item.expireCode,jdbcType=VARCHAR}, #{item.expireInfo,jdbcType=VARCHAR}, #{item.requestChannel,jdbcType=VARCHAR}, 
+        #{item.innerAppVersion,jdbcType=VARCHAR}, #{item.osVersion,jdbcType=VARCHAR}, #{item.osName,jdbcType=VARCHAR}, 
+        #{item.createdAt,jdbcType=TIMESTAMP}, #{item.updatedAt,jdbcType=TIMESTAMP})
+    </foreach>
+  </insert>
+</mapper>

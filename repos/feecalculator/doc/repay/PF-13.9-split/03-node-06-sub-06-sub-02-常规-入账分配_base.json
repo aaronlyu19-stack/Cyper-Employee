@@ -1,0 +1,195 @@
+{
+  "decisionFlowKey": "subFlow_dozsomys",
+  "lineList": [
+    {
+      "lineKey": "line_vpfzpcaf",
+      "order": 1,
+      "sourceNodeKey": "node_znzxkxgw",
+      "targetNodeKey": "node_aszxzlia"
+    },
+    {
+      "condition": "",
+      "lineKey": "line_ohfjdasj",
+      "order": 1,
+      "sourceNodeKey": "node_aszxzlia",
+      "targetNodeKey": "node_ylitdtlf"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.PRINCIPAL",
+      "lineKey": "line_fqzdzdlb",
+      "order": 1,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_kxtwzbev"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.FEE",
+      "lineKey": "line_gfdqtysr",
+      "order": 2,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_lbxxjbvm"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.WARRANTY_FEE \n|| INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.WARRANTY_FEE_IN\n|| INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.WARRANTY_FEE_OUT",
+      "lineKey": "line_fneivahd",
+      "order": 3,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_gwguijld"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.LATE_FEE",
+      "lineKey": "line_jwfznlye",
+      "order": 4,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_vwvylgsn"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.INTEREST",
+      "lineKey": "line_aomvvmoi",
+      "order": 5,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_knosoibz"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.MERCHANT_FEE",
+      "lineKey": "line_lgrncfyy",
+      "order": 6,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_xwntvrmq"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE",
+      "lineKey": "line_wchonaga",
+      "order": 7,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_ciofsoym"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeComponent == CONSTANTS.REPAY.componentType.COMPOUND_INTEREST",
+      "lineKey": "line_wkyruanr",
+      "order": 8,
+      "sourceNodeKey": "node_ylitdtlf",
+      "targetNodeKey": "node_ytijxeny"
+    },
+    {
+      "lineKey": "line_lpratzof",
+      "order": 1,
+      "sourceNodeKey": "node_kxtwzbev",
+      "targetNodeKey": "node_zjlttgba"
+    },
+    {
+      "lineKey": "line_elbfeqqx",
+      "order": 1,
+      "sourceNodeKey": "node_zjlttgba",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_rhyllppo",
+      "order": 1,
+      "sourceNodeKey": "node_mjetavce",
+      "targetNodeKey": "node_fqskvfvy"
+    },
+    {
+      "lineKey": "line_qzvhxvss",
+      "order": 1,
+      "sourceNodeKey": "node_lbxxjbvm",
+      "targetNodeKey": "node_weuxkurn"
+    },
+    {
+      "lineKey": "line_iuaayxft",
+      "order": 1,
+      "sourceNodeKey": "node_weuxkurn",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_jqakqmys",
+      "order": 1,
+      "sourceNodeKey": "node_gwguijld",
+      "targetNodeKey": "node_ktnkohqc"
+    },
+    {
+      "lineKey": "line_lorkrgxv",
+      "order": 1,
+      "sourceNodeKey": "node_ktnkohqc",
+      "targetNodeKey": "node_tddevmhp"
+    },
+    {
+      "lineKey": "line_ucshxjcb",
+      "order": 1,
+      "sourceNodeKey": "node_tddevmhp",
+      "targetNodeKey": "node_gfgrxppt"
+    },
+    {
+      "lineKey": "line_cdecfubb",
+      "order": 1,
+      "sourceNodeKey": "node_gfgrxppt",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_nplycptd",
+      "order": 1,
+      "sourceNodeKey": "node_vwvylgsn",
+      "targetNodeKey": "node_tgfjcrnh"
+    },
+    {
+      "lineKey": "line_mbezqyee",
+      "order": 1,
+      "sourceNodeKey": "node_tgfjcrnh",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_gjtplguw",
+      "order": 1,
+      "sourceNodeKey": "node_knosoibz",
+      "targetNodeKey": "node_ykpbyszk"
+    },
+    {
+      "lineKey": "line_yhrjrcef",
+      "order": 1,
+      "sourceNodeKey": "node_ykpbyszk",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_tgyxlpyy",
+      "order": 1,
+      "sourceNodeKey": "node_xwntvrmq",
+      "targetNodeKey": "node_esrovipv"
+    },
+    {
+      "lineKey": "line_oyvbwukl",
+      "order": 1,
+      "sourceNodeKey": "node_esrovipv",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_qxviyedr",
+      "order": 1,
+      "sourceNodeKey": "node_ciofsoym",
+      "targetNodeKey": "node_nwbtdddb"
+    },
+    {
+      "lineKey": "line_ejxzzfss",
+      "order": 1,
+      "sourceNodeKey": "node_nwbtdddb",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "lineKey": "line_xwzkncfk",
+      "order": 1,
+      "sourceNodeKey": "node_ytijxeny",
+      "targetNodeKey": "node_idnkzzxc"
+    },
+    {
+      "lineKey": "line_fbsaxdqo",
+      "order": 1,
+      "sourceNodeKey": "node_idnkzzxc",
+      "targetNodeKey": "node_mjetavce"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.incomeIndex < INNER.REPAY_DEDUCT.incomeCount",
+      "lineKey": "line_fdcwngxb",
+      "order": 1,
+      "sourceNodeKey": "node_fqskvfvy",
+      "targetNodeKey": "node_ylitdtlf"
+    }
+  ]
+}

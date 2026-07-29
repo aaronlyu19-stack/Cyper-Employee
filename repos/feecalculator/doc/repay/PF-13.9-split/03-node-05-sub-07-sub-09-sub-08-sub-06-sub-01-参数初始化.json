@@ -1,0 +1,53 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_pyjeploh",
+  "nodeName": "参数初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_pyjeploh",
+      "ruleList": [
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.i = 1;\nINNER.LEND_TRIAL.TEMP.leftPrincipal = INNER.LEND_TRIAL.principal;\n\nOUTPUT.LEND.trialPlans.Clear();\n\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iStageInterest = 0;\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = 0;\nTEMP.tempDate = INNER.LEND_TRIAL.lendDate;",
+          "condition": "true",
+          "ruleKey": "rule_qamfgoot",
+          "ruleName": "参数初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_ncibhavr",
+      "rulesetName": "参数初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_pyjeploh",
+      "ruleList": [
+        {
+          "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日:\"+tempBoolean);\n// 排序\nTEMP.recalcRepaymentDates = from repaymentDate in TEMP.recalcRepaymentDates orderby repaymentDate;\ntempBoolean = true;",
+          "condition": "TEMP.recalcRepaymentDates.Count()>0",
+          "elseAction": "TEMP.tempStrings.Append(\"等额本息按日计息决策-计算每期还款日:\"+tempBoolean);\ntempBoolean = false;",
+          "ruleKey": "rule_mrcrzzhk",
+          "ruleName": "分期日排序",
+          "status": 1
+        },
+        {
+          "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日异常,主动报错\");\n// 主动报错\n1/0;",
+          "condition": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()>0\n&& INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()\n!= INNER.LEND_TRIAL.totalStage + 1",
+          "ruleKey": "rule_sqlaiwna",
+          "ruleName": "参数校验",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_jtbbwjkv",
+      "rulesetName": "计划重算前置处理",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xmlns:aop="http://www.springframework.org/schema/aop" xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.caijiajia.cn/schema/cjjrabbit
+      http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+      http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <import resource="applicationContext-trade-logmonitor.xml"/>
+
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="lendengineRedisClient"/>
+    </bean>
+
+    <bean id="routerExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="50"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="0"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+    <bean id="taskExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="false">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+    <bean id="couponExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="50"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+
+    <bean id="schedulerExt" class="cn.caijiajia.lendengine.util.scheduler.SchedulerExt">
+        <constructor-arg value="50"/>
+        <constructor-arg value="500"/>
+    </bean>
+
+    <bean id="jdbcTemplateWrite" class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" ref="dataSource0"/>
+    </bean>
+
+    <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" ref="dataSource1"/>
+    </bean>
+
+    <bean id="springContextWrapper" class="cn.caijiajia.decisionflow.core.util.SpringContextWrapper"/>
+
+    <!-- 消息生产者配置 -->
+    <rabbit:fanout-exchange name="loan.exchange.transLogMsg"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.lendResult"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.audit.resultMsg"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.eventIds"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.switchoverRouteBank"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.preLoanProcess"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.preLoanMsg"/>
+    <rabbit:fanout-exchange name="loanproduct.exchange.lendException"/>
+
+    <!-- 借款流程监控消息生产者配置 -->
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.lendScheme"/>
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.lendConfirm"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.createOrder"/>
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.loanAudit"/>
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.auditResult"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.notifyLend"/>
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.syncStatus"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.orderResult"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.monitor.routeResult"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.lendOrderHold"/>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.bizFlowDelayPull"/>
+
+
+    <!-- 消息消费者配置 -->
+    <cjjrabbit:queue name="lendengine.queue.loanAuditResult"/>
+
+    <cjjrabbit:queue name="lendengine.queue.lendFailReason"/>
+
+    <cjjrabbit:queue name="lendengine.queue.eventIds"/>
+
+    <cjjrabbit:queue name="lendengine.queue.orderPayOff"/>
+
+    <cjjrabbit:queue name="lendengine.queue.dockingLendResult"/>
+
+    <cjjrabbit:queue name="lendengine.queue.bxOrderResult"/>
+
+    <cjjrabbit:queue name="lendengine.queue.clientBooting"/>
+
+    <cjjrabbit:queue name="lendengine.queue.riskBizCodeAuditResult"/>
+
+    <cjjrabbit:queue name="lendengine.queue.contractSignResult"/>
+
+    <cjjrabbit:queue name="lendengine.queue.bizEventNewMqGeneralMsg"/>
+
+    <cjjrabbit:queue name="lendengine.queue.auditMessage"/>
+    <!-- 资金临时黑暗期&听放款配置消息 -->
+    <cjjrabbit:queue name="lendengine.queue.owoConfig"/>
+
+    <cjjrabbit:queue name="lendengine.queue.adjustAuditResult"/>
+    <!-- 资方权益订单更新消息 -->
+    <cjjrabbit:queue name="lendengine.queue.fundEquityOrderChange"/>
+
+    <!--    权益订单创建消息    -->
+    <cjjrabbit:queue name="lendengine.queue.equityOrderCreate"/>
+
+    <!--    bizflow延时拉起消息    -->
+    <cjjrabbit:queue name="lendengine.queue.bizFlowDelayPull"/>
+
+    <rabbit:topic-exchange name="eventcenter.exchange.output">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.bizEventNewMqGeneralMsg" pattern="lendengine.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <rabbit:fanout-exchange name="pay.exchange.lendFailReason">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.lendFailReason"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="realrisk.exchange.loanAuditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.loanAuditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="auditcore.exchange.audit.result">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.riskBizCodeAuditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="lendengine.exchange.eventIds">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.eventIds"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="fundcore.exchange.orderPayOff">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.orderPayOff"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="vipship.exchange.orderCreateMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.equityOrderCreate"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <rabbit:fanout-exchange name="bankgateway.exchange.lendSuccess">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.dockingLendResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="debitaccountengine.exchange.bxOrderResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.bxOrderResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="clientobserver.exchange.client.booting">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.clientBooting"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:topic-exchange name="contract.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="product_sign_result" queue="lendengine.queue.contractSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+    <rabbit:fanout-exchange name="raisecredit.exchange.auditMessage">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.auditMessage"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="fundwall.exchange.owo.config.change">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.owoConfig"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="riskbizcore.exchange.adjustAuditResult">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.adjustAuditResult"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="fundcore.equity.order.change.notify">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.fundEquityOrderChange"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+    <rabbit:fanout-exchange name="lendengine.exchange.bizFlowDelayPull">
+        <rabbit:bindings>
+            <rabbit:binding queue="lendengine.queue.bizFlowDelayPull"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <bean id="jsonConverter" class="org.springframework.amqp.support.converter.Jackson2JsonMessageConverter"/>
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.loanAuditResult"
+                            method="receiveLoanAuditResult"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.riskBizCodeAuditResult"
+                            method="receiveRiskBizCodeAuditResult"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.lendFailReason"
+                            method="receiveLendFailReason"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.eventIds"
+                            method="receiveEventDeal"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.orderPayOff"
+                            method="receiveLightAssetPayoffMsg"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.dockingLendResult"
+                            method="receiveDockingNotifyResult"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.bxOrderResult"
+                            method="receiveBxOrderNotifyResult"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.clientBooting"
+                            method="receiveClientBootingMsg"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.contractSignResult"
+                            method="receiveContractSignResult"/>
+        <cjjrabbit:listener ref="newEventConsumer" queues="lendengine.queue.bizEventNewMqGeneralMsg"
+                            method="onMessage"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.auditMessage"
+                            method="dealWithAuditResult"/>
+        <cjjrabbit:listener ref="leOwoConfigConsumer" queues="lendengine.queue.owoConfig"
+                            method="receiveOwoConfig"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.adjustAuditResult"
+                            method="receiveLimitReviewResult"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.equityOrderCreate"
+                            method="receiveEquityOrderCreateMsg"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.fundEquityOrderChange"
+                            method="receiveFundEquityOrderChangeMsg"/>
+        <cjjrabbit:listener ref="lendengineConsumer" queues="lendengine.queue.bizFlowDelayPull"
+                            method="bizFlowPull"/>
+    </cjjrabbit:listener-container>
+
+    <!-- 激活自动代理功能 -->
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+
+</beans>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.AppMapper">
+
+    <select id="getAppByCjjId" resultType="cn.caijiajia.user.domain.App">
+        select cjj_id as cjjId, inner_app_version as innerAppVersion, tdid as tdId, os_name as osName, push_provider as pushProvider, device_token as deviceToken,
+            created_at as createdAt, idfa_uuid as idfaUUID, app_name as appName, imei, oaid as oaid from app where cjj_id = #{cjjId} and app_name = #{appName}
+    </select>
+
+    <select id="getAppByCjjIdAndAppName" resultType="cn.caijiajia.user.domain.App">
+        select cjj_id as cjjId, app_name as appName, inner_app_version as innerAppVersion, tdid as tdId, os_name as osName, push_provider as pushProvider, device_token as deviceToken,
+        created_at as createdAt, idfa_uuid as idfaUUID, app_name as appName, imei, oaid as oaid from app where cjj_id = #{cjjId} and app_name LIKE concat(#{appName}, '%')
+        limit 1
+    </select>
+
+    <insert id="addApp" parameterType="cn.caijiajia.user.domain.App" flushCache="true">
+        insert into app(cjj_id, inner_app_version, tdid, os_name, push_provider, device_token, created_at, updated_at, idfa_uuid, app_name, imei, oaid)
+            values(#{cjjId}, #{innerAppVersion}, #{tdId}, #{osName}, #{pushProvider}, #{deviceToken}, #{createdAt}, #{updatedAt}, #{idfaUUID}, #{appName}, #{imei}, #{oaid})
+            on duplicate key update inner_app_version = #{innerAppVersion}, tdid = #{tdId}, os_name = #{osName}, push_provider = #{pushProvider},
+            device_token = #{deviceToken}, updated_at = #{updatedAt}
+            <if test="idfaUUID != null and idfaUUID != '00000000-0000-0000-0000-000000000000'">
+                , idfa_uuid = #{idfaUUID}
+            </if>
+            <if test='imei != null and imei != "0" and imei != "00000000" and imei != "00000000000000" and imei != "000000000000000"'>
+                , imei = #{imei}
+            </if>
+            <if test='oaid != null'>
+                , oaid = #{oaid}
+            </if>
+    </insert>
+
+    <update id="updateApp" parameterType="cn.caijiajia.user.domain.App" flushCache="true">
+        update app set inner_app_version = #{innerAppVersion}, tdid = #{tdId}, os_name = #{osName}, push_provider = #{pushProvider},
+            device_token = #{deviceToken}, updated_at = #{updatedAt}
+            <if test="idfaUUID != null and idfaUUID != '00000000-0000-0000-0000-000000000000'">
+                , idfa_uuid = #{idfaUUID}
+            </if>
+            <if test='imei != null and imei != "0" and imei != "00000000" and imei != "00000000000000" and imei != "000000000000000"'>
+                , imei = #{imei}
+            </if>
+            <if test='oaid != null'>
+                , oaid = #{oaid}
+            </if>
+            where cjj_id = #{cjjId} and app_name = #{appName}
+    </update>
+
+    <select id="countApp" resultType="int">
+        select count(1) from app where idfa_uuid = #{idfa}
+        <if test="appName != null">
+            and app_name = #{appName}
+        </if>
+    </select>
+
+
+    <select id="countAppLimit2" resultType="int">
+        select count(*) from (
+            select cjj_id from app where idfa_uuid = #{idfa}
+            <if test="appName != null">
+                and app_name = #{appName}
+            </if>
+            limit 2
+        )a
+    </select>
+
+
+    <select id="getLastAppByCjjId" resultType="cn.caijiajia.user.domain.App">
+                select cjj_id as cjjId, inner_app_version as innerAppVersion, tdid as tdId, os_name as osName, push_provider as pushProvider, device_token as deviceToken,
+            created_at as createdAt, idfa_uuid as idfaUUID, app_name as appName, imei, oaid as oaid from app
+            where cjj_id = #{cjjId}
+            order by id desc limit 1
+    </select>
+
+    <select id="getAppsByCjjId" resultType="cn.caijiajia.user.domain.App">
+        select cjj_id as cjjId, inner_app_version as innerAppVersion, tdid as tdId, os_name as osName, push_provider as pushProvider, device_token as deviceToken,
+        created_at as createdAt, idfa_uuid as idfaUUID, app_name as appName, imei, oaid as oaid from app
+        where cjj_id = #{cjjId}
+    </select>
+
+</mapper>

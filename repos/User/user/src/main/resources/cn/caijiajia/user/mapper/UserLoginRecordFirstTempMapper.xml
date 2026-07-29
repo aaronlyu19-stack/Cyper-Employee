@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserLoginRecordFirstTempMapper">
+  <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.UserLoginRecordFirstTemp">
+    <!--@mbg.generated-->
+    <!--@Table user_login_record_first_temp-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="uid" jdbcType="CHAR" property="uid" />
+    <result column="cjj_id" jdbcType="CHAR" property="cjjId" />
+    <result column="app_name" jdbcType="VARCHAR" property="appName" />
+    <result column="os_name" jdbcType="VARCHAR" property="osName" />
+    <result column="imei" jdbcType="VARCHAR" property="imei" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, `uid`, cjj_id, app_name, os_name, imei, created_at, updated_at
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from user_login_record_first_temp
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from user_login_record_first_temp
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserLoginRecordFirstTemp" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_login_record_first_temp (`uid`, cjj_id, app_name, 
+      os_name, imei, created_at, 
+      updated_at)
+    values (#{uid,jdbcType=CHAR}, #{cjjId,jdbcType=CHAR}, #{appName,jdbcType=VARCHAR}, 
+      #{osName,jdbcType=VARCHAR}, #{imei,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, 
+      #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.caijiajia.user.domain.UserLoginRecordFirstTemp" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_login_record_first_temp
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        `uid`,
+      </if>
+      <if test="cjjId != null">
+        cjj_id,
+      </if>
+      <if test="appName != null">
+        app_name,
+      </if>
+      <if test="osName != null">
+        os_name,
+      </if>
+      <if test="imei != null">
+        imei,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="uid != null">
+        #{uid,jdbcType=CHAR},
+      </if>
+      <if test="cjjId != null">
+        #{cjjId,jdbcType=CHAR},
+      </if>
+      <if test="appName != null">
+        #{appName,jdbcType=VARCHAR},
+      </if>
+      <if test="osName != null">
+        #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="imei != null">
+        #{imei,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.UserLoginRecordFirstTemp">
+    <!--@mbg.generated-->
+    update user_login_record_first_temp
+    <set>
+      <if test="uid != null">
+        `uid` = #{uid,jdbcType=CHAR},
+      </if>
+      <if test="cjjId != null">
+        cjj_id = #{cjjId,jdbcType=CHAR},
+      </if>
+      <if test="appName != null">
+        app_name = #{appName,jdbcType=VARCHAR},
+      </if>
+      <if test="osName != null">
+        os_name = #{osName,jdbcType=VARCHAR},
+      </if>
+      <if test="imei != null">
+        imei = #{imei,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.caijiajia.user.domain.UserLoginRecordFirstTemp">
+    <!--@mbg.generated-->
+    update user_login_record_first_temp
+    set `uid` = #{uid,jdbcType=CHAR},
+      cjj_id = #{cjjId,jdbcType=CHAR},
+      app_name = #{appName,jdbcType=VARCHAR},
+      os_name = #{osName,jdbcType=VARCHAR},
+      imei = #{imei,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="map" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into user_login_record_first_temp
+    (`uid`, cjj_id, app_name, os_name, imei, created_at, updated_at)
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.uid,jdbcType=CHAR}, #{item.cjjId,jdbcType=CHAR}, #{item.appName,jdbcType=VARCHAR}, 
+        #{item.osName,jdbcType=VARCHAR}, #{item.imei,jdbcType=VARCHAR}, #{item.createdAt,jdbcType=TIMESTAMP}, 
+        #{item.updatedAt,jdbcType=TIMESTAMP})
+    </foreach>
+  </insert>
+
+<!--auto generated by MybatisCodeHelper on 2022-07-18-->
+  <select id="selectByImeiNot" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from user_login_record_first_temp
+    where (imei <![CDATA[<>]]> #{notImei,jdbcType=VARCHAR} or imei is null) limit #{limit}
+  </select>
+</mapper>

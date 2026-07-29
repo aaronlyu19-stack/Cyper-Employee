@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<project
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+	xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.param</groupId>
+		<artifactId>cls-param</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-param-infrastructure</artifactId>
+	<name>cls-param-infrastructure   基础元数据包装组件</name>
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+	<dependencies>
+		<!-- 基础模块依赖 -->
+		<dependency>
+			<groupId>cn.sunline.kite.database</groupId>
+			<artifactId>kite-database</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-infextension</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>aliyun-service-oss-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>cn.sunline.kite.plugins</groupId>
+				<artifactId>kite-plugins-maven</artifactId>
+				<version>${kite-plugins.version}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>entity</goal>
+						</goals>
+						<phase>generate-sources</phase>
+					</execution>
+				</executions>
+				<configuration>
+					<sources>
+						<source>pcm.erm</source>
+						<source>bpm.erm</source>
+					</sources>
+					<generateOption>NoBO</generateOption><!-- 生成类型，不生成BO -->
+					<parameterPackages>
+						<parameterPackage>cn.sunline.cls.param.definition.enums</parameterPackage>
+					</parameterPackages>
+					<basePackage>cn.sunline.cls.param.infrastructure</basePackage>
+					<outputDirectory>${basedir}/target/generated-sources</outputDirectory>
+					<useAutoTrimType>false</useAutoTrimType>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>cn.sunline.cls.param</groupId>
+						<artifactId>cls-param-infextension</artifactId>
+						<version>${project.release.version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>com.mysema.maven</groupId>
+				<artifactId>apt-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

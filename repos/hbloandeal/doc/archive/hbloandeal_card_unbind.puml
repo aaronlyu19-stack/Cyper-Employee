@@ -1,0 +1,64 @@
+@startuml
+title:解绑储蓄卡
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant loan
+participant card
+app -> hbloandeal: 解绑卡(/card/unbind)
+hbloandeal -> card: 获取卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/cards/{cardId})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> loan: 获取用户所有待还订单信息
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 返回卡信息(/orders)
+deactivate hbloandeal
+deactivate loan
+hbloandeal -> hbloandeal: 将待还订单根据资方归类
+hbloandeal -> bankgateway: 根据资方列表及资金配置中心默认卡配置，若资方支持默认卡，获取资方默认卡
+activate hbloandeal
+activate bankgateway
+hbloandeal <- bankgateway: 资方默认卡(/getDefaultCard)
+deactivate hbloandeal
+deactivate bankgateway
+hbloandeal -> loan: 若资方支持默认卡，获取还呗默认卡
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 还呗默认卡(/customers/{uid})
+deactivate hbloandeal
+deactivate loan
+hbloandeal -> hbloandeal: 判断当前解绑卡卡号是否与资方默认卡\n （或还呗默认卡相等，或资方默认卡为空），\n 相等则不可解绑
+
+hbloandeal -> card: 若支持解绑，获取卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/cards/{cardId})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> card: 进行卡解绑，过审用户
+activate hbloandeal
+activate card
+hbloandeal <- card: 卡解绑(/cards/{cardId})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> card: 进行卡解绑，未过审用户
+activate hbloandeal
+activate card
+hbloandeal <- card: 卡解绑(/prebindcards)
+deactivate hbloandeal
+deactivate card
+
+hbloandeal -> loan: 若解绑的卡为还呗默认卡，进行卡解绑
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 解绑还呗默认卡(/customer/removeDefaultDebitCard/{uid})
+deactivate hbloandeal
+deactivate loan
+
+app <- hbloandeal: 解绑卡成功
+
+@enduml

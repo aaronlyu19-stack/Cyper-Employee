@@ -1,0 +1,35 @@
+{
+    "repaySerialNo": "yjq_12342456",
+    "uid": "uid333",
+    "loanEventEnum":"BUYBACK",
+    "repayDay": "2024-10-20",
+    "deductType": "COMPENSATION_REPAY",
+    "compensate":"Y",
+    "repayLoanList": [
+        {
+            "billNo": "CASH20237883322122",
+            "repayTermList": [
+                {
+                    "termId": "CASH202378833221220301",
+                    "repaySceneEnum":"OVERDUE_REPAY"
+                },
+                {
+                    "termId": "CASH202378833221220302",
+                    "repaySceneEnum":"EARLY_SETTLE"
+                },
+                {
+                    "termId": "CASH202378833221220303",
+                    "repaySceneEnum":"EARLY_SETTLE"
+                }
+            ]
+        }
+    ],"repayDeductList":[
+        {
+            "deductWayEnum":"THIRD_PAY_DEDUCT",
+            "deductChannel":"ALLINPAY",
+            "deductBizSerialNo":"xxx111222333",
+            "deductAmount":999999999,
+            "order":1
+        }
+    ]
+}

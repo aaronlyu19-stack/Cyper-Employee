@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- 代偿 -->
+    <bean id="r1000CompenInfo" class="cn.sunline.cls.own.batch.compen.s1000.R1000CompenInfo" scope="step" />
+
+    <bean id="p1000Compen" class="org.springframework.batch.item.support.CompositeItemProcessor" scope="step">
+        <property name="delegates">
+            <list>
+                <bean class="cn.sunline.cls.own.batch.compen.s1000.P1000CompenCheck"/>
+                <bean class="cn.sunline.cls.own.batch.compen.s1000.P1001CompenLoan"/>
+                <bean class="cn.sunline.cls.own.batch.compen.s1000.P1002CompenTerm"/>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="r1500CompenFile" class="cn.sunline.cls.own.batch.compen.s1000.R1500CompenFile" scope="step"/>
+    <bean id="p1500CompenFile" class="cn.sunline.cls.own.batch.compen.s1000.P1500CompenUpdateOrderStatus" scope="step"/>
+
+    <!-- 写入文件 -->
+    <bean id="w1500CompenFile" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+        <property name="detailClass" value="cn.sunline.cls.own.batch.compen.s1000.CompenItem" />
+        <property name="containLastSeparator" value="false" />
+        <property name="lineSeparator" value="\\|"/>
+        <property name="resource" ref="res1500CompenFile" />
+    </bean>
+</beans>
+

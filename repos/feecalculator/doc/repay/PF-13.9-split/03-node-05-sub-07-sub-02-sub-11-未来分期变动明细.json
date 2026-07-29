@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_nwwvxcds",
+  "nodeName": "未来分期变动明细",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nwwvxcds",
+      "ruleList": [
+        {
+          "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(plan.stageNo) > ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+          "condition": "true",
+          "ruleKey": "rule_iatxczyz",
+          "ruleName": "分期变动明细",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_vchrolkp",
+      "rulesetName": "未来分期变动明细",
+      "status": 1
+    }
+  ]
+}

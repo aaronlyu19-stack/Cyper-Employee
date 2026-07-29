@@ -1,0 +1,20 @@
+@startuml
+
+participant tdcollect
+participant 用户中心
+
+tdcollect -> 用户中心: 留资用户注册
+
+用户中心 -> 用户中心: 根据手机号检查是否已存在
+note left : 业务规则:用户注册检验规则
+
+用户中心 -> tdcollect: 返回用户信息
+alt 已存在
+
+用户中心 -> 用户中心: 保存用户注册信息
+note right #DAE8FC : 业务对象:用户
+用户中心 -> 用户中心: 发布用户注册事件
+用户中心 -> tdcollect: 返回用户信息
+
+end
+@enduml

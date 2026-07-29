@@ -1,0 +1,205 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202005201036934",
+      "repayStagePlanList": [
+        {
+          "stageNo": 4,
+          "stagePlanNo": "CH2020052010369340603"
+        }
+      ],
+      "uid": "36fd2809-55b5-469f-83b0-d5cd5dfce660"
+    },
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH20191020051393",
+      "repayStagePlanList": [
+        {
+          "stageNo": 12,
+          "stagePlanNo": "CH201910200513931211"
+        }
+      ],
+      "uid": "36fd2809-55b5-469f-83b0-d5cd5dfce660"
+    },
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH20191220029487",
+      "repayStagePlanList": [
+        {
+          "stageNo": 10,
+          "stagePlanNo": "CH201912200294871209"
+        }
+      ],
+      "uid": "36fd2809-55b5-469f-83b0-d5cd5dfce660"
+    },
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH20200420009971",
+      "repayStagePlanList": [
+        {
+          "stageNo": 5,
+          "stagePlanNo": "CH202004200099711204"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "CH202004200099711205"
+        }
+      ],
+      "uid": "36fd2809-55b5-469f-83b0-d5cd5dfce660"
+    }
+  ],
+  "repayAmount": 300000,
+  "repayDate": "2021-08-25 17:29:27",
+  "repayTrialConfigsMap": {
+    "CH202005201036934": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_DAY"
+    },
+    "CH20191020051393": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.087,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    },
+    "CH20191220029487": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    },
+    "CH20200420009971": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.081,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "OFFLINE_REPAY_20210825_0642",
+      "order": 1,
+      "trialAmount": 300000,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT"
+}

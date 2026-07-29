@@ -1,0 +1,49 @@
+package cn.caijiajia.fundcore.service.fundcore.esign.push.impl.htbank.temp;
+
+import cn.caijiajia.bankgateway.common.form.LendForm;
+import cn.caijiajia.fundcore.bo.common.EsignMsg;
+import cn.caijiajia.fundcore.bo.config.EsignConfig;
+import cn.caijiajia.fundcore.bo.fundcorebo.LendTransBo;
+import cn.caijiajia.fundcore.feign.obtiandata.resp.user.UserApplyInfoResp;
+import cn.caijiajia.fundcore.service.fundcore.esign.push.IESignMsgSendService;
+import cn.caijiajia.fundcore.service.gateway.obtaindata.user.ObtainUserInfoService;
+import com.google.common.collect.Maps;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.text.SimpleDateFormat;
+import java.util.Map;
+
+/**
+ * @Description: 华通银行-个人征信授权书
+ * htyh_gezxsqs
+ * @Author: zhanghua
+ * @CreateDate: 2019-08-07 19:29
+ * @UpdateUser: zhanghua
+ * @UpdateDate: 2019-08-07 19:29
+ * @UpdateRemark:
+ * @Version: 1.0
+ */
+@Slf4j
+@Service
+public class HtbankGezxsqsTempESignService implements IESignMsgSendService {
+
+    @Autowired
+    private ObtainUserInfoService obtainUserInfoService;
+
+    @Override
+    public EsignMsg encapsulateMsg(EsignConfig.BankEsignInfo bankESignInfo, LendTransBo lendTransBo) {
+        LendForm lendForm = lendTransBo.getLendForm();
+        String stageOrderNo = lendForm.getStageOrderNo();
+        UserApplyInfoResp userInfo = obtainUserInfoService.getUserInfo(lendForm.getUid());
+        EsignMsg eSignMsg = EsignMsg.builder().bizSerial(stageOrderNo == null ? lendForm.getUid() : stageOrderNo)
+                .borrowerUid(lendForm.getUid()).templateCode(bankESignInfo.getTemplateCode()).repair("false").build();
+        Map<String, Object> params = Maps.newHashMap();
+        params.put("userIdNo", userInfo.getIdentificationNo());
+        params.put("userName", userInfo.getName());
+        params.put("signDay", new SimpleDateFormat("yyyy年MM月dd日").format(lendForm.getCreditTime()));
+        eSignMsg.setParam(params);
+        return eSignMsg;
+    }
+}

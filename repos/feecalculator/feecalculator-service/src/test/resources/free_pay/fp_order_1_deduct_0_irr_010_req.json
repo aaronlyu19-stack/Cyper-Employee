@@ -1,0 +1,105 @@
+{
+  "extraInfo": {
+    "trialMode": ""
+  },
+  "orderList": [
+    {
+      "orderNo": "CH202206271000070",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2022062710000700600"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2022062710000700601"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2022062710000700602"
+        },
+        {
+          "stageNo": 4,
+          "stagePlanNo": "CH2022062710000700603"
+        },
+        {
+          "stageNo": 5,
+          "stagePlanNo": "CH2022062710000700604"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "CH2022062710000700605"
+        }
+      ],
+      "uid": "279e24eb-0c00-4ba9-8feb-f74796a89f2c"
+    }
+  ],
+  "repayAmount": 17852,
+  "repayDate": 1656325349914,
+  "repayTrialConfigsMap": {
+    "CH202206271000070": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.2399,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.154,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "endStage": 9,
+            "percent": 0,
+            "startStage": 1
+          },
+          {
+            "endStage": 24,
+            "percent": 0,
+            "startStage": 10
+          }
+        ]
+      }
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "2d8a00e4-11e4-45dc-8c94-d5c36ef350fc",
+      "order": 1,
+      "trialAmount": 10000,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT"
+}

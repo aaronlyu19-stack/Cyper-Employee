@@ -1,0 +1,52 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_gktbhdzx",
+  "nodeName": "首期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gktbhdzx",
+      "ruleList": [
+        {
+          "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[0],TEMP.iRepaymentDate);\n// 首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 实际计息天数(当期还款日-借款日)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 重算实际首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n\n// 每期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+          "condition": "// 外部传入还款日\ntempBoolean",
+          "ruleKey": "rule_pulhdzky",
+          "ruleName": "首期",
+          "status": 1
+        },
+        {
+          "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期按日利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 当期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+          "condition": "!tempBoolean",
+          "ruleKey": "rule_iqkffnlh",
+          "ruleName": "// 自行计算还款日",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_oynfurjd",
+      "rulesetName": "首期",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gktbhdzx",
+      "ruleList": [
+        {
+          "action": "// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+          "condition": "true",
+          "ruleKey": "rule_rmojciro",
+          "ruleName": "结果处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_bnihgroz",
+      "rulesetName": "结果处理",
+      "status": 1
+    }
+  ]
+}

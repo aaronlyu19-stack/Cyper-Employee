@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls</groupId>
+		<artifactId>cls-parent</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+
+	<groupId>cn.sunline.cls.param</groupId>
+	<artifactId>cls-param</artifactId>
+	<name>cls-param - 参数parent</name>
+	<packaging>pom</packaging>
+	<modules>
+		<module>cls-param-definition</module>
+		<module>cls-param-infextension</module>
+    	<module>cls-param-infrastructure</module>
+		<module>cls-param-service-api</module>
+		<module>cls-param-service</module>
+		<module>cls-param-surface-api</module>
+		<module>cls-param-surface</module>
+		<module>cls-param-sdk</module>
+		<!-- <module>cls-param-controller</module> -->
+        <module>cls-param-facility</module>
+  </modules>
+	<dependencyManagement>
+		<dependencies>
+		</dependencies>
+	</dependencyManagement>
+	<version>1.0.0.RELEASE</version>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>cobertura-maven-plugin</artifactId>
+				<version>2.7</version>
+				<configuration>
+					<skip>true</skip>
+					<check/>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

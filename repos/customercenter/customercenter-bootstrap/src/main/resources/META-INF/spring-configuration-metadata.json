@@ -1,0 +1,104 @@
+{
+  "properties": [
+    {
+      "name": "caijiajia.db.database.dataSource.url",
+      "type": "java.lang.String",
+      "description": "数据源连接地址."
+    },
+    {
+      "name": "caijiajia.db.database.dataSource.username",
+      "type": "java.lang.String",
+      "description": "数据库用户名."
+    },
+    {
+      "name": "caijiajia.db.database.dataSource.password",
+      "type": "java.lang.String",
+      "description": "数据库密码."
+    },
+    {
+      "name": "caijiajia.db.database.log.slowSqlThreshold",
+      "type": "java.lang.Integer",
+      "description": "慢查询阈值."
+    },
+    {
+      "name": "redis.clients.decision.hostName",
+      "type": "java.lang.String",
+      "description": "redis服务器地址."
+    },
+    {
+      "name": "redis.clients.decision.port",
+      "type": "java.lang.Integer",
+      "description": "redis服务器端口."
+    },
+    {
+      "name": "redis.clients.decision.database",
+      "type": "java.lang.Integer",
+      "description": "redis服务器库号."
+    },
+    {
+      "name": "caijiajia.invoke.user.url",
+      "type": "java.lang.String",
+      "description": "微服务调用地址."
+    },
+    {
+      "name": "caijiajia.aliyun.model",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.vault.secretId",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.vault.roleId",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.vault.url",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.vault.pros.applycenter.path",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "redis.database.sequence.sequence",
+      "type": "java.lang.Integer",
+      "description": "序号发生器依赖redis配置."
+    },
+    {
+      "name": "redis.host.sequence.sequence",
+      "type": "java.lang.String",
+      "description": "序号发生器依赖redis配置."
+    },
+    {
+      "name": "caijiajia.vault.pros.customercenter.path",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.db.database.dataSource.model",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "caijiajia.db.database.dataSource.vault.proName",
+      "type": "java.lang.String",
+      "description": "VAULT."
+    },
+    {
+      "name": "redis.distributedlock.configByRedisplus\n",
+      "type": "java.lang.String",
+      "description": "开启分布式锁."
+    },
+    {
+      "name": "caijiajia.invoke.idass.url",
+      "type": "java.lang.String",
+      "description": "服务请求地址"
+    }
+  ]
+}

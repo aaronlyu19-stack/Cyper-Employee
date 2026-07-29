@@ -1,0 +1,37 @@
+{
+  "accountInfoDo": {
+    "accountId": "200_1",
+    "accountNo": "755930515910501",
+    "accountStatus": "0",
+    "accountType": "BANK",
+    "bankType": "CMB",
+    "createdAt": 1701249515000,
+    "id": 2,
+    "openDate": 1701249513000,
+    "updatedAt": 1701249515000
+  },
+  "bizDate": 1703088000000,
+  "currentPage": 1,
+  "dataSourceConfig": {
+    "dataFormat": "json",
+    "getMethod": "PAYGW",
+    "paygwConfig": {
+      "appId": "payment.cbspay",
+      "interfaceId": "payment.cbspay.query.transaction.detail.interface"
+    }
+  },
+  "pageSize": 1000,
+  "taskDo": {
+    "extJson": {
+      "accountId": "200_1",
+      "bizDate": 1703088000000,
+      "exeCount": 1
+    },
+    "id": 325,
+    "taskDesc": "账户历史余额信息同步",
+    "taskName": "账户历史余额信息同步",
+    "taskNo": "200_1_20231221",
+    "taskStatus": "INIT",
+    "taskType": "ACCOUNT_BALANCE_INFO_SYNC"
+  }
+}

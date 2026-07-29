@@ -1,0 +1,11 @@
+dbAddress: jdbc:mysql://localhost:3307/feecalculator
+dbUser: root
+dbPassword:
+appContext: feecalculator
+codeFolder: /placeholder
+entityDefinitions:
+- generateType: YAML
+  yamlFile: /placeholder/feecalculator/ssmcg/my_example.yaml
+  createTable: true
+#- generateType: DB
+#  tableName: another_example

@@ -1,0 +1,1 @@
+package cn.caijiajia.fundcore.service.fundcore.settlecert;import cn.caijiajia.bankgateway.common.req.OrderSettleCertApplyReq;import cn.caijiajia.bankgateway.common.resp.OrderSettleCertApplyResp;public interface SettleCertOperationService {    void applySettleCert(OrderSettleCertApplyReq req);    OrderSettleCertApplyResp querySettleCert(OrderSettleCertApplyReq req);}

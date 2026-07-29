@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+
+    <!--接受riskbizcore贷前审核消息-->
+    <cjjrabbit:queue name="fundcore.focusloan.queue.heavyAuditResultMsg"/>
+    <rabbit:fanout-exchange name="riskbizcore.exchange.heavyAuditResultMsg">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.focusloan.queue.heavyAuditResultMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="focusLoanXdConsumer" queues="fundcore.focusloan.queue.heavyAuditResultMsg"
+                            method="receiveAuditResultMsg"/>
+    </cjjrabbit:listener-container>
+
+</beans>

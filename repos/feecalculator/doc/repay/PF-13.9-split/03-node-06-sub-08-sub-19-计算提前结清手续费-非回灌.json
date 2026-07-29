@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_gufmazsr",
+  "nodeName": "计算提前结清手续费-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gufmazsr",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue, 0)",
+          "condition": "true",
+          "ruleKey": "rule_ujsctyhe",
+          "ruleName": "计算提前结清手续费剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(INNER.REPAY_DEDUCT.incomeComponent)",
+          "ruleKey": "rule_eooiqdol",
+          "ruleName": "计算提前结清手续费入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zedppwwb",
+      "rulesetName": "计算提前结清手续费",
+      "status": 1
+    }
+  ]
+}

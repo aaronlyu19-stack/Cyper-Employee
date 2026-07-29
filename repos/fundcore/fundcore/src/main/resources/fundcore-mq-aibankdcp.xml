@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- 核心入账消息 -->
+    <cjjrabbit:queue name="fundcore.aibankdcp.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.aibankdcp.queue.tradeMsgNew" key="AIBANKDCP"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!--  接收cardengine推送的客户更新还款卡信息的消息  -->
+    <!--<cjjrabbit:queue name="fundcore.aibankdcp.queue.updateRepayCardInfoNew"/>
+    <rabbit:fanout-exchange name="cardengine.exchange.defaultCard.updated">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.aibankdcp.queue.updateRepayCardInfoNew" />
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>-->
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.aibankdcp.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+        <!--<cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.aibankdcp.queue.updateRepayCardInfoNew"
+                            method="receiveCardEngineRepayCardInfo"/>-->
+
+    </cjjrabbit:listener-container>
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.aibankdcp.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="bxyhdcp.jkedht" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.jkjjpz" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.bzhtzsph" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.xxcxjsysqs" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.zxsqs" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.zsphdbh" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.kjzffwxy" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.rlxxclsqs" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+            <rabbit:binding pattern="bxyhdcp.grmgxxsqs" queue="fundcore.aibankdcp.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回签结果接收 -->
+    <cjjrabbit:queue name="fundcore.aibankdcp.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <!-- pattern 为协议名称 -->
+            <rabbit:binding pattern="bxyhdcp.jkedht" queue="fundcore.aibankdcp.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="bxyhdcp.jkjjpz" queue="fundcore.aibankdcp.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="bxyhdcp.bzhtzsph" queue="fundcore.aibankdcp.queue.esign.secondSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.aibankdcp.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.aibankdcp.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+    </cjjrabbit:listener-container>
+
+</beans>

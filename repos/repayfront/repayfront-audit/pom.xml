@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.caijiajia</groupId>
+        <artifactId>repayfront-parent</artifactId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+    <artifactId>repayfront-audit</artifactId>
+    <version>${project.release.version}</version>
+
+    <dependencies>
+        <!--module-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayfront-util</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayfront-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>biz-plan-exec</artifactId>
+        </dependency>
+    </dependencies>
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/repayfront/audit/**
+        </sonar.exclusions>
+    </properties>
+</project>

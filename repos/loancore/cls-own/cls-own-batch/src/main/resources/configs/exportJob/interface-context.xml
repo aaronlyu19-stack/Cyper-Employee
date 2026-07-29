@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd">
+
+
+	<!-- 账务卸数文件 -->
+	<bean id="res1001CollectLoanFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectLoan" />
+	</bean>
+	<bean id="res1002CollectLoanTermFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectLoanTerm" />
+	</bean>
+	<bean id="res1003LoanTermFeeFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectLoanTermFee" />
+	</bean>
+	<bean id="res1004LoanTxnFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectLoanTxn" />
+	</bean>
+	<bean id="res1011CustInfoFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustInfo" />
+	</bean>
+	<bean id="res1012CustContactFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustContact" />
+	</bean>
+	<bean id="res1013CustAddressFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustAddress" />
+	</bean>
+	<bean id="res1014CustWorkFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustWork" />
+	</bean>
+	<bean id="res1015CustHouseFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustHouse" />
+	</bean>
+	<bean id="res1016CustCarFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustCar" />
+	</bean>
+	<bean id="res1017CustBillFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/CollectCustBill" />
+	</bean>
+
+
+	<!-- 核算数据文件 -->
+	<bean id="res2001TxnGlFile" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/TxnGlFile" />
+	</bean>
+
+
+	<!-- 标准订单对账文件 -->
+	<bean id="res3001WithdrawOrderHeadExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/WithdrawOrderHeadExportItem" />
+	</bean>
+	<bean id="res3002WithdrawOrderDetailExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/WithdrawOrderDetailExportItem" />
+	</bean>
+	<bean id="res3011RepayOrderHeadExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/RepayOrderHeadExportItem" />
+	</bean>
+	<bean id="res3012RepayOrderDetailExportItem" class="cn.sunline.batch.ResourceFactoryBean" scope="step">
+		<property name="resource" value="file:#{env.batchWorkDir}/#{new java.text.SimpleDateFormat('yyyyMMdd').format(batchStatusFacility.getBatchDate())}/RepayOrderDetailExportItem" />
+	</bean>
+	
+</beans>
+

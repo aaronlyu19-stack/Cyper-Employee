@@ -1,0 +1,1293 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_alxtercl",
+  "nodeName": "成分调整-分期重算 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_fdfkqfpx",
+    "lineList": [
+      {
+        "lineKey": "line_zernrfeq",
+        "order": 1,
+        "sourceNodeKey": "node_lrowdcel",
+        "targetNodeKey": "node_nfqvxvwl"
+      },
+      {
+        "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Count() == 0",
+        "lineKey": "line_qhrskung",
+        "order": 1,
+        "sourceNodeKey": "node_nfqvxvwl",
+        "targetNodeKey": "node_uibpgwtf"
+      },
+      {
+        "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Count() > 0",
+        "lineKey": "line_oosufcyk",
+        "order": 2,
+        "sourceNodeKey": "node_nfqvxvwl",
+        "targetNodeKey": "node_tzbkinhp"
+      },
+      {
+        "lineKey": "line_epantcss",
+        "order": 1,
+        "sourceNodeKey": "node_uibpgwtf",
+        "targetNodeKey": "node_fqvqgwil"
+      },
+      {
+        "lineKey": "line_cmtepzto",
+        "order": 1,
+        "sourceNodeKey": "node_fqvqgwil",
+        "targetNodeKey": "node_etscduvj"
+      },
+      {
+        "lineKey": "line_jeftutzf",
+        "order": 1,
+        "sourceNodeKey": "node_etscduvj",
+        "targetNodeKey": "node_zhgboeqe"
+      },
+      {
+        "lineKey": "line_tkgfklyg",
+        "order": 1,
+        "sourceNodeKey": "node_zhgboeqe",
+        "targetNodeKey": "node_akivufiy"
+      },
+      {
+        "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Count() == 0",
+        "lineKey": "line_ixrblcrn",
+        "order": 1,
+        "sourceNodeKey": "node_akivufiy",
+        "targetNodeKey": "node_ikiskejs"
+      },
+      {
+        "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Count() > 0",
+        "lineKey": "line_mcimkblu",
+        "order": 2,
+        "sourceNodeKey": "node_akivufiy",
+        "targetNodeKey": "node_fflunhrw"
+      },
+      {
+        "lineKey": "line_alhposva",
+        "order": 1,
+        "sourceNodeKey": "node_ikiskejs",
+        "targetNodeKey": "node_mzrudaml"
+      },
+      {
+        "lineKey": "line_jdkrhpra",
+        "order": 1,
+        "sourceNodeKey": "node_fflunhrw",
+        "targetNodeKey": "node_tycfyxtm"
+      },
+      {
+        "lineKey": "line_mtynwprk",
+        "order": 1,
+        "sourceNodeKey": "node_tzbkinhp",
+        "targetNodeKey": "node_mxsoicxs"
+      },
+      {
+        "lineKey": "line_tpyqxzkt",
+        "order": 1,
+        "sourceNodeKey": "node_mxsoicxs",
+        "targetNodeKey": "node_zhgboeqe"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_lrowdcel",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "action": "//",
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_nfqvxvwl",
+        "nodeName": "空行动项",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_uibpgwtf",
+        "nodeName": "分期重算-对资",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_uibpgwtf",
+            "ruleList": [
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.trialPlans.Clear();\nINNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Clear();\nINNER.LEND_TRIAL.totalStage = 1;",
+                "condition": "true",
+                "ruleKey": "rule_tpjvgnfk",
+                "ruleName": "初始化",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+                "ruleKey": "rule_owilcvyr",
+                "ruleName": "获取还款日期",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate);\nINNER.LEND_TRIAL.lendDate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate",
+                "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo == 1",
+                "ruleKey": "rule_ccvuqawr",
+                "ruleName": "第一期还款",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);\nINNER.LEND_TRIAL.lendDate = plan.repaymentDate",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo - 1",
+                "ruleKey": "rule_mrmvvyjw",
+                "ruleName": "非第一期还款",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.totalStage += 1;",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) > INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+                "ruleKey": "rule_xadrthyu",
+                "ruleName": "获取还款总分期数",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.calcAnnualFeeRate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.capitalIrr\nINNER.LEND_TRIAL.principal = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.leftTotPrincipal",
+                "condition": "true",
+                "ruleKey": "rule_mjkavvnd",
+                "ruleName": "等额本息按日计息-入参组装",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_kqzfadji",
+            "rulesetName": "成分调整-分期重算",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_fqvqgwil",
+        "nodeName": "等额本息按日计息 决策流",
+        "nodeType": "SUB_FLOW",
+        "subFlowConfig": {
+          "decisionFlowKey": "subFlow_rqtdovvq",
+          "lineList": [
+            {
+              "lineKey": "line_ujtoduar",
+              "order": 1,
+              "sourceNodeKey": "node_llsvbmab",
+              "targetNodeKey": "node_ekdxpcai"
+            },
+            {
+              "lineKey": "line_uskekmmn",
+              "order": 1,
+              "sourceNodeKey": "node_ekdxpcai",
+              "targetNodeKey": "node_xoqdbpwk"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.TEMP.i == 1 && i != INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_alkqjwsx",
+              "order": 1,
+              "sourceNodeKey": "node_xoqdbpwk",
+              "targetNodeKey": "node_gxiqvonm"
+            },
+            {
+              "condition": "i > 1 && i < INNER.LEND_TRIAL.totalStage ",
+              "lineKey": "line_vhkoceif",
+              "order": 2,
+              "sourceNodeKey": "node_xoqdbpwk",
+              "targetNodeKey": "node_nouslbge"
+            },
+            {
+              "condition": "i == INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_obdkjzww",
+              "order": 3,
+              "sourceNodeKey": "node_xoqdbpwk",
+              "targetNodeKey": "node_giccoxwx"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.principal > MIN_RECALC_PRINCIPAL",
+              "lineKey": "line_hyvrlgoz",
+              "order": 1,
+              "sourceNodeKey": "node_gxiqvonm",
+              "targetNodeKey": "node_kugrhesx"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.principal <= MIN_RECALC_PRINCIPAL",
+              "lineKey": "line_cruuvnmz",
+              "order": 2,
+              "sourceNodeKey": "node_gxiqvonm",
+              "targetNodeKey": "node_mmxzsdoa"
+            },
+            {
+              "lineKey": "line_epbpsnmy",
+              "order": 1,
+              "sourceNodeKey": "node_kugrhesx",
+              "targetNodeKey": "node_mxqqoqct"
+            },
+            {
+              "lineKey": "line_pxabddkd",
+              "order": 1,
+              "sourceNodeKey": "node_mxqqoqct",
+              "targetNodeKey": "node_mnglrnkh"
+            },
+            {
+              "condition": "i <= INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_icuokfsb",
+              "order": 1,
+              "sourceNodeKey": "node_mnglrnkh",
+              "targetNodeKey": "node_xoqdbpwk"
+            },
+            {
+              "lineKey": "line_xctrrlub",
+              "order": 1,
+              "sourceNodeKey": "node_mmxzsdoa",
+              "targetNodeKey": "node_mxqqoqct"
+            },
+            {
+              "lineKey": "line_gsqhylck",
+              "order": 1,
+              "sourceNodeKey": "node_nouslbge",
+              "targetNodeKey": "node_mxqqoqct"
+            },
+            {
+              "lineKey": "line_kpwtrfab",
+              "order": 1,
+              "sourceNodeKey": "node_giccoxwx",
+              "targetNodeKey": "node_mxqqoqct"
+            }
+          ],
+          "nodeList": [
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_llsvbmab",
+              "nodeName": "开始节点",
+              "nodeType": "START"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ekdxpcai",
+              "nodeName": "参数初始化",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ekdxpcai",
+                  "ruleList": [
+                    {
+                      "action": "INNER.LEND_TRIAL.TEMP.i = 1;\nINNER.LEND_TRIAL.TEMP.leftPrincipal = INNER.LEND_TRIAL.principal;\n\nOUTPUT.LEND.trialPlans.Clear();\n\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iStageInterest = 0;\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = 0;\nTEMP.tempDate = INNER.LEND_TRIAL.lendDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_purvlvpa",
+                      "ruleName": "参数初始化",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_oefityko",
+                  "rulesetName": "参数初始化",
+                  "status": 1
+                },
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ekdxpcai",
+                  "ruleList": [
+                    {
+                      "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日:\"+tempBoolean);\n// 排序\nTEMP.recalcRepaymentDates = from repaymentDate in TEMP.recalcRepaymentDates orderby repaymentDate;\ntempBoolean = true;",
+                      "condition": "TEMP.recalcRepaymentDates.Count()>0",
+                      "elseAction": "TEMP.tempStrings.Append(\"等额本息按日计息决策-计算每期还款日:\"+tempBoolean);\ntempBoolean = false;",
+                      "ruleKey": "rule_rnuipsgf",
+                      "ruleName": "分期日排序",
+                      "status": 1
+                    },
+                    {
+                      "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日异常,主动报错\");\n// 主动报错\n1/0;",
+                      "condition": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()>0\n&& INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()\n!= INNER.LEND_TRIAL.totalStage + 1",
+                      "ruleKey": "rule_axiyjjki",
+                      "ruleName": "参数校验",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_xmfkuikq",
+                  "rulesetName": "计划重算前置处理",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_xoqdbpwk",
+              "nodeName": "应还款日计算",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_xoqdbpwk",
+                  "ruleList": [
+                    {
+                      "action": "// 外部传入还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[i];",
+                      "condition": "tempBoolean",
+                      "ruleKey": "rule_lzpgqpqc",
+                      "ruleName": "外部传入还款日",
+                      "status": 1
+                    },
+                    {
+                      "action": "// 计算每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);",
+                      "condition": "!tempBoolean",
+                      "elseAction": "",
+                      "ruleKey": "rule_vwobgftd",
+                      "ruleName": "应还款日计算",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ohdqfwrz",
+                  "rulesetName": "应还款日计算",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "action": "//",
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_gxiqvonm",
+              "nodeName": "首期计算",
+              "nodeType": "SCRIPT"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_kugrhesx",
+              "nodeName": "首期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_kugrhesx",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[0],TEMP.iRepaymentDate);\n// 首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 实际计息天数(当期还款日-借款日)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 重算实际首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n\n// 每期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+                      "condition": "// 外部传入还款日\ntempBoolean",
+                      "ruleKey": "rule_viikieqe",
+                      "ruleName": "首期",
+                      "status": 1
+                    },
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期按日利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 当期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+                      "condition": "!tempBoolean",
+                      "ruleKey": "rule_zulighfi",
+                      "ruleName": "// 自行计算还款日",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_vxhfyvzc",
+                  "rulesetName": "首期",
+                  "status": 1
+                },
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_kugrhesx",
+                  "ruleList": [
+                    {
+                      "action": "// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_lrfqszlj",
+                      "ruleName": "结果处理",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_rfjqulpe",
+                  "rulesetName": "结果处理",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_mxqqoqct",
+              "nodeName": "结果分期赋值",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_mxqqoqct",
+                  "ruleList": [
+                    {
+                      "action": "// 结果赋值\nOUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = iStagePrincipal,\n    interest = iStageInterest,\n    originalPrincipal = iStagePrincipal,\n    originalInterest = iStageInterest,\n    repaymentDate = iRepaymentDate,\n    stageNo = i\n});",
+                      "condition": "true",
+                      "ruleKey": "rule_zzomchoz",
+                      "ruleName": "结果分期赋值",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_moghxqsu",
+                  "rulesetName": "结果分期赋值",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_mnglrnkh",
+              "nodeName": "循环参数增加",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_mnglrnkh",
+                  "ruleList": [
+                    {
+                      "action": "i+=1;",
+                      "condition": "true",
+                      "ruleKey": "rule_axbmbplv",
+                      "ruleName": "循环参数增加",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_lrjuakiq",
+                  "rulesetName": "循环参数增加",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_mmxzsdoa",
+              "nodeName": "小金额特殊重算",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_mmxzsdoa",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期本金 = 剩余总本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 重算首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额 = 当期本金 + 当期利息\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 下一期总金额 = 0,金额全放第一期\nTEMP.iStageAmount = 0\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_oclhxems",
+                      "ruleName": "小金额特殊重算",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_lmowdece",
+                  "rulesetName": "小金额特殊重算",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_nouslbge",
+              "nodeName": "中间期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_nouslbge",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期本金 = 首期总金额 - 当期利息\nTEMP.iStagePrincipal = TEMP.iStageAmount - TEMP.iStageInterest;\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_beulfeza",
+                      "ruleName": "中间期",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_vwmoqmxw",
+                  "rulesetName": "中间期",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_giccoxwx",
+              "nodeName": "尾期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_giccoxwx",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n\n// 当期本金 = 剩余本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;\n",
+                      "condition": "true",
+                      "ruleKey": "rule_ftxmyftp",
+                      "ruleName": "尾期",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_jsntajob",
+                  "rulesetName": "尾期",
+                  "status": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_etscduvj",
+        "nodeName": "重算计划备份",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_etscduvj",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Clear()",
+                "condition": "true",
+                "ruleKey": "rule_qzhoivxz",
+                "ruleName": "重算分期备份清空",
+                "status": 1
+              },
+              {
+                "action": "//剩余未还金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Append(freePayTrialPlans with {\n\t\tprincipal = trialPlan.principal,\n\t\tinterest = trialPlan.interest,\n\t\tstageNo = trialPlan.stageNo,\n\t\trepaymentDate = trialPlan.repaymentDate\n\t}\n)",
+                "condition": "from trialPlan in OUTPUT.LEND.trialPlans",
+                "ruleKey": "rule_yidnzboh",
+                "ruleName": "重算计划备份",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_nuyzmmvw",
+            "rulesetName": "重算计划备份",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zhgboeqe",
+        "nodeName": "分期重算-对客",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_zhgboeqe",
+            "ruleList": [
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.trialPlans.Clear();\nINNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Clear();\nINNER.LEND_TRIAL.totalStage = 1;",
+                "condition": "true",
+                "ruleKey": "rule_azaqnuoy",
+                "ruleName": "分期重算-对资",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+                "ruleKey": "rule_oevtbuvh",
+                "ruleName": "获取还款日期",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate);\nINNER.LEND_TRIAL.lendDate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate",
+                "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo == 1",
+                "ruleKey": "rule_zswlcqkq",
+                "ruleName": "第一期还款",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Append(plan.repaymentDate);\nINNER.LEND_TRIAL.lendDate = plan.repaymentDate",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo - 1",
+                "ruleKey": "rule_nvauumfo",
+                "ruleName": "非第一期还款",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.totalStage += 1;",
+                "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) > INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+                "ruleKey": "rule_oopqzyhr",
+                "ruleName": "获取还款总分期数",
+                "status": 1
+              },
+              {
+                "action": "INNER.LEND_TRIAL.calcAnnualFeeRate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.annualFeeRate\nINNER.LEND_TRIAL.principal = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.leftTotPrincipal",
+                "condition": "true",
+                "ruleKey": "rule_rfmnubza",
+                "ruleName": "等额本息按日计息-入参组装",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_xbpyilcy",
+            "rulesetName": "分期重算-对客",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_akivufiy",
+        "nodeName": "等额本息按日计息 决策流",
+        "nodeType": "SUB_FLOW",
+        "subFlowConfig": {
+          "decisionFlowKey": "subFlow_gebhlduk",
+          "lineList": [
+            {
+              "lineKey": "line_zweyiwfp",
+              "order": 1,
+              "sourceNodeKey": "node_ayvujnob",
+              "targetNodeKey": "node_pyjeploh"
+            },
+            {
+              "lineKey": "line_zdooueqq",
+              "order": 1,
+              "sourceNodeKey": "node_pyjeploh",
+              "targetNodeKey": "node_ybceggrh"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.TEMP.i == 1 && i != INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_ouktxapq",
+              "order": 1,
+              "sourceNodeKey": "node_ybceggrh",
+              "targetNodeKey": "node_ypoigspp"
+            },
+            {
+              "condition": "i > 1 && i < INNER.LEND_TRIAL.totalStage ",
+              "lineKey": "line_rezdmulz",
+              "order": 2,
+              "sourceNodeKey": "node_ybceggrh",
+              "targetNodeKey": "node_ijvxhldn"
+            },
+            {
+              "condition": "i == INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_kkffjnje",
+              "order": 3,
+              "sourceNodeKey": "node_ybceggrh",
+              "targetNodeKey": "node_wyzugsgl"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.principal > MIN_RECALC_PRINCIPAL",
+              "lineKey": "line_fyfnwksa",
+              "order": 1,
+              "sourceNodeKey": "node_ypoigspp",
+              "targetNodeKey": "node_fieppbvk"
+            },
+            {
+              "condition": "INNER.LEND_TRIAL.principal <= MIN_RECALC_PRINCIPAL",
+              "lineKey": "line_lanqeatx",
+              "order": 2,
+              "sourceNodeKey": "node_ypoigspp",
+              "targetNodeKey": "node_pfvmmkbq"
+            },
+            {
+              "lineKey": "line_tstycdol",
+              "order": 1,
+              "sourceNodeKey": "node_fieppbvk",
+              "targetNodeKey": "node_uowvwqxf"
+            },
+            {
+              "lineKey": "line_ngtupmrc",
+              "order": 1,
+              "sourceNodeKey": "node_uowvwqxf",
+              "targetNodeKey": "node_uirqrose"
+            },
+            {
+              "condition": "i <= INNER.LEND_TRIAL.totalStage",
+              "lineKey": "line_abdzayvq",
+              "order": 1,
+              "sourceNodeKey": "node_uirqrose",
+              "targetNodeKey": "node_ybceggrh"
+            },
+            {
+              "lineKey": "line_wjmzbasd",
+              "order": 1,
+              "sourceNodeKey": "node_pfvmmkbq",
+              "targetNodeKey": "node_uowvwqxf"
+            },
+            {
+              "lineKey": "line_oejnvsuc",
+              "order": 1,
+              "sourceNodeKey": "node_ijvxhldn",
+              "targetNodeKey": "node_uowvwqxf"
+            },
+            {
+              "lineKey": "line_nrtyfgff",
+              "order": 1,
+              "sourceNodeKey": "node_wyzugsgl",
+              "targetNodeKey": "node_uowvwqxf"
+            }
+          ],
+          "nodeList": [
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ayvujnob",
+              "nodeName": "开始节点",
+              "nodeType": "START"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_pyjeploh",
+              "nodeName": "参数初始化",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_pyjeploh",
+                  "ruleList": [
+                    {
+                      "action": "INNER.LEND_TRIAL.TEMP.i = 1;\nINNER.LEND_TRIAL.TEMP.leftPrincipal = INNER.LEND_TRIAL.principal;\n\nOUTPUT.LEND.trialPlans.Clear();\n\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iStageInterest = 0;\nINNER.LEND_TRIAL.TEMP.iStagePrincipal = 0;\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = 0;\nTEMP.tempDate = INNER.LEND_TRIAL.lendDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_qamfgoot",
+                      "ruleName": "参数初始化",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ncibhavr",
+                  "rulesetName": "参数初始化",
+                  "status": 1
+                },
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_pyjeploh",
+                  "ruleList": [
+                    {
+                      "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日:\"+tempBoolean);\n// 排序\nTEMP.recalcRepaymentDates = from repaymentDate in TEMP.recalcRepaymentDates orderby repaymentDate;\ntempBoolean = true;",
+                      "condition": "TEMP.recalcRepaymentDates.Count()>0",
+                      "elseAction": "TEMP.tempStrings.Append(\"等额本息按日计息决策-计算每期还款日:\"+tempBoolean);\ntempBoolean = false;",
+                      "ruleKey": "rule_mrcrzzhk",
+                      "ruleName": "分期日排序",
+                      "status": 1
+                    },
+                    {
+                      "action": "TEMP.tempStrings.Append(\"等额本息按日计息决策-外部传入还款日异常,主动报错\");\n// 主动报错\n1/0;",
+                      "condition": "INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()>0\n&& INNER.LEND_TRIAL.TEMP.recalcRepaymentDates.Count()\n!= INNER.LEND_TRIAL.totalStage + 1",
+                      "ruleKey": "rule_sqlaiwna",
+                      "ruleName": "参数校验",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_jtbbwjkv",
+                  "rulesetName": "计划重算前置处理",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_ybceggrh",
+              "nodeName": "应还款日计算",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ybceggrh",
+                  "ruleList": [
+                    {
+                      "action": "// 外部传入还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[i];",
+                      "condition": "tempBoolean",
+                      "ruleKey": "rule_tbzibwsg",
+                      "ruleName": "外部传入还款日",
+                      "status": 1
+                    },
+                    {
+                      "action": "// 计算每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);",
+                      "condition": "!tempBoolean",
+                      "elseAction": "",
+                      "ruleKey": "rule_cqepdvkc",
+                      "ruleName": "应还款日计算",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_czpndbac",
+                  "rulesetName": "应还款日计算",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "action": "//",
+              "executionMode": "EXCLUSIVE",
+              "nodeKey": "node_ypoigspp",
+              "nodeName": "首期计算",
+              "nodeType": "SCRIPT"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_fieppbvk",
+              "nodeName": "首期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_fieppbvk",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[0],TEMP.iRepaymentDate);\n// 首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 实际计息天数(当期还款日-借款日)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 重算实际首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n\n// 每期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+                      "condition": "// 外部传入还款日\ntempBoolean",
+                      "ruleKey": "rule_oknwzrwj",
+                      "ruleName": "首期",
+                      "status": 1
+                    },
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期按日利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 首期本金 = PMT - 首期按日利息\nTEMP.iStagePrincipal = TEMP.stageAmount - TEMP.iStageInterest;\n\n// 当期总金额 = 标准PMT\nTEMP.iStageAmount = TEMP.stageAmount;",
+                      "condition": "!tempBoolean",
+                      "ruleKey": "rule_xlyeenxj",
+                      "ruleName": "// 自行计算还款日",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_gqvfzczs",
+                  "rulesetName": "首期",
+                  "status": 1
+                },
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_fieppbvk",
+                  "ruleList": [
+                    {
+                      "action": "// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_kjbxbwcb",
+                      "ruleName": "结果处理",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_hgkolwdi",
+                  "rulesetName": "结果处理",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_uowvwqxf",
+              "nodeName": "结果分期赋值",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_uowvwqxf",
+                  "ruleList": [
+                    {
+                      "action": "// 结果赋值\nOUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = iStagePrincipal,\n    interest = iStageInterest,\n    originalPrincipal = iStagePrincipal,\n    originalInterest = iStageInterest,\n    repaymentDate = iRepaymentDate,\n    stageNo = i\n});",
+                      "condition": "true",
+                      "ruleKey": "rule_jfjucqwb",
+                      "ruleName": "结果分期赋值",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_aeilsuod",
+                  "rulesetName": "结果分期赋值",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_uirqrose",
+              "nodeName": "循环参数增加",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_uirqrose",
+                  "ruleList": [
+                    {
+                      "action": "i+=1;",
+                      "condition": "true",
+                      "ruleKey": "rule_eqglhnmd",
+                      "ruleName": "循环参数增加",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_jmaoplba",
+                  "rulesetName": "循环参数增加",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_pfvmmkbq",
+              "nodeName": "小金额特殊重算",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_pfvmmkbq",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(INNER.LEND_TRIAL.lendDate,TEMP.iRepaymentDate);\n// 首期本金 = 剩余总本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 重算首期利息 = 剩余本金 * 日利率 * 实际占用天数\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额 = 当期本金 + 当期利息\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 下一期总金额 = 0,金额全放第一期\nTEMP.iStageAmount = 0\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_dplblwut",
+                      "ruleName": "小金额特殊重算",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_xxvdyfjf",
+                  "rulesetName": "小金额特殊重算",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ijvxhldn",
+              "nodeName": "中间期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ijvxhldn",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期本金 = 首期总金额 - 当期利息\nTEMP.iStagePrincipal = TEMP.iStageAmount - TEMP.iStageInterest;\n// 剩余本金 = 总本金 - 当期本金\nTEMP.leftPrincipal -= TEMP.iStagePrincipal;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;",
+                      "condition": "true",
+                      "ruleKey": "rule_dkxvkwzc",
+                      "ruleName": "中间期",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ckywnpxk",
+                  "rulesetName": "中间期",
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_wyzugsgl",
+              "nodeName": "尾期",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_wyzugsgl",
+                  "ruleList": [
+                    {
+                      "action": "// 计息天数(当期还款日-上一期日期)\ncalcInterestDays = getDiffDays(TEMP.tempDate,TEMP.iRepaymentDate);\n\n// 当期本金 = 剩余本金\nTEMP.iStagePrincipal = TEMP.leftPrincipal;\n// 当期利息\nroundSupport = TEMP.leftPrincipal * INNER.LEND_TRIAL.dayRate * calcInterestDays;\nTEMP.iStageInterest = roundHalfUp(roundSupport,0);\n// 当期总金额\nTEMP.iStageAmount = TEMP.iStagePrincipal + TEMP.iStageInterest;\n// 暂存当期应还款日\nTEMP.tempDate = TEMP.iRepaymentDate;\n",
+                      "condition": "true",
+                      "ruleKey": "rule_bxjhdzaz",
+                      "ruleName": "尾期",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_ydmsunen",
+                  "rulesetName": "尾期",
+                  "status": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ikiskejs",
+        "nodeName": "非回灌-计算保费",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_ikiskejs",
+            "ruleList": [
+              {
+                "action": "from trialPlan in OUTPUT.LEND.trialPlans\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo\nupdate {\n\t\t//剩余保费计算\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal\n}",
+                "condition": "true",
+                "ruleKey": "rule_bnturpyn",
+                "ruleName": "重算结果处理-非回灌",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_tqizntzo",
+            "rulesetName": "重算结果处理-非回灌",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_mzrudaml",
+        "nodeName": "重算分期调整值计算",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_mzrudaml",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(plan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nfrom trialPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere ToInteger(trialPlan.stageNo) == ToInteger(plan.stageNo) - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\n//优惠冲销金额处理\nfrom coupPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(coupPlan.stageNo) == ToInteger(plan.stageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\t//本息保adjustAmount = 客账原始应还 - （剩余原始应还 + 当期应收 + 历史已还） \n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount - trialPlan.principal -\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal -\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidPrincipal,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount - INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee,\n        coupAmount = coupPlan.couponFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.FEE.origAmount - trialPlan.interest - \n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee - \n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidFee,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = coupPlan.couponGuarFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.WARRANTY_FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount - trialPlan.warrantyFee - \n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty -\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidWarranty,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+                "condition": "true",
+                "ruleKey": "rule_sehjhiyr",
+                "ruleName": "重算分期调整值计算-当前分期",
+                "status": 1
+              },
+              {
+                "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nfrom trialPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere ToInteger(trialPlan.stageNo) == ToInteger(plan.stageNo) - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\nand ToInteger(trialPlan.stageNo) > 1\n//优惠冲销金额处理\nfrom coupPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(coupPlan.stageNo) == ToInteger(plan.stageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount - trialPlan.principal,\n        repayAmount = 0\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = coupPlan.couponFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.FEE.origAmount - trialPlan.interest,\n        repayAmount = 0\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = coupPlan.couponGuarFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.WARRANTY_FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount - trialPlan.warrantyFee,\n        repayAmount = 0\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+                "condition": "true",
+                "ruleKey": "rule_sshedhpg",
+                "ruleName": "重算分期调整值计算-未来分期",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_spaidofo",
+            "rulesetName": "重算分期调整值计算",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_fflunhrw",
+        "nodeName": "回灌-计算保费",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_fflunhrw",
+            "ruleList": [
+              {
+                "action": "from trialPlan in OUTPUT.LEND.trialPlans\nwhere ToInteger(trialPlan.stageNo) == 1\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\nupdate {\n\t\t//剩余保费计算\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidPrincipal +\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidFee\n}",
+                "condition": "true",
+                "ruleKey": "rule_eoysxgjh",
+                "ruleName": "回灌-计算保费-当期",
+                "status": 1
+              },
+              {
+                "action": "from trialPlan in OUTPUT.LEND.trialPlans\nwhere ToInteger(trialPlan.stageNo) > 1\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo - ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo) + 1\nupdate {\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal\n}",
+                "condition": "true",
+                "ruleKey": "rule_fatpxwin",
+                "ruleName": "回灌-计算保费-未来期",
+                "status": 1
+              },
+              {
+                "action": "from freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere freePlan.warrantyFee < 0\nupdate {\n\t\tfreePlan.warrantyFee = 0\n}",
+                "condition": "true",
+                "ruleKey": "rule_nmwqiaye",
+                "ruleName": "回灌-计算保费-未来期(担保费负值特殊处理)",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_wrmfubxd",
+            "rulesetName": "回灌-计算保费",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_tycfyxtm",
+        "nodeName": "回灌分期调整值计算",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_tycfyxtm",
+            "ruleList": [
+              {
+                "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nwhere ToInteger(plan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nfrom trialPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere ToInteger(trialPlan.stageNo) == ToInteger(plan.stageNo)\n//优惠冲销金额处理\nfrom coupPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(coupPlan.stageNo) == ToInteger(plan.stageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\t//本息adjustAmount = 客账原始应还 - 资方原始应还\n\t//担保费adjustAmount = 客账原始应还 - （剩余原始应还 + 当期应收 + 历史已还） \n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount - trialPlan.principal,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = coupPlan.couponFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.FEE.origAmount - trialPlan.interest,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = coupPlan.couponGuarFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.WARRANTY_FEE.repayCouponDownValue,\n\t\tadjustAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount - trialPlan.warrantyFee - \n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty -\n\t\tINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curPaidWarranty,\n        repayAmount = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+                "condition": "true",
+                "ruleKey": "rule_veslvgbm",
+                "ruleName": "回灌分期调整值计算-当前分期",
+                "status": 1
+              },
+              {
+                "action": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayPlansList\nfrom trialPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere ToInteger(trialPlan.stageNo) == ToInteger(plan.stageNo)\nand ToInteger(trialPlan.stageNo) > ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\n//优惠冲销金额处理\nfrom coupPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(coupPlan.stageNo) == ToInteger(plan.stageNo)\nupdate plan.freePaycomponentMap = freePaycomponentMap with {\n\tPRINCIPAL = PRINCIPAL with {\n\t\torigAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount,\n        coupAmount = 0,\n        adjustAmount = plan.freePaycomponentMap.PRINCIPAL.origAmount - trialPlan.principal,\n        repayAmount = 0\n    },\n\tFEE = FEE with {\n\t\torigAmount = plan.freePaycomponentMap.FEE.origAmount,\n        coupAmount = coupPlan.couponFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.FEE.origAmount - trialPlan.interest,\n        repayAmount = 0\n    },\n    WARRANTY_FEE = WARRANTY_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount,\n        coupAmount = coupPlan.couponGuarFee,\n\t\tadjustCoupAmount = coupPlan.couponAmountInfoNewBo.WARRANTY_FEE.repayCouponDownValue,\n        adjustAmount = plan.freePaycomponentMap.WARRANTY_FEE.origAmount - trialPlan.warrantyFee,\n        repayAmount = 0\n    },\n    EARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.EARLY_SETTLE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    INTEREST = INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    LATE_FEE = LATE_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.LATE_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    MERCHANT_FEE = MERCHANT_FEE with {\n\t\torigAmount = plan.freePaycomponentMap.MERCHANT_FEE.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    },\n    COMPOUND_INTEREST = COMPOUND_INTEREST with {\n\t\torigAmount = plan.freePaycomponentMap.COMPOUND_INTEREST.origAmount,\n        coupAmount = 0,\n        adjustAmount = 0,\n        repayAmount = 0\n    }\n}",
+                "condition": "true",
+                "ruleKey": "rule_btjqyeqe",
+                "ruleName": "回灌分期调整值计算-未来分期",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_jcngmbwk",
+            "rulesetName": "回灌分期调整值计算",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_tzbkinhp",
+        "nodeName": "成分调整-尾差处理(灵活还款) 决策流",
+        "nodeType": "SUB_FLOW",
+        "subFlowConfig": {
+          "decisionFlowKey": "subFlow_pjzhorqn",
+          "lineList": [
+            {
+              "lineKey": "line_zwhqibzj",
+              "order": 1,
+              "sourceNodeKey": "node_iphlofft",
+              "targetNodeKey": "node_ragxppnw"
+            }
+          ],
+          "nodeList": [
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_iphlofft",
+              "nodeName": "开始节点",
+              "nodeType": "START"
+            },
+            {
+              "executionMode": "ALL",
+              "nodeKey": "node_ragxppnw",
+              "nodeName": "成分调整-尾差处理(灵活还款)",
+              "nodeType": "RULE",
+              "onEnter": "",
+              "onException": "",
+              "onExit": "",
+              "rulesetList": [
+                {
+                  "blockType": "RULESET",
+                  "executionMode": "ALL",
+                  "nodeKey": "node_ragxppnw",
+                  "ruleList": [
+                    {
+                      "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotAmt += \nbank.componentAmountMap.PRINCIPAL.repayAmount + bank.componentAmountMap.FEE.repayAmount\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotPrincipal +=\nbank.componentAmountMap.PRINCIPAL.repayAmount",
+                      "condition": "from bank in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans",
+                      "ruleKey": "rule_csooyqmf",
+                      "ruleName": "资方本息统计",
+                      "status": 1
+                    },
+                    {
+                      "action": "//尾差判断条件 1.资方本次实还本金 = 客户账剩余本金 2.资方回灌本息 > 扣款总金额\nfrom bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans\nwhere ToInteger(bankPlan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotPrincipal == \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin\nand \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotAmt > INNER.REPAY_EARLYSETTLE.repayAmount\nupdate {\n\tbankPlan.componentAmountMap.PRINCIPAL.amount = bankPlan.componentAmountMap.PRINCIPAL.amount\n\tbankPlan.componentAmountMap.PRINCIPAL.repayAmount = bankPlan.componentAmountMap.PRINCIPAL.repayAmount\n\tbankPlan.componentAmountMap.FEE.amount = bankPlan.componentAmountMap.FEE.amount - (bankPlan.componentAmountMap.FEE.repayAmount - INNER.REPAY_EARLYSETTLE.repayAmount + bankPlan.componentAmountMap.PRINCIPAL.repayAmount)\n\tbankPlan.componentAmountMap.FEE.repayAmount = INNER.REPAY_EARLYSETTLE.repayAmount - bankPlan.componentAmountMap.PRINCIPAL.repayAmount\n}",
+                      "condition": "true",
+                      "ruleKey": "rule_qvjwyjcg",
+                      "ruleName": "尾差处理",
+                      "status": 1
+                    }
+                  ],
+                  "rulesetKey": "ruleset_mdhknisc",
+                  "rulesetName": "成分调整-尾差处理(灵活还款)",
+                  "status": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_mxsoicxs",
+        "nodeName": "回灌计划备份",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_mxsoicxs",
+            "ruleList": [
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Clear()",
+                "condition": "true",
+                "ruleKey": "rule_labplpjd",
+                "ruleName": "回灌计划备份",
+                "status": 1
+              },
+              {
+                "action": "//amount为原始应还金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Append(freePayTrialPlans with {\n\t\tprincipal = bankPlan.componentAmountMap.PRINCIPAL.amount,\n\t\tinterest = bankPlan.componentAmountMap.FEE.amount,\n\t\tstageNo = bankPlan.stageNo\n\t}\n)",
+                "condition": "from bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans",
+                "ruleKey": "rule_fscnhngq",
+                "ruleName": "回灌计划备份1",
+                "status": 1
+              },
+              {
+                "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal = bankPlan.componentAmountMap.PRINCIPAL.repayAmount\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee = bankPlan.componentAmountMap.FEE.repayAmount\n//保费兜底逻辑\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty = \nMin(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdReceiveTotAmt, INNER.REPAY_EARLYSETTLE.repayAmount) -\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal - \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee",
+                "condition": "from bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans\nwhere ToInteger(bankPlan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)",
+                "ruleKey": "rule_uktnugil",
+                "ruleName": "本息应收计算-已资方为准",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zjpwauoy",
+            "rulesetName": "回灌计划备份",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

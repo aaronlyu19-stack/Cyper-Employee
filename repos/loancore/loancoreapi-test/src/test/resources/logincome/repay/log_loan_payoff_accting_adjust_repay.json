@@ -1,0 +1,65 @@
+{
+  "uid": "test_user_20260120_001",
+  "billNo": "XDCH202601200001",
+  "adjustId": "repay_20260120_001",
+  "loanLog": {
+    "uid": "test_user_20260120_001",
+    "billNo": "XDCH202601200001",
+    "adjustId": "repay_20260120_001",
+    "assetId": "FOCUS_LOAN",
+    "channel": "SHHB",
+    "productCd": "CASH",
+    "bank": "FOCUS_LOAN",
+    "repayAmount": 332333,
+    "transDate": "2026-01-20 12:00:00",
+    "adjustType": "REPAY",
+    "repayType": "EARLY_SETTLE"
+  },
+  "termLog": [
+    {
+      "termNo": 1,
+      "termRepayAmt": 332333,
+      "postPaidPrin": 323333,
+      "postPaidInt": 9000,
+      "postUnpaidPrin": 0,
+      "postUnpaidInt": 0,
+      "postOrigSchdPrin": 323333,
+      "postOrigSchdInt": 9000,
+      "postSchdTotalPrin": 323333,
+      "postSchdTotalInt": 9000,
+      "pmtDueDate": "2026-02-20",
+      "graceDate": "2026-02-23",
+      "termStatus": "PAYOFF"
+    },
+    {
+      "termNo": 2,
+      "termRepayAmt": 0,
+      "postPaidPrin": 0,
+      "postPaidInt": 0,
+      "postUnpaidPrin": 333333,
+      "postUnpaidInt": 10000,
+      "postOrigSchdPrin": 333333,
+      "postOrigSchdInt": 10000,
+      "postSchdTotalPrin": 333333,
+      "postSchdTotalInt": 10000,
+      "pmtDueDate": "2026-03-20",
+      "graceDate": "2026-03-23",
+      "termStatus": "NORMAL"
+    },
+    {
+      "termNo": 3,
+      "termRepayAmt": 0,
+      "postPaidPrin": 0,
+      "postPaidInt": 0,
+      "postUnpaidPrin": 333334,
+      "postUnpaidInt": 10000,
+      "postOrigSchdPrin": 333334,
+      "postOrigSchdInt": 10000,
+      "postSchdTotalPrin": 333334,
+      "postSchdTotalInt": 10000,
+      "pmtDueDate": "2026-04-20",
+      "graceDate": "2026-04-23",
+      "termStatus": "NORMAL"
+    }
+  ]
+}

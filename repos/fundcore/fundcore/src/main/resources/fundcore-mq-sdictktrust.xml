@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <cjjrabbit:queue name="fundcore.sdictktrust.queue.repaySuccessInfoNew"/>
+    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.sdictktrust.queue.repaySuccessInfoNew" key="SDICTKTRUST"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:queue name="fundcore.sdictktrust.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.sdictktrust.queue.tradeMsgNew" key="SDICTKTRUST"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.sdictktrust.queue.repaySuccessInfoNew"
+                            method="receiveRepaySuccessInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.sdictktrust.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+    </cjjrabbit:listener-container>
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.sdictktrust.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="guotou_dkht" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou_wtdbht" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou_bzht" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou_grxxcjsqs" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou_grzxsqs" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou_jkfwxy" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+
+            <rabbit:binding pattern="guotou1_dkht" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou1_bzht" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou1_grxxcjsqs" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou1_grzxsqs" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+            <rabbit:binding pattern="guotou1_bhgrzxsqs" queue="fundcore.sdictktrust.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回签结果接收 -->
+    <cjjrabbit:queue name="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="guotou_dkht" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou_bzht" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou_grxxcjsqs" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou_jkfwxy" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+
+            <rabbit:binding pattern="guotou1_dkht" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou1_bzht" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou1_grxxcjsqs" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="guotou1_jkfwxy" queue="fundcore.sdictktrust.queue.esign.secondSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!--回购文件-->
+    <cjjrabbit:queue name="fundcore.sdictktrust.queue.noticeAssetLabel"/>
+    <rabbit:direct-exchange name="standingbook.exchange.noticeAssetLabel">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.sdictktrust.queue.noticeAssetLabel" key="SDICTKTRUST"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.sdictktrust.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.sdictktrust.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+        <cjjrabbit:listener ref="fileConsumer" queues="fundcore.sdictktrust.queue.noticeAssetLabel"
+                            method="receiveFileInfo"/>
+
+    </cjjrabbit:listener-container>
+
+</beans>

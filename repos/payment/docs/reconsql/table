@@ -1,0 +1,46 @@
+-- 配置信息
+-- 策略码配置
+ods_latte.ods_latte_dspayment_payment_biz_code_config
+
+
+-- hb 原始交易数据
+-- trans_share_log
+ods_loan.ods_loan_dspayment_payment_trans_share_log
+
+
+-- 支付宝原始数据
+-- 支付宝原始对账数据
+dbank.dbank_channelrecon_userpay_alipay_payment_clean
+
+
+-- 对账相关表
+-- 对账状态控制表
+cas.cas_i_payment_recon_flow
+-- 大宽表
+cas.cas_f_payment_recon_trans
+
+cas.cas_f_payment_recon_trans t1
+mer_ser, amt, fee, tra_sta, sha_mer_id, sha_amt, cha_inn_ser, mer_dat, set_tim, dea_tim, day, mer_id, pay_cha, tra_typ
+
+ods_loan.ods_loan_dspayment_payment_trans_share_log t2
+id, uid, member_id, trans_serial, third_party_channel, real_channel, biz_code, merch_date, share_member_id, share_amount, share_status, share_recon_status, third_party_result, created_at, updated_at, merch_serial
+
+
+
+差异原因(，，，，,,,,)
+
+drop_hb-hb掉单
+alipay202112230000392
+
+drop_channel-渠道掉单
+alipay202112230000391
+
+diff_amount-金额不一致 alipay202112230000390
+  diff_amount_result-金额和状态不一致 alipay202112230000389
+
+diff_result-状态不一致 alipay202112230000387
+
+('alipay202112230000335', 'alipay202112230000381', 'alipay202112230000382',
+                              'alipay202112230000383', 'alipay202112230000384', 'alipay202112230000385',
+                              'alipay202112230000386', 'alipay202112230000387', 'alipay202112230000389',
+                              'alipay202112230000390', 'alipay202112230000392')

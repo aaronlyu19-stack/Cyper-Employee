@@ -1,0 +1,78 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_uthrjzhl",
+  "nodeName": "构建订单",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_uthrjzhl",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.earlySettleOrderNos.Append(order.orderNo)\nINNER.REPAY_DEDUCT.earlySettleOrderNos = INNER.REPAY_DEDUCT.earlySettleOrderNos.Distinct()",
+          "condition": "from order in OUTPUT.REPAY.orderInfo\nwhere order.earlySettleType != CONSTANTS.REPAY.earlySettleType.NOT_EARLY_SETTLE",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ogctobku",
+          "ruleName": "有序订单号集合(去重)-提前结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeRepayOrderList.Append(incomeRepayOrderList with {\n    orderNo = order.orderNo,\n   incomeDirection = order.incomeDirection\n})",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere INNER.REPAY_DEDUCT.earlySettleOrderNos.Contains(order.orderNo)\norderby order.firstInterestDate,order.orderNo",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_drqokxkb",
+          "ruleName": "订单入账方向初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeOrderNos.Append(order.orderNo)",
+          "condition": "from order in INNER.REPAY_EARLYSETTLE.orderInfo\nwhere !INNER.REPAY_DEDUCT.earlySettleOrderNos.Contains(order.orderNo)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_mroemoqn",
+          "ruleName": "有序订单号集合-非提前结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeRepayOrderList.Append(incomeRepayOrderList with {\n    orderNo = plan.orderNo,\n    stagePlanNo = plan.stagePlanNo,\n   incomeDirection = CONSTANTS.REPAY.incomeDirectionEnum.TRANSVERSE\n})",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.earlyMergeRepayPlanList\nwhere INNER.REPAY_DEDUCT.incomeOrderNos.Contains(plan.orderNo)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_gcinuqml",
+          "ruleName": "订单入账方向初始化-非提前结清(默认横向)",
+          "status": 1
+        },
+        {
+          "action": "plan.deductIncomeOrder.Append(deductIncomeOrder with {\n    element = income.element,\n    order = income.order\n})",
+          "condition": "from plan in INNER.REPAY_DEDUCT.incomeRepayOrderList\nfrom order in INPUT.REPAY.orderList\nwhere order.orderNo == plan.orderNo\n//遍历成分\nfrom income in order.repayTrialOrderConfigs.incomeOrder\norderby income.order ascending",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ljxswcrq",
+          "ruleName": "入账成分排序",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.orderIndex = 0\nINNER.REPAY_DEDUCT.orderCount = INNER.REPAY_DEDUCT.incomeRepayOrderList.Count()",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_srdunqsu",
+          "ruleName": "订单遍历参数",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_etownpka",
+      "rulesetName": "决策节点1",
+      "status": 1
+    }
+  ]
+}

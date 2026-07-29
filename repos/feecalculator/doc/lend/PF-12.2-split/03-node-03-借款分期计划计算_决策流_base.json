@@ -1,0 +1,121 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_iqcqtnjx",
+  "nodeName": "借款分期计划计算 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_nrnvgapd",
+    "lineList": [
+      {
+        "lineKey": "line_yarpnozw",
+        "order": 1,
+        "sourceNodeKey": "node_pqnxbyca",
+        "targetNodeKey": "node_nbjqsfhm"
+      },
+      {
+        "condition": "INNER.LEND_TRIAL.bankStagePlans.Count() > 0;",
+        "lineKey": "line_twmcevvj",
+        "order": 1,
+        "sourceNodeKey": "node_nbjqsfhm",
+        "targetNodeKey": "node_evirxbrz"
+      },
+      {
+        "condition": "INNER.LEND_TRIAL.bankStagePlans.Count() <= 0;",
+        "lineKey": "line_dcafzkcb",
+        "order": 2,
+        "sourceNodeKey": "node_nbjqsfhm",
+        "targetNodeKey": "node_djdvcsjr"
+      },
+      {
+        "lineKey": "line_vcewixkg",
+        "order": 1,
+        "sourceNodeKey": "node_evirxbrz",
+        "targetNodeKey": "node_ccvijmgr"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.rechargeType == CONSTANTS.LEND.rechargeTypeEnum.ALL_RECHARGE",
+        "lineKey": "line_lgnngtpr",
+        "order": 1,
+        "sourceNodeKey": "node_ccvijmgr",
+        "targetNodeKey": "node_dkqrinvg"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.rechargeType == \"\" || INPUT.LEND.fundConfigs.rechargeType == CONSTANTS.LEND.rechargeTypeEnum.NO_RECHARGE",
+        "lineKey": "line_qqtokzyl",
+        "order": 2,
+        "sourceNodeKey": "node_ccvijmgr",
+        "targetNodeKey": "node_vmdudhus"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.rechargeType == CONSTANTS.LEND.rechargeTypeEnum.PRINCIPAL_INTEREST_RECHARGE\n",
+        "lineKey": "line_umcaykmc",
+        "order": 3,
+        "sourceNodeKey": "node_ccvijmgr",
+        "targetNodeKey": "node_bepipbvn"
+      },
+      {
+        "lineKey": "line_baszvhni",
+        "order": 1,
+        "sourceNodeKey": "node_dkqrinvg",
+        "targetNodeKey": "node_kzpjtajl"
+      },
+      {
+        "lineKey": "line_dibtljqo",
+        "order": 1,
+        "sourceNodeKey": "node_kzpjtajl",
+        "targetNodeKey": "node_hdcoyfkr"
+      },
+      {
+        "lineKey": "line_avgvetau",
+        "order": 1,
+        "sourceNodeKey": "node_vmdudhus",
+        "targetNodeKey": "node_lzpjbjqw"
+      },
+      {
+        "lineKey": "line_migeffyo",
+        "order": 1,
+        "sourceNodeKey": "node_lzpjbjqw",
+        "targetNodeKey": "node_kzpjtajl"
+      },
+      {
+        "lineKey": "line_rcdzlspt",
+        "order": 1,
+        "sourceNodeKey": "node_bepipbvn",
+        "targetNodeKey": "node_lzpjbjqw"
+      },
+      {
+        "lineKey": "line_pudcmzid",
+        "order": 1,
+        "sourceNodeKey": "node_djdvcsjr",
+        "targetNodeKey": "node_gvzroajt"
+      },
+      {
+        "condition": "// 回灌 且 调资方试算\nINPUT.LEND.fundConfigs.rechargeType != CONSTANTS.LEND.rechargeTypeEnum.NO_RECHARGE\n&&\nINPUT.LEND.fundConfigs.capitalLendTrial",
+        "lineKey": "line_wtblfbgl",
+        "order": 1,
+        "sourceNodeKey": "node_gvzroajt",
+        "targetNodeKey": "node_jkoaqbgq"
+      },
+      {
+        "condition": "!INPUT.LEND.fundConfigs.capitalLendTrial",
+        "lineKey": "line_cevjyocw",
+        "order": 2,
+        "sourceNodeKey": "node_gvzroajt",
+        "targetNodeKey": "node_bvgyyjll"
+      },
+      {
+        "lineKey": "line_aewvyric",
+        "order": 1,
+        "sourceNodeKey": "node_jkoaqbgq",
+        "targetNodeKey": "node_lzpjbjqw"
+      },
+      {
+        "lineKey": "line_zdsqizok",
+        "order": 1,
+        "sourceNodeKey": "node_bvgyyjll",
+        "targetNodeKey": "node_lzpjbjqw"
+      }
+    ],
+    "nodeList": "[拆分为 14 个子文件]"
+  }
+}

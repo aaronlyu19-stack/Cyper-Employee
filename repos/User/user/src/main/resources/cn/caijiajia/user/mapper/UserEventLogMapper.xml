@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserEventLogMapper">
+
+    <insert id="saveUserEventLog" parameterType="cn.caijiajia.user.domain.UserEventLog">
+        insert into `user_event_log`
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                `id`,
+            </if>
+            <if test="uid != null" >
+                `uid`,
+            </if>
+            <if test="mobile != null" >
+                `mobile`,
+            </if>
+            <if test="event != null" >
+                `event`,
+            </if>
+            <if test="eventInfo != null" >
+                `event_info`,
+            </if>
+            <if test="eventAt != null" >
+                `event_at`,
+            </if>
+            <if test="updatedAt != null" >
+                `updated_at`,
+            </if>
+            <if test="createdAt != null" >
+                `created_at`,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="uid != null" >
+                #{uid,jdbcType=VARCHAR},
+            </if>
+            <if test="mobile != null" >
+                #{mobile,jdbcType=VARCHAR},
+            </if>
+            <if test="event != null" >
+                #{event,jdbcType=VARCHAR},
+            </if>
+            <if test="eventInfo != null" >
+                #{eventInfo,jdbcType=VARCHAR},
+            </if>
+            <if test="eventAt != null" >
+                #{eventAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updatedAt != null" >
+                #{updatedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createdAt != null" >
+                #{createdAt,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+</mapper>

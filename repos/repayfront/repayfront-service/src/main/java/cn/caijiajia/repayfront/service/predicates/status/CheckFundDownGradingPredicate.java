@@ -1,0 +1,25 @@
+package cn.caijiajia.repayfront.service.predicates.status;
+
+import cn.caijiajia.repayfront.common.vo.ErrorResponseConstants;
+import cn.caijiajia.repayfront.domain.bo.RepayOrderBo;
+import cn.caijiajia.repayfront.exception.RepayFrontBizException;
+import com.google.common.base.Predicate;
+import org.checkerframework.checker.nullness.qual.Nullable;
+import org.springframework.stereotype.Component;
+
+/**
+ * Created by zengxiaojie on 2019/07/04.
+ * docking服务降级，所有分期都不能还
+ */
+@Component
+public class CheckFundDownGradingPredicate implements Predicate<RepayOrderBo> {
+
+    @Override
+    public boolean apply(@Nullable RepayOrderBo repayOrderBo) {
+        if (repayOrderBo.isDownGrading()) {
+            throw new RepayFrontBizException(ErrorResponseConstants.DOCKING_DOWNGRADING);
+        }
+
+        return true;
+    }
+}

@@ -1,0 +1,136 @@
+@startuml
+title:借款流程
+participant app
+participant hbloandeal
+participant tradeorder
+participant lendengine
+participant cardengine
+participant insure
+participant vipship
+app -> hbloandeal: 立即借款
+alt tryLend
+alt lendVerify
+hbloandeal -> hbloandeal: 借款流程优化灰度
+hbloandeal -> hbloandeal: 切换开关打开
+hbloandeal -> hbloandeal: 实时风控检查（/realTimeRisk）
+hbloandeal -> hbloandeal: 用户状态校验（/users/%s）
+end
+hbloandeal -> lendengine: 获取用户可用额度，资方，分期列表
+activate lendengine
+hbloandeal <-- lendengine: 可用额额度，资方，分期列表
+deactivate lendengine
+deactivate hbloandeal
+alt 一键贷二期
+hbloandeal -> hbloandeal: 获取一键贷二期的相关数据，根据配置获取
+end
+end
+alt switchCard 二次路由，拆单
+hbloandeal -> hbloandeal: 校验二次路由和拆单的开关
+hbloandeal -> lendengine: 二次路由，拆单切换卡（需传入借款卡和还款卡）
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回资方token
+deactivate lendengine
+deactivate hbloandeal
+loop 二次路由，拆单切换卡
+hbloandeal -> cardengine: 二次路由，拆单切卡进行协议支付
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 协议支付结果，进行动码验证
+deactivate cardengine
+deactivate hbloandeal
+end
+end
+alt trialScheme 拆单加传token参数
+loop 用户修改借款金额，分期，优惠券(二次路由，拆单需要带借款卡和还款卡信息)
+app -> hbloandeal: 借款试算
+hbloandeal -> lendengine: 获取卡列表
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 获取卡列表
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> insure: 获取保险信息
+activate hbloandeal
+activate insure
+hbloandeal <-- insure: 保险信息
+deactivate insure
+deactivate hbloandeal
+hbloandeal -> vipship: 获取会员入口
+activate hbloandeal
+activate vipship
+hbloandeal <-- vipship: 会员入口
+deactivate vipship
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 校验二次路由和拆单的开关
+activate hbloandeal
+hbloandeal -> lendengine: 获取试算数据
+activate lendengine
+hbloandeal <-- lendengine: 试算结果
+deactivate lendengine
+deactivate hbloandeal
+alt 一键贷二期
+hbloandeal -> hbloandeal: 根据配置获取试算数据
+end
+end
+end
+alt preLend 正常借款提交（包括二次路由）
+hbloandeal -> lendengine: 提交借款数据，进行相关借款数据的校验
+activate hbloandeal
+activate lendengine
+lendengine -> cardengine: 动码请求
+activate cardengine
+lendengine <-- cardengine: 动码信息
+deactivate cardengine
+hbloandeal <-- lendengine: 动码信息
+deactivate lendengine
+deactivate hbloandeal
+alt 一键贷二期
+hbloandeal -> hbloandeal: 校验是否需要补充资料，补充资料后vcode默认方式发送动码
+end
+end
+alt confirmLend 正常借款确认（包括二次路由）
+hbloandeal -> cardengine: 动码验证
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 动码验证通过
+deactivate cardengine
+deactivate hbloandeal
+hbloandeal -> tradeorder: 提交借款订单，包括保险和会员
+tradeorder -> lendengine: 提交借款订单
+end
+alt preLend 拆单借款提交
+hbloandeal -> hbloandeal: 校验拆单的开关
+loop lendengine根据token来查询是否需要开户
+hbloandeal -> lendengine: 询问是否需要开户
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回开户状态
+deactivate lendengine
+deactivate hbloandeal
+end
+hbloandeal -> lendengine: 提交借款数据，校验是否需要开户，进行相关接口数据的校验
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回资方token
+deactivate lendengine
+deactivate hbloandeal
+end
+alt confirmLend 拆单借款确认
+hbloandeal -> hbloandeal: 校验拆单的开关
+loop 进行多家资方的协议支付
+hbloandeal -> cardengine: 根据token询问是否需要进行协议支付，如果所有资方都不需要，需要send_vcode兜底
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 动码信息
+deactivate hbloandeal
+deactivate cardengine
+hbloandeal -> hbloandeal: 动码验证
+end
+hbloandeal -> tradeorder: 提交借款订单，包括保险和会员
+tradeorder -> lendengine: 提交借款订单
+end
+alt 保险信息，会员消息
+hbloandeal <-- tradeorder: 接受保险会员消息，并关联到父订单
+end
+@enduml

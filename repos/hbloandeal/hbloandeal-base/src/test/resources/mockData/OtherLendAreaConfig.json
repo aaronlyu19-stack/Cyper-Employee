@@ -1,0 +1,86 @@
+{
+  "light": {
+    "lendRateDefaultShow": {
+      "bankRate": false,
+      "dayRate": false,
+      "yearRate": true
+    },
+    "title": "其他借款信息",
+    "childrenComponentList": [
+      {
+        "bizKey": "LEND_LIGHT_LOCATION",
+        "name": "轻资产借款居住地",
+        "trackName": "选择借款地址",
+        "defaultItem": false,
+        "type": "LEND_LOCATION",
+        "order": 1
+      },
+      {
+        "bizKey": "LEND_PURPOSE",
+        "name": "借款用途",
+        "trackName": "选择借款用途",
+        "defaultItem": true,
+        "type": "LEND_PURPOSE",
+        "order": 2
+      },
+      {
+        "bizKey": "LEND_OCCUPATION",
+        "name": "借款职业信息",
+        "trackName": "选择职业类型",
+        "defaultItem": false,
+        "type": "LEND_OCCUPATION",
+        "order": "3"
+      }
+    ]
+  },
+  "heavy": {
+    "lendRateDefaultShow": {
+      "bankRate": true,
+      "dayRate": false,
+      "yearRate": false
+    },
+    "title": "其他借款信息",
+    "childrenComponentList": [
+      {
+        "bizKey": "LEND_LOCATION",
+        "name": "重资产借款居住地",
+        "trackName": "选择借款地址",
+        "defaultItem": false,
+        "type": "LEND_LOCATION",
+        "order": 1
+      },
+      {
+        "bizKey": "LEND_PURPOSE",
+        "name": "借款用途",
+        "trackName": "选择借款用途",
+        "defaultItem": true,
+        "type": "LEND_PURPOSE",
+        "order": 2
+      },
+      {
+        "bizKey": "LEND_RATE",
+        "name": "重资产借款利率",
+        "trackName": "费率说明",
+        "defaultItem": false,
+        "type": "LEND_RATE",
+        "order": 3
+      },
+      {
+        "bizKey": "LEND_BANK_RATE",
+        "name": "借款资方利率",
+        "trackName": "银行年化利率",
+        "defaultItem": false,
+        "type": "LEND_BANK_RATE",
+        "order": 4
+      },
+      {
+        "bizKey": "LEND_OCCUPATION",
+        "name": "借款职业信息",
+        "trackName": "选择职业类型",
+        "defaultItem": false,
+        "type": "LEND_OCCUPATION",
+        "order": "5"
+      }
+    ]
+  }
+}

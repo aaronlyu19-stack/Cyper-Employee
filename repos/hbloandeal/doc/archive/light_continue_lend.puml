@@ -1,0 +1,347 @@
+@startuml 轻资产连续借款时序图
+'https://plantuml.com/sequence-diagram
+
+skinparam backgroundColor #FFFFFF
+
+skinparam participant {
+    BackgroundColor #F8F9FA
+    BorderColor #ADB5BD
+    FontColor #212529
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam sequence {
+    ArrowColor #495057
+    LifeLineBorderColor #ADB5BD
+    LifeLineBackgroundColor #E9ECEF
+
+    GroupBackgroundColor transparent
+    GroupBorderColor #000000
+    GroupFontColor #212529
+    GroupFontSize 12
+    GroupFontStyle bold
+
+    DividerBackgroundColor #F1F3F5
+    DividerBorderColor #ADB5BD
+    DividerFontColor #212529
+    DividerFontSize 12
+    DividerFontStyle bold
+}
+
+skinparam note {
+    BackgroundColor #FFF9DB
+    BorderColor #FFD43B
+    FontSize 10
+}
+
+
+participant "用户" as 用户
+participant "H5" as H5
+participant "hbloandeal" as hbloandeal
+participant "lendengine" as lendengine
+participant "feecalculator" as feecalculator
+
+== 借款第一步: 路由撮合(trylend) ==
+
+用户 -> H5: 点击借款
+activate H5
+H5 -> hbloandeal: /hbloandeal/lend/v2/trylend
+activate hbloandeal
+hbloandeal -> lendengine: /lendengine/lend/lendMatchV2
+activate lendengine
+lendengine -> lendengine: 额度校验获取
+
+alt 额度不足
+    lendengine --> hbloandeal: 抛出额度不足异常
+    deactivate lendengine
+    hbloandeal --> H5: 返回异常信息
+    deactivate hbloandeal
+    H5 --> 用户: 展示额度不足引导提示
+    deactivate H5
+else 额度充足
+    lendengine -> lendengine: 借款路由\n路由可借款资方列表
+    lendengine -> lendengine: 资方撮合
+    lendengine --> hbloandeal: 返回撮合结果
+    deactivate lendengine
+    hbloandeal -> hbloandeal: 解析组装结果
+
+    note right of hbloandeal #FFE3E3
+        **【新增逻辑】**
+        缓存结果到Redis
+        key: trylend:+loanlifetoken+uid
+    end note
+    hbloandeal -> hbloandeal: <color:#C92A2A>**缓存结果到Redis**</color>
+
+    hbloandeal --> H5: 返回试算结果
+    deactivate hbloandeal
+    H5 -> H5: 渲染页面
+    H5 --> 用户: 展示借款信息
+    deactivate H5
+end
+
+== 借款第二步: 借款试算(trialscheme) ==
+
+note over H5 #E7F5FF
+    前端拿到第一步返回后自动发起试算
+    **试算资方: 路由返回的第一家资方**
+end note
+
+H5 -> hbloandeal: /hbloandeal/lend/v2/trialScheme\n(自动试算)
+activate hbloandeal
+hbloandeal -> lendengine: /lendengine/lend/lend_scheme
+activate lendengine
+lendengine -> feecalculator: /feecalculator/lightloantrial
+activate feecalculator
+feecalculator --> lendengine: 返回试算结果
+deactivate feecalculator
+
+alt 试算失败
+    lendengine --> hbloandeal: 返回试算异常信息
+    deactivate lendengine
+    hbloandeal --> H5: 返回异常信息
+    deactivate hbloandeal
+    H5 --> 用户: 展示试算异常引导提示
+else 试算成功
+    lendengine --> hbloandeal: 返回试算成功结果
+    deactivate lendengine
+
+    |||
+    note right of hbloandeal #FFE3E3
+        **【新增逻辑】**
+        启动异步线程进行再借一笔试算
+    end note
+    |||
+
+    == <back:#C92A2A><color:white>【新增】异步: 再借一笔试算</color></back> ==
+
+    rnote over 用户, feecalculator #FFF5F5
+        **━━━━━━━━━━━━━━━━━━━━ 异步执行区域开始 ━━━━━━━━━━━━━━━━━━━━**
+    end rnote
+
+    hbloandeal -> hbloandeal: <color:#C92A2A>**异步线程启动**</color>
+    hbloandeal -> hbloandeal: 判断是否执行异步试算
+
+    alt #FFE3E3 满足异步试算条件
+        note left of hbloandeal #E7F5FF
+            **异步试算条件:**
+            1. 命中再借一笔灰度
+            2. 轻资产路由资方≥2家
+        end note
+
+        hbloandeal -> hbloandeal: 从缓存获取路由结果\nkey: trylend:+loanlifetoken+uid
+        hbloandeal -> hbloandeal: 处理借款第一步数据埋点
+
+        note left of hbloandeal #E7F5FF
+            **筛选再借一笔试算资方:**
+            1. 排除当前自动试算的资方
+            2. 试算金额期数取推荐金额期数
+        end note
+        hbloandeal -> hbloandeal: 筛选再借一笔试算资方
+
+        note right of hbloandeal #FFE3E3
+            **【新增逻辑-多资方循环】**
+            遍历筛选出的资方列表
+            对每个资方分别进行试算
+        end note
+
+        loop <color:#C92A2A>**遍历每个资方**</color>
+            hbloandeal -> hbloandeal: <color:#C92A2A>**获取当前资方信息**</color>
+
+            hbloandeal -> lendengine: <color:#C92A2A>/lendengine/lend/lend_scheme\n(再借一笔试算-资方:assetBank)</color>
+            activate lendengine
+            lendengine -> feecalculator: /feecalculator/lightloantrial
+            activate feecalculator
+            feecalculator --> lendengine: 返回试算结果
+            deactivate feecalculator
+            lendengine --> hbloandeal: 返回再借一笔试算结果
+            deactivate lendengine
+
+            note right of hbloandeal #FFE3E3
+                **【新增逻辑】**
+                按资方分别缓存试算结果
+                key: lightContineLend:assetBank:loanlifetoken:uid
+            end note
+            hbloandeal -> hbloandeal: <color:#C92A2A>**缓存该资方试算结果**</color>
+        end
+    else 不满足异步试算条件
+        hbloandeal -> hbloandeal: 跳过异步试算
+    end
+
+    rnote over 用户, feecalculator #FFF5F5
+        **━━━━━━━━━━━━━━━━━━━━ 异步执行区域结束 ━━━━━━━━━━━━━━━━━━━━**
+    end rnote
+
+    == 异步执行结束 ==
+
+    |||
+    hbloandeal --> H5: 返回试算结果
+    deactivate hbloandeal
+    H5 -> H5: 渲染试算结果
+    H5 --> 用户: 展示试算详情
+end
+
+== 借款第三步: 借款确认(prelend) ==
+
+用户 -> H5: 点击借款确认
+activate H5
+H5 -> hbloandeal: /hbloandeal/lend/v2/prelend
+activate hbloandeal
+
+|||
+note right of hbloandeal #FFE3E3
+    **【方案二:新增逻辑】**
+    在确认步骤启动异步试算
+end note
+|||
+
+rnote over hbloandeal, feecalculator #FFF5F5
+    **━━━━━━━━━━━━━━━━━━━━ 方案二:异步再借一笔试算 ━━━━━━━━━━━━━━━━━━━━**
+end rnote
+
+hbloandeal -> hbloandeal: <color:#C92A2A>**异步线程启动**</color>
+hbloandeal -> hbloandeal: 判断是否执行异步试算
+
+alt #FFE3E3 满足异步试算条件
+    note left of hbloandeal #E7F5FF
+        **异步试算条件:**
+        1. 命中再借一笔灰度
+        2. 轻资产路由资方≥2家
+    end note
+
+    hbloandeal -> hbloandeal: 从缓存获取路由结果\nkey: trylend:+loanlifetoken+uid
+    hbloandeal -> hbloandeal: 处理借款第一步数据埋点
+
+    note left of hbloandeal #E7F5FF
+        **筛选再借一笔试算资方:**
+        1. 排除当前自动试算的资方
+        2. 试算金额期数取推荐金额期数
+    end note
+    hbloandeal -> hbloandeal: 筛选再借一笔试算资方
+
+    note right of hbloandeal #FFE3E3
+        **【新增逻辑-多资方循环】**
+        遍历筛选出的资方列表
+        对每个资方分别进行试算
+    end note
+
+    loop <color:#C92A2A>**遍历每个资方**</color>
+        hbloandeal -> hbloandeal: <color:#C92A2A>**获取当前资方信息**</color>
+
+        hbloandeal -> lendengine: <color:#C92A2A>/lendengine/lend/lend_scheme\n(再借一笔试算-资方:assetBank)</color>
+        activate lendengine
+        lendengine -> feecalculator: /feecalculator/lightloantrial
+        activate feecalculator
+        feecalculator --> lendengine: 返回试算结果
+        deactivate feecalculator
+        lendengine --> hbloandeal: 返回再借一笔试算结果
+        deactivate lendengine
+
+        note right of hbloandeal #FFE3E3
+            **【新增逻辑】**
+            按资方分别缓存试算结果
+            key: lightContineLend:assetBank:loanlifetoken:uid
+        end note
+        hbloandeal -> hbloandeal: <color:#C92A2A>**缓存该资方试算结果**</color>
+    end
+else 不满足异步试算条件
+    hbloandeal -> hbloandeal: 跳过异步试算
+end
+
+rnote over hbloandeal, feecalculator #FFF5F5
+    **━━━━━━━━━━━━━━━━━━━━ 方案二:异步试算结束 ━━━━━━━━━━━━━━━━━━━━**
+end rnote
+
+|||
+
+note right of hbloandeal #E7F5FF
+    执行提交前置步骤:
+    - 协议弹出
+    - 动态验证码
+    - 其他校验逻辑
+end note
+
+hbloandeal -> lendengine: /lendengine/lend/lend_submit
+activate lendengine
+lendengine --> hbloandeal: 返回借款确认结果
+deactivate lendengine
+
+hbloandeal --> H5: 返回借款确认结果
+deactivate hbloandeal
+
+== 借款第四步: 借款提交(surelend) ==
+
+note over H5 #E7F5FF
+    H5收到确认结果后
+    自动触发借款提交
+end note
+
+H5 -> hbloandeal: /hbloandeal/lend/v2/surelend
+activate hbloandeal
+hbloandeal -> lendengine: /lendengine/lend/lend_confirm
+activate lendengine
+lendengine -> lendengine: 创建订单
+lendengine -> lendengine: 风控审核
+
+note right of lendengine #E7F5FF
+    lendengine异步进行放款
+end note
+
+lendengine --> hbloandeal: 返回提交结果
+deactivate lendengine
+
+hbloandeal -> hbloandeal: 组装借款结果页返回
+
+|||
+note right of hbloandeal #FFE3E3
+    **【新增逻辑】**
+    判断是否展示连续借款
+end note
+|||
+
+rnote over H5, lendengine #FFF5F5
+    **━━━━━━━━━━━━━━━━━━━━ 连续借款判断逻辑开始 ━━━━━━━━━━━━━━━━━━━━**
+end rnote
+
+hbloandeal -> hbloandeal: <color:#C92A2A>**判断是否满足连续借款条件**</color>
+
+alt #FFE3E3 满足连续借款条件
+    note left of hbloandeal #E7F5FF
+        **连续借款判断条件:**
+        1. 用户可用额度 > 500
+        2. 连续借款灰度打开
+        3. 连续借款缓存信息存在
+    end note
+
+    note right of hbloandeal #FFE3E3
+        **【新增逻辑】**
+        遍历所有资方，获取各资方试算结果
+    end note
+
+    loop <color:#C92A2A>**遍历每个资方**</color>
+        hbloandeal -> hbloandeal: <color:#C92A2A>**从缓存获取该资方试算结果**</color>\nkey: lightContineLend:assetBank:loanlifetoken:uid
+    end
+
+    note right of hbloandeal #FFE3E3
+        **【新增逻辑】**
+        组装再借一笔弹窗数据
+        包含所有资方的试算结果
+    end note
+    hbloandeal -> hbloandeal: <color:#C92A2A>**组装再借一笔弹窗**</color>
+
+    hbloandeal --> H5: 返回结果页+再借一笔弹窗(多资方)
+    deactivate hbloandeal
+    H5 --> 用户: 展示借款结果页+再借一笔弹窗(多资方)
+    deactivate H5
+else 不满足连续借款条件
+    hbloandeal --> H5: 返回借款结果页
+    deactivate hbloandeal
+    H5 --> 用户: 展示借款结果页
+    deactivate H5
+end
+
+rnote over H5, lendengine #FFF5F5
+    **━━━━━━━━━━━━━━━━━━━━ 连续借款判断逻辑结束 ━━━━━━━━━━━━━━━━━━━━**
+end rnote
+
+@enduml

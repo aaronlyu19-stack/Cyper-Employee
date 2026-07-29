@@ -1,0 +1,29 @@
+package cn.caijiajia.loancore.common.resp;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * <pre>
+ * 还款入账请求对象
+ * </pre>
+ *
+ * @author wangtaotao
+ * @date 2024/8/13
+ */
+@Getter
+@Setter
+@ApiModel("还款入账请求对象")
+@Accessors(chain = true)
+public class RepayIncomeResp extends BaseResp {
+    @ApiModelProperty(value = "还款入账明细", position = 6)
+    @JsonProperty
+    private Map<String, List<RepayIncomeLoanDetail>> repayIncomeLoanMap;
+}

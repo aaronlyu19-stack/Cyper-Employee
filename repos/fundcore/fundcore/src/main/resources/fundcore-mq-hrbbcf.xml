@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- payment扣款成功消息 -->
+    <cjjrabbit:queue name="fundcore.hrbbcf.queue.repaySuccessInfoNew"/>
+    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.hrbbcf.queue.repaySuccessInfoNew" key="HRBBCF"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <!-- 核心入账消息 -->
+    <cjjrabbit:queue name="fundcore.hrbbcf.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.hrbbcf.queue.tradeMsgNew" key="HRBBCF"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.hrbbcf.queue.repaySuccessInfoNew"
+                            method="receiveRepaySuccessInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.hrbbcf.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+    </cjjrabbit:listener-container>
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.hrbbcf.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <!--哈银消金借款合同-->
+            <rabbit:binding pattern="hrbbcf_jkht" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+<!--            哈银消金征信查询授权书-->
+            <rabbit:binding pattern="hrbbcf_zxsqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+<!--            哈银消金个人信息查询及使用授权书-->
+            <rabbit:binding pattern="hrbbcf_grxxsqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+<!--            哈银消金委托担保合同-->
+            <rabbit:binding pattern="hrbbcf_wtdbht" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+            <!--借款服务协议 数禾通用-->
+<!--            <rabbit:binding pattern="jkfwxy" queue="fundcore.hrbbcf.queue.esign.signResult"/>-->
+            <!--账户委托扣款授权书 数禾通用-->
+<!--            <rabbit:binding pattern="zhwtkksqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>-->
+
+            <rabbit:binding pattern="hrbbcf_grjkedht" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+
+            <rabbit:binding pattern="hrbbcf_zhwtkksqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+
+            <rabbit:binding pattern="hrbbcf_fxscnh" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+            <rabbit:binding pattern="hrbbcf_mggrxxclsqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+            <rabbit:binding pattern="hrbbcf_grxxgxsqs" queue="fundcore.hrbbcf.queue.esign.signResult"/>
+
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回签结果接收 -->
+    <cjjrabbit:queue name="fundcore.hrbbcf.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <!-- pattern 为协议名称 -->
+            <rabbit:binding pattern="hrbbcf_jkht" queue="fundcore.hrbbcf.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="hrbbcf_grjkedht" queue="fundcore.hrbbcf.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="hrbbcf_mggrxxclsqs" queue="fundcore.hrbbcf.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="hrbbcf_grxxgxsqs" queue="fundcore.hrbbcf.queue.esign.secondSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.hrbbcf.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.hrbbcf.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+    </cjjrabbit:listener-container>
+
+</beans>

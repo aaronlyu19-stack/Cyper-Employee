@@ -1,0 +1,122 @@
+@startuml
+title 代付主流程
+
+actor actorfront
+participant payment
+participant MySQL
+participant redis
+participant card
+participant sparking
+participant bpm
+participant bizflow
+participant MQ
+
+actorfront -> payment: /merchPay(对私/公代付)
+group 打灰度标
+    payment -> payment: 打标：灰度标-接口名称
+end
+group 接口属性填充
+    payment -> payment: 接口属性填充：交易类型：TOP-私，TOC-公
+    payment -> payment: 接口属性填充：收款账户类型：银行卡，微信，对公账号
+    payment -> payment: 获取真实bizCode
+end
+actorfront -> payment: /corporate_merch_pay/merch_pay/submit(对公代付)
+payment -> payment: 打标：灰度标
+payment -> payment: 接口属性填充：收款方式，收款账号类型
+
+actorfront -> payment: /wechat/transfers(微信企业支付到零钱)
+payment -> payment: 打标：灰度标
+payment -> payment: 接口属性填充：收款方式，收款账号类型
+
+actorfront -> payment: /appPayRefund(支付宝退款)
+payment -> payment: 打标：灰度标
+payment -> payment: 接口属性填充：收款方式，收款账号类型
+
+group 代付【申请】
+    payment->payment: 代付灰度规则，接口标，bizCode，uid
+    group 参数检验【策略模式，不同接口对应不同策略】
+        payment -> payment: 校验策略获取, 接口标选择校验策略
+        payment -> payment: 参数检验
+        alt 参数不合法
+            payment -> payment: 构建出款申请失败结果
+        end
+    end
+
+    group 生成付款单
+        payment -> MySQL: 生成付款单，insert payment_trans:CREATE
+    end
+
+    payment -> payment: 出款【异步】
+    payment -> payment: 构建出款申请结果
+end
+actorfront <-- payment: 代付提交成功
+
+group 代付出款【异步】
+    group 流程参数填充
+        group bizCode 配置信息
+            payment -> MySQL: bizCode 配置信息：biz_code_config
+        end
+        group merchIdInfo 商户号配置信息
+            payment -> MySQL: 商户号配置信息 merch_id_info
+        end
+        group 付款账号信息
+            payment -> payment: 商户号配置信息获取付款账号信息
+        end
+        group 收款账号信息
+            alt TOP【对私】 && 银行卡
+                payment -> card: 银行卡信息
+            end
+            alt 其他
+                payment -> payment: 请求参数中获取
+            end
+        end
+    end
+
+    group 阈值处理
+        group bizCode维度阈值计算
+                payment -> redis: bizCode 阈值计算
+        end
+    end
+
+    payment -> payment: 代付策略请求参数构建
+
+    group 子流程：代付策略
+        payment -> sparking: 代付策略
+        note over sparking #FFAAAA: 详见【子流程：代付策略】
+    end
+    group 代付策略结果-业务处理
+        alt 无可用渠道
+            payment -> payment: 构建代付交易失败结果
+        end
+    end
+
+    group 子流程：审批流程
+        alt 需要审批
+            payment -> bpm: 审批流
+            note over bpm #FFAAAA: 详见【子流程：审批流】
+        end
+    end
+    group 审批结果-业务处理
+        alt 审批结果非终态
+            payment -> bizflow: return PAUSED【代付卡单告警，人工介入】
+        end
+        alt 审批拒绝
+            payment -> payment: 构建代付交易失败结果
+        end
+    end
+
+    group 子流程：渠道代付
+        payment -> bizflow: 渠道代付
+        note over bizflow #FFAAAA: 详见【子流程：渠道代付】
+    end
+
+    group 代付结果处理
+        payment -> MySQL: 渠道代付交易信息,trans_log
+        payment -> MySQL: 更新代付交易,payment_trans
+    end
+
+    payment -> payment: 代付异步流程
+
+    payment -> MQ: 代付结果消息
+end
+@enduml

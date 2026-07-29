@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.param</groupId>
+		<artifactId>cls-param</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-param-surface-api</artifactId>
+	<name>cls-param-surface-api - 接口</name>
+	<dependencies>
+		<!-- 本项目依赖 -->
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-infrastructure</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>aliyun-service-oss-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+    </dependencies>
+	<version>${project.release.version}</version>
+</project>

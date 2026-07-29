@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dlmjhtii",
+  "nodeName": "计算担保费-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dlmjhtii",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue, 0)",
+          "condition": "true",
+          "ruleKey": "rule_qjaovruu",
+          "ruleName": "计算担保费剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(INNER.REPAY_DEDUCT.incomeComponent)",
+          "ruleKey": "rule_agiljflw",
+          "ruleName": "计算担保费入账金额",
+          "status": 1
+        },
+        {
+          "action": "//保1剩余金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyInLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].subIncomeAdjustAmountInfoBo.WARRANTY_FEE_IN.postLeftValue, 0)\n//保1入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyInIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyInLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)\n\n//保费入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount =\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyInLeftAmount\n//保费入账金额\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount = \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyInIncomeAmount",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialSubComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE_IN)\nand !INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialSubComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE_OUT)",
+          "ruleKey": "rule_fcmtempp",
+          "ruleName": "计算担保费1入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_gkdxkjrr",
+      "rulesetName": "计算担保费",
+      "status": 1
+    }
+  ]
+}

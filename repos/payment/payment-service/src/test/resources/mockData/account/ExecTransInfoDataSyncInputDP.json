@@ -1,0 +1,42 @@
+{
+  "accountInfoDo": {
+    "accountId": "100_1221_4",
+    "accountNo": "1003707146",
+    "accountStatus": "0",
+    "accountType": "PAY_CHANNEL",
+    "bankType": "BAIDUFULLCARDPAY",
+    "bankTypeName": "百度支付",
+    "createdAt": 1703128134000,
+    "id": 9,
+    "openDate": 1703128033000,
+    "updatedAt": 1703128134000
+  },
+  "bizDate": 1703001600000,
+  "currentPage": 1,
+  "dataSourceConfig": {
+    "dataFormat": "json",
+    "dpConfig": [
+      {
+        "sqlContent": "select biz_code as digest, count(1) as sumNum, sum(amount) as sumAmt, 'BORROW' as loan_type from ods_pdw_loan.ods_pdw_loan_dspaymentali_payment_payment_trans_df where ds = '${yesterdayYMD}' and third_party_merch_day = '${yesterdayY_M_D}' and trans_type = 'MERCH_PAY' and result = 'SUCCESS' and third_party_merch_id = '${merchId}' and third_party_channel = '${payChannel}' group by biz_code;"
+      },
+      {
+        "sqlContent": "select '商户总交易款' as digest, count(1) as sumNum, sum(amount) as sumAmt, 'LOAN' as loan_type from ods_pdw_loan.ods_pdw_loan_dspaymentali_payment_payment_trans_df where ds = '${yesterdayYMD}' and third_party_merch_day = '${yesterdayY_M_D}' and trans_type = 'USER_PAY' and result = 'SUCCESS' and third_party_merch_id = '${merchId}' and third_party_channel = '${payChannel}';"
+      }
+    ],
+    "getMethod": "DP"
+  },
+  "pageSize": 1000,
+  "taskDo": {
+    "extJson": {
+      "accountId": "100_1221_4",
+      "bizDate": 1703001600000,
+      "exeCount": 1
+    },
+    "id": 323,
+    "taskDesc": "账户交易信息同步",
+    "taskName": "账户交易信息同步",
+    "taskNo": "100_1221_4_20231220",
+    "taskStatus": "INIT",
+    "taskType": "ACCOUNT_TRANS_INFO_SYNC"
+  }
+}

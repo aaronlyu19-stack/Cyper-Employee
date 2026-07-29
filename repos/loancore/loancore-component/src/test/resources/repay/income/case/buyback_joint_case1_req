@@ -1,0 +1,35 @@
+{
+    "repayDeductList": [
+        {
+            "deductAmount": 100400,
+            "deductBizSerialNo": "90241108000000000020021",
+            "deductChannel": "BAOFOOPAY",
+            "deductMerchantNo": "102004919",
+            "deductShareAmount": 243,
+            "deductSuccessTime": 1731055671000,
+            "deductWayEnum": "THIRD_PAY_DEDUCT",
+            "order": 1
+        }
+    ],
+    "repayLoanList": [
+        {
+            "billNo": "XDCH202506027000005",
+            "repayTermList": [
+                {
+                    "repaySceneEnum": "OVERDUE_REPAY",
+                    "termId": "XDCH2025060270000050301"
+                },
+                {
+                    "repaySceneEnum": "EARLY_SETTLE",
+                    "termId": "XDCH2025060270000050302"
+                }
+            ]
+        }
+    ],
+    "loanEventEnum":"REPAY_COMPENSATE",
+    "repayDay": "2025-07-30",
+    "deductType": "COMPENSATION_REPAY",
+    "compensate":"Y",
+    "repaySerialNo": "sxt1d96-4c5a-4738-a68f-8b3171a7942f",
+    "uid": "dedc81e6-7118-4b22-82cc-bb5c5ba08ed5"
+}

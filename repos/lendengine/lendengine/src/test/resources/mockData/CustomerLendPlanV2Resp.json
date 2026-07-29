@@ -1,0 +1,175 @@
+{
+  "maxLendAmount": 5000000,
+  "minLendAmount": 50000,
+  "processRepayTypes": [
+    {
+      "cornerMark": "",
+      "defaultRepay": false,
+      "enable": true,
+      "priority": 0,
+      "remark": "提前还款正常计息,综合年化成本{nominalCost}",
+      "repayTypCode": "PLAN_REPAY",
+      "repayTypName": "分期还款",
+      "stageBoV3List": [
+        {
+          "cornerMark": "推荐",
+          "defaultStage": false,
+          "enable": false,
+          "max": 5000000,
+          "min": 50000,
+          "priority": 1,
+          "recommendRemark": "借款期限越长，还款压力越小",
+          "stage": 12
+        },
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": false,
+          "max": 5000000,
+          "min": 2000000,
+          "priority": 3,
+          "recommendRemark": "",
+          "stage": 6
+        },
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": false,
+          "max": 2600000,
+          "min": 50000,
+          "priority": 2,
+          "recommendRemark": "3期单笔最高可借26000",
+          "stage": 3
+        }
+      ]
+    }
+  ],
+  "processSupportStages": [
+    {
+      "cornerMark": "推荐",
+      "defaultStage": false,
+      "enable": false,
+      "max": 5000000,
+      "min": 50000,
+      "priority": 1,
+      "recommendRemark": "借款期限越长，还款压力越小",
+      "stage": 12
+    },
+    {
+      "cornerMark": "",
+      "defaultStage": false,
+      "enable": false,
+      "max": 2600000,
+      "min": 50000,
+      "priority": 2,
+      "recommendRemark": "3期单笔最高可借26000",
+      "stage": 3
+    },
+    {
+      "cornerMark": "",
+      "defaultStage": false,
+      "enable": false,
+      "max": 5000000,
+      "min": 50000,
+      "priority": 3,
+      "recommendRemark": "",
+      "stage": 6
+    }
+  ],
+  "sourceLoanPlanResp": {
+    "loanPlan": [
+      {
+        "cornerMark": "",
+        "optionalPeriodList": [
+        ],
+        "priority": 0,
+        "productCd": "CASH",
+        "recommendedPeriodList": [
+          {
+            "cornerMark": "",
+            "loanAmountLimitMax": 2600000,
+            "loanAmountLimitMin": 50000,
+            "pattern": 1,
+            "periodCode": 3,
+            "periodName": "三期",
+            "preferredMethod": "推荐",
+            "priority": 2,
+            "recommendRemark": "3期单笔最高可借26000"
+          },
+          {
+            "cornerMark": "",
+            "loanAmountLimitMax": 5000000,
+            "loanAmountLimitMin": 50000,
+            "pattern": 1,
+            "periodCode": 6,
+            "periodName": "六期",
+            "preferredMethod": "推荐",
+            "priority": 3,
+            "recommendRemark": ""
+          },
+          {
+            "cornerMark": "推荐",
+            "loanAmountLimitMax": 5000000,
+            "loanAmountLimitMin": 50000,
+            "pattern": 1,
+            "periodCode": 12,
+            "periodName": "十二期",
+            "preferredMethod": "推荐",
+            "priority": 1,
+            "recommendRemark": "借款期限越长，还款压力越小"
+          }
+        ],
+        "remark": "提前还款正常计息,综合年化成本{nominalCost}",
+        "repaymentMethodCode": "PLAN_REPAY",
+        "repaymentMethodName": "分期还款"
+      }
+    ]
+  },
+  "sourceRepaymentMethodRespList": [
+    {
+      "cornerMark": "",
+      "optionalPeriodList": [
+      ],
+      "priority": 0,
+      "productCd": "CASH",
+      "recommendedPeriodList": [
+        {
+          "cornerMark": "推荐",
+          "loanAmountLimitMax": 5000000,
+          "loanAmountLimitMin": 50000,
+          "pattern": 1,
+          "periodCode": 12,
+          "periodName": "十二期",
+          "preferredMethod": "推荐",
+          "priority": 1,
+          "recommendRemark": "借款期限越长，还款压力越小"
+        },
+        {
+          "cornerMark": "",
+          "loanAmountLimitMax": 2600000,
+          "loanAmountLimitMin": 50000,
+          "pattern": 1,
+          "periodCode": 3,
+          "periodName": "三期",
+          "preferredMethod": "推荐",
+          "priority": 2,
+          "recommendRemark": "3期单笔最高可借26000"
+        },
+        {
+          "cornerMark": "",
+          "loanAmountLimitMax": 5000000,
+          "loanAmountLimitMin": 50000,
+          "pattern": 1,
+          "periodCode": 6,
+          "periodName": "六期",
+          "preferredMethod": "推荐",
+          "priority": 3,
+          "recommendRemark": ""
+        }
+      ],
+      "remark": "提前还款正常计息,综合年化成本{nominalCost}",
+      "repaymentMethodCode": "PLAN_REPAY",
+      "repaymentMethodName": "分期还款"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "extraInfo": {
+    "trialMode": ""
+  },
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202208061150587",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2022080611505870300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2022080611505870301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2022080611505870302"
+        }
+      ],
+      "uid": "b214c6cf-6b4c-45fa-9485-85f3cf53b891"
+    }
+  ],
+  "repayAmount": 10000,
+  "repayDate": "2022-08-09",
+  "repayTrialConfigsMap": {
+    "CH202208061150587": {
+      "allowCouponComponents": [],
+      "couponEffectiveType": "",
+      "incomeOrder": [
+        {
+          "element": "FEE",
+          "order": 0
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 3
+        },
+        {
+          "element": "INTEREST",
+          "order": 4
+        },
+        {
+          "element": "PRINCIPAL",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.065,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "coupExtList": [
+        {
+          "coupWarrantyRatio": 0,
+          "stageNo": 1,
+          "coupFeeRatio": 0
+        },
+        {
+          "coupWarrantyRatio": 0,
+          "stageNo": 2,
+          "coupFeeRatio": 0
+        },
+        {
+          "coupWarrantyRatio": 0,
+          "stageNo": 3,
+          "coupFeeRatio": 0
+        }
+      ],
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "endStage": 9,
+            "percent": 0,
+            "startStage": 1
+          },
+          {
+            "endStage": 24,
+            "percent": 0,
+            "startStage": 10
+          }
+        ]
+      }
+    }
+  },
+  "trialDeducts": [
+  ],
+  "trialType": "BY_ORDER"
+}

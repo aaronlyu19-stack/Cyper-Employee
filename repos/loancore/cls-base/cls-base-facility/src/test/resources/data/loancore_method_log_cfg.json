@@ -1,0 +1,33 @@
+{
+  "cn.sunline.cls.base.facility.aspect.methodlog.MethodLogAspectTest.tnqOrder": {
+    "inputLogFields": [
+      "uid",
+      "billNoList"
+    ],
+    "outputLogFields": [
+      "orderList",
+      "billNo",
+      "repayInfo"
+    ]
+  },
+  "cn.sunline.cls.base.facility.aspect.methodlog.MethodLogAspectTest.tnqBill": {
+    "inputLogFields": [
+      "billNos",
+      "uid"
+    ],
+    "outputLogFields": [
+      "loanList",
+      "billNo"
+    ]
+  },
+  "cn.sunline.cls.base.facility.aspect.methodlog.MethodLogAspectTest.tnqContract": {
+    "inputLogFields": [
+      "billNos",
+      "uid"
+    ],
+    "outputLogFields": [
+      "contrList",
+      "loanList"
+    ]
+  }
+}

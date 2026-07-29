@@ -1,0 +1,37 @@
+@startuml
+
+title 扣款请求
+
+actor 上游应用
+
+上游应用 -> payment : 扣款请求
+activate payment
+
+payment -> card : 获取详细卡信息
+
+|||
+
+note over payment
+ 根据条件生成可用
+ 的支付渠道列表
+end note
+
+note over payment
+ 新建pipeline
+ 并根据第一个
+ 支付渠道创建
+ 子pipeline
+end note
+
+|||
+
+payment -> paygw : 调用支付渠道发起扣款
+
+paygw -> 支付渠道 : 实际扣款请求
+
+|||
+
+上游应用 <-- payment : 扣款处理中
+deactivate payment
+
+@enduml

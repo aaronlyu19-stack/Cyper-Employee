@@ -1,0 +1,44 @@
+@startuml
+title:设定默认卡
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant productbase
+participant bankgateway
+participant loan
+participant card
+app -> hbloandeal: 绑定信用卡（/card/setDefaultCard）
+hbloandeal -> hbapplycollector: 获取用户信息及审核状态
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户审核状态(/user/info/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> hbloandeal: 判断用户是否过审，若未过审不可设定默认卡
+hbloandeal -> card: 获取当前卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回当前卡信息(/cards/{cardId})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> productbase: 进行默认卡动码验证
+activate hbloandeal
+activate productbase
+hbloandeal <- productbase: 进行默认卡动码验证(/vcode/valid)
+deactivate hbloandeal
+deactivate productbase
+hbloandeal <- bankgateway: 若资方支持独立设定还卡
+activate hbloandeal
+activate bankgateway
+hbloandeal <- bankgateway: 进行默认卡设定(/setDefaultCard)
+deactivate hbloandeal
+deactivate bankgateway
+hbloandeal <- loan: 若资方不支持独立设定还卡，设定还呗默认卡
+activate hbloandeal
+activate loan
+hbloandeal <- loan: 进行默认卡设定(/card/setDefaultCard)
+deactivate hbloandeal
+deactivate loan
+app <- hbloandeal: 设定成功
+
+@enduml

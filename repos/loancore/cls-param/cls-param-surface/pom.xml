@@ -1,0 +1,60 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.param</groupId>
+		<artifactId>cls-param</artifactId>
+		<relativePath>..</relativePath>
+		<version>1.0.0.RELEASE</version>
+	</parent>
+	<artifactId>cls-param-surface</artifactId>
+	<name>cls-param-surface</name>
+
+	<dependencies>
+		<!-- 本项目模块依赖 -->
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-service</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-definition</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-surface-api</artifactId>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<archive>
+						<manifest>
+							<useUniqueVersions>false</useUniqueVersions>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>${project.artifactId}-dependency/</classpathPrefix>
+							<mainClass>cn.sunline.common.spring.ServiceDaemon</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<configuration>
+					<includeScope>runtime</includeScope>
+					<useBaseVersion>true</useBaseVersion>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

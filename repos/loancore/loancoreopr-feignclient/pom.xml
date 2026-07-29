@@ -1,0 +1,43 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls</groupId>
+		<artifactId>cls-parent</artifactId>
+		<version>1.0.0.RELEASE</version>
+	</parent>
+	<groupId>cn.caijiajia</groupId>
+	<artifactId>loancoreopr-feignclient</artifactId>
+
+
+	<dependencies>
+		<!-- rpc依赖 -->
+		<dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-consul-starter</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- <dependency> -->
+		<!-- <groupId>cn.sunline.cls.own</groupId> -->
+		<!-- <artifactId>cls-own-service-api</artifactId> -->
+		<!-- </dependency> -->
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-definition</artifactId>
+		</dependency>
+	</dependencies>
+	<version>${project.release.version}</version>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>cobertura-maven-plugin</artifactId>
+				<version>2.7</version>
+				<configuration>
+					<skip>true</skip>
+					<check/>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

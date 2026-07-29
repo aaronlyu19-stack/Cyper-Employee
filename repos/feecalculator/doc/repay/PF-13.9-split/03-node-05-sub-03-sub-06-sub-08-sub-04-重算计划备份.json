@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_sjidbaoy",
+  "nodeName": "重算计划备份",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_sjidbaoy",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_svowghhq",
+          "ruleName": "重算分期备份清空",
+          "status": 1
+        },
+        {
+          "action": "//剩余未还金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Append(freePayTrialPlans with {\n\t\tprincipal = trialPlan.principal,\n\t\tinterest = trialPlan.interest,\n\t\tstageNo = trialPlan.stageNo,\n\t\trepaymentDate = trialPlan.repaymentDate\n\t}\n)",
+          "condition": "from trialPlan in OUTPUT.LEND.trialPlans",
+          "ruleKey": "rule_unepkojt",
+          "ruleName": "重算计划备份",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_citaogfh",
+      "rulesetName": "重算计划备份",
+      "status": 1
+    }
+  ]
+}

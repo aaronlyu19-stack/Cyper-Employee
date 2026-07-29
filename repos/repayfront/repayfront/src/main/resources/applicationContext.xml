@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <import resource="applicationContext-trade-logmonitor.xml"/>
+    <rabbit:fanout-exchange name="repayfront.exchange.repayAuditMonitor"/>
+    <rabbit:fanout-exchange name="repayfront.exchange.repayAuditResult"/>
+
+    <!-- 审核策略变更BPM审批 -->
+    <cjjrabbit:queue name="repayfront.queue.bpm.auditPolicyUpdate.accepted"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.auditPolicyUpdate.accepted"
+                            pattern="repayfront_audit_policy_update.STATUS_APPROVED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="repayfront.queue.bpm.auditPolicyUpdate.rejected"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.auditPolicyUpdate.rejected"
+                            pattern="repayfront_audit_policy_update.STATUS_REJECTED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="repayfront.queue.bpm.auditPolicyUpdate.expired"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.auditPolicyUpdate.expired"
+                            pattern="repayfront_audit_policy_update.STATUS_EXPIRED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- 还款提前结清BPM审批 -->
+    <cjjrabbit:queue name="repayfront.queue.bpm.repayAuditSubmit.accepted"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.repayAuditSubmit.accepted"
+                            pattern="repayfront_repay_audit_submit.STATUS_APPROVED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="repayfront.queue.bpm.repayAuditSubmit.rejected"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.repayAuditSubmit.rejected"
+                            pattern="repayfront_repay_audit_submit.STATUS_REJECTED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="repayfront.queue.bpm.repayAuditSubmit.expired"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder">
+        <rabbit:bindings>
+            <rabbit:binding queue="repayfront.queue.bpm.repayAuditSubmit.expired"
+                            pattern="repayfront_repay_audit_submit.STATUS_EXPIRED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- 消费老集群的消息 -->
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="auditPolicyUpdateConsumer" queues="repayfront.queue.bpm.auditPolicyUpdate.accepted"
+                            method="accepted"/>
+        <cjjrabbit:listener ref="auditPolicyUpdateConsumer" queues="repayfront.queue.bpm.auditPolicyUpdate.rejected"
+                            method="rejected"/>
+        <cjjrabbit:listener ref="auditPolicyUpdateConsumer" queues="repayfront.queue.bpm.auditPolicyUpdate.expired"
+                            method="expired"/>
+        <cjjrabbit:listener ref="repayAuditSubmitConsumer" queues="repayfront.queue.bpm.repayAuditSubmit.accepted"
+                            method="accepted"/>
+        <cjjrabbit:listener ref="repayAuditSubmitConsumer" queues="repayfront.queue.bpm.repayAuditSubmit.rejected"
+                            method="rejected"/>
+        <cjjrabbit:listener ref="repayAuditSubmitConsumer" queues="repayfront.queue.bpm.repayAuditSubmit.expired"
+                            method="expired"/>
+    </cjjrabbit:listener-container>
+
+    <bean id="taskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor" lazy-init="true">
+        <property name="corePoolSize" value="50"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$AbortPolicy"/>
+        </property>
+    </bean>
+
+    <!-- 执行或重试线程池 需要应用方根据自己实际业务数量灵活配置-->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${repayfront.threadPoll.bizflow.corePoolSize}"/>
+        <property name="maxPoolSize" value="${repayfront.threadPoll.bizflow.maxPoolSize}"/>
+        <property name="queueCapacity" value="${repayfront.threadPoll.bizflow.queueCapacity}"/>
+        <property name="keepAliveSeconds" value="${repayfront.threadPoll.bizflow.keepAliveSeconds}"/>
+    </bean>
+
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="repayfront"/>
+    </bean>
+</beans>

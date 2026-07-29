@@ -1,0 +1,1 @@
+package cn.caijiajia.fundcore.service.fundcore.repay.RepayTrial;import cn.caijiajia.bankgateway.common.req.CommonRepayTrialReq;import cn.caijiajia.bankgateway.common.resp.CommonRepayTrialResp;public interface DefaultRepayTrialService {    CommonRepayTrialResp getPaymentQuery(CommonRepayTrialReq commonRepayTrialReq);}

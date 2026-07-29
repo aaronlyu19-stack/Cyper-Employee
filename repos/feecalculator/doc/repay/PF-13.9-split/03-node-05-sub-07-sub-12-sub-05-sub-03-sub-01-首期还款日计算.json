@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ipygfiqr",
+  "nodeName": "首期还款日计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ipygfiqr",
+      "ruleList": [
+        {
+          "action": "firstBillRepayDay = withDayOfDate(INNER.LEND_TRIAL.lendDate,INPUT.LEND.accountConfigs.repayDay)",
+          "condition": "getDayOfDate(INNER.LEND_TRIAL.lendDate) < INPUT.LEND.accountConfigs.outAccountDay",
+          "ruleKey": "rule_mxbtbnxw",
+          "ruleName": "当月账单日前（还款日为当月）",
+          "status": 1
+        },
+        {
+          "action": "firstBillRepayDay = withDayOfDate(INNER.LEND_TRIAL.lendDate,INPUT.LEND.accountConfigs.repayDay).AddMonths(1);",
+          "condition": "getDayOfDate(INNER.LEND_TRIAL.lendDate) >= INPUT.LEND.accountConfigs.outAccountDay",
+          "ruleKey": "rule_cuugrzqo",
+          "ruleName": "当月账单日后（还款日为下月）",
+          "status": 1
+        },
+        {
+          "action": "firstBillRepayDay = firstBillRepayDay.AddMonths(1);",
+          "condition": "INPUT.LEND.accountConfigs.outAccountDay > INPUT.LEND.accountConfigs.repayDay",
+          "ruleKey": "rule_xwkbojco",
+          "ruleName": "还款日在出账日前(跨月，需再加一个月)",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_dcliqpgc",
+      "rulesetName": "首期还款日计算",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_bhqlttzf",
+  "nodeName": "IRR按日计息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_bhqlttzf",
+      "ruleList": [
+        {
+          "action": "from coup in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponPlanList\nwhere coup.stageNo == 1\nupdate {\n\tcoup.FEE.couponValue = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleFee)\n\tcoup.WARRANTY_FEE.couponValue = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustWarranty, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarranty)\n\tcoup.WARRANTY_FEE_IN.couponValue = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarrantyIn\n\tcoup.WARRANTY_FEE_OUT.couponValue = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarrantyOut\n}",
+          "condition": "true",
+          "ruleKey": "rule_lawyzowa",
+          "ruleName": "调整金额赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_yyhqzkku",
+      "rulesetName": "调整金额计算",
+      "status": 1
+    }
+  ]
+}

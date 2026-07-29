@@ -1,0 +1,52 @@
+{
+  "orderList": [{
+    "orderNo": "CH202101221062951",
+    "repayStagePlanList": [{
+      "stageNo": 3,
+      "stagePlanNo": "CH2021012210629510302"
+    }],
+    "uid": "ae684f6a-f8aa-4bc0-897e-9ffd387ffb09"
+  }],
+  "repayAmount": 846066,
+  "repayDate": 1618906232609,
+  "repayTrialConfigsMap": {
+    "CH202101221062951": {
+      "allowCouponComponents": [],
+      "incomeOrder": [{
+        "element": "PRINCIPAL",
+        "order": 0
+      }, {
+        "element": "FEE",
+        "order": 1
+      }, {
+        "element": "EARLY_SETTLE_FEE",
+        "order": 2
+      }, {
+        "element": "WARRANTY_FEE",
+        "order": 3
+      }, {
+        "element": "LATE_FEE",
+        "order": 4
+      }, {
+        "element": "INTEREST",
+        "order": 5
+      }],
+      "capitalIrr": 0.07000000,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.359900000000000,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [{
+    "bizSerial": "0c8c2a59-3a2a-46a7-abca-288ca774e2cd",
+    "order": 1,
+    "trialAmount": 500000,
+    "trialComponents": ["PRINCIPAL", "FEE", "EARLY_SETTLE_FEE", "WARRANTY_FEE", "INTEREST", "LATE_FEE", "COMPOUND_INTEREST"]
+  }, {
+    "bizSerial": "d8741e24-0251-43cd-b641-3dda161cdde0",
+    "order": 2,
+    "trialAmount": 346066,
+    "trialComponents": ["PRINCIPAL", "FEE", "EARLY_SETTLE_FEE", "WARRANTY_FEE", "INTEREST", "LATE_FEE", "COMPOUND_INTEREST"]
+  }],
+  "trialType": "BY_AMOUNT"
+}

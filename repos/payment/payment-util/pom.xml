@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>payment-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>payment-util</artifactId>
+    <version>${project.release.version}</version>
+
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/payment/util/FieldCompareUtil.java,
+            src/main/java/cn/caijiajia/payment/util/FieldHandler.java,
+            src/main/java/cn/caijiajia/payment/util/MD5.java,
+            src/main/java/cn/caijiajia/payment/util/PayLog.java,
+            src/main/java/cn/caijiajia/payment/util/SignUtil.java,
+            src/main/java/cn/caijiajia/payment/util/AmountUtil.java,
+            src/main/java/cn/caijiajia/payment/util/**,
+        </sonar.exclusions>
+    </properties>
+
+    <dependencies>
+        <!-- 一方库 -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-domain</artifactId>
+        </dependency>
+
+        <!-- 二方库 -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>aws-service-s3-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>aliyun-service-s3-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-util-boot-enum</artifactId>
+        </dependency>
+
+        <!-- 三方库 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+        </dependency>
+        <!--工具类-->
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.modelmapper</groupId>
+            <artifactId>modelmapper</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.pagehelper</groupId>
+            <artifactId>pagehelper</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<beans default-lazy-init="false"
+	xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:batch="http://www.springframework.org/schema/batch" xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+
+		http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd">
+
+
+	<!-- 导入步骤定义 -->
+	<!-- 批量步骤模版，目前用于定义一组listener -->
+	<batch:step id="stepTemplate" abstract="true">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+			<batch:listener>
+				<bean class="cn.sunline.batch.DebugSupportListener" />
+			</batch:listener>
+			<batch:listener>
+				<bean class="cn.sunline.cls.base.batch.listener.BatchStepOrgInit" />
+			</batch:listener>
+		</batch:listeners>
+	</batch:step>
+
+	<!-- 用于支持并发批量的线程池 -->
+	<task:executor id="asyncTaskExecutor" pool-size="#{env['batchTaskPoolSize'] ?: 16}" />
+
+	<batch:job id="clsTrustJob">
+		<batch:listeners>
+			<batch:listener ref="batchStatusListener" />
+		</batch:listeners>
+		<batch:validator>
+			<bean class="cn.sunline.acm.service.sdk.BatchDateJobParametersValidator" />
+		</batch:validator>
+		<!-- 等待作业 -->
+		<batch:step parent="stepTemplate" id="tr0000" next="tr3001"> <batch:tasklet 
+			ref="t0000DailyJobWait"></batch:tasklet> </batch:step> 
+		<!-- 核算数据 -->
+		<batch:step parent="stepTemplate" id="tr3001" next="tr3002">
+			<batch:tasklet>
+				<batch:chunk reader="r3001SynLoan" processor="p3001SynLoan" writer="w3001SynLoan" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		<batch:step parent="stepTemplate" id="tr3002" next="tr3003">
+			<batch:tasklet>
+				<batch:chunk reader="r3002SynTxn" processor="p3002SynTxn" writer="w3002SynTxn" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		<batch:step parent="stepTemplate" id="tr3003" next="tr3004">
+			<batch:tasklet>
+				<batch:chunk reader="r3003SynTerm" processor="p3003SynTerm" writer="w3003SynTerm" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		<batch:step parent="stepTemplate" id="tr3004" next="tr3005">
+			<batch:tasklet>
+				<batch:chunk reader="r3004SynOvdTerm" processor="p3004SynOvdTerm" writer="w3004SynOvdTerm" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		<batch:step parent="stepTemplate" id="tr3005" next="tr3006">
+			<batch:tasklet>
+				<batch:chunk reader="r3005SynTermFee" processor="p3005SynTermFee" writer="w3005SynTermFee" commit-interval="100" />
+			</batch:tasklet>
+		</batch:step>
+		<!-- 合并文件 -->
+		<batch:step parent="stepTemplate" id="tr3006">
+			<batch:tasklet ref="t3010fileMerger" />
+		</batch:step>
+	</batch:job>
+</beans>
+

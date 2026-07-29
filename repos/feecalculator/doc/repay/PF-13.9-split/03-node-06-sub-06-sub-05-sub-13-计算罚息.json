@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_oavnwzah",
+  "nodeName": "计算罚息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_oavnwzah",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount = \nMax(ToInteger(interestIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestAdjustAmount = \nToInteger(interestAdjustAmt)",
+          "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet interestIncomeAmt = freePlan.deductFreePaycomponentMap.INTEREST.repayAmount - freePlan.deductFreePaycomponentMap.INTEREST.deductAmount\nlet interestAdjustAmt = freePlan.deductFreePaycomponentMap.INTEREST.adjustAmount",
+          "ruleKey": "rule_qdhgitwq",
+          "ruleName": "计算罚息剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interesIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.interestLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.INTEREST)",
+          "ruleKey": "rule_jhjnjaoc",
+          "ruleName": "计算罚息入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_koiwjlfm",
+      "rulesetName": "计算罚息",
+      "status": 1
+    }
+  ]
+}

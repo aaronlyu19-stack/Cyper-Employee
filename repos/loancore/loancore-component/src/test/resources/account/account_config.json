@@ -1,0 +1,49 @@
+[{
+  "accountConfig": {
+    "accountId": "CASH",
+    "accountName": "小额信用现金账户",
+    "loanPrincipalLimit": 100000000,
+    "loanIntRateUpperLimit": 0.1199,
+    "loanIntRateLowerLimit": 0.0899,
+    "loanYearLimit": 3,
+    "loanTermLimit": 36
+  },
+  "accountMappingList": [{
+    "accountId": "CASH",
+    "productCd": "CASH",
+    "assetId": "FZXD_GM",
+    "channel": "SHHB"
+  }]
+}, {
+  "accountConfig": {
+    "accountId": "ENJOY_PAY",
+    "accountName": "小额信用消费账户",
+    "loanPrincipalLimit": 100000000,
+    "loanIntRateUpperLimit": 0.1199,
+    "loanIntRateLowerLimit": 0.0899,
+    "loanYearLimit": 3,
+    "loanTermLimit": 36
+  },
+  "accountMappingList": [{
+    "accountId": "ENJOY_PAY",
+    "productCd": "ENJOY_PAY",
+    "assetId": "FZXD_GM",
+    "channel": "SHHB"
+  }]
+}, {
+  "accountConfig": {
+    "accountId": "API_CREDIT_GUARANTEE",
+    "accountName": "小额信用借款担保账户",
+    "loanPrincipalLimit": 100000000,
+    "loanIntRateUpperLimit": 0.3599,
+    "loanIntRateLowerLimit": 0.1199,
+    "loanYearLimit": 3,
+    "loanTermLimit": 36
+  },
+  "accountMappingList": [{
+    "accountId": "API_CREDIT_GUARANTEE",
+    "productCd": "API_CREDIT_GUARANTEE",
+    "assetId": "ZHX_JSBANK_ANTLM",
+    "channel": "RD_JSYH"
+  }]
+}]

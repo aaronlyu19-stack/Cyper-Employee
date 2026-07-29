@@ -1,0 +1,71 @@
+{
+  "decisionFlowKey": "subFlow_pphwvcco",
+  "lineList": [
+    {
+      "lineKey": "line_xoiofsol",
+      "order": 1,
+      "sourceNodeKey": "node_tntmhfee",
+      "targetNodeKey": "node_jxcnfqau"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd != \"Y\" or\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle != \"N\"",
+      "lineKey": "line_tdbtuqxv",
+      "order": 1,
+      "sourceNodeKey": "node_jxcnfqau",
+      "targetNodeKey": "node_kukkihey"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayFreeIntInd == \"Y\" \n&& INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].retrieveAfterAdvSettle == \"N\"",
+      "lineKey": "line_jdcbbolr",
+      "order": 2,
+      "sourceNodeKey": "node_jxcnfqau",
+      "targetNodeKey": "node_stwmprkf"
+    },
+    {
+      "lineKey": "line_qudccwgm",
+      "order": 1,
+      "sourceNodeKey": "node_kukkihey",
+      "targetNodeKey": "node_vmkybmck"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].subComponentType.Count() == 0",
+      "lineKey": "line_belpbpis",
+      "order": 1,
+      "sourceNodeKey": "node_vmkybmck",
+      "targetNodeKey": "node_lbrsbvrn"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].subComponentType.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+      "lineKey": "line_bglupfwb",
+      "order": 2,
+      "sourceNodeKey": "node_vmkybmck",
+      "targetNodeKey": "node_ebgvnqma"
+    },
+    {
+      "lineKey": "line_jiucljge",
+      "order": 1,
+      "sourceNodeKey": "node_ebgvnqma",
+      "targetNodeKey": "node_lbrsbvrn"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+      "lineKey": "line_fbmzyvqf",
+      "order": 1,
+      "sourceNodeKey": "node_stwmprkf",
+      "targetNodeKey": "node_szdntbyz"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo > 1",
+      "lineKey": "line_bbfzizgp",
+      "order": 2,
+      "sourceNodeKey": "node_stwmprkf",
+      "targetNodeKey": "node_kukkihey"
+    },
+    {
+      "lineKey": "line_obkhpkih",
+      "order": 1,
+      "sourceNodeKey": "node_szdntbyz",
+      "targetNodeKey": "node_vmkybmck"
+    }
+  ]
+}

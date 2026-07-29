@@ -1,0 +1,39 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_nnnpcmsd",
+  "nodeName": "扣款单分期初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nnnpcmsd",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList.Append(deducteRepayPlanList with {\n    orderNo = plan.orderNo,\n    stagePlanNo = plan.stagePlanNo,\n    stageNo = plan.stageNo,\n    stmtNo = plan.stmtNo,\n    repaymentDate = plan.repaymentDate,\n    repayTxnModel = order.repayTxnModel,\n    strategyEnum = order.strategyEnum\n})",
+          "condition": "from plan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nfrom order in INNER.REPAY_EARLYSETTLE.orderInfo\nwhere order.orderNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].orderNo",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_utxfrnzd",
+          "ruleName": "扣款单分期初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.strategyEnum = deduct.strategyEnum;\nINNER.REPAY_DEDUCT.repayTxnModel = deduct.repayTxnModel;",
+          "condition": "from deduct in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere deduct.orderNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].orderNo",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_vgmnefzb",
+          "ruleName": "入账策略获取",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_yonvxfmw",
+      "rulesetName": "入账策略初始化",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+
+
+@startuml
+title 合并付款
+actor 上游
+activate payment
+activate sparkling
+activate paygw
+activate redis
+activate DB
+
+上游 -> payment: 代付申请，bizCode
+payment -> DB: APPLY
+payment -> DB: APPLY--->PREPARE，bizflow开始执行
+上游 <-- payment: 代付结果
+
+== MERGE-合并 ==
+payment -> sparkling: 付款策略，入参:
+payment <-- sparkling: 出参: MERGE（合并）, 不需要输出渠道因为真实付款时渠道可能会变
+payment -> DB: 合并打标：PREPARE--->PREPARE_MERGE
+payment -> redis: 指标计算
+
+== MERGE_PAY-合并出款 ==
+payment -> sparkling: 付款策略，入参:
+payment <-- sparkling: 付款: MERGE_PAY（合并出款）
+payment -> DB: 合并打标：PREPARE--->PREPARE_MERGE
+payment -> DB: 出款交易抢占：PREPARE_MERGE--->UNKNOWN, merch_serial, third_party_channel: 批量 update
+payment -> paygw: 付款申请
+payment -> redis: 指标计算
+
+== 出款补偿job-trigger：bizCode维度==
+payment -> payment: cron
+payment -> DB: 查询待出款交易：PREPARE_MERGE, bizCode, 收款账号, created_at
+payment -> DB: 出款交易抢占：PREPARE_MERGE--->UNKNOWN, merch_serial, third_party_channel: 批量 update
+payment -> paygw: 付款申请
+payment -> redis: 指标计算
+@enduml

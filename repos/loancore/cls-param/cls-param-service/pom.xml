@@ -1,0 +1,109 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.param</groupId>
+		<artifactId>cls-param</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-param-service</artifactId>
+	<name>cls-param-service － cls参数服务</name>
+
+	<dependencies>
+		<!-- 本项目模块 -->
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-infrastructure</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-service-api</artifactId>
+		</dependency>
+        <dependency>
+            <groupId>cn.sunline.cls.param</groupId>
+            <artifactId>cls-param-facility</artifactId>
+        </dependency>
+        <dependency>
+        	<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-surface</artifactId>
+        </dependency>
+        <dependency>
+        	<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-surface-api</artifactId>
+        </dependency>
+		<!-- rpc依赖 -->
+		<!-- <dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-eureka</artifactId>
+			<optional>true</optional>
+		</dependency> -->
+		<dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-consul-starter</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- 字典和业务日期服务 -->
+		<dependency>
+			<groupId>cn.sunline.acm</groupId>
+			<artifactId>acm-service-sdk</artifactId>
+		</dependency>
+		<!-- 独立运行的daemon进程需要依赖 -->
+		<dependency>
+			<groupId>commons-daemon</groupId>
+			<artifactId>commons-daemon</artifactId>
+			<optional>true</optional>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- 数据库连接池和驱动 -->
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>druid</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <optional>true</optional>
+            <scope>runtime</scope>
+		</dependency>
+		<!-- xml解析 -->
+		<dependency>
+			<groupId>com.thoughtworks.xstream</groupId>
+			<artifactId>xstream</artifactId>
+		</dependency>
+		
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<archive>
+						<manifest>
+							<useUniqueVersions>false</useUniqueVersions>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>${project.artifactId}-dependency/</classpathPrefix>
+							<mainClass>cn.sunline.common.spring.ServiceDaemon</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<configuration>
+					<includeScope>runtime</includeScope>
+					<useBaseVersion>true</useBaseVersion>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

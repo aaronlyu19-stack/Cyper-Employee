@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserSuffixNewLogicMapper">
+
+    <select id="findByMobileAndStatusIsNull" resultType="cn.caijiajia.user.domain.User">
+        select u.uid,u.status,u.updated_at as updatedAt from user_suffix u
+        left join user_extend_info e on u.uid = e.uid
+        where ( u.mobile like concat(#{mobile,jdbcType=VARCHAR},'\\_%') or u.mobile = #{mobile,jdbcType=VARCHAR} ) and u.status is null
+    </select>
+
+    <select id="findByMobile" resultType="cn.caijiajia.user.domain.User">
+        select u.uid,u.status,u.updated_at as updatedAt ,u.mobile  from user_suffix u
+        left join user_extend_info e on u.uid = e.uid
+        where ( u.mobile like concat(#{mobile,jdbcType=VARCHAR},'\\_%')  or u.mobile = #{mobile,jdbcType=VARCHAR} )
+    </select>
+
+    <select id="findByMobileAndStatusClosed" resultType="cn.caijiajia.user.domain.User">
+        select uid,status,updated_at as updatedAt
+        from user_suffix
+        where ( mobile like concat(#{mobile,jdbcType=VARCHAR},'\\_%') or mobile = #{mobile,jdbcType=VARCHAR} )
+        AND status = 'CLOSED'
+    </select>
+
+    <select id="findByMobileLike" resultType="cn.caijiajia.user.domain.User">
+        select uid,status,updated_at as updatedAt
+        from user_suffix
+        where mobile like concat(#{mobile,jdbcType=VARCHAR},'%')
+    </select>
+</mapper>

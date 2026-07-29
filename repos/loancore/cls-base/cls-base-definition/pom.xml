@@ -1,0 +1,62 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.base</groupId>
+		<artifactId>cls-base</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-base-definition</artifactId>
+	<name>cls-base-definition - definition</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-definition</artifactId>
+		</dependency>
+		<!--日切 -->
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>cutdayengine-common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>flowtrace-starter</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>aliyun-service-oss-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+	</dependencies>
+	<version>${project.release.version}</version>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${jdk.version}</source>
+					<target>${jdk.version}</target>
+					<showDeprecation>true</showDeprecation>
+					<showWarnings>true</showWarnings>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+						<path>
+							<groupId>org.mapstruct</groupId>
+							<artifactId>mapstruct-processor</artifactId>
+							<version>${mapstruct.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

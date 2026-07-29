@@ -1,0 +1,77 @@
+{
+  "assetBank": "HTBANK",
+  "assetProductId": "HTBANK",
+  "maxLend": 88471,
+  "minLend": 50000,
+  "repayTypeList": [
+    {
+      "cornerMark": "",
+      "defaultRepay": true,
+      "enable": true,
+      "priority": 1,
+      "remark": "提前还款正常计息,综合年化成本{nominalCost}",
+      "repayTypCode": "PLAN_REPAY",
+      "repayTypName": "分期还款",
+      "stageBoList": [
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": true,
+          "max": 88471,
+          "min": 50000,
+          "recommendRemark": "3期单笔最高可借26000",
+          "stage": 3
+        },
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": true,
+          "max": 88471,
+          "min": 50000,
+          "recommendRemark": "",
+          "stage": 6
+        },
+        {
+          "cornerMark": "推荐",
+          "defaultStage": true,
+          "enable": true,
+          "max": 88471,
+          "min": 50000,
+          "recommendRemark": "借款期限越长，还款压力越小",
+          "stage": 12
+        }
+      ]
+    }
+  ],
+  "respCode": 200,
+  "stageList": [
+    {
+      "cornerMark": "",
+      "defaultStage": false,
+      "enable": true,
+      "max": 88471,
+      "min": 50000,
+      "recommendRemark": "3期单笔最高可借26000",
+      "stage": 3
+    },
+    {
+      "cornerMark": "",
+      "defaultStage": false,
+      "enable": true,
+      "max": 88471,
+      "min": 50000,
+      "recommendRemark": "",
+      "stage": 6
+    },
+    {
+      "cornerMark": "推荐",
+      "defaultStage": true,
+      "enable": true,
+      "max": 88471,
+      "min": 50000,
+      "recommendRemark": "借款期限越长，还款压力越小",
+      "stage": 12
+    }
+  ],
+  "success": true
+}

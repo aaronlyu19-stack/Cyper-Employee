@@ -1,0 +1,359 @@
+{
+  "customFunctionList": [
+    {
+      "argList": [
+        {
+          "argCode": "aa",
+          "argType": "String",
+          "genericType": ""
+        }
+      ],
+      "code": "function_daedmbas",
+      "description": "",
+      "implementationVo": {
+        "remoteName": "testJsonRpc",
+        "remoteUrl": "http://feecalculator.apps01.ali-bj-sit01.shuheo.net/feecalculator/sparkling",
+        "type": "REMOTE"
+      },
+      "name": "tempRPC",
+      "returnGenericType": "",
+      "returnType": "String"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "trialReq",
+          "argType": "Object",
+          "genericType": "",
+          "objectType": "INNER.LEND_TRIAL"
+        }
+      ],
+      "code": "function_apjpmacn",
+      "description": "",
+      "implementationVo": {
+        "remoteName": "fundCoreLendTrial",
+        "remoteUrl": "http://feecalculator.apps01.ali-bj-sit03.shuheo.net/feecalculator/sparkling",
+        "type": "REMOTE"
+      },
+      "name": "fundCoreTrial",
+      "objectType": "INNER.LEND_TRIAL.bankStagePlans",
+      "returnGenericType": "Object",
+      "returnType": "Array"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "principal",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "monthRate",
+          "argType": "Double",
+          "genericType": ""
+        },
+        {
+          "argCode": "stageTotal",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_kstedytk",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "principal * monthRate * Pow(1+monthRate,stageTotal)/ (Pow(1+monthRate,stageTotal) - 1);",
+        "type": "LOCAL"
+      },
+      "name": "pmt",
+      "returnGenericType": "",
+      "returnType": "Decimal"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "principal",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "annualFeeRate",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "calcFeeDays",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_vdabeptd",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "roundHalfUp(principal * calcFeeDays * annualFeeRate/CONSTANTS.DAYS_OF_YEAY,0);",
+        "type": "LOCAL"
+      },
+      "name": "calcFeeByDays",
+      "returnGenericType": "",
+      "returnType": "Integer"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "principal",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "annualFeeRate",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "calcFeeDays",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_iaqnkgjs",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "roundHalfUp(principal * calcFeeDays * annualFeeRate/CONSTANTS.REPAY_DAYS_OF_YEAY,0);",
+        "type": "LOCAL"
+      },
+      "name": "calcRepayFeeByDays",
+      "returnGenericType": "",
+      "returnType": "Integer"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "calcDate",
+          "argType": "Date",
+          "genericType": ""
+        }
+      ],
+      "code": "function_ibidovcf",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "(calcDate).Day",
+        "type": "LOCAL"
+      },
+      "name": "getDayOfDate",
+      "returnGenericType": "",
+      "returnType": "Integer"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "calcDate",
+          "argType": "Date",
+          "genericType": ""
+        },
+        {
+          "argCode": "dayOfMonth",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_dpbemviw",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "calcDate.AddDays(\n    (dayOfMonth - (calcDate ).Day))",
+        "type": "LOCAL"
+      },
+      "name": "withDayOfDate",
+      "returnGenericType": "",
+      "returnType": "Date"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "yuan",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_pszdfneu",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "yuan * 100",
+        "type": "LOCAL"
+      },
+      "name": "yuanToFen",
+      "returnGenericType": "",
+      "returnType": "Integer"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "before",
+          "argType": "Date",
+          "genericType": ""
+        },
+        {
+          "argCode": "after",
+          "argType": "Date",
+          "genericType": ""
+        }
+      ],
+      "code": "function_abzegkwg",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "(after - before).TotalDays",
+        "type": "LOCAL"
+      },
+      "name": "getDiffDays",
+      "returnGenericType": "",
+      "returnType": "Integer"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "val",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "n",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_fcnwrfln",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "(Floor(val*Pow(10,n+1))+5) % 10 == 0 ? (Floor(val*Pow(10,n+1)) + 5)/Pow(10,n+1) :\nRound(val,n)",
+        "type": "LOCAL"
+      },
+      "name": "roundHalfUp",
+      "returnGenericType": "",
+      "returnType": "Decimal"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "principal",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "annFeeRate",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "capFeeRate",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "highestIrr",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "standPrincipal",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "calDay",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "curFee",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "curWarranty",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "bankEarlySettleFlag",
+          "argType": "Boolean",
+          "genericType": ""
+        },
+        {
+          "argCode": "bankFee",
+          "argType": "Integer",
+          "genericType": ""
+        }
+      ],
+      "code": "function_qjiqjqqr",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "//对客，对资按日计息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDay = calcRepayFeeByDays(principal,annFeeRate,calDay);\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDay = calcRepayFeeByDays(principal,capFeeRate,calDay);\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDay = calcRepayFeeByDays(standPrincipal,highestIrr,calDay);\n//部分资方手续费依赖资方试算结果\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDayInt = roundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDay,0);\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt = \nbankEarlySettleFlag ? bankFee : roundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDay,0);\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDayInt = roundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDay,0);\n//最终调整手续费\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee = Min(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt, curFee);\n//手续费兜底\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDayInt > 0 ?\nMin(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee, INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.irrAmtByDayInt) :\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustFee;\n//担保费\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.adjustWarranty = \nMin(Max(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.annAmtByDayInt - INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.calTemp.output.capAmtByDayInt,0), curWarranty);",
+        "type": "LOCAL"
+      },
+      "name": "calEarlySettleAdjustAmt",
+      "objectType": "processInfo.calTemp",
+      "returnGenericType": "",
+      "returnType": "Object"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "repayAmount",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "useDay",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "annRate",
+          "argType": "Decimal",
+          "genericType": ""
+        },
+        {
+          "argCode": "capRate",
+          "argType": "Decimal",
+          "genericType": ""
+        }
+      ],
+      "code": "function_bauultxg",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayRate = \nuseDay* annRate/CONSTANTS.DAYS_OF_YEAY\n//应收本金计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal =\nroundHalfUp(repayAmount/(1+ INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayRate), 0)\n//应收利息计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee = \nroundHalfUp(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal * useDay * capRate/CONSTANTS.REPAY_DAYS_OF_YEAY,0)\n//应收担保费计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty = Max(\nrepayAmount -\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal -\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee\n,0\n)",
+        "type": "LOCAL"
+      },
+      "name": "calPrincipalAndFee",
+      "objectType": "INNER.REPAY_EARLYSETTLE.orderInfo.processInfo",
+      "returnGenericType": "",
+      "returnType": "Object"
+    },
+    {
+      "argList": [
+        {
+          "argCode": "repayAmount",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "useDay",
+          "argType": "Integer",
+          "genericType": ""
+        },
+        {
+          "argCode": "annRate",
+          "argType": "Decimal",
+          "genericType": ""
+        }
+      ],
+      "code": "function_qearndxo",
+      "description": "",
+      "implementationVo": {
+        "localCalc": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayRate = \nuseDay* annRate/CONSTANTS.DAYS_OF_YEAY\n//应收本金计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdReceiveTotAmt =\nroundHalfUp(\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin\n*(1+ INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayRate), 0)\n",
+        "type": "LOCAL"
+      },
+      "name": "calFreePayTowRepayAmount",
+      "returnGenericType": "",
+      "returnType": "String"
+    }
+  ]
+}

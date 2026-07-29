@@ -1,0 +1,47 @@
+{
+  "changeTime": "2024-08-28T11:50:54.593",
+  "operator": "SYS",
+  "parameterAttribute": {
+    "parameterDescription": "适用常规还款方式的冲销顺序",
+    "parameterName": "通用还款冲销顺序",
+    "parameterNo": "RepayOrder001",
+    "repayIncomeType": "TERM",
+    "repayOrderIncomeList": [{
+      "componentType": "PRINCIPAL",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 1
+    }, {
+      "componentType": "INTEREST",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 5
+    }, {
+      "componentType": "GUARANTEE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 10
+    }, {
+      "componentType": "ADV_SETTLE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 15
+    }, {
+      "componentType": "PENALTY",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 20
+    }, {
+      "componentType": "LATE_FEE",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 25
+    }, {
+      "componentType": "COMPOUND",
+      "maxOverDueStage": "M7",
+      "minOverDueStage": "M0",
+      "priority": 30
+    }]
+  },
+  "parameterType": "REPAY_ORDER"
+}

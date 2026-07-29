@@ -1,0 +1,35 @@
+@startuml
+participant 用户
+participant APP
+participant 互联网网关
+participant 受保护资源
+participant 用户中心
+
+用户 -> APP: 用户操作
+APP -> 互联网网关: 发起访问受保护资源请求
+
+互联网网关 -> 互联网网关 :验证会话
+
+alt 验证不通过
+互联网网关 -> APP :返回验证失败错误码
+APP -> APP: 跳转到登录页面
+end
+
+alt 验证通过
+
+互联网网关 -> 受保护资源: 访问受保护资源
+
+受保护资源 -> APP :返回资源
+
+end
+
+
+受保护资源 -> 用户中心: 主动会话验证
+
+用户中心 -> 用户中心:会话验证
+用户中心 -> 受保护资源:返回会话验证结果
+
+note right #DAE8FC : 业务对象:会话
+
+
+@enduml

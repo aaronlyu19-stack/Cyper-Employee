@@ -1,0 +1,20 @@
+@startuml
+
+title 交易服务费更新Job
+
+actor accountingServiceFeeJob
+participant payment
+database paymentDb
+database dataHubDb
+
+accountingServiceFeeJob -> payment : 交易服务费更新Job
+activate payment
+
+payment -> paymentDb : 查询交易服务费更新进度
+payment -> dataHubDb : 从上次更新结束处继续拉取服务费记录
+payment -> paymentDb : 批量更新交易服务费
+
+accountingServiceFeeJob <-- payment : job执行结束
+deactivate payment
+
+@enduml

@@ -1,0 +1,86 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "HE202010061035876",
+      "repayStagePlanList": [
+        {
+          "stageNo": 10,
+          "stagePlanNo": "HE2020100610358761209"
+        },
+        {
+          "stageNo": 11,
+          "stagePlanNo": "HE2020100610358761210"
+        },
+        {
+          "stageNo": 12,
+          "stagePlanNo": "HE2020100610358761211"
+        }
+      ],
+      "uid": "df090cbf-5ea0-42a8-aceb-c7b336a93928"
+    }
+  ],
+  "repayAmount": 1108647,
+  "repayDate": "2021-07-19 16:10:56",
+  "repayTrialConfigsMap": {
+    "HE202010061035876": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.073,
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "f0bca371-8782-4efb-b197-6923b219c399",
+      "order": 1,
+      "trialAmount": 980438,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE"
+      ]
+    },
+    {
+      "bizSerial": "7814970d-5c55-45ac-b216-858450d693d7",
+      "order": 2,
+      "trialAmount": 128209,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT"
+}

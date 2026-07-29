@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>repayengine-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <name>repayengineapi service</name>
+    <artifactId>repayengineapi-service</artifactId>
+    <packaging>jar</packaging>
+    <version>${project.release.version}</version>
+
+
+    <dependencies>
+    <!-- 依赖应用自身的Jar包-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengine-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>decisionflow-common</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>repayengineapi-repository</artifactId>
+        </dependency>
+        <!-- 依赖框架基础Jar包-->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>framework-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>confplus-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>schedulerplus-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loan-util-boot-enum</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>flowtrace-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>biz-system-exec</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>riskaccountengine-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>customercenter-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>loancoreapi-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-feignclient</artifactId>
+        </dependency>
+
+
+
+
+        <!--依赖第三方工具包-->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.pagehelper</groupId>
+            <artifactId>pagehelper</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+
+
+    <build>
+        <finalName>${jar.name}</finalName>
+        <plugins>
+        </plugins>
+    </build>
+
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/repayengineapi/bizflow/**,
+            src/main/java/cn/caijiajia/repayengineapi/utils/**,
+            src/main/java/cn/caijiajia/repayengineapi/service/repay/RepayIncomeService.java,
+            src/main/java/cn/caijiajia/repayengineapi/api/RepayManageApiService.java
+        </sonar.exclusions>
+    </properties>
+
+</project>

@@ -1,0 +1,36 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_ofrkffnk",
+  "nodeName": "应还款日计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ofrkffnk",
+      "ruleList": [
+        {
+          "action": "// 外部传入还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.TEMP.recalcRepaymentDates[i];",
+          "condition": "tempBoolean",
+          "ruleKey": "rule_sxtkgisn",
+          "ruleName": "外部传入还款日",
+          "status": 1
+        },
+        {
+          "action": "// 计算每期还款日\nINNER.LEND_TRIAL.TEMP.iRepaymentDate = INNER.LEND_TRIAL.lendDate.AddMonths(i);",
+          "condition": "!tempBoolean",
+          "elseAction": "",
+          "ruleKey": "rule_hcavuxbl",
+          "ruleName": "应还款日计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_dqxqaokf",
+      "rulesetName": "应还款日计算",
+      "status": 1
+    }
+  ]
+}

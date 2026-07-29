@@ -1,0 +1,57 @@
+{
+    "assetId": "FOCUS_ASSET",
+    "billNo": "CH20240824001715",
+    "postCutDayExceedStatus": "M1",
+    "preCutDayExceedStatus": "M1",
+    "productCd": "CASH",
+    "termChangeBOS": [
+        {
+            "termComponentChangeBOS": [
+                {
+                    "amountBO": {
+                        "changeVal": -100,
+                        "postVal": -100,
+                        "preVal": 0
+                    },
+                    "componentAmountType": "ADJUST",
+                    "termComponentType": "PRINCIPAL"
+                },
+                {
+                    "amountBO": {
+                        "changeVal": 100,
+                        "postVal": 100,
+                        "preVal": 0
+                    },
+                    "componentAmountType": "ADJUST",
+                    "termComponentType": "INTEREST"
+                }
+            ],
+            "termId": "CH202408240017151200",
+            "termNo": 1
+        },
+        {
+            "termComponentChangeBOS": [
+                {
+                    "amountBO": {
+                        "changeVal": -100,
+                        "postVal": -100,
+                        "preVal": 0
+                    },
+                    "componentAmountType": "ADJUST",
+                    "termComponentType": "PRINCIPAL"
+                },
+                {
+                    "amountBO": {
+                        "changeVal": 100,
+                        "postVal": 100,
+                        "preVal": 0
+                    },
+                    "componentAmountType": "ADJUST",
+                    "termComponentType": "INTEREST"
+                }
+            ],
+            "termId": "CH202408240017151201",
+            "termNo": 2
+        }
+    ]
+}

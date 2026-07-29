@@ -1,0 +1,633 @@
+{
+  "ZBBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "KUNLUNBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "FMXWDBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "FMBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "XIAOMIXJ": {
+    "LOAN": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "AIBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo"
+    }
+  },
+  "JSCFC": {
+    "LOAN": {
+      "applyMode": "HB_APPLY"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "SRCBANK": {
+    "LOAN": {
+      "applyMode": "HB_APPLY"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "XIANBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "LD_loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "PC_loanReceiptNo"
+    }
+  },
+  "BQDBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "MZXWDBANK": {
+    "LOAN": {
+      "pullMode": "FILEGW_2_FILE",
+      "fileNameRule": "transSerial",
+      "interfaceId": "d.meizhoubank.fkpz.file"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILEGW_2_FILE",
+      "fileNameRule": "transSerial",
+      "interfaceId": "d.meizhoubank.dczm.file"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "MEIZHOUBANK": {
+    "LOAN": {
+      "pullMode": "FILEGW_2_FILE",
+      "fileNameRule": "transSerial",
+      "interfaceId": "d.meizhoubank.fkpz.file"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILEGW_2_FILE",
+      "fileNameRule": "transSerial",
+      "interfaceId": "d.meizhoubank.dczm.file"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "NANJINGBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "payVoucher_transSerial",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanClear_transSerial",
+      "diffDay": -2
+    }
+  },
+  "NJBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -2
+    }
+  },
+  "ZYCFCV6": {
+    "LOAN": {
+      "pullMode": "ORDER_2_FILE",
+      "fileNameRule": "fundAccountNo_59"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "ORDER_2_FILE",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "ORDER_2_FILE",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "YGXJCFC": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    }
+  },
+  "SNBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY"
+    }
+  },
+  "ZJRCBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "CZBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "settleProofSigned_transSerial"
+    }
+  },
+  "AJTRUST": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo_HB",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "dczm_stageOrderNo",
+      "diffDay": -2
+    }
+  },
+  "CITICCFC": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_031",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_029",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    }
+  },
+  "HTBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "HAMIBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_007"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_008"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_007"
+    }
+  },
+  "NCBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_3008"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_2007"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_2013"
+    }
+  },
+  "XMGJBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    }
+  },
+  "SYXJ": {
+    "LOAN": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo_loan",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo_compensation",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo_settle",
+      "diffDay": -2
+    }
+  },
+  "HRBBCF": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "doc_01_loanReceiptNo_12",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "doc_01_loanReceiptNo_10",
+      "diffDay": -2
+    }
+  },
+  "DYBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_fkpz"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_conf_stamped"
+    }
+  },
+  "LANHAIBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "001_loan_certify_loanReceiptNo_10"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "001_compen_loanReceiptNo_stageNo_10"
+    }
+  },
+  "RIZHAOBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "NYFBCFC": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -2
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    }
+  },
+  "NCXWDBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_3008"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_2007"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_2013"
+    }
+  },
+  "LANGFANGBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_PayVoucher"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo_ConPerGua"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo_Settlement"
+    }
+  },
+  "WMTRUST": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo_FKPZ"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo_stageNo_DCPZ"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "stageOrderNo"
+    }
+  },
+  "DYXWDBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_fkpz"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_conf_stamped"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_jqzm"
+    }
+  },
+  "ZSBANK": {
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_conf_stamped"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    },
+    "LOAN": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "GSBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "PAYLOAN_loanReceiptNo_01"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "COMPEN_loanReceiptNo_01"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "CLEAR_loanReceiptNo_01"
+    }
+  },
+  "HTXWDBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "HYCFC": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_loanproof"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_compensationProof"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_payoffproof"
+    }
+  },
+  "SYKJBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_loanproof"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_buybackproof",
+      "diffDay": -4
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_payoffproof"
+    }
+  },
+  "ZGCBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -4
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  },
+  "FBHYBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial_loanproof",
+      "diffDay": -3
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -3
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial",
+      "diffDay": -3
+    }
+  },
+  "HAIERCASH": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    },
+    "COMPENSATION": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    }
+  },
+  "ZXBANK": {
+    "COMPENSATION": {
+      "pullMode": "ORDER_2_FILE",
+      "fileNameRule": "1_fundAccountNo"
+    }
+  },
+  "HBCFC": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "transSerial"
+    },
+    "SETTLE": {
+      "applyMode": "HB_APPLY",
+      "pullMode": "APPLY_2_FILEGW"
+    }
+  },
+  "QINNOBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo",
+      "diffDay": -2
+    }
+  },
+  "LINSHANGBANK": {
+    "LOAN": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "COMPENSATION": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    },
+    "SETTLE": {
+      "pullMode": "FILE_2_ORDER",
+      "fileNameRule": "loanReceiptNo"
+    }
+  }
+}

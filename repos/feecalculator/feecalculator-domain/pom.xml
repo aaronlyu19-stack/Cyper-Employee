@@ -1,0 +1,77 @@
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>feecalculator-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+
+    <name>feecalculator domain</name>
+    <artifactId>feecalculator-domain</artifactId>
+    <packaging>jar</packaging>
+    <version>${project.release.version}</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>feecalculator-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>accountbalance-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>cn.caijiajia</groupId>
+                    <artifactId>framework</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>cn.caijiajia</groupId>
+                    <artifactId>redis-client</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>cn.caijiajia</groupId>
+                    <artifactId>loan-util</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- 长亮 jar 包依赖-->
+        <!-- cls dependencies -->
+        <dependency>
+            <groupId>cn.sunline.cls.param</groupId>
+            <artifactId>cls-param-sdk</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>flowtrace-starter</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>feign-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.sunline.cls.param</groupId>
+            <artifactId>cls-param-definition</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>ribbon-loadbalancer</artifactId>
+                    <groupId>com.netflix.ribbon</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>fundconfig-common</artifactId>
+        </dependency>
+    </dependencies>
+
+    <properties>
+        <sonar.skip>true</sonar.skip>
+    </properties>
+</project>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserMobileHashMapper">
+
+    <select id="getExistActivatedMobiles" resultType="String">
+        select mobile from user_mobile_hash umh where mobile in
+        <foreach collection="mobiles" item="mobile" open="(" separator="," close=")">
+            #{mobile}
+        </foreach>
+        and exists (select 1 from user_login_record ulr where ulr.uid = umh.uid limit 1)
+    </select>
+
+    <select id="getExistMobileHashes" resultType="String">
+        select mobile_md5 from user_mobile_hash where mobile_md5 in
+        <foreach collection="mobileHashes" item="mobileHash" open="(" separator="," close=")">
+            #{mobileHash}
+        </foreach>
+    </select>
+
+    <select id="getUidByMobileHash" resultType="String">
+        select uid from user_mobile_hash where mobile_md5 = #{mobileHash}
+    </select>
+
+    <insert id="save" parameterType="map" flushCache="true">
+        insert ignore into user_mobile_hash(mobile_md5, uid, mobile)
+        	values (#{mobileHash}, #{uid}, #{mobile})
+    </insert>
+
+    <insert id="saveOrUpdate" parameterType="map" flushCache="true">
+         insert into user_mobile_hash(mobile_md5,mobile_sha256, uid, mobile)
+         values (md5(#{mobile}),SHA2(#{mobile}, 256), #{uid}, #{mobile})
+         on duplicate key update uid = #{uid}
+    </insert>
+
+    <delete id="deleteByUid" >
+        delete from user_mobile_hash where uid = #{uid}
+    </delete>
+</mapper> 

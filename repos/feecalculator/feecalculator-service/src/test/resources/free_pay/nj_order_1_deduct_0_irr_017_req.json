@@ -1,0 +1,114 @@
+{
+  "extraInfo": {},
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202303271087744",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2023032710877441200"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2023032710877441201"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2023032710877441202"
+        },
+        {
+          "stageNo": 4,
+          "stagePlanNo": "CH2023032710877441203"
+        },
+        {
+          "stageNo": 5,
+          "stagePlanNo": "CH2023032710877441204"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "CH2023032710877441205"
+        },
+        {
+          "stageNo": 7,
+          "stagePlanNo": "CH2023032710877441206"
+        },
+        {
+          "stageNo": 8,
+          "stagePlanNo": "CH2023032710877441207"
+        },
+        {
+          "stageNo": 9,
+          "stagePlanNo": "CH2023032710877441208"
+        },
+        {
+          "stageNo": 10,
+          "stagePlanNo": "CH2023032710877441209"
+        },
+        {
+          "stageNo": 11,
+          "stagePlanNo": "CH2023032710877441210"
+        },
+        {
+          "stageNo": 12,
+          "stagePlanNo": "CH2023032710877441211"
+        }
+      ],
+      "uid": "44761332-04fe-4f32-892e-24896129c570"
+    }
+  ],
+  "repayAmount": 5002082,
+  "repayDate": 1679989263014,
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202303271087744": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.062,
+      "couponEffectiveType": "",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "FEE",
+          "order": 0
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 3
+        },
+        {
+          "element": "INTEREST",
+          "order": 4
+        },
+        {
+          "element": "PRINCIPAL",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "endStage": 9,
+            "percent": 0,
+            "startStage": 1
+          },
+          {
+            "endStage": 24,
+            "percent": 0,
+            "startStage": 10
+          }
+        ]
+      }
+    }
+  }
+}

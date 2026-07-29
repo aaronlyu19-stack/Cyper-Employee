@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.loancore.dal.dao.impl.zhx.mapper.ZHXClsTermFundMapper">
+    <resultMap id="BaseResultMap" type="cn.caijiajia.loancore.dal.dao.impl.zhx.po.ClsTermFundPo">
+        <result column="bill_no" jdbcType="VARCHAR" property="billNo"/>
+        <result column="updated_at"  jdbcType="TIMESTAMP" property="updatedAt"/>
+        <result column="paid_out_time"  jdbcType="TIMESTAMP" property="paidOutTime"/>
+        <result column="term_id"  jdbcType="VARCHAR" property="termId"/>
+    </resultMap>
+
+    <select id="findTermFundPos" resultMap="BaseResultMap">
+        SELECT bill_no,max(updated_at) as updated_at,max(paid_out_time) as paid_out_time
+        FROM cls_term_fund
+        <where>
+            uid = #{uid,jdbcType=VARCHAR}
+            <if test="repayFlag != null and repayFlag">
+                AND actual_amt>0
+            </if>
+            <if test="repayFlag != null and !repayFlag">
+                AND actual_amt=0
+            </if>
+            <if test="payOffFlag != null and payOffFlag">
+                AND term_status IN
+                ('S','A','R')
+            </if>
+            <if test="payOffFlag != null and !payOffFlag">
+                AND term_status not IN
+                ('S','A','R')
+            </if>
+            <if test="actualLabelList != null and !actualLabelList.isEmpty()">
+                AND actual_label IN
+                <foreach item="actualLabel" collection="actualLabelList" open="(" separator="," close=")">
+                    #{actualLabel}
+                </foreach>
+            </if>
+            <if test="payOffFlag != null and !payOffFlag">
+                AND term_status not IN
+                ('S','A','R')
+            </if>
+            <if test="billNoList != null and !billNoList.isEmpty()">
+                AND bill_no IN
+                <foreach item="billNo" collection="billNoList" open="(" separator="," close=")">
+                    #{billNo}
+                </foreach>
+            </if>
+        </where>
+        group by bill_no
+        order by updated_at,paid_out_time desc
+    </select>
+
+    <select id="findTermId" resultType="java.lang.String">
+        SELECT term_id
+        FROM cls_term_fund
+        <where>
+            uid = #{uid,jdbcType=VARCHAR}
+            <if test="repayFlag != null and repayFlag">
+                AND actual_amt>0
+            </if>
+            <if test="repayFlag != null and !repayFlag">
+                AND actual_amt=0
+            </if>
+            <if test="payOffFlag != null and payOffFlag">
+                AND term_status IN
+                ('S','A','R')
+            </if>
+            <if test="payOffFlag != null and !payOffFlag">
+                AND term_status not IN
+                ('S','A','R')
+            </if>
+            <if test="actualLabelList != null and !actualLabelList.isEmpty()">
+                AND actual_label IN
+                <foreach item="actualLabel" collection="actualLabelList" open="(" separator="," close=")">
+                    #{actualLabel}
+                </foreach>
+            </if>
+            <if test="payOffFlag != null and !payOffFlag">
+                AND term_status not IN
+                ('S','A','R')
+            </if>
+            <if test="billNoList != null and !billNoList.isEmpty()">
+                AND bill_no IN
+                <foreach item="billNo" collection="billNoList" open="(" separator="," close=")">
+                    #{billNo}
+                </foreach>
+            </if>
+        </where>
+        group by term_id
+    </select>
+
+    <select id="countTermFundPos" resultType="long">
+        SELECT count(distinct bill_no)
+        FROM cls_term_fund
+        <where>
+            uid = #{uid,jdbcType=VARCHAR}
+            <if test="repayFlag != null and repayFlag">
+                AND actual_amt>0
+            </if>
+            <if test="repayFlag != null and !repayFlag">
+                AND actual_amt=0
+            </if>
+            <if test="payOffFlag != null and payOffFlag">
+                AND term_status IN
+                ('S','A','R')
+            </if>
+            <if test="actualLabelList != null and !actualLabelList.isEmpty()">
+                AND actual_label IN
+                <foreach item="actualLabel" collection="actualLabelList" open="(" separator="," close=")">
+                    #{actualLabel}
+                </foreach>
+            </if>
+            <if test="payOffFlag != null and !payOffFlag">
+                AND term_status not IN
+                ('S','A','R')
+            </if>
+            <if test="billNoList != null and !billNoList.isEmpty()">
+                AND bill_no IN
+                <foreach item="billNo" collection="billNoList" open="(" separator="," close=")">
+                    #{billNo}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

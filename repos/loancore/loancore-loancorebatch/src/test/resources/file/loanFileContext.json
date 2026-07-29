@@ -1,0 +1,35 @@
+{
+  "key": "file_20231001_001",
+  "loanFileDO": {
+    "batchNo": "BATCH20231001",
+    "billNo": "LOAN20231001001",
+    "uid": "USER123456",
+    "handleStatus": "PROCESSING"
+  },
+  "loanTermFileDOList": [
+    {
+      "batchNo": "BATCH20231001",
+      "billNo": "LOAN20231001001",
+      "uid": "USER123456",
+      "termNo": 1,
+      "pmtDueDate": "2023-11-01T00:00:00Z",
+      "schdTotalPrin": 5000,
+      "schdTotalInt": 300,
+      "schdTotalGuarFee": 200,
+      "schdTotalPen": 0,
+      "schdTotalPreFee": 100
+    },
+    {
+      "batchNo": "BATCH20231001",
+      "billNo": "LOAN20231001001",
+      "uid": "USER123456",
+      "termNo": 2,
+      "pmtDueDate": "2023-12-01T00:00:00Z",
+      "schdTotalPrin": 5000,
+      "schdTotalInt": 250,
+      "schdTotalGuarFee": 150,
+      "schdTotalPen": 0,
+      "schdTotalPreFee": 50
+    }
+  ]
+}

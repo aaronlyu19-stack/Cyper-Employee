@@ -1,0 +1,32 @@
+{
+  "bizFlowConfig": {
+    "bizflowKey": "PF-tradebiz-payment_withdraw_v1_0_0"
+  },
+  "threadPoolConfig": {
+    "corePoolSize": 20,
+    "maxPoolSize": 200,
+    "keepAliveSeconds": 300,
+    "queueCapacity": 2000
+  },
+  "thirdPartyConfigMap": {
+    "ALLINPAY": {
+      "notFoundRetryTimeInterval": 6000,
+      "unknownRetryTimeInterval": 2160,
+      "needTranslatePayeeBankCode": false,
+      "realChannelConfigMap": {
+        "ALLINPAY": {
+          "payGwConfigMap": {
+            "APPLY": {
+              "interfaceId": "payment.allinpay.withdraw.apply.interface",
+              "appId": "payment.allinpay"
+            },
+            "QUERY": {
+              "interfaceId": "payment.allinpay.withdraw.result.query.interface",
+              "appId": "payment.allinpay"
+            }
+          }
+        }
+      }
+    }
+  }
+}

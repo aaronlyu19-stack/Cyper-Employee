@@ -1,0 +1,176 @@
+@startuml
+title:借款流程1.0
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant tradeorder
+participant lendengine
+participant cardengine
+participant insure
+participant applycenter
+participant riskbizcore
+participant realrisk
+participant raisecredit
+participant card
+app -> hbloandeal: 立即借款
+alt tryLend
+alt 借款校验
+hbloandeal -> hbloandeal: 借款系统维护校验
+hbloandeal -> hbloandeal: 借款流程优化灰度
+hbloandeal -> hbloandeal: 切换开关打开
+hbloandeal -> hbloandeal: 校验是否有在借的轻资产预借款
+hbloandeal -> hbloandeal: 根据魔方配置控制
+hbloandeal -> hbloandeal: 根据配置进行借款切换（借信用卡->借现金 或 借现金->借信用卡）
+hbloandeal -> realrisk: 实时风控检查（/realTimeRisk）
+activate hbloandeal
+activate realrisk
+hbloandeal <-- realrisk: 实时风控检查结果
+deactivate hbloandeal
+deactivate realrisk
+hbloandeal -> hbapplycollector: 用户状态校验（/users/%s）
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <-- hbapplycollector: 获取用户审核状态
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> hbloandeal: 校验用户审核状态，未过审弹窗提示
+hbloandeal -> riskbizcore: 直销身份证ocr或屏拍补身份证（/riskBizBlock）
+activate hbloandeal
+activate riskbizcore
+hbloandeal <-- riskbizcore: 返回用户是否需要ocr或补身份证
+deactivate hbloandeal
+deactivate riskbizcore
+end
+hbloandeal -> lendengine: 获取用户可用额度，资方，分期列表(/user_lend_data)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 可用额额度，资方，分期列表
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 解析le返回结果是否管制或补资料
+alt 预借款
+alt 轻资产预借款
+hbloandeal -> hbapplycollector: 获取轻资产送审资方列表(/collect/getLightChannelList)
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回轻资产送审资方列表
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> hbloandeal: 缓存资方列表，协议支付时使用
+end
+hbloandeal -> hbloandeal: 根据配置获取获预借款的可用额度数据
+end
+end
+alt trialScheme 拆单加传token参数
+loop 用户修改借款金额，分期，优惠券(二次路由，拆单需要带借款卡和还款卡信息)
+app -> hbloandeal: 借款试算
+hbloandeal -> lendengine: 获取分期列表(/stage_list)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回分期列表
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> lendengine: 获取优惠券列表(/coupon/coupon_list)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回优惠券列表
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> lendengine: 获取借款用途(/function/getLendPurpose/{assetBank})(借现金，大额贷，小微贷，只支持储蓄卡的借信用卡)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回借款用途
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 借款用途推荐处理，根据用户最近借款推荐用途
+hbloandeal -> lendengine: 获取卡列表(/user_cards)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回卡列表
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> insure: 获取保险信息(/insureChannels)
+activate hbloandeal
+activate insure
+hbloandeal <-- insure: 保险信息
+deactivate insure
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 校验二次路由和拆单的开关
+alt 预借款
+hbloandeal -> card: 获取用户卡列表(/cardbriefs/{uid})
+activate hbloandeal
+activate card
+hbloandeal <-- card: 返回用户卡列表
+deactivate card
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 根据配置获取分期列表等借款信息
+end
+hbloandeal -> lendengine: 获取试算数据(/lend_scheme)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 试算结果
+deactivate lendengine
+deactivate hbloandeal
+hbloandeal -> hbloandeal: 特殊资方展示用户职业
+app <-- hbloandeal: 返回试算结果
+end
+end
+alt preLend 正常借款提交（包括二次路由）
+hbloandeal -> hbloandeal: 展示人行弹窗
+hbloandeal -> hbloandeal: 根据配置判断是否需要人脸
+hbloandeal -> applycenter: 如果配置需要人脸识别，调AC判断是否需要人脸识别（/judgeNeedFaceRecognize）
+activate hbloandeal
+activate applycenter
+hbloandeal <-- applycenter: 返回是否人脸识别
+deactivate hbloandeal
+deactivate applycenter
+app <-- hbloandeal: 进行人脸识别
+app -> hbloandeal: 提交人脸识别数据，进行借款提交
+hbloandeal -> lendengine: 校验资方是否需要开二类户(/function/check_open_account)
+activate hbloandeal
+activate lendengine
+hbloandeal <-- lendengine: 返回是否需要开户，如果开户跳资方h5s
+deactivate hbloandeal
+deactivate lendengine
+hbloandeal -> lendengine: 提交借款数据，进行相关借款数据的校验(/lend_submit)
+activate hbloandeal
+activate lendengine
+lendengine -> cardengine: 动码请求(/pre_bind)
+activate cardengine
+lendengine <-- cardengine: 动码信息
+deactivate cardengine
+hbloandeal <-- lendengine: 动码信息
+deactivate lendengine
+deactivate hbloandeal
+alt 预借款
+alt 轻资产预借款
+hbloandeal -> hbloandeal: 通过缓存获取推荐渠道列表，根据推荐列表进行协议支付
+end
+alt 重资产预借款
+hbloandeal -> hbloandeal: 与payment进行协议支付
+end
+end
+end
+alt confirmLend 借款确认
+hbloandeal -> cardengine: 动码验证(/resume_bind)
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 动码验证通过
+deactivate cardengine
+deactivate hbloandeal
+alt 预借款
+hbloandeal -> hbloandeal: 保存借款数据
+hbloandeal <-- raisecredit: 接受审核结果，过审后提交借款
+end
+alt 二次路由
+hbloandeal -> tradeorder: 提交借款订单，包括保险(/trade/submit)
+tradeorder -> lendengine: 提交借款订单(pre_lend_confirm)
+end
+alt 正常借款
+hbloandeal -> lendengine: 提交借款订单(/lend_confirm)
+alt 保险信息
+hbloandeal <-- lendengine: 接受放款结果，发送承保消息
+end
+end
+end
+@enduml

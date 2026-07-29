@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>payment-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>payment-innercommon</artifactId>
+    <version>${project.release.version}</version>
+
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/payment/innercommon/httpclientadapter/PaymentHttpClientAdapter.java,
+            src/main/java/cn/caijiajia/payment/innercommon/httpclientadapter/path/PayChannelPathUtils.java,
+            src/main/java/cn/caijiajia/payment/innercommon/util/LitePayLog.java,
+            src/main/java/cn/caijiajia/payment/innercommon/httpclientadapter/PayChannelHttpClient.java,
+            src/main/java/cn/caijiajia/payment/innercommon/httpclientadapter/JobPayChannelHttpClient.java,
+            src/main/java/cn/caijiajia/payment/innercommon/httpclientadapter/jobpath/JobPayChannelPathUtils.java,
+            src/main/java/cn/caijiajia/payment/innercommon/util/LitePathUtils.java,
+            src/main/java/cn/caijiajia/payment/innercommon/util/LitePayUtils.java
+        </sonar.exclusions>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <artifactId>feign-starter</artifactId>
+            <groupId>cn.caijiajia</groupId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+
+</project>

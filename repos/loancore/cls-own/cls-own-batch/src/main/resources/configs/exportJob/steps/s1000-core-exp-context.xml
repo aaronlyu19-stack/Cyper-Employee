@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<bean id="r1000OverDueDateExp" class="cn.sunline.cls.own.batch.export.s1000.R1000OverdueDataSync" scope="step"/>
+	
+	<bean id="p1000OverDueDateExp" class="org.springframework.batch.item.support.CompositeItemProcessor">
+		<property name="delegates">
+			<list>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1000OverdueDataSync"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1001MakeLoanFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1002MakeTermFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1003MakeTermFeeFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1004MakeTxnFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1012MakeCustContactFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1013MakeCustAddressFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1014MakeCustWorkFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1015MakeCustHouseFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1016MakeCustCarFile"/>
+				<bean class="cn.sunline.cls.own.batch.export.s1000.P1017MakeCustBillFile"/>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="wCollectLoan" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>借据文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.LoanExpItem"/>
+		<property name="resource" ref="res1001CollectLoanFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectLoanTerm" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>期供文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.LoanTermExpItem"/>
+		<property name="resource" ref="res1002CollectLoanTermFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectLoanTermFee" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>余额成分文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.LoanTermFeeExpItem"/>
+		<property name="resource" ref="res1003LoanTermFeeFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectLoanTxn" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>交易文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.LoanTxnExpItem"/>
+		<property name="resource" ref="res1004LoanTxnFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustInfo" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustInfoExpItem"/>
+		<property name="resource" ref="res1011CustInfoFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustContact" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户联系人文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustContactExpItem"/>
+		<property name="resource" ref="res1012CustContactFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustAddress" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户地址文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustAddressExpItem"/>
+		<property name="resource" ref="res1013CustAddressFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustWork" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户工作记录文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustWorkExpItem"/>
+		<property name="resource" ref="res1014CustWorkFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustHouse" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户房产文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustHouseExpItem"/>
+		<property name="resource" ref="res1015CustHouseFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustCar" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户车辆文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustCarExpItem"/>
+		<property name="resource" ref="res1016CustCarFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	<bean id="wCollectCustBill" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<description>客户票据文件</description>
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s1000.items.CustBillExpItem"/>
+		<property name="resource" ref="res1017CustBillFile"/>
+		<property name="lineSeparator" value="\|" />
+	</bean>
+	
+	
+	<bean id="w1000OverDueDateExp" class="cn.sunline.batch.PropertyDelegateWriter" scope="step">
+		<property name="writers">
+			<map>
+				<entry key="loanItem"				value-ref="wCollectLoan"/>
+				<entry key="loanTermItemList"		value-ref="wCollectLoanTerm"/>
+				<entry key="loanTermFeeItemList"	value-ref="wCollectLoanTermFee"/>
+				<entry key="loanTxnItemList"		value-ref="wCollectLoanTxn"/>
+				<entry key="custInfoItem"			value-ref="wCollectCustInfo"/>
+				<entry key="custContactItemList"	value-ref="wCollectCustContact"/>
+				<entry key="custAddressItemList"	value-ref="wCollectCustAddress"/>
+				<entry key="custWorkItemList"		value-ref="wCollectCustWork"/>
+				<entry key="custHouseItem"			value-ref="wCollectCustHouse"/>
+				<entry key="custCarItem"			value-ref="wCollectCustCar"/>
+				<entry key="custBillItem"			value-ref="wCollectCustBill"/>
+			</map>
+		</property>
+	</bean>
+	
+</beans>

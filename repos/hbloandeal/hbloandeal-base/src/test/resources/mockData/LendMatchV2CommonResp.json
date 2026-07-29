@@ -1,0 +1,73 @@
+{
+  "availableMaxLend": 3071492,
+  "lendRiskBlockResp": {
+    "executionItemV2List": [
+      {
+        "code": "DYNAMIC_VERIFICATION_CODE",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "OPEN_ACCOUNT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "PEOPLE_CREDIT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "TRANSACTION_PWD",
+        "type": "BUSINESS"
+      }
+    ],
+    "riskBlockType": "PASS"
+  },
+  "lendType": "LOAN",
+  "maxLend": 3071492,
+  "minLend": 50000,
+  "repayTypeList": [
+    {
+      "cornerMark": "",
+      "defaultRepay": true,
+      "enable": true,
+      "priority": 0,
+      "productCd": "CASH",
+      "remark": "提前还款正常计息,综合年化成本{nominalCost}",
+      "repayTypCode": "PLAN_REPAY",
+      "repayTypName": "分期还款",
+      "stageBoV3List": [
+        {
+          "cornerMark": "推荐",
+          "defaultStage": true,
+          "enable": true,
+          "max": 3071492,
+          "min": 50000,
+          "priority": 1,
+          "recommendRemark": "借款期限越长，还款压力越小",
+          "stage": 12
+        },
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": true,
+          "max": 3071492,
+          "min": 50000,
+          "priority": 3,
+          "recommendRemark": "",
+          "stage": 6
+        },
+        {
+          "cornerMark": "",
+          "defaultStage": false,
+          "enable": true,
+          "max": 2600000,
+          "min": 50000,
+          "priority": 2,
+          "recommendRemark": "3期单笔最高可借26000",
+          "stage": 3
+        }
+      ]
+    }
+  ],
+  "respCode": 200,
+  "success": true
+}

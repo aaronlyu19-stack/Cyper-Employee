@@ -1,0 +1,63 @@
+{
+  "decisionFlowKey": "decisionFlow_dsaphzvc",
+  "lineList": [
+    {
+      "lineKey": "line_bzekhdob",
+      "order": 1,
+      "sourceNodeKey": "node_ojauqzlm",
+      "targetNodeKey": "node_gcrfierz"
+    },
+    {
+      "lineKey": "line_oljqywqu",
+      "order": 1,
+      "sourceNodeKey": "node_gcrfierz",
+      "targetNodeKey": "node_ysohaigz"
+    },
+    {
+      "condition": "INPUT.REPAY.isBill",
+      "lineKey": "line_cggwoaot",
+      "order": 1,
+      "sourceNodeKey": "node_ysohaigz",
+      "targetNodeKey": "node_nuowbsse"
+    },
+    {
+      "condition": "!INPUT.REPAY.isBill",
+      "lineKey": "line_fpodreto",
+      "order": 2,
+      "sourceNodeKey": "node_ysohaigz",
+      "targetNodeKey": "node_vdgfcsgo"
+    },
+    {
+      "condition": "INPUT.REPAY.repayCoupon.couponId != \"\"",
+      "lineKey": "line_azkyykba",
+      "order": 1,
+      "sourceNodeKey": "node_nuowbsse",
+      "targetNodeKey": "node_jzjmajru"
+    },
+    {
+      "condition": "INPUT.REPAY.repayCoupon.couponId == \"\"",
+      "lineKey": "line_ovlhrhed",
+      "order": 2,
+      "sourceNodeKey": "node_nuowbsse",
+      "targetNodeKey": "node_tqeujqwc"
+    },
+    {
+      "lineKey": "line_ewqeehbw",
+      "order": 1,
+      "sourceNodeKey": "node_jzjmajru",
+      "targetNodeKey": "node_tqeujqwc"
+    },
+    {
+      "lineKey": "line_ijbyqtnv",
+      "order": 1,
+      "sourceNodeKey": "node_tqeujqwc",
+      "targetNodeKey": "node_bdyufrem"
+    },
+    {
+      "lineKey": "line_paiziapp",
+      "order": 1,
+      "sourceNodeKey": "node_vdgfcsgo",
+      "targetNodeKey": "node_tqeujqwc"
+    }
+  ]
+}

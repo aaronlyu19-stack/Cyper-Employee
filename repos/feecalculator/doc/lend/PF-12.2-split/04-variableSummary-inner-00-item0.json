@@ -1,0 +1,2146 @@
+{
+  "calculated": false,
+  "childVariableList": [
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 1,
+      "path": "LEND_TRIAL.bizSerial",
+      "required": true,
+      "varDesc": "bizSerial",
+      "varKey": "bizSerial",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 2,
+      "path": "LEND_TRIAL.uid",
+      "required": true,
+      "varDesc": "uid",
+      "varKey": "uid",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 3,
+      "path": "LEND_TRIAL.principal",
+      "required": true,
+      "varDesc": "principal",
+      "varKey": "principal",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 4,
+      "path": "LEND_TRIAL.totalStage",
+      "required": true,
+      "varDesc": "totalStage",
+      "varKey": "totalStage",
+      "varSource": "CONTEXT",
+      "varType": "Integer",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 5,
+      "path": "LEND_TRIAL.lendDate",
+      "required": true,
+      "varDesc": "lendDate",
+      "varKey": "lendDate",
+      "varSource": "CONTEXT",
+      "varType": "Date",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 6,
+      "path": "LEND_TRIAL.productGroupType",
+      "required": true,
+      "varDesc": "productGroupType",
+      "varKey": "productGroupType",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 7,
+      "path": "LEND_TRIAL.annualFeeRate",
+      "required": true,
+      "varDesc": "annualFeeRate",
+      "varKey": "annualFeeRate",
+      "varSource": "CONTEXT",
+      "varType": "Decimal",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "ToDouble(\n\troundHalfUp(INNER.LEND_TRIAL.calcAnnualFeeRate/CONSTANTS.MONTHS_OF_YEAR,15))"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 8,
+      "path": "LEND_TRIAL.monthRate",
+      "required": true,
+      "varDesc": "monthRate",
+      "varKey": "monthRate",
+      "varSource": "CONTEXT",
+      "varType": "Double",
+      "visible": true
+    },
+    {
+      "calculated": true,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": "ToDouble(\n\troundHalfUp(INNER.LEND_TRIAL.calcAnnualFeeRate/CONSTANTS.DAYS_OF_YEAY,15))"
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 9,
+      "path": "LEND_TRIAL.dayRate",
+      "required": true,
+      "varDesc": "dayRate",
+      "varKey": "dayRate",
+      "varSource": "CONTEXT",
+      "varType": "Double",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 10,
+      "path": "LEND_TRIAL.calcAnnualFeeRate",
+      "required": true,
+      "varDesc": "calcAnnualFeeRate",
+      "varKey": "calcAnnualFeeRate",
+      "varSource": "CONTEXT",
+      "varType": "Decimal",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 11,
+      "path": "LEND_TRIAL.bank",
+      "required": true,
+      "varDesc": "bank",
+      "varKey": "bank",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 12,
+      "path": "LEND_TRIAL.assetId",
+      "required": true,
+      "varDesc": "assetId",
+      "varKey": "assetId",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 13,
+      "path": "LEND_TRIAL.businessType",
+      "required": true,
+      "varDesc": "businessType",
+      "varKey": "businessType",
+      "varSource": "CONTEXT",
+      "varType": "String",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 14,
+      "path": "LEND_TRIAL.firstBillRepayDay",
+      "required": true,
+      "varDesc": "firstBillRepayDay",
+      "varKey": "firstBillRepayDay",
+      "varSource": "CONTEXT",
+      "varType": "Date",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "LEND_TRIAL.bankStagePlans.principal",
+          "required": true,
+          "varDesc": "principal",
+          "varKey": "principal",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "LEND_TRIAL.bankStagePlans.interest",
+          "required": true,
+          "varDesc": "interest",
+          "varKey": "interest",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 3,
+          "path": "LEND_TRIAL.bankStagePlans.warrantyFee",
+          "required": true,
+          "varDesc": "warrantyFee",
+          "varKey": "warrantyFee",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 4,
+          "path": "LEND_TRIAL.bankStagePlans.stageNo",
+          "required": true,
+          "varDesc": "stageNo",
+          "varKey": "stageNo",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 5,
+          "path": "LEND_TRIAL.bankStagePlans.repaymentDate",
+          "required": true,
+          "varDesc": "repaymentDate",
+          "varKey": "repaymentDate",
+          "varSource": "CONTEXT",
+          "varType": "Date",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 15,
+      "path": "LEND_TRIAL.bankStagePlans",
+      "required": true,
+      "subVarType": "Object",
+      "varDesc": "bankStagePlans",
+      "varKey": "bankStagePlans",
+      "varSource": "CONTEXT",
+      "varType": "Array",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "LEND_TRIAL.TEMP.trialPlans.principal",
+              "required": true,
+              "varDesc": "principal",
+              "varKey": "principal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "LEND_TRIAL.TEMP.trialPlans.interest",
+              "required": true,
+              "varDesc": "interest",
+              "varKey": "interest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "LEND_TRIAL.TEMP.trialPlans.warrantyFee",
+              "required": true,
+              "varDesc": "warrantyFee",
+              "varKey": "warrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "principal + interest + warrantyFee"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "LEND_TRIAL.TEMP.trialPlans.amount",
+              "required": true,
+              "varDesc": "amount",
+              "varKey": "amount",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "LEND_TRIAL.TEMP.trialPlans.originalPrincipal",
+              "required": true,
+              "varDesc": "originalPrincipal",
+              "varKey": "originalPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 6,
+              "path": "LEND_TRIAL.TEMP.trialPlans.originalInterest",
+              "required": true,
+              "varDesc": "originalInterest",
+              "varKey": "originalInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 7,
+              "path": "LEND_TRIAL.TEMP.trialPlans.originalWarrantyFee",
+              "required": true,
+              "varDesc": "originalWarrantyFee",
+              "varKey": "originalWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "originalPrincipal + originalInterest + originalWarrantyFee"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 8,
+              "path": "LEND_TRIAL.TEMP.trialPlans.originalAmount",
+              "required": true,
+              "varDesc": "originalAmount",
+              "varKey": "originalAmount",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 9,
+              "path": "LEND_TRIAL.TEMP.trialPlans.couponPrincipal",
+              "required": true,
+              "varDesc": "couponPrincipal",
+              "varKey": "couponPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 10,
+              "path": "LEND_TRIAL.TEMP.trialPlans.couponInterest",
+              "required": true,
+              "varDesc": "couponInterest",
+              "varKey": "couponInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 11,
+              "path": "LEND_TRIAL.TEMP.trialPlans.couponWarrantyFee",
+              "required": true,
+              "varDesc": "couponWarrantyFee",
+              "varKey": "couponWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 12,
+              "path": "LEND_TRIAL.TEMP.trialPlans.adjustPrincipal",
+              "required": true,
+              "varDesc": "adjustPrincipal",
+              "varKey": "adjustPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 13,
+              "path": "LEND_TRIAL.TEMP.trialPlans.adjustInterest",
+              "required": true,
+              "varDesc": "adjustInterest",
+              "varKey": "adjustInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 14,
+              "path": "LEND_TRIAL.TEMP.trialPlans.adjustWarrantyFee",
+              "required": true,
+              "varDesc": "adjustWarrantyFee",
+              "varKey": "adjustWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 15,
+              "path": "LEND_TRIAL.TEMP.trialPlans.schdTotRebatePrincipal",
+              "required": true,
+              "varDesc": "schdTotRebatePrincipal",
+              "varKey": "schdTotRebatePrincipal",
+              "varRemark": "需返现本金",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 16,
+              "path": "LEND_TRIAL.TEMP.trialPlans.schdTotRebateInterest",
+              "required": true,
+              "varDesc": "schdTotRebateInterest",
+              "varKey": "schdTotRebateInterest",
+              "varRemark": "需返现利息",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 17,
+              "path": "LEND_TRIAL.TEMP.trialPlans.schdTotRebateWarrantyFee",
+              "required": true,
+              "varDesc": "schdTotRebateWarrantyFee",
+              "varKey": "schdTotRebateWarrantyFee",
+              "varRemark": "需返现担保费",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 18,
+              "path": "LEND_TRIAL.TEMP.trialPlans.stageNo",
+              "required": true,
+              "varDesc": "stageNo",
+              "varKey": "stageNo",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 19,
+              "path": "LEND_TRIAL.TEMP.trialPlans.repaymentDate",
+              "required": true,
+              "varDesc": "repaymentDate",
+              "varKey": "repaymentDate",
+              "varSource": "CONTEXT",
+              "varType": "Date",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 20,
+              "path": "LEND_TRIAL.TEMP.trialPlans.cutInterestRates",
+              "required": true,
+              "varDesc": "cutInterestRates",
+              "varKey": "cutInterestRates",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "LEND_TRIAL.TEMP.trialPlans",
+          "required": true,
+          "subVarType": "Object",
+          "varDesc": "trialPlans",
+          "varKey": "trialPlans",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.principal",
+              "required": true,
+              "varDesc": "principal",
+              "varKey": "principal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.interest",
+              "required": true,
+              "varDesc": "interest",
+              "varKey": "interest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.warrantyFee",
+              "required": true,
+              "varDesc": "warrantyFee",
+              "varKey": "warrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "principal + interest + warrantyFee"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.amount",
+              "required": true,
+              "varDesc": "amount",
+              "varKey": "amount",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 5,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.originalPrincipal",
+              "required": true,
+              "varDesc": "originalPrincipal",
+              "varKey": "originalPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 6,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.originalInterest",
+              "required": true,
+              "varDesc": "originalInterest",
+              "varKey": "originalInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 7,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.originalWarrantyFee",
+              "required": true,
+              "varDesc": "originalWarrantyFee",
+              "varKey": "originalWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": true,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": "principal + interest + warrantyFee"
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 8,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.originalAmount",
+              "required": true,
+              "varDesc": "originalAmount",
+              "varKey": "originalAmount",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 9,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.couponPrincipal",
+              "required": true,
+              "varDesc": "couponPrincipal",
+              "varKey": "couponPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 10,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.couponInterest",
+              "required": true,
+              "varDesc": "couponInterest",
+              "varKey": "couponInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 11,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.couponWarrantyFee",
+              "required": true,
+              "varDesc": "couponWarrantyFee",
+              "varKey": "couponWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 12,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.adjustPrincipal",
+              "required": true,
+              "varDesc": "adjustPrincipal",
+              "varKey": "adjustPrincipal",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 13,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.adjustInterest",
+              "required": true,
+              "varDesc": "adjustInterest",
+              "varKey": "adjustInterest",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 14,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.adjustWarrantyFee",
+              "required": true,
+              "varDesc": "adjustWarrantyFee",
+              "varKey": "adjustWarrantyFee",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 15,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.schdTotRebatePrincipal",
+              "required": true,
+              "varDesc": "schdTotRebatePrincipal",
+              "varKey": "schdTotRebatePrincipal",
+              "varRemark": "需返现本金",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 16,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.schdTotRebateInterest",
+              "required": true,
+              "varDesc": "schdTotRebateInterest",
+              "varKey": "schdTotRebateInterest",
+              "varRemark": "需返现利息",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 17,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.schdTotRebateWarrantyFee",
+              "required": true,
+              "varDesc": "schdTotRebateWarrantyFee",
+              "varKey": "schdTotRebateWarrantyFee",
+              "varRemark": "需返现担保费",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 18,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.stageNo",
+              "required": true,
+              "varDesc": "stageNo",
+              "varKey": "stageNo",
+              "varSource": "CONTEXT",
+              "varType": "Integer",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 19,
+              "path": "LEND_TRIAL.TEMP.trialPlansBackup.repaymentDate",
+              "required": true,
+              "varDesc": "repaymentDate",
+              "varKey": "repaymentDate",
+              "varSource": "CONTEXT",
+              "varType": "Date",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "LEND_TRIAL.TEMP.trialPlansBackup",
+          "required": true,
+          "subVarType": "Object",
+          "varDesc": "trialPlansBackup",
+          "varKey": "trialPlansBackup",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 3,
+          "path": "LEND_TRIAL.TEMP.recalcRepaymentDates",
+          "required": true,
+          "subVarType": "Date",
+          "varDesc": "recalcRepaymentDates",
+          "varKey": "recalcRepaymentDates",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "roundHalfUp(pmt(INNER.LEND_TRIAL.principal,INNER.LEND_TRIAL.monthRate,INNER.LEND_TRIAL.totalStage),0)"
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 4,
+          "path": "LEND_TRIAL.TEMP.stageAmount",
+          "required": true,
+          "varDesc": "stageAmount",
+          "varKey": "stageAmount",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 5,
+          "path": "LEND_TRIAL.TEMP.stagePrincipalAndInterest",
+          "required": true,
+          "varDesc": "stagePrincipalAndInterest",
+          "varKey": "stagePrincipalAndInterest",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 6,
+          "path": "LEND_TRIAL.TEMP.leftPrincipal",
+          "required": true,
+          "varDesc": "leftPrincipal",
+          "varKey": "leftPrincipal",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 7,
+          "path": "LEND_TRIAL.TEMP.iStagePrincipal",
+          "required": true,
+          "varDesc": "iStagePrincipal",
+          "varKey": "iStagePrincipal",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 8,
+          "path": "LEND_TRIAL.TEMP.iStageInterest",
+          "required": true,
+          "varDesc": "iStageInterest",
+          "varKey": "iStageInterest",
+          "varRemark": "第i期应还利息",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 9,
+          "path": "LEND_TRIAL.TEMP.iStageWarrantyFee",
+          "required": true,
+          "varDesc": "iStageWarrantyFee",
+          "varKey": "iStageWarrantyFee",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 10,
+          "path": "LEND_TRIAL.TEMP.iRepaymentDate",
+          "required": true,
+          "varDesc": "iRepaymentDate",
+          "varKey": "iRepaymentDate",
+          "varSource": "CONTEXT",
+          "varType": "Date",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 11,
+          "path": "LEND_TRIAL.TEMP.i",
+          "required": true,
+          "varDesc": "i",
+          "varKey": "i",
+          "varRemark": "临时变量",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 12,
+          "path": "LEND_TRIAL.TEMP.irr",
+          "required": true,
+          "varDesc": "irr",
+          "varKey": "irr",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 13,
+          "path": "LEND_TRIAL.TEMP.npv",
+          "required": true,
+          "varDesc": "npv",
+          "varKey": "npv",
+          "varSource": "CONTEXT",
+          "varType": "Double",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 14,
+          "path": "LEND_TRIAL.TEMP.tempBoolean",
+          "required": true,
+          "varDesc": "tempBoolean",
+          "varKey": "tempBoolean",
+          "varSource": "CONTEXT",
+          "varType": "Boolean",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 15,
+          "path": "LEND_TRIAL.TEMP.tempInteger",
+          "required": true,
+          "varDesc": "tempInteger",
+          "varKey": "tempInteger",
+          "varRemark": "临时Integer字段，按需使用",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 16,
+          "path": "LEND_TRIAL.TEMP.tempInteger1",
+          "required": true,
+          "varDesc": "tempInteger1",
+          "varKey": "tempInteger1",
+          "varRemark": "临时Integer字段，按需使用",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 17,
+          "path": "LEND_TRIAL.TEMP.tempInteger2",
+          "required": true,
+          "varDesc": "tempInteger2",
+          "varKey": "tempInteger2",
+          "varRemark": "临时Integer字段，按需使用",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 18,
+          "path": "LEND_TRIAL.TEMP.tempInteger3",
+          "required": true,
+          "varDesc": "tempInteger3",
+          "varKey": "tempInteger3",
+          "varRemark": "临时Integer字段，按需使用",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 19,
+          "path": "LEND_TRIAL.TEMP.tempDecimal",
+          "required": true,
+          "varDesc": "tempDecimal",
+          "varKey": "tempDecimal",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 20,
+          "path": "LEND_TRIAL.TEMP.minTempVal",
+          "required": true,
+          "varDesc": "minTempVal",
+          "varKey": "minTempVal",
+          "varSource": "CONTEXT",
+          "varType": "Double",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 21,
+          "path": "LEND_TRIAL.TEMP.maxTempVal",
+          "required": true,
+          "varDesc": "maxTempVal",
+          "varKey": "maxTempVal",
+          "varSource": "CONTEXT",
+          "varType": "Double",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 22,
+          "path": "LEND_TRIAL.TEMP.tempDouble",
+          "required": true,
+          "varDesc": "tempDouble",
+          "varKey": "tempDouble",
+          "varSource": "CONTEXT",
+          "varType": "Double",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 23,
+          "path": "LEND_TRIAL.TEMP.tempString",
+          "required": true,
+          "varDesc": "tempString",
+          "varKey": "tempString",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 24,
+          "path": "LEND_TRIAL.TEMP.tempIntegers",
+          "required": true,
+          "subVarType": "Integer",
+          "varDesc": "tempIntegers",
+          "varKey": "tempIntegers",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 25,
+          "path": "LEND_TRIAL.TEMP.tempStrings",
+          "required": true,
+          "subVarType": "String",
+          "varDesc": "tempStrings",
+          "varKey": "tempStrings",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 26,
+          "path": "LEND_TRIAL.TEMP.tempDate",
+          "required": true,
+          "varDesc": "tempDate",
+          "varKey": "tempDate",
+          "varSource": "CONTEXT",
+          "varType": "Date",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 27,
+          "path": "LEND_TRIAL.TEMP.calcFeeDays",
+          "required": true,
+          "varDesc": "calcFeeDays",
+          "varKey": "calcFeeDays",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 28,
+          "path": "LEND_TRIAL.TEMP.fixRate",
+          "required": true,
+          "varDesc": "fixRate",
+          "varKey": "fixRate",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 29,
+          "path": "LEND_TRIAL.TEMP.iStageAmount",
+          "required": true,
+          "varDesc": "iStageAmount",
+          "varKey": "iStageAmount",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 30,
+          "path": "LEND_TRIAL.TEMP.originTotalAmount",
+          "required": true,
+          "varDesc": "originTotalAmount",
+          "varKey": "originTotalAmount",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 31,
+          "path": "LEND_TRIAL.TEMP.currentTotalAmount",
+          "required": true,
+          "varDesc": "currentTotalAmount",
+          "varKey": "currentTotalAmount",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 32,
+          "path": "LEND_TRIAL.TEMP.discount",
+          "required": true,
+          "varDesc": "discount",
+          "varKey": "discount",
+          "varSource": "CONTEXT",
+          "varType": "Double",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 33,
+          "path": "LEND_TRIAL.TEMP.leftCouponAmount",
+          "required": true,
+          "varDesc": "leftCouponAmount",
+          "varKey": "leftCouponAmount",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 34,
+          "path": "LEND_TRIAL.TEMP.needDealMonthEnd",
+          "required": true,
+          "varDesc": "needDealMonthEnd",
+          "varKey": "needDealMonthEnd",
+          "varSource": "CONTEXT",
+          "varType": "Boolean",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 35,
+          "path": "LEND_TRIAL.TEMP.couponWarrantyFee",
+          "required": true,
+          "varDesc": "couponWarrantyFee",
+          "varKey": "couponWarrantyFee",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 36,
+          "path": "LEND_TRIAL.TEMP.warrantyFee",
+          "required": true,
+          "varDesc": "warrantyFee",
+          "varKey": "warrantyFee",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 37,
+          "path": "LEND_TRIAL.TEMP.interest",
+          "required": true,
+          "varDesc": "interest",
+          "varKey": "interest",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 38,
+          "path": "LEND_TRIAL.TEMP.components",
+          "required": true,
+          "subVarType": "String",
+          "varDesc": "components",
+          "varKey": "components",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 39,
+          "path": "LEND_TRIAL.TEMP.calcInterestDays",
+          "required": true,
+          "varDesc": "calcInterestDays",
+          "varKey": "calcInterestDays",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 40,
+          "path": "LEND_TRIAL.TEMP.firstPlanInterest",
+          "required": true,
+          "varDesc": "firstPlanInterest",
+          "varKey": "firstPlanInterest",
+          "varSource": "CONTEXT",
+          "varType": "Integer",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 41,
+          "path": "LEND_TRIAL.TEMP.amountList",
+          "required": true,
+          "subVarType": "Integer",
+          "varDesc": "amountList",
+          "varKey": "amountList",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 42,
+          "path": "LEND_TRIAL.TEMP.calcAnnualFeeRate",
+          "required": true,
+          "varDesc": "calcAnnualFeeRate",
+          "varKey": "calcAnnualFeeRate",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 43,
+          "path": "LEND_TRIAL.TEMP.lendTrialScene",
+          "required": true,
+          "varDesc": "lendTrialScene",
+          "varKey": "lendTrialScene",
+          "varRemark": "借款试算场景；\nLEND_TRIAL:借款试算场景\nLEND_INCOME:放款入账场景",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 44,
+          "path": "LEND_TRIAL.TEMP.tempCalcAnnualFeeRate",
+          "required": true,
+          "varDesc": "tempCalcAnnualFeeRate",
+          "varKey": "tempCalcAnnualFeeRate",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 45,
+          "path": "LEND_TRIAL.TEMP.roundSupport",
+          "required": true,
+          "varDesc": "roundSupport",
+          "varKey": "roundSupport",
+          "varRemark": "四舍五入辅助字段",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 46,
+          "path": "LEND_TRIAL.TEMP.logRecords",
+          "required": true,
+          "subVarType": "String",
+          "varDesc": "logRecords",
+          "varKey": "logRecords",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 47,
+          "path": "LEND_TRIAL.TEMP.planLastDate",
+          "required": true,
+          "varDesc": "planLastDate",
+          "varKey": "planLastDate",
+          "varRemark": "分期最大应还款日",
+          "varSource": "CONTEXT",
+          "varType": "Date",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 16,
+      "path": "LEND_TRIAL.TEMP",
+      "required": true,
+      "varDesc": "TEMP",
+      "varKey": "TEMP",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "LEND_TRIAL.calcIrrPlan.amount",
+          "required": true,
+          "varDesc": "amount",
+          "varKey": "amount",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "LEND_TRIAL.calcIrrPlan.repaymentDate",
+          "required": true,
+          "varDesc": "repaymentDate",
+          "varKey": "repaymentDate",
+          "varSource": "CONTEXT",
+          "varType": "String",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 17,
+      "path": "LEND_TRIAL.calcIrrPlan",
+      "required": true,
+      "subVarType": "Object",
+      "varDesc": "calcIrrPlan",
+      "varKey": "calcIrrPlan",
+      "varSource": "CONTEXT",
+      "varType": "Array",
+      "visible": true
+    }
+  ],
+  "defaultValue": "",
+  "desensitizationFlag": "NOT",
+  "exceptionValues": [],
+  "expressionVo": {
+    "expressionContent": ""
+  },
+  "level": 1,
+  "monitorFlag": false,
+  "orderNo": 1,
+  "path": "LEND_TRIAL",
+  "required": true,
+  "varDesc": "LEND_TRIAL",
+  "varKey": "LEND_TRIAL",
+  "varSource": "CONTEXT",
+  "varType": "Object",
+  "visible": true
+}

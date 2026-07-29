@@ -1,0 +1,89 @@
+{
+  "coupons": [
+    {
+      "couponId": "b42556cc08d34b1-317213721551273984",
+      "couponType": "REPAY_INTEREST_DISCOUNT",
+      "leftValue": 406,
+      "maxValue": 406,
+      "rate": "50"
+    },
+    {
+      "couponType": "NONE"
+    }
+  ],
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "EP202107151016084",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "EP2021071510160840300"
+        }
+      ],
+      "uid": "b42556cc-08d3-4b13-a8fc-799154d13ecc"
+    }
+  ],
+  "overPay": {
+    "availableAmount": 4345
+  },
+  "repayAmount": 4751,
+  "repayDate": "2021-07-25 20:00:40",
+  "repayTrialConfigsMap": {
+    "EP202107151016084": {
+      "allowCouponComponents": [
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.072,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "stmtNo": "202108",
+  "trialDeducts": [
+    {
+      "bizSerial": "ff8e250c-a029-4b18-b44f-967fefc233b2",
+      "order": 1,
+      "trialAmount": 4345,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT",
+  "uid": "b42556cc-08d3-4b13-a8fc-799154d13ecc"
+}

@@ -1,0 +1,26 @@
+@startuml
+
+title 宝付分账交易结果同步job
+
+actor baofooSyncShareBillJob
+participant payment
+database MySQL
+
+baofooSyncShareBillJob -> payment : 触发Job
+activate payment
+
+payment -> MySQL : 查询非终态的宝付分账交易
+
+payment -> paygw : 调用宝付接口查询交易结果
+
+paygw -> 支付渠道 : 实际查询请求
+paygw <-- 支付渠道
+
+payment <-- paygw
+
+payment -> MySQL : 更新交易结果
+
+baofooSyncShareBillJob <-- payment : job执行结束
+deactivate payment
+
+@enduml

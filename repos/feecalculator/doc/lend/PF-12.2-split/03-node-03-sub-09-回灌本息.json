@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_bepipbvn",
+  "nodeName": "回灌本息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_bepipbvn",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = d.principal,\n    interest = d.interest,\n    originalPrincipal = d.principal,\n    originalInterest = d.interest,\n    repaymentDate = d.repaymentDate,\n    stageNo = d.stageNo\n});",
+          "condition": "from d in INNER.LEND_TRIAL.bankStagePlans",
+          "ruleKey": "rule_varpeisc",
+          "ruleName": "回灌本息",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_doazpmhb",
+      "rulesetName": "回灌本息",
+      "status": 1
+    }
+  ]
+}

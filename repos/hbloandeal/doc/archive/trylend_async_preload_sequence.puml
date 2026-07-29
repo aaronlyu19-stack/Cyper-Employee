@@ -1,0 +1,170 @@
+@startuml trylend异步预加载时序图
+
+title TryLend异步预加载流程时序图
+
+actor 用户
+participant H5
+participant loanbff
+participant hbloandeal
+participant lendengine
+
+== 阶段1: T0接口异步预加载 ==
+
+用户 -> H5: 1. 进入借款页面
+activate H5
+
+H5 -> loanbff: 2. 调用T0接口 /loanbff/loan/t0
+activate loanbff
+
+loanbff -> loanbff: 3. 执行T0逻辑
+
+loanbff ->> hbloandeal: 4. **异步调用** tryLend接口 hbloandeal/lend/v2/trylend \n(cacheResp=true, loanLifeToken=xxx)
+note right of loanbff
+  <b>异步预加载标识:</b>
+  • cacheResp = true
+  • loanLifeToken 不为空
+  • 不阻塞T0响应
+end note
+
+loanbff --> H5: 5. 返回T0信息（包含loanLifeToken）
+deactivate loanbff
+
+H5 --> 用户: 6. 渲染借款t0页
+deactivate H5
+
+group #LightGreen 异步线程执行 (后台执行)
+    activate hbloandeal #LightBlue
+
+    hbloandeal -> hbloandeal: 7. 判断 cacheResp=true\n进入预加载分支
+
+    hbloandeal -> hbloandeal: 8. 🔒 获取分布式锁\nlockKey = uid:loanLifeToken
+
+    note over hbloandeal
+        <b>锁的范围:</b>
+        从执行 tryLend 之前加锁
+        到缓存完成后释放锁
+    end note
+
+    hbloandeal -> hbloandeal: 9. 【持有锁】\n执行 tryLend逻辑
+
+    hbloandeal -> lendengine: 10. 调用 lendengine\n 进行借款撮合 /lendengine/lendMatchv2
+    activate lendengine
+
+    lendengine -> lendengine: 11. 借款方案、用户额度、风险阻断等
+
+    lendengine --> hbloandeal: 12. 返回借款撮合结果
+    deactivate lendengine
+
+    hbloandeal -> hbloandeal: 13. 【持有锁】\n缓存结果到 Redis\ncacheKey = uid:loanLifeToken
+
+    hbloandeal -> hbloandeal: 14. 🔓 释放锁
+
+    note over hbloandeal
+        <b>✅ 异步预加载完成</b>
+        • tryLend 执行完成
+        • 结果已缓存
+        • 锁已释放
+    end note
+
+    deactivate hbloandeal
+end
+
+== 阶段2: 用户正式请求 ==
+
+
+activate H5
+
+H5 -> hbloandeal: 16. 调用 tryLend 接口\nhbloandeal/lend/v2/trylend\n(cacheResp=false, loanLifeToken=xxx)
+activate hbloandeal
+
+note right of H5
+  <b>正式请求标识:</b>
+  • cacheResp = false/null
+  • loanLifeToken 与预加载相同
+  • 需要同步返回结果
+  • H5 直接调用 hbloandeal
+end note
+
+hbloandeal -> hbloandeal: 17. 尝试读取缓存
+
+alt <color:red> 场景A: 缓存命中 ✅
+
+    hbloandeal -> hbloandeal: 18. 缓存命中,直接返回
+
+    note over hbloandeal
+        <b>✅ 最快路径</b>
+        预加载已完成
+        直接从缓存获取
+    end note
+
+    hbloandeal --> H5: 19. 返回试算结果(从缓存)
+    deactivate hbloandeal
+
+    H5 --> 用户: 20. 展示借款信息
+    deactivate H5
+
+else <color:red>场景B: 缓存未命中,等待预加载完成 ⏳
+
+    hbloandeal -> hbloandeal: 18. 缓存未命中
+
+    note over hbloandeal
+        <b>⏳ 缓存未命中原因:</b>
+        • 预加载正在执行中
+        • 预加载失败
+        • 缓存已过期
+    end note
+
+    hbloandeal -> hbloandeal: 19. 尝试获取锁\n(等待预加载完成)
+
+    alt 预加载正在执行,等待锁释放
+
+        hbloandeal -> hbloandeal: 20. 阻塞等待锁释放\n(最多等待 300ms 配置)
+
+        note over hbloandeal
+            <b>⏰ 等待中...</b>
+            正式请求线程阻塞
+            等待异步线程完成并释放锁
+        end note
+
+        hbloandeal -> hbloandeal: 21. 获取锁成功\n异步预加载已完成
+
+        hbloandeal -> hbloandeal: 22. 读取缓存成功
+
+        hbloandeal -> hbloandeal: 23. 释放锁
+
+        hbloandeal --> H5: 24. 返回trylend结果
+        deactivate hbloandeal
+
+        H5 --> 用户: 25. 展示借款信息
+        deactivate H5
+
+    else 等待超时或预加载失败,走兜底逻辑
+
+        hbloandeal -> hbloandeal: 20. 获取锁超时\n或缓存仍为空
+
+        note over hbloandeal
+            <b>🔄 兜底逻辑</b>
+            等待超时 或
+            预加载失败 或
+            缓存过期
+            → 重新执行 tryLend
+        end note
+
+        hbloandeal -> hbloandeal: 21. 重新执行 tryLend 逻辑\n(不加锁,不缓存)
+
+        hbloandeal -> lendengine: 22. 调用 lendengine\n/lendengine/lendMatchv2
+        activate lendengine
+
+        lendengine --> hbloandeal: 23. 返回借款撮合
+        deactivate lendengine
+
+        hbloandeal --> H5: 24. 返回trylend(兜底)
+        deactivate hbloandeal
+
+        H5 --> 用户: 25. 展示借款信息
+        deactivate H5
+
+    end
+
+end
+@enduml

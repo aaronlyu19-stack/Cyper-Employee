@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_nnlkcaop",
+  "nodeName": "计算提前结清手续费-回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nnlkcaop",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount = \nMax(ToInteger(earlySettleFeeIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeAdjustAmount = \nToInteger(earlySettleFeeAdjustAmt)",
+          "condition": "from bank in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductBankRepayPlans\nwhere bank.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额，资方回灌计划获取\nlet earlySettleFeeIncomeAmt = bank.componentAmountMap.EARLY_SETTLE_FEE.repayAmount\nlet earlySettleFeeAdjustAmt = bank.componentAmountMap.EARLY_SETTLE_FEE.adjustAmount",
+          "ruleKey": "rule_vbnewvis",
+          "ruleName": "计算提前结清手续费剩余金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.earlySettleFeeLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.EARLY_SETTLE_FEE)",
+          "ruleKey": "rule_fjkdmqyq",
+          "ruleName": "计算提前结清手续费入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_qryqswov",
+      "rulesetName": "计算提前结清手续费",
+      "status": 1
+    }
+  ]
+}

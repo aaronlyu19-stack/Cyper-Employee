@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <!-- 消费重试Advice -->
+    <bean id="retryAdvice"
+          class="org.springframework.amqp.rabbit.config.StatelessRetryOperationsInterceptorFactoryBean">
+        <property name="messageRecoverer" ref="rejectAndDontRequeueRecoverer"/>
+        <property name="retryOperations" ref="retryTemplate"/>
+    </bean>
+    <bean id="rejectAndDontRequeueRecoverer"
+          class="org.springframework.amqp.rabbit.retry.RejectAndDontRequeueRecoverer"/>
+
+    <!-- 使用json进行消息序列化和反序列化 -->
+    <bean id="jsonConverter" class="org.springframework.amqp.support.converter.Jackson2JsonMessageConverter"/>
+
+    <!-- 重试策略 -->
+    <bean id="retryTemplate" class="org.springframework.retry.support.RetryTemplate">
+        <property name="backOffPolicy">
+            <bean class="org.springframework.retry.backoff.ExponentialBackOffPolicy">
+                <property name="initialInterval" value="1000"/>
+                <property name="multiplier" value="5.0"/>
+                <property name="maxInterval" value="50000"/>
+            </bean>
+        </property>
+    </bean>
+
+<!--    <rabbit:fanout-exchange name="loan.exchange.repayInfo"/>-->
+<!--    <rabbit:fanout-exchange name="loan.exchange.repaySuccessForAmque"/>-->
+<!--    <rabbit:fanout-exchange name="loan.exchange.tradeMsg"/>-->
+<!--    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew" durable="true" auto-delete="false"></rabbit:direct-exchange>-->
+<!--    <rabbit:fanout-exchange name="dataanalysis.exchange.repaymentSuccess"/>-->
+<!--    <rabbit:fanout-exchange name="dataanalysis.exchange.loanSuccess"/>-->
+<!--    <rabbit:fanout-exchange name="loan.exchange.repaySuccessInfo"/>-->
+<!--    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew" durable="true" auto-delete="false"></rabbit:direct-exchange>-->
+<!--    <rabbit:fanout-exchange name="loan.exchange.orderChange"/>-->
+<!--    <rabbit:fanout-exchange name="loan.exchange.userExceed"/>-->
+
+</beans>

@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ikiskejs",
+  "nodeName": "非回灌-计算保费",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ikiskejs",
+      "ruleList": [
+        {
+          "action": "from trialPlan in OUTPUT.LEND.trialPlans\nfrom freePlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans\nwhere trialPlan.stageNo == freePlan.stageNo\nupdate {\n\t\t//剩余保费计算\n\t\tfreePlan.warrantyFee = trialPlan.interest + trialPlan.principal - freePlan.interest - freePlan.principal\n}",
+          "condition": "true",
+          "ruleKey": "rule_bnturpyn",
+          "ruleName": "重算结果处理-非回灌",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_tqizntzo",
+      "rulesetName": "重算结果处理-非回灌",
+      "status": 1
+    }
+  ]
+}

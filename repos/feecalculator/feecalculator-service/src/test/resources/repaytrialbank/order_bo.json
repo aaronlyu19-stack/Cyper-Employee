@@ -1,0 +1,131 @@
+{
+  "orderNo": "orderNo_51f5f4263454",
+  "annualFeeRate": 0.00,
+  "firstInterestDate": "2023-12-18 17:42:33",
+  "totalStage": 0,
+  "principal": 0,
+  "repayStagePlanList": [{
+    "orderNo": "orderNo_04d9619ea0f0",
+    "stagePlanNo": "stagePlanNo_9fcdd6061d10",
+    "stmtNo": "stmtNo_0d3749b7963f",
+    "stageNo": 0,
+    "repaymentDate": "2023-12-18 14:04:03",
+    "repaidAt": "2023-12-18 14:04:03",
+    "couponFee": 0,
+    "couponGuarFee": 0,
+    "couponGuarFeeIn": 0,
+    "couponGuarFeeOut": 0,
+    "payFlag": "N",
+    "componentAmountMap": {
+      "PRINCIPAL": {
+        "amount": 0,
+        "leftAmount": 269225,
+        "schdTotRebateAmt": 0,
+        "leftRebateAmt": 0
+      }
+    },
+    "adjustAmountInfoBo": {
+      "PRINCIPAL": {
+        "preValue": 0,
+        "postValue": 0,
+        "changeValue": 0,
+        "preLeftValue": 0,
+        "postLeftValue": 269225,
+        "changeLeftValue": 0,
+        "repayCouponDownValue": 0,
+        "repayCouponReverseValue": 0,
+        "preRebateValue": 0,
+        "postRebateValue": 0,
+        "changeRebateValue": 0,
+        "reduceValue": 0,
+        "repayValue": 0
+      }
+    },
+    "subAdjustAmountInfoBo": {}
+  }],
+  "repayTrialOrderConfigs": {
+    "earlySettleFeeRule": "EARLY_SETTLE_BY_DAY",
+    "highestIrr": 0.00,
+    "capitalIrr": 0.00,
+    "earlySettleJudgeTypeEnum": "ALL",
+    "allowCouponComponents": [
+      "PRINCIPAL"
+    ],
+    "bankEarlySettleInfo": {
+      "bankEarlySettle": false,
+      "bankAdjustedComponents": {}
+    },
+    "incomeOrder": [{
+      "element": "PRINCIPAL",
+      "order": 0
+    }],
+    "principalEarlySettleConfig": {
+      "feeRateConfigs": [{
+        "startStage": 0,
+        "endStage": 0,
+        "percent": 0.00
+      }]
+    },
+    "amountItemChangeBo": {
+      "stageCycle": "DAY",
+      "val": 0,
+      "componentsEnumList": [
+        "PRINCIPAL"
+      ],
+      "valType": "ADJUST"
+    },
+    "couponEffectiveType": "couponEffectiveType_c0f200b298f2",
+    "bankRepayPlans": [{
+      "stageNo": 0,
+      "componentAmountMap": {}
+    }]
+  },
+  "originalStagePlanList": [{
+    "orderNo": "orderNo_04d9619ea0f0",
+    "stagePlanNo": "stagePlanNo_9fcdd6061d10",
+    "stmtNo": "stmtNo_0d3749b7963f",
+    "stageNo": 0,
+    "repaymentDate": "2023-12-18 14:04:03",
+    "repaidAt": "2023-12-18 14:04:03",
+    "couponFee": 0,
+    "couponGuarFee": 0,
+    "couponGuarFeeIn": 0,
+    "couponGuarFeeOut": 0,
+    "payFlag": "N",
+    "componentAmountMap": {
+      "PRINCIPAL": {
+        "amount": 0,
+        "leftAmount": 269225,
+        "schdTotRebateAmt": 0,
+        "leftRebateAmt": 0
+      }
+    },
+    "adjustAmountInfoBo": {
+      "PRINCIPAL": {
+        "preValue": 0,
+        "postValue": 0,
+        "changeValue": 0,
+        "preLeftValue": 0,
+        "postLeftValue": 269225,
+        "changeLeftValue": 0,
+        "repayCouponDownValue": 0,
+        "repayCouponReverseValue": 0,
+        "preRebateValue": 0,
+        "postRebateValue": 0,
+        "changeRebateValue": 0,
+        "reduceValue": 0,
+        "repayValue": 0
+      }
+    },
+    "subAdjustAmountInfoBo": {}
+  }],
+
+  "earlySettleType": "PRINCIPAL_AND_FEE_EARLY_SETTLE",
+  "bankRepayPlans": [{
+    "stageNo": 0,
+    "componentAmountMap": {}
+  }],
+  "bank": "bank_4a4747530c88",
+  "uid": "uid_e343cb5b787d",
+  "needRepayAmount": 0
+}

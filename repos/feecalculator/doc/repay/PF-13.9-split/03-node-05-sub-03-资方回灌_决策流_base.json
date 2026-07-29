@@ -1,0 +1,63 @@
+{
+  "decisionFlowKey": "subFlow_rjdebuva",
+  "lineList": [
+    {
+      "lineKey": "line_fcdbbonp",
+      "order": 1,
+      "sourceNodeKey": "node_vnyejtgr",
+      "targetNodeKey": "node_sfdzcymr"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.ALL_RECHARGE",
+      "lineKey": "line_bxmqbpgy",
+      "order": 1,
+      "sourceNodeKey": "node_sfdzcymr",
+      "targetNodeKey": "node_zmxfkgjz"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum == CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE",
+      "lineKey": "line_rjybhnic",
+      "order": 2,
+      "sourceNodeKey": "node_sfdzcymr",
+      "targetNodeKey": "node_ifhtrcqn"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleType == \nCONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_FREE_PAY",
+      "lineKey": "line_cwqojgow",
+      "order": 1,
+      "sourceNodeKey": "node_zmxfkgjz",
+      "targetNodeKey": "node_tzfyxfky"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleType != \nCONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_FREE_PAY",
+      "lineKey": "line_vjygldif",
+      "order": 2,
+      "sourceNodeKey": "node_zmxfkgjz",
+      "targetNodeKey": "node_flkdbiim"
+    },
+    {
+      "lineKey": "line_sswqaojt",
+      "order": 1,
+      "sourceNodeKey": "node_tzfyxfky",
+      "targetNodeKey": "node_flkdbiim"
+    },
+    {
+      "lineKey": "line_hblkamlp",
+      "order": 1,
+      "sourceNodeKey": "node_flkdbiim",
+      "targetNodeKey": "node_wgcrncnl"
+    },
+    {
+      "lineKey": "line_caudsusr",
+      "order": 1,
+      "sourceNodeKey": "node_ifhtrcqn",
+      "targetNodeKey": "node_cbezsesm"
+    },
+    {
+      "lineKey": "line_wxxjiitz",
+      "order": 1,
+      "sourceNodeKey": "node_cbezsesm",
+      "targetNodeKey": "node_tjuhlych"
+    }
+  ]
+}

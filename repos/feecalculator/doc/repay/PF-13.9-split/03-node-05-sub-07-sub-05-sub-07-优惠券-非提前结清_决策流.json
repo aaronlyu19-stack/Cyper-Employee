@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_eoubhzfo",
+  "nodeName": "优惠券-非提前结清 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_aaawzbjn",
+    "lineList": [
+      {
+        "lineKey": "line_ypdndblg",
+        "order": 1,
+        "sourceNodeKey": "node_pzjvwqbj",
+        "targetNodeKey": "node_usgqczyd"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pzjvwqbj",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_usgqczyd",
+        "nodeName": "优惠券-非提前结清",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      }
+    ]
+  }
+}

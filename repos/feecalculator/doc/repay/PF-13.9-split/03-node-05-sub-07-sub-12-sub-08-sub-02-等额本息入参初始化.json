@@ -1,0 +1,35 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_zpxxraux",
+  "nodeName": "等额本息入参初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_zpxxraux",
+      "ruleList": [
+        {
+          "action": "//入参初始化\nINNER.LEND_TRIAL.principal = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].principal\nINNER.LEND_TRIAL.totalStage = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].totalStage\nINNER.LEND_TRIAL.annualFeeRate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].riskFeeRate\nINNER.LEND_TRIAL.calcAnnualFeeRate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].riskFeeRate\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standardPlanList.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_eiavnswx",
+          "ruleName": "等额本息入参初始化",
+          "status": 1
+        },
+        {
+          "action": "//第一期的还款日期\nINNER.LEND_TRIAL.firstBillRepayDay = plan.repaymentDate\n//起息日\nINNER.LEND_TRIAL.lendDate = order.firstInterestDate\n\nINNER.LEND_TRIAL.TEMP.tempDate = plan.repaymentDate",
+          "condition": "from order in INPUT.REPAY.orderList\nfrom plan in order.originalStagePlanList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nand plan.stageNo==\"1\"",
+          "ruleKey": "rule_jqrbqejo",
+          "ruleName": "等额本息入参初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_kemfkaby",
+      "rulesetName": "等额本息入参初始化",
+      "status": 1
+    }
+  ]
+}

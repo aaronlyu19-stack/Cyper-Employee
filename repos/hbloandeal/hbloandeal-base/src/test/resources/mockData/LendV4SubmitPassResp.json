@@ -1,0 +1,50 @@
+{
+  "accountType": "CASH",
+  "assetBank": "ZJRCBANK",
+  "assetProductId": "ZJRCBANK",
+  "lendCard": {
+    "bankName": "建设银行",
+    "bankSupportCode": "SUPPORT",
+    "cardId": "d828e2aa-639d-4b57-8ca1-59c523a66015",
+    "cardNo": "6217***33",
+    "cardType": "DEBIT",
+    "isDefault": false,
+    "shortCardNo": "4633"
+  },
+  "needSelectContract": true,
+  "needShowAssetBank": true,
+  "networkProxy": {
+    "codeDesc": "决策结果代理未启用",
+    "enabled": false
+  },
+  "respCode": 200,
+  "success": true,
+  "vcodeMobile": "1517***97",
+  "vcodeScene": "DEFAULT",
+  "vcodeTemplate": "LEND",
+  "lendRiskBlockResp": {
+    "executionItemV2List": [
+      {
+        "code": "PEOPLE_CREDIT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "OPEN_ACCOUNT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "DYNAMIC_VERIFICATION_CODE",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "TRANSACTION_PWD",
+        "type": "BUSINESS"
+      }
+    ],
+    "rbDays": 0,
+    "rbDeregulationDate": "",
+    "rbEdDays": 0,
+    "riskBlockType": "PASS",
+    "riskRespCode": "900003"
+  }
+}

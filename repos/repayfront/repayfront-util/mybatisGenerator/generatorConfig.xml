@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration PUBLIC
+    "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+    "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+
+    <classPathEntry location="mysql-connector-java-5.1.47.jar"/>
+
+<!--            <context id="default">-->
+    <context id="default" targetRuntime="MyBatis3">
+
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+
+        <commentGenerator>
+            <property name="suppressDate" value="true"/>
+        </commentGenerator>
+
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver"
+                        connectionURL="jdbc:mysql://devloan.db.ali-bj-dev01.shuheo.net/repayfront?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;allowMultiQueries=true"
+                        userId="repayfront" password="1qaz@WSX">
+        </jdbcConnection>
+
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false"/>
+        </javaTypeResolver>
+
+        <javaModelGenerator targetPackage="cn.caijiajia.repayfront.mysql.domain" targetProject="../src/main/java">
+
+            <property name="constructorBased" value="false"/>
+            <property name="enableSubPackages" value="false"/>
+            <property name="immutable" value="false"/>
+            <property name="trimStrings" value="true"/>
+
+        </javaModelGenerator>
+
+        <sqlMapGenerator targetPackage="cn.caijiajia.repayfront.mysql.mapper"
+                         targetProject="../../repayfront/src/main/resources">
+            <property name="enableSubPackages" value="false"/>
+        </sqlMapGenerator>
+
+        <javaClientGenerator targetPackage="cn.caijiajia.repayfront.mysql.mapper" targetProject="../src/main/java"
+                             type="XMLMAPPER">
+
+            <property name="enableSubPackages" value=""/>
+            <property name="exampleMethodVisibility" value=""/>
+            <property name="methodNameCalculator" value=""/>
+            <property name="rootInterface" value=""/>
+
+        </javaClientGenerator>
+
+<!--        <table tableName="audit_policy" delimitIdentifiers="true" delimitAllColumns="true"-->
+<!--               domainObjectName="TAuditPolicy"/>-->
+        <table tableName="audit_record" delimitIdentifiers="true" delimitAllColumns="true"
+               domainObjectName="TAuditRecord"/>
+<!--        <table tableName="biz_map" delimitIdentifiers="true" delimitAllColumns="true"-->
+<!--               domainObjectName="TBizMap"/>-->
+    </context>
+</generatorConfiguration>

@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_okqnsjla",
+  "nodeName": "调整金额计算-首期免息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_okqnsjla",
+      "ruleList": [
+        {
+          "action": "//调整金额赋值\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleFee = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleWarranty = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlySettleAmt = 0",
+          "condition": "true",
+          "ruleKey": "rule_owvoiydx",
+          "ruleName": "调整金额计算-首期免息",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_sjluoilx",
+      "rulesetName": "调整金额计算-首期免息",
+      "status": 1
+    }
+  ]
+}

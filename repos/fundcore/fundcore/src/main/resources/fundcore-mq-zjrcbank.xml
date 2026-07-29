@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <cjjrabbit:queue name="fundcore.zjrcbank.queue.repaySuccessInfoNew"/>
+    <rabbit:direct-exchange name="loan.exchange.repaySuccessInfoNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.zjrcbank.queue.repaySuccessInfoNew" key="ZJRCBANK"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:queue name="fundcore.zjrcbank.queue.tradeMsgNew"/>
+    <rabbit:direct-exchange name="loan.exchange.tradeMsgNew">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.zjrcbank.queue.tradeMsgNew" key="ZJRCBANK"/>
+        </rabbit:bindings>
+    </rabbit:direct-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.zjrcbank.queue.repaySuccessInfoNew"
+                            method="receiveRepaySuccessInfo"/>
+        <cjjrabbit:listener ref="fundCoreConsumer" queues="fundcore.zjrcbank.queue.tradeMsgNew"
+                            method="receiveTradeMsgInfo"/>
+    </cjjrabbit:listener-container>
+
+
+
+    <!-- esign结果接收 -->
+    <cjjrabbit:queue name="fundcore.zjrcbank.queue.esign.signResult"/>
+    <rabbit:topic-exchange name="esign.exchange.signResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="zjnsyh_grjkxy" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+            <rabbit:binding pattern="zjnsyh_zxsqs" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+            <rabbit:binding pattern="zjnsyh_wtkksqs" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+            <rabbit:binding pattern="zjnsyh_hbjkfwxy" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+            <rabbit:binding pattern="zjnsyh_wtdbht" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+            <rabbit:binding pattern="ZJRCBANK.#" queue="fundcore.zjrcbank.queue.esign.signResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <!-- esign回灌结果接收 -->
+    <cjjrabbit:queue name="fundcore.zjrcbank.queue.esign.secondSignResult"/>
+    <rabbit:topic-exchange name="esign.exchange.secondSignResult">
+        <rabbit:bindings>
+            <rabbit:binding pattern="zjnsyh_grjkxy" queue="fundcore.zjrcbank.queue.esign.secondSignResult"/>
+            <rabbit:binding pattern="zjnsyh_zxsqs" queue="fundcore.zjrcbank.queue.esign.secondSignResult"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="fundcore.zjrcbank.queue.idCardPhotoModify"/>
+    <rabbit:fanout-exchange name="imagedata.exchange.idCardPhotoModify">
+        <rabbit:bindings>
+            <rabbit:binding queue="fundcore.zjrcbank.queue.idCardPhotoModify"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="1" message-converter="jsonConverter" advice-chain="retryAdvice">
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.zjrcbank.queue.esign.signResult"
+                            method="receiveEsignMsg"/>
+        <cjjrabbit:listener ref="esignResultConsumer" queues="fundcore.zjrcbank.queue.esign.secondSignResult"
+                            method="receiveEsignSecondMsg"/>
+<!--        <cjjrabbit:listener ref="commonIdCardPhotoChangeConsumer"-->
+<!--                            queues="fundcore.zjrcbank.queue.idCardPhotoModify"-->
+<!--                            method="receiveIdCardPhotoChangeMsg"/>-->
+    </cjjrabbit:listener-container>
+
+</beans>

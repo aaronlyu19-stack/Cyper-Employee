@@ -1,0 +1,27 @@
+@startuml
+
+title 异步扣款
+
+actor 上游应用
+participant eventHandleJob
+participant payment
+database MySQL
+
+== 异步扣款提交 ==
+
+上游应用 -> payment : 异步扣款提交
+activate payment
+
+payment -> MySQL : 存入异步扣款「event」表
+上游应用 <-- payment : 异步扣款等待
+
+deactivate payment
+
+== 异步扣款处理 ==
+
+eventHandleJob -> payment : 异步扣款触发
+payment -> payment : 异步扣款实际处理「同主动还款」
+
+payment -> MySQL : 更新扣款结果
+
+@enduml

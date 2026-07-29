@@ -1,0 +1,18 @@
+{
+  "decisionFlowKey": "subFlow_ricechrv",
+  "lineList": [
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.bankEarlySettleInfo.bankEarlySettle",
+      "lineKey": "line_qnhawtke",
+      "order": 1,
+      "sourceNodeKey": "node_rbxqtnnh",
+      "targetNodeKey": "node_gpbalddv"
+    },
+    {
+      "lineKey": "line_iftpyglr",
+      "order": 1,
+      "sourceNodeKey": "node_gpbalddv",
+      "targetNodeKey": "node_exabkknm"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+@startuml
+
+participant 用户
+participant APP
+participant 用户中心前置
+participant 用户中心
+
+用户 -> APP:点击登录
+APP -> APP:跳转到获取/输入手机号页面
+用户 -> APP:输入手机号
+
+APP -> 用户中心前置:提交手机号(POST /userauth/mobile/next)
+用户中心前置 -> 用户中心前置: 校验手机号
+note left : 业务规则:手机号校验规则
+
+用户中心前置->用户中心:检查用户状态
+note left : 业务规则:用户登录状态校验规则
+return
+
+用户中心前置->用户中心前置: 检查是否需要极验
+note left : 业务规则:用户登录极验规则
+
+alt 需要极验
+用户中心前置 -> APP:需要极验，返回极验跳转地址
+用户 -> APP: 极验验证
+APP -> 用户中心前置: 提交极验结果 (POST /userauth/captcha/otp/verify)
+用户中心前置 -> 安全服务: 验证极验结果
+用户中心前置 -> APP: 返回极验Token
+APP -> 用户中心前置: 发送验证码 (POST /userauth/authenticate/captcha/otp/verify)
+end
+
+用户中心前置 -> 用户中心前置: 发送动码检查
+note left : 业务规则:用户登录验证码限频率规则
+用户中心前置 -> 动码: 发送动码
+return
+用户中心前置 -> APP:验证码发送成功，返回验证码验证跳转地址
+
+用户 -> APP:输入验证码
+APP -> 用户中心前置: 提交验证码验证(POST /userauth/vcode/verify)
+
+用户中心前置 -> 动码: 验证动码
+return
+
+用户中心前置 -> 用户中心: 检查用户是否存在
+return
+
+alt 用户不存在
+用户中心前置 -> 用户中心: 创建用户
+用户中心 -> 用户中心:  创建用户
+note left : 业务规则:用户创建检验规则
+note right #DAE8FC : 业务对象:用户
+
+用户中心前置 -> 事件中心: 发布用户创建事件
+end
+
+用户中心前置 -> 风险系统: 检查是否需要增验
+return
+
+alt 需要增验
+用户中心前置 -> 用户中心: 需要增验，根据uid查询用户信息，返回脱敏后的用户信息
+return
+用户中心前置 -> APP: 跳转到增验页面
+APP -> 用户中心前置: 提交增验结果 POST userauth/addCheck/verify
+用户中心前置 -> 用户中心前置: 验证增验结果
+end
+
+用户中心前置 -> 密码系统: 检查用户登录密码是否已锁定
+note left : 业务规则:用户登录密码检查规则
+用户中心前置 -> 用户中心:创建会话
+note right #DAE8FC : 业务对象:会话
+return
+用户中心前置 -> 用户中心前置: 计算用户登录后跳转到哪个页面（申请、设置交易密码、设置快捷登录）
+note left : 业务规则:用户登录引导规则
+用户中心前置 -> APP: 返回用户登录成功信息
+用户中心前置 -> 事件中心: 发布登录成功事件
+
+@enduml

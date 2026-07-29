@@ -1,0 +1,128 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_yqzwwxpn",
+  "nodeName": "免息券 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_lurjajku",
+    "lineList": [
+      {
+        "lineKey": "line_zrzdbhva",
+        "order": 1,
+        "sourceNodeKey": "node_hujxprwr",
+        "targetNodeKey": "node_pwonyacg"
+      },
+      {
+        "lineKey": "line_aovxzcjf",
+        "order": 1,
+        "sourceNodeKey": "node_pwonyacg",
+        "targetNodeKey": "node_csphvnie"
+      },
+      {
+        "lineKey": "line_davvxkmb",
+        "order": 1,
+        "sourceNodeKey": "node_csphvnie",
+        "targetNodeKey": "node_rpnxhohy"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_hujxprwr",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_pwonyacg",
+        "nodeName": "获取第一分期",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_pwonyacg",
+            "ruleList": [
+              {
+                "action": "TEMP.logRecords.Append(\"【开始处理优惠券\"+INPUT.LEND.coupon.couponType+\"】\");\n\n// 获取第一期金额\niStageInterest = d.interest;\niStageWarrantyFee = d.warrantyFee;\niRepaymentDate = d.repaymentDate;\ni = 1;\n\n// 首期实际计息天数\ncalcFeeDays = getDiffDays(INNER.LEND_TRIAL.lendDate,iRepaymentDate);",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+                "ruleKey": "rule_udiqxyjm",
+                "ruleName": "获取第一分期",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_olnwacsx",
+            "rulesetName": "获取第一分期",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_csphvnie",
+        "nodeName": "计算优惠金额",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_csphvnie",
+            "ruleList": [
+              {
+                "action": "// 保费减免值\ntempInteger = Min(iStageWarrantyFee,roundHalfUp(1.0 * iStageWarrantyFee * INPUT.LEND.coupon.useConditions.freeDays / calcFeeDays,0));\n// 减免后保费\niStageWarrantyFee = iStageWarrantyFee - tempInteger;\n",
+                "condition": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_WARRANTY_FEE)",
+                "ruleKey": "rule_jmvcguxp",
+                "ruleName": "计算优惠保费",
+                "status": 1
+              },
+              {
+                "action": "// 利息减免值\ntempInteger = Min(iStageInterest,roundHalfUp(1.0*iStageInterest * INPUT.LEND.coupon.useConditions.freeDays / calcFeeDays,0));\n// 减免后利息\niStageInterest = iStageInterest - tempInteger;",
+                "condition": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_FEE)",
+                "ruleKey": "rule_luughoal",
+                "ruleName": "计算优惠利息",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_zoqmfwzn",
+            "rulesetName": "计算优惠保费",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_rpnxhohy",
+        "nodeName": "首期赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_rpnxhohy",
+            "ruleList": [
+              {
+                "action": "d.interest = iStageInterest;\nd.couponInterest = d.originalInterest - d.interest;\nd.warrantyFee = iStageWarrantyFee;\nd.couponWarrantyFee = d.originalWarrantyFee - d.warrantyFee",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+                "ruleKey": "rule_vfsblryq",
+                "ruleName": "首期赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_fbptghvd",
+            "rulesetName": "首期赋值",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

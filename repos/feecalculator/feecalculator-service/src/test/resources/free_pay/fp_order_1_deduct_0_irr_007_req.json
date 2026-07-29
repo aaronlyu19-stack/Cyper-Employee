@@ -1,0 +1,106 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202206161000069",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2022061610000690600"
+        }
+      ],
+      "uid": "fdf444bb-3605-43fb-adc3-325574c80ff8"
+    }
+  ],
+  "repayAmount": 300,
+  "repayDate": "2022-06-23",
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202206161000069": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "highestIrr": 0.1540,
+      "capitalIrr": 0.23990000,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [
+        "FEE"
+      ],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "startStage": 1,
+            "endStage": 9,
+            "percent": 0
+          },
+          {
+            "startStage": 10,
+            "endStage": 24,
+            "percent": 0
+          }
+        ]
+      },
+      "amountItemChangeBo": null,
+      "couponEffectiveType": "",
+      "bankRepayPlans": null,
+      "coupExtList": [
+        {
+          "stageNo": 1,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 2,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 3,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 4,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 5,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        },
+        {
+          "stageNo": 6,
+          "coupFeeRatio": 0,
+          "coupWarrantyRatio": 0
+        }
+      ]
+    }
+  }
+}

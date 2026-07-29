@@ -1,0 +1,184 @@
+{
+  "lendSchemeTrailResp":{
+    "customerIRR": 26.9900000000,
+    "customerIRRPreposition": 0.2699000000,
+    "discountAmount": 0,
+    "feeRate": "0.0126791890",
+    "feeType": "MonthRate",
+    "lendRateIRR": 26.9900000000,
+    "lendRateIRRPreposition": 0.2699000000,
+    "nameAnnualFeeRate": 0.1521,
+    "originFeeRate": 26.99,
+    "realAnnualFeeRate": 0.2699,
+    "repayPlans": [
+      {
+        "cutInterestAmount": 356,
+        "fee": 500,
+        "lendAmount": 6441,
+        "preferential": 0,
+        "principle": 6441,
+        "repayAmount": 7681,
+        "repayDate": 1644595200000,
+        "stageIdx": 1,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 460,
+        "lendAmount": 6481,
+        "preferential": 0,
+        "principle": 6481,
+        "repayAmount": 7681,
+        "repayDate": 1647014400000,
+        "stageIdx": 2,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 419,
+        "lendAmount": 6522,
+        "preferential": 0,
+        "principle": 6522,
+        "repayAmount": 7681,
+        "repayDate": 1649692800000,
+        "stageIdx": 3,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 378,
+        "lendAmount": 6563,
+        "preferential": 0,
+        "principle": 6563,
+        "repayAmount": 7681,
+        "repayDate": 1652284800000,
+        "stageIdx": 4,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 337,
+        "lendAmount": 6604,
+        "preferential": 0,
+        "principle": 6604,
+        "repayAmount": 7681,
+        "repayDate": 1654963200000,
+        "stageIdx": 5,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 296,
+        "lendAmount": 6645,
+        "preferential": 0,
+        "principle": 6645,
+        "repayAmount": 7681,
+        "repayDate": 1657555200000,
+        "stageIdx": 6,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 255,
+        "lendAmount": 6686,
+        "preferential": 0,
+        "principle": 6686,
+        "repayAmount": 7681,
+        "repayDate": 1660233600000,
+        "stageIdx": 7,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 213,
+        "lendAmount": 6728,
+        "preferential": 0,
+        "principle": 6728,
+        "repayAmount": 7681,
+        "repayDate": 1662912000000,
+        "stageIdx": 8,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 171,
+        "lendAmount": 6770,
+        "preferential": 0,
+        "principle": 6770,
+        "repayAmount": 7681,
+        "repayDate": 1665504000000,
+        "stageIdx": 9,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 129,
+        "lendAmount": 6812,
+        "preferential": 0,
+        "principle": 6812,
+        "repayAmount": 7681,
+        "repayDate": 1668182400000,
+        "stageIdx": 10,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 356,
+        "fee": 86,
+        "lendAmount": 6855,
+        "preferential": 0,
+        "principle": 6855,
+        "repayAmount": 7681,
+        "repayDate": 1670774400000,
+        "stageIdx": 11,
+        "warrantyFee": 740
+      },
+      {
+        "cutInterestAmount": 352,
+        "fee": 43,
+        "lendAmount": 6893,
+        "preferential": 0,
+        "principle": 6893,
+        "repayAmount": 7680,
+        "repayDate": 1673452800000,
+        "stageIdx": 12,
+        "warrantyFee": 744
+      }
+    ],
+    "respCode": 200,
+    "success": true,
+    "totalCutInterestAmount": 4268,
+    "totalFee": 3287,
+    "totalLendAmount": 80000,
+    "totalRepayAmount": 92171,
+    "totalWarrantyFee": 8884
+  },
+
+  "lendAndRepayCardDto":{
+    "lendCardDto":{
+      "lendCardInfo":{
+        "available":true,
+        "bankLogo":"https://lattestatic.lattebank.com/icon_jianshe@3x.png",
+        "bankName":"建设银行",
+        "cardId":"c6d83a41-f12b-4db5-8f47-7a2322c681f7",
+        "msg":"正常30分钟（10:56前）内到账",
+        "operateType":"SET",
+        "setCardMsg":"请设置",
+        "shortCardNo":"8197"
+      },
+      "lendCardKey":"收款储蓄卡",
+      "lendCardList":[
+        {
+          "available":true,
+          "bankLogo":"https://lattestatic.lattebank.com/icon_jianshe@3x.png",
+          "bankName":"建设银行",
+          "cardId":"c6d83a41-f12b-4db5-8f47-7a2322c681f7",
+          "msg":"正常30分钟（10:56前）内到账",
+          "selected":true,
+          "shortCardNo":"8197"
+        }
+      ],
+      "useLendCardAsRepayCard":true
+    }
+  }
+
+}

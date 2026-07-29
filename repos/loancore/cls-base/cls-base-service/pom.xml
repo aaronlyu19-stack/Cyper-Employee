@@ -1,0 +1,83 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cn.sunline.cls.base</groupId>
+		<artifactId>cls-base</artifactId>
+		<version>1.0.0.RELEASE</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>cls-base-service</artifactId>
+	<name>cls-base-service － 联机服务</name>
+
+	<dependencies>
+		<!-- 本项目模块 -->
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-facility</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.sunline.cls.base</groupId>
+			<artifactId>cls-base-service-api</artifactId>
+		</dependency>
+		<!-- acm字典业务日期等服务 -->
+		<dependency>
+			<groupId>cn.sunline.acm</groupId>
+			<artifactId>acm-service-sdk</artifactId>
+		</dependency>
+		<!-- rpc依赖 -->
+		<dependency>
+			<groupId>cn.sunline.kite.rpc</groupId>
+			<artifactId>kite-rpc-common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>personas-feignclient</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>accounts-feignclient</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>flowtrace-starter</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>feign2-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+				<exclusion>
+					<artifactId>aliyun-service-oss-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>aliyun-service-oss-starter</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>trade-util</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cn.caijiajia</groupId>
+			<artifactId>fundgw-feign</artifactId>
+			<exclusions>
+				<exclusion>
+					<artifactId>feign-starter</artifactId>
+					<groupId>cn.caijiajia</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>aspectj-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+	<version>${project.release.version}</version>
+</project>

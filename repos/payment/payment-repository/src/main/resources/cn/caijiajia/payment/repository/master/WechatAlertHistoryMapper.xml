@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.payment.repository.master.WechatAlertHistoryMapper">
+
+
+    <resultMap id="BaseResultMap" type="cn.caijiajia.payment.repository.dto.WechatAlertHistory">
+        <result column="message" property="message" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="id" property="id" jdbcType="BIGINT"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_by" property="createdBy" jdbcType="VARCHAR"/>
+        <result column="updated_by" property="updatedBy" jdbcType="VARCHAR"/>
+    </resultMap>
+
+
+    <sql id="Base_Column_List">
+        `message`,
+        `status`,
+        `id`,
+        `created_at`,
+        `updated_at`,
+        `created_by`,
+        `updated_by`
+    </sql>
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="wechatAlertHistory.id">
+        INSERT INTO wechat_alert_history (
+            `message`,
+            `status`,
+            `id`,
+            `created_at`,
+            `updated_at`,
+            `created_by`,
+            `updated_by`
+        ) VALUES (
+            #{wechatAlertHistory.message,jdbcType=VARCHAR},
+            #{wechatAlertHistory.status,jdbcType=VARCHAR},
+            #{wechatAlertHistory.id,jdbcType=BIGINT},
+            #{wechatAlertHistory.createdAt,jdbcType=TIMESTAMP},
+            #{wechatAlertHistory.updatedAt,jdbcType=TIMESTAMP},
+            #{wechatAlertHistory.createdBy,jdbcType=VARCHAR},
+            #{wechatAlertHistory.updatedBy,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="wechatAlertHistory.id">
+        INSERT INTO wechat_alert_history
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="wechatAlertHistory.message!=null">`message`,</if>
+            <if test="wechatAlertHistory.status!=null">`status`,</if>
+            <if test="wechatAlertHistory.id!=null">`id`,</if>
+            <if test="wechatAlertHistory.createdAt!=null">`created_at`,</if>
+            <if test="wechatAlertHistory.updatedAt!=null">`updated_at`,</if>
+            <if test="wechatAlertHistory.createdBy!=null">`created_by`,</if>
+            <if test="wechatAlertHistory.updatedBy!=null">`updated_by`,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="wechatAlertHistory.message!=null">#{wechatAlertHistory.message,jdbcType=VARCHAR},
+            </if>
+            <if test="wechatAlertHistory.status!=null">#{wechatAlertHistory.status,jdbcType=VARCHAR},
+            </if>
+            <if test="wechatAlertHistory.id!=null">#{wechatAlertHistory.id,jdbcType=BIGINT},
+            </if>
+            <if test="wechatAlertHistory.createdAt!=null">#{wechatAlertHistory.createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="wechatAlertHistory.updatedAt!=null">#{wechatAlertHistory.updatedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="wechatAlertHistory.createdBy!=null">#{wechatAlertHistory.createdBy,jdbcType=VARCHAR},
+            </if>
+            <if test="wechatAlertHistory.updatedBy!=null">#{wechatAlertHistory.updatedBy,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+
+    <insert id="insertList">
+        INSERT INTO wechat_alert_history (
+        <include refid="Base_Column_List"/>
+        )VALUES
+        <foreach collection="wechatAlertHistories" item="wechatAlertHistory" index="index" separator=",">
+            (
+            #{wechatAlertHistory.message,jdbcType=VARCHAR},
+            #{wechatAlertHistory.status,jdbcType=VARCHAR},
+            #{wechatAlertHistory.id,jdbcType=BIGINT},
+            #{wechatAlertHistory.createdAt,jdbcType=TIMESTAMP},
+            #{wechatAlertHistory.updatedAt,jdbcType=TIMESTAMP},
+            #{wechatAlertHistory.createdBy,jdbcType=VARCHAR},
+            #{wechatAlertHistory.updatedBy,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+
+    <update id="update">
+        update wechat_alert_history
+        <set>
+            <if test="wechatAlertHistory.message != null">`message`= #{wechatAlertHistory.message,jdbcType=VARCHAR},
+            </if>
+            <if test="wechatAlertHistory.status != null">`status`= #{wechatAlertHistory.status,jdbcType=VARCHAR},</if>
+            <if test="wechatAlertHistory.id != null">`id`= #{wechatAlertHistory.id,jdbcType=BIGINT},</if>
+            <if test="wechatAlertHistory.createdAt != null">`created_at`=
+                #{wechatAlertHistory.createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="wechatAlertHistory.updatedAt != null">`updated_at`=
+                #{wechatAlertHistory.updatedAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="wechatAlertHistory.createdBy != null">`created_by`=
+                #{wechatAlertHistory.createdBy,jdbcType=VARCHAR},
+            </if>
+            <if test="wechatAlertHistory.updatedBy != null">`updated_by`=
+                #{wechatAlertHistory.updatedBy,jdbcType=VARCHAR}
+            </if>
+        </set>
+        WHERE `id` = #{wechatAlertHistory.id,jdbcType=BIGINT}
+    </update>
+    <select id="countByCreatedAtAfterAndStatus" resultType="long" flushCache="true" useCache="false">
+    <![CDATA[
+        SELECT count(*)
+        FROM wechat_alert_history
+        WHERE `created_at` > #{minCreatedAt,jdbcType=TIMESTAMP}
+              AND `status` = #{status,jdbcType=VARCHAR}
+        ]]>
+    </select>
+
+    <update id="updateStatusById">
+        UPDATE wechat_alert_history
+        SET `status` = #{updatedStatus,jdbcType=VARCHAR}
+        WHERE `id` = #{id,jdbcType=BIGINT}
+    </update>
+
+
+</mapper>

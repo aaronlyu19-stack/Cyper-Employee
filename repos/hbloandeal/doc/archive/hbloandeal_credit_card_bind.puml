@@ -1,0 +1,99 @@
+@startuml
+title:信用卡绑定
+participant app
+participant hbloandeal
+participant hbapplycollector
+participant payment
+participant card
+app -> hbapplycollector: 获取用户姓名
+activate app
+activate hbapplycollector
+app <- hbapplycollector: 返回用户姓名(/user/base/info)
+deactivate app
+deactivate hbapplycollector
+app -> app: 根据用户姓名返回判断，\n 如果用户姓名没返回,展示用户姓名和身份证栏位 \n 否则只展示用户姓名
+app -> hbloandeal: 绑定信用卡（/card/creditCardBind）
+hbloandeal -> hbapplycollector: 获取用户信息及审核状态
+activate hbloandeal
+activate hbapplycollector
+hbloandeal <- hbapplycollector: 返回用户信息及审核状态(/user/info/{uid})
+deactivate hbloandeal
+deactivate hbapplycollector
+hbloandeal -> card: 根据卡号，获取开卡行
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/cardbin)
+deactivate hbloandeal
+deactivate card
+hbloandeal -> card: 根据uid，获取卡系统实名信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户实名信息(/users/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 如果卡系统有实名信息，以卡系统为准 \n 否则以用户输入为准
+hbloandeal -> card: 根据uid，获取用户所有卡信息，\n 包含储蓄卡和信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户所有卡信息(/cardbriefs/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal: 如果用户有绑定过卡，\n 以绑定的卡列表中第一个用户信息为准
+alt 用户未实名（包含未走申请流程、申请中、审核中、用户被拒）
+hbloandeal -> hbloandeal : 判断用户是否为第一次绑卡
+hbloandeal -> card: 根据卡号获取卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/card)
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal : 校验卡类型
+hbloandeal -> hbloandeal : 校验unipayBankCode
+hbloandeal -> hbloandeal : 校验卡是否绑定
+hbloandeal -> card: 若用户非第一次绑卡时校验用户信息，\n 根据uid，获取用户所有卡信息，\n 包含储蓄卡和信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户所有卡信息(/cardbriefs/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal : 校验已绑定的用户信息与用户传进来的信息是否一致，\n 如不一致，则弹窗提示
+hbloandeal -> payment: 根据四要素通过payment验卡
+activate hbloandeal
+activate payment
+hbloandeal <- payment: 返回验卡结果(/cardValidationNotException)
+deactivate hbloandeal
+deactivate payment
+hbloandeal -> card: 绑定信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回绑卡结果(/prebindcards)
+deactivate hbloandeal
+deactivate card
+end
+alt 用户过审
+hbloandeal -> card: 根据卡号获取卡信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回卡信息(/card)
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal : 校验卡类型
+hbloandeal -> hbloandeal : 校验unipayBankCode
+hbloandeal -> hbloandeal : 校验卡是否绑定
+hbloandeal -> card: 根据uid，获取卡系统实名信息
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回用户实名信息(/users/{uid})
+deactivate hbloandeal
+deactivate card
+hbloandeal -> hbloandeal : 校验传入的用户信息是否一致，\n 如不一致，则弹窗提示
+hbloandeal -> card: 绑定信用卡
+activate hbloandeal
+activate card
+hbloandeal <- card: 返回绑卡结果(/cards)
+deactivate hbloandeal
+deactivate card
+end
+app <- hbloandeal: 绑定成功
+
+@enduml

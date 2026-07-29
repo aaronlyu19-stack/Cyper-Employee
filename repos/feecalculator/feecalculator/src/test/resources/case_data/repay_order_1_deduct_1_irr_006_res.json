@@ -1,0 +1,142 @@
+{
+  "orderResultMap": {
+    "CH202107081021027": {
+      "couponReduceValue": 0,
+      "earlySettleType": "NOT_EARLY_SETTLE",
+      "orderNo": "CH202107081021027",
+      "repayAmount": 63176,
+      "repaymentPlanResults": [
+        {
+          "adjustAmountInfoBo": {
+            "PRINCIPAL": {
+              "changeLeftValue": -63176,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 34177,
+              "postRebateValue": 0,
+              "postValue": 477409,
+              "preLeftValue": 97353,
+              "preRebateValue": 0,
+              "preValue": 477409,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 63176
+            },
+            "AMOUNT": {
+              "changeLeftValue": -63176,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 63177,
+              "postRebateValue": 0,
+              "postValue": 506409,
+              "preLeftValue": 126353,
+              "preRebateValue": 0,
+              "preValue": 506409,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 63176
+            }
+          },
+          "amount": 506409,
+          "leftAmount": 63177,
+          "planStatus": "LENDING",
+          "repayAmount": 63176,
+          "stageNo": 1,
+          "stagePlanNo": "CH2021070810210270300"
+        }
+      ],
+      "totalStage": 3
+    }
+  },
+  "repayTrialConfigsMap": {
+    "CH202107081021027": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.065,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repaymentDetailByDeducts": [
+    {
+      "bizSerial": "a03b9302-0f80-4370-a7a6-f22f717eb2a8",
+      "couponUseAmount": 0,
+      "incomeOrder": 1,
+      "repaymentOrderInfos": [
+        {
+          "amount": 1519226,
+          "billNo": "CH202107081021027",
+          "earlySettleAmount": 0,
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -63176,
+                  "changeValue": 0,
+                  "postLeftValue": 63177,
+                  "postValue": 506409,
+                  "preLeftValue": 126353,
+                  "preValue": 506409,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 63176
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -63176,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 34177,
+                  "postRebateValue": 0,
+                  "postValue": 477409,
+                  "preLeftValue": 97353,
+                  "preRebateValue": 0,
+                  "preValue": 477409,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 63176
+                }
+              },
+              "amount": 506409,
+              "leftAmount": 63177,
+              "repayAmount": 63176,
+              "termId": "CH2021070810210270300",
+              "termNo": "1"
+            }
+          ],
+          "leftAmount": 1075994,
+          "repayAmount": 63176
+        }
+      ]
+    }
+  ]
+}

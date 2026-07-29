@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 订单对账文件加载 -->
+	<bean id="r1001OrderClear" class="cn.sunline.batch.VariableFileItemReader" scope="step">
+		<description>支付对账文件</description>
+		<property name="detailClass" value="cn.sunline.yer.dictionary.exchange.pp.OrderClearItem" />
+		<property name="resource" ref="res1001OrderClearItem" />
+		<property name="lineSperator" value="\|" />
+	</bean>
+
+	<bean id="p1001OrderClear" class="cn.sunline.cls.own.batch.clear.s1000.P1001OrderClear" scope="step"/>
+	
+	<bean id="w1001OrderClear" class="cn.sunline.batch.NullItemWriter" scope="step"/>
+
+	<bean id="c1001OrderClearFileWait" class="cn.sunline.acm.service.sdk.ResourceWaitingTask" scope="step">
+		<description>waitResources,必须存在，waitNoRequireResources，非必须，如果不存在自动创建</description>
+		<property name="waitResources">
+			<list>
+				<ref bean="res1001OrderClearItem" />
+			</list>
+		</property>
+		<property name="waitNoRequireResources">
+			<list>
+				<!--<ref bean="res1001OrderClearItem" />-->
+			</list>
+		</property>
+	</bean>
+</beans>
+

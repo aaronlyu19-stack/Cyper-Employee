@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_ddqxtufv",
+  "nodeName": "扣款金额减少-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_ddqxtufv",
+      "ruleList": [
+        {
+          "action": "FlowLog.Append(\"【bizSerial:\"+INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].bizSerial+\",剩余还款金额：\"+INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt+\"，本次入账金额：\"+plan.processInfo.incomeAmount+\"】\")\n\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt -= plan.processInfo.incomeAmount;",
+          "condition": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo",
+          "ruleKey": "rule_pjnqtqao",
+          "ruleName": "扣款金额减除",
+          "status": 1
+        },
+        {
+          "action": "plan.processInfo.incomeAmount = 0",
+          "condition": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo",
+          "ruleKey": "rule_cwzocfzv",
+          "ruleName": "入账中间变量清空",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_xdrfujly",
+      "rulesetName": "扣款金额减除",
+      "status": 1
+    }
+  ]
+}

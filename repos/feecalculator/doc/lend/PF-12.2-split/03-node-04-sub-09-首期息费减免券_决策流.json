@@ -1,0 +1,157 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_zqmrodkt",
+  "nodeName": "首期息费减免券 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_zqwilorq",
+    "lineList": [
+      {
+        "lineKey": "line_vpspxcuy",
+        "order": 1,
+        "sourceNodeKey": "node_civglesh",
+        "targetNodeKey": "node_cwkczrmd"
+      },
+      {
+        "lineKey": "line_tziucivz",
+        "order": 1,
+        "sourceNodeKey": "node_cwkczrmd",
+        "targetNodeKey": "node_udwobtoa"
+      },
+      {
+        "condition": "INPUT.LEND.fundConfigs.containWarrantyFee &&\nINPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_WARRANTY_FEE)",
+        "lineKey": "line_iiojtxwn",
+        "order": 1,
+        "sourceNodeKey": "node_udwobtoa",
+        "targetNodeKey": "node_ktidrpes"
+      },
+      {
+        "condition": "!(\nINPUT.LEND.fundConfigs.containWarrantyFee &&\nINPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_WARRANTY_FEE)\n)",
+        "lineKey": "line_ykjgtsfg",
+        "order": 2,
+        "sourceNodeKey": "node_udwobtoa",
+        "targetNodeKey": "node_nebdwryj"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_civglesh",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_cwkczrmd",
+        "nodeName": "获取首期金额",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_cwkczrmd",
+            "ruleList": [
+              {
+                "action": "TEMP.logRecords.Append(\"【开始处理优惠券\"+INPUT.LEND.coupon.couponType+\"】\");\n// 获取第一期金额\niStageInterest = d.interest;\niStageWarrantyFee = d.warrantyFee;\ni = 1;",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+                "ruleKey": "rule_ybtcqvvl",
+                "ruleName": "获取首期金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_puqqxwnd",
+            "rulesetName": "获取首期金额",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_udwobtoa",
+        "nodeName": "获取优惠券金额",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_udwobtoa",
+            "ruleList": [
+              {
+                "action": "// 优惠券金额\ntempInteger = INPUT.LEND.coupon.value * 100;",
+                "condition": "true",
+                "ruleKey": "rule_iqfvqbfy",
+                "ruleName": "获取优惠券金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ggwfnebk",
+            "rulesetName": "获取优惠券金额",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ktidrpes",
+        "nodeName": "抵扣保费赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_ktidrpes",
+            "ruleList": [
+              {
+                "action": "// 优惠后保费值，小于0取0\niStageWarrantyFee = Max(iStageWarrantyFee - tempInteger,0);\n// 保费赋值\nd.warrantyFee = iStageWarrantyFee;\nd.couponWarrantyFee = d.originalWarrantyFee - d.warrantyFee",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+                "ruleKey": "rule_moegxoct",
+                "ruleName": "抵扣保费赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_codzlgfn",
+            "rulesetName": "抵扣保费赋值",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_nebdwryj",
+        "nodeName": "抵扣利息赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_nebdwryj",
+            "ruleList": [
+              {
+                "action": "// 优惠后利息值 小于0取0\niStageInterest = Max(iStageInterest - tempInteger,0);\n// 利息赋值\nd.interest = iStageInterest;\nd.couponInterest = d.originalInterest - d.interest;",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+                "ruleKey": "rule_jhnatcya",
+                "ruleName": "抵扣利息赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_sotqoani",
+            "rulesetName": "抵扣利息赋值",
+            "status": 1
+          }
+        ]
+      }
+    ]
+  }
+}

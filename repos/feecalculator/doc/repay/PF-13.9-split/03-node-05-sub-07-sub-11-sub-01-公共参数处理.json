@@ -1,0 +1,132 @@
+{
+  "exceptionAction": "",
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_foootzpc",
+  "nodeName": "公共参数处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_foootzpc",
+      "ruleList": [
+        {
+          "action": "FlowLog.Append(\"【开始提前还当期处理:+\"+INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo+\"】\");",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_bqalnlku",
+          "ruleName": "提前还当期",
+          "status": 1
+        },
+        {
+          "action": "//对客利率-券后利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.annualFeeRate = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].annualFeeRate;\n//风险利率-原始利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.riskFeeRate = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].riskFeeRate;\n//挡板利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.highestIrr = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.earlyRepayLimitRate;\n//对资利率\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.capitalIrr = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.capitalIrr;\n//默认提前结清的计息日\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate =  \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate;\n",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_qiyieyfz",
+          "ruleName": "费率初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_uyqvpfst",
+      "rulesetName": "费率初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_foootzpc",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo = \nfrom plan in order.originalStagePlanList\nwhere plan.repaymentDate >= INPUT.REPAY.repayDate\ncompute Min(ToInteger(plan.stageNo))\n\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo = \nfrom plan in order.originalStagePlanList\nwhere order.repayStagePlanNos.Contains(plan.stagePlanNo)\ncompute Min(ToInteger(plan.stageNo))",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_xmzjlkqq",
+          "ruleName": "获取分期提前结清分期数",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_qajzapmg",
+      "rulesetName": "获取当前分期",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_foootzpc",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate = plan.repaymentDate",
+          "condition": "// 上一期应还款日\nfrom order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo-1",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_yexdably",
+          "ruleName": "当期起息日",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate, INPUT.REPAY.repayDate)+1;",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate.Year == 1\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_xeduquop",
+          "ruleName": "计算使用天数-首期且无结息日期",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \ngetDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.earlyRepayDate,INPUT.REPAY.repayDate);",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate.Year == 1\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo != 1",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_dkiveeal",
+          "ruleName": "计算使用天数-非首期且无结息日期",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = \nMax(getDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate, INPUT.REPAY.repayDate),0)",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].lastSettleDate.Year != 1",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_mtmijavq",
+          "ruleName": "计算使用天数-有结息日期",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_pnhwrfyv",
+      "rulesetName": "计算使用天数",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_foootzpc",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans.Append(baseBankRepayPlans with {\n    stageNo = bank.stageNo,\n    componentAmountMap = componentAmountMap with {\n        PRINCIPAL = PRINCIPAL with {\n            amount = bank.componentAmountMap.PRINCIPAL.amount,\n            repayAmount = bank.componentAmountMap.PRINCIPAL.repayAmount\n        },\n        FEE = FEE with {\n            amount = bank.componentAmountMap.FEE.amount,\n            repayAmount = bank.componentAmountMap.FEE.repayAmount\n        },\n        WARRANTY_FEE = WARRANTY_FEE with {\n            amount = bank.componentAmountMap.WARRANTY_FEE.amount,\n            repayAmount = bank.componentAmountMap.WARRANTY_FEE.repayAmount\n        },\n        INTEREST = INTEREST with {\n            amount = bank.componentAmountMap.INTEREST.amount,\n            repayAmount = bank.componentAmountMap.INTEREST.repayAmount\n        },\n        LATE_FEE = LATE_FEE with {\n            amount = bank.componentAmountMap.LATE_FEE.amount,\n            repayAmount = bank.componentAmountMap.LATE_FEE.repayAmount\n        },\n\t\tEARLY_SETTLE_FEE = EARLY_SETTLE_FEE with {\n            amount = bank.componentAmountMap.EARLY_SETTLE_FEE.amount,\n            repayAmount = bank.componentAmountMap.EARLY_SETTLE_FEE.repayAmount\n        },\n        AMOUNT = AMOUNT with {\n            amount = bank.componentAmountMap.AMOUNT.amount,\n            repayAmount = bank.componentAmountMap.AMOUNT.repayAmount\n        },\n        COMPOUND_INTEREST = COMPOUND_INTEREST with {\n            amount = bank.componentAmountMap.COMPOUND_INTEREST.amount,\n            repayAmount = bank.componentAmountMap.COMPOUND_INTEREST.repayAmount\n        },\n        MERCHANT_FEE = MERCHANT_FEE with {\n            amount = bank.componentAmountMap.MERCHANT_FEE.amount,\n            repayAmount = bank.componentAmountMap.MERCHANT_FEE.repayAmount\n        }\n    }\n}\n)\nFlowLog.Append(\"【资方回灌信息转换，订单：\"+order.orderNo+\"】\");",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom bank in order.bankRepayPlans",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_zqjvnijk",
+          "ruleName": "资方回灌计划处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_veekfkzr",
+      "rulesetName": "资方回灌计划处理",
+      "status": 1
+    }
+  ]
+}

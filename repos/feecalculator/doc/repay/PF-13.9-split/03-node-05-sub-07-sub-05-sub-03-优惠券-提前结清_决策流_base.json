@@ -1,0 +1,31 @@
+{
+  "decisionFlowKey": "subFlow_ocmfrgcv",
+  "lineList": [
+    {
+      "lineKey": "line_sexwbqej",
+      "order": 1,
+      "sourceNodeKey": "node_isyokpiq",
+      "targetNodeKey": "node_rvlpkrwf"
+    },
+    {
+      "lineKey": "line_bbedkbie",
+      "order": 1,
+      "sourceNodeKey": "node_rvlpkrwf",
+      "targetNodeKey": "node_ycevncpn"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleType == \nCONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_HIGHEST_IRR",
+      "lineKey": "line_zycyplih",
+      "order": 1,
+      "sourceNodeKey": "node_ycevncpn",
+      "targetNodeKey": "node_zsfcqfto"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleType == \nCONSTANTS.REPAY.earlySettleFeeRule.EARLY_SETTLE_BY_DAY",
+      "lineKey": "line_hepgtsbd",
+      "order": 2,
+      "sourceNodeKey": "node_ycevncpn",
+      "targetNodeKey": "node_bhqlttzf"
+    }
+  ]
+}

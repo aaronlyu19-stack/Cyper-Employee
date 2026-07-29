@@ -1,0 +1,184 @@
+CREATE TABLE cas.cas_h_payment_recon_summary (
+`rcn_no` STRING COMMENT '对账汇总流水唯一键',
+`sha_mer_id` STRING COMMENT '子商户号',
+`hb_sum_num` INT COMMENT '还呗交易笔数',
+`cha_sum_num` INT COMMENT '渠道交易总笔数',
+`dif_sum_num` INT COMMENT '差异总笔数(还呗-渠道)',
+`hb_sum_amo` INT COMMENT '还呗交易金额',
+`cha_sum_amo` INT COMMENT '渠道交易总金额',
+`dif_sum_amo` INT COMMENT '差异总金额(还呗-渠道)',
+`hb_sum_fee` INT COMMENT '还呗交易总手续费',
+`cha_sum_fee` INT COMMENT '渠道交易总手续费',
+`dif_sum_fee` INT COMMENT '差异总费率(还呗-渠道)',
+`rcn_rst` STRING COMMENT '对账结果编码：对账一致(rec_con)对账不一致(rec_un_con)',
+`mer_dat` TIMESTAMP COMMENT '交易日期(trans_log.merch_date)',
+`rcn_tim` TIMESTAMP COMMENT '对账时间'
+)
+COMMENT '支付渠道交易对账汇总历史表'
+PARTITIONED BY (day string,pay_cha string,tra_typ string,mer_id string,bat_no string)
+
+STORED AS ORC
+
+
+CREATE TABLE cas.cas_f_payment_recon_summary (
+`rcn_no` STRING COMMENT '对账汇总流水唯一键',
+`sha_mer_id` STRING COMMENT '子商户号',
+`hb_sum_num` INT COMMENT '还呗交易笔数',
+`cha_sum_num` INT COMMENT '渠道交易总笔数',
+`dif_sum_num` INT COMMENT '差异总笔数(还呗-渠道)',
+`hb_sum_amo` INT COMMENT '还呗交易金额',
+`cha_sum_amo` INT COMMENT '渠道交易总金额',
+`dif_sum_amo` INT COMMENT '差异总金额(还呗-渠道)',
+`hb_sum_fee` INT COMMENT '还呗交易总手续费',
+`cha_sum_fee` INT COMMENT '渠道交易总手续费',
+`dif_sum_fee` INT COMMENT '差异总费率(还呗-渠道)',
+`rcn_rst` STRING COMMENT '对账结果编码：对账一致(rec_con)对账不一致(rec_un_con)',
+`mer_dat` TIMESTAMP COMMENT '交易日期(trans_log.merch_date)',
+`rcn_tim` TIMESTAMP COMMENT '对账时间',
+`bat_no` STRING COMMENT '批次号'
+)
+COMMENT '支付渠道交易对账汇总表'
+PARTITIONED BY (day string,tra_typ string,pay_cha string,mer_id string)
+
+STORED AS ORC
+
+
+CREATE TABLE cas.cas_h_payment_recon_diff_detail (
+`rcn_no` STRING COMMENT '对账流水号,唯一值',
+`sum_rcn_no` STRING COMMENT '对账汇总表流水号',
+`sha_mer_id` STRING COMMENT '子商户号',
+`hb_amo` INT COMMENT '还呗金额',
+`cha_amo` INT COMMENT '渠道交易金额',
+`dif_amo` INT COMMENT '差异金额(还呗-渠道)',
+`hb_fee` INT COMMENT '还呗手续费',
+`cha_fee` INT COMMENT '渠道手续费',
+`dif_fee` INT COMMENT '差异手续费(还呗-渠道)',
+`hb_res` STRING COMMENT '还呗结果(SUCCESS-成功,FAILED-失败,UNKNOWN-状态未知)',
+`cha_sta` STRING COMMENT '渠道交易结果（SUCCESS-成功,FAILED-失败,UNKNOWN-状态未知)',
+`biz_cod` STRING COMMENT '支付策略码(trans_log.biz_code)',
+`tra_ser` STRING COMMENT '还呗流水号(trans_log.trans_serial)',
+`mer_ser` STRING COMMENT '第三方流水号(trans_log.merch_serial)',
+`dif_rsn` STRING COMMENT '差异原因(drop_hb-hb掉单，drop_channel-渠道掉单，diff_amount-金额不一致，diff_result-状态不一致，diff_fee-费率不一致,diff_amount_result-金额和状态不一致,diff_amount_fee-金额和费率不一致,diff_result_fee-状态和费率不一致,diff_amount_result_fee-金额状态和费率都不一致)',
+`dif_dsc` STRING COMMENT '差异描述',
+`mer_dat` TIMESTAMP COMMENT '交易日期(trans_log.merch_date)',
+`rcn_tim` TIMESTAMP COMMENT '对账时间'
+)
+COMMENT '支付渠道交易对账明细历史表'
+PARTITIONED BY (day string,pay_cha string,tra_typ string,mer_id string,bat_no string)
+
+STORED AS ORC
+
+
+
+
+CREATE TABLE cas.cas_f_payment_recon_diff_detail (
+`rcn_no` STRING COMMENT '对账流水号唯一值',
+`sum_rcn_no` STRING COMMENT '对账汇总表流水号',
+`sha_mer_id` STRING COMMENT '子商户号',
+`hb_amo` INT COMMENT '还呗金额',
+`cha_amo` INT COMMENT '渠道交易金额',
+`dif_amo` INT COMMENT '差异金额(还呗-渠道)',
+`hb_fee` INT COMMENT '还呗手续费',
+`cha_fee` INT COMMENT '渠道手续费',
+`dif_fee` INT COMMENT '差异手续费(还呗-渠道)',
+`hb_res` STRING COMMENT '还呗结果(SUCCESS-成功/FAILED-失败/UNKNOWN-状态未知)',
+`cha_sta` STRING COMMENT '渠道交易结果(SUCCESS-成功/FAILED-失败/UNKNOWN-状态未知)',
+`tra_ser` STRING COMMENT '还呗流水号(trans_log.trans_serial)',
+`mer_ser` STRING COMMENT '第三方流水号(trans_log.merch_serial)',
+`biz_cod` STRING COMMENT '支付策略码(trans_log.biz_code)',
+`bat_no` STRING COMMENT '批次号',
+`dif_rsn` STRING COMMENT '差异原因(drop_hb-hb掉单/drop_channel-渠道掉单/diff_amount-金额不一致/diff_result-状态不一致/diff_fee-费率不一致/diff_amount_result-金额和状态不一致/diff_amount_fee-金额和费率不一致/diff_result_fee-状态和费率不一致/diff_amount_result_fee-金额状态和费率都不一致)',
+`dif_dsc` STRING COMMENT '差异描述',
+`mer_dat` TIMESTAMP COMMENT '交易日期(trans_log.merch_date)',
+`rcn_tim` TIMESTAMP COMMENT '对账时间'
+)
+COMMENT '支付渠道交易对账明细表'
+PARTITIONED BY (day string,tra_typ string,pay_cha string,mer_id string)
+
+STORED AS ORC
+
+
+
+insert into cas_f_payment_recon_summary
+partition (day="2021-12-22",pay_cha="ALIPAY",tra_typ ="MERCH_PAY")
+(rcn_no,mer_id,sha_mer_id,mer_dat,hb_sum_num,hb_sum_amo,hb_sum_fee,
+cha_sum_num,cha_sum_amo,cha_sum_fee,dif_sum_num,dif_sum_amo,dif_sum_fee,
+rcn_rst,dif_dal_stt,rcn_tim,bat_no
+)
+values("123457","111111","111111","2021-12-22",100,1000,10000,
+99,999,9999,1,1,1,
+"diff_amount","pending","2021-12-22 12:00:00","1")
+
+
+insert into cas_f_payment_recon_summary
+partition (day="2021-12-22",pay_cha="ALIPAY",tra_typ ="MERCH_PAY")
+(rcn_no,mer_id,sha_mer_id,mer_dat,hb_sum_num,hb_sum_amo,hb_sum_fee,
+cha_sum_num,cha_sum_amo,cha_sum_fee,dif_sum_num,dif_sum_amo,dif_sum_fee,
+rcn_rst,dif_dal_stt,rcn_tim,bat_no
+)
+values("123458","222222","222222","2021-12-22",100,1000,10000,
+99,999,9999,1,1,1,
+"diff_amount","pending","2021-12-22 12:00:00","1")
+
+
+insert into cas_f_payment_recon_summary
+partition (day="2021-12-22",pay_cha="ALIPAY",tra_typ ="USER_PAY")
+(rcn_no,mer_id,sha_mer_id,mer_dat,hb_sum_num,hb_sum_amo,hb_sum_fee,
+cha_sum_num,cha_sum_amo,cha_sum_fee,dif_sum_num,dif_sum_amo,dif_sum_fee,
+rcn_rst,dif_dal_stt,rcn_tim,bat_no
+)
+values("123459","333333","333333","2021-12-22",100,1000,10000,
+99,999,9999,1,1,1,
+"diff_amount","pending","2021-12-22 12:00:00","1")
+
+
+
+insert into cas_f_payment_recon_summary
+partition (day="2021-12-22",pay_cha="ALIPAY",tra_typ ="USER_PAY")
+(rcn_no,mer_id,sha_mer_id,mer_dat,hb_sum_num,hb_sum_amo,hb_sum_fee,
+cha_sum_num,cha_sum_amo,cha_sum_fee,dif_sum_num,dif_sum_amo,dif_sum_fee,
+rcn_rst,dif_dal_stt,rcn_tim,bat_no
+)
+values("1234510","444444","444444","2021-12-22",100,1000,10000,
+99,999,9999,1,1,1,
+"diff_amount","pending","2021-12-22 12:00:00","1")
+
+
+insert into cas_f_payment_recon_diff_detail partition(day="2021-12-22",pay_cha="ALIPAY",tra_typ ="USER_PAY",mer_id = "111111")
+(rcn_no,sum_rcn_no,
+sha_mer_id,biz_cod,ord_no,tra_ser,biz_ser,mer_ser,
+hb_amo,hb_fee,hb_res,
+cha_amo,cha_fee,cha_sta,
+dif_amo,dif_fee,dif_rsn,
+dif_dsc,dif_dal_stt,mer_dat,rcn_tim,bat_no)
+values("754321","123457","","biz_cod","alipay0001","tra_ser","biz_ser","mer_ser",
+15,16,"SUCCESS",
+14,15,"SUCCESS",
+)
+
+
+CREATE TABLE `cas.cas_i_payment_recon_flow`(
+`rcn_stt` string COMMENT '对账步骤(INIT,PROCESSING_DATA_SYNC,PROCESSING_DATA_DIF,PROCESSING_DATA_SUMMARY,SUCCESS)',
+`exe_dat` timestamp COMMENT '执行时间')
+COMMENT '控制流程表'
+PARTITIONED BY (
+`day` string,
+`tra_typ` string,
+`pay_cha` string,
+`mer_id` string)
+
+CREATE TABLE cas.cas_i_payment_mer_info (
+`sha_mer_id` string COMMENT '分账商户号'
+)
+COMMENT '主商户与分账商户号映射关系表'
+PARTITIONED BY (day string,tra_typ string,pay_cha string,mer_id string)
+STORED AS ORC
+
+
+CREATE TABLE cas.cas_i_payment_recon_flow (
+`rcn_stt` string COMMENT '对账步骤(INIT/PROCESSING_DATA_SYNC/PROCESSING_DATA_CLEAN/SUCCESS)',
+`bat_no` string COMMENT '批次号',
+`exe_dat` timestamp COMMENT '执行时间'
+)
+COMMENT '控制流程表'
+PARTITIONED BY (day string,tra_typ string,pay_cha string,mer_id string,sha_mer_id string)

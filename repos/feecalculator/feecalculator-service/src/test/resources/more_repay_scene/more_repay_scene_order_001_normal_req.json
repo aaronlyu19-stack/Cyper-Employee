@@ -1,0 +1,49 @@
+{
+  "bizSerialNo": "d343ba63-7524-4330-aa79-bb74df89be36",
+  "extraInfo": {
+    "GRAY_FLAG": "V4_FLOW",
+    "assetType": "heavyAsset"
+  },
+  "orderList": [
+    {
+      "bankRepayPlans": [
+
+      ],
+      "orderNo": "CH202406111000044",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2024061110000440300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2024061110000440301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2024061110000440302"
+        }
+      ],
+      "uid": "09e25df7-3086-49ab-95b7-ede1d6bf78fa"
+    }
+  ],
+  "repayAmount": 106057,
+  "repayDate": "2024-02-14",
+  "trialDeducts": [
+    {
+      "bizSerial": "c103bbe9-e1ce-4077-9e63-1acbdeea8629",
+      "deductType": "FUND_TOTAL",
+      "order": 1,
+      "trialAmount": 100458
+    },
+    {
+      "bizSerial": "2c84c1e9-29c0-43fb-a1a0-f559d80ecfe9",
+      "deductType": "CUSTOMER_LEFT",
+      "order": 2,
+      "trialAmount": 5599
+    }
+  ],
+  "trialType": "BY_AMOUNT",
+  "trialScene":"INCOME",
+  "uid": "09e25df7-3086-49ab-95b7-ede1d6bf78fa"
+}

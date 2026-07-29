@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- 约定还款 -->
+	<bean id="r8001DdRepayNoticeMsgSend" class="cn.sunline.cls.own.batch.export.s8000.R8001DdRepayNoticeMsgSend" scope="step" />
+    <!-- 逾期后提醒还款 -->
+    <bean id="r8002OverDueRepayNoticeMsgSend" class="cn.sunline.cls.own.batch.export.s8000.R8002OverDueRepayNoticeMsgSend" scope="step" />
+
+    <bean id="w8000NullItemWriter" class="cn.sunline.batch.NullItemWriter" scope="step" />
+</beans>

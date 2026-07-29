@@ -1,0 +1,73 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_lrwsgygx",
+  "nodeName": "计息天数初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_lrwsgygx",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay",
+          "condition": "true",
+          "ruleKey": "rule_fjmbmjtr",
+          "ruleName": "占用天数计算-默认",
+          "status": 1
+        },
+        {
+          "action": "//起息日还款，占用天数和计息天数都记为 1天\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay = 1\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.useDay = 1",
+          "condition": "getDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate, INPUT.REPAY.repayDate) == 0",
+          "ruleKey": "rule_gkobqzre",
+          "ruleName": "占用天数计算-起息日还款",
+          "status": 1
+        },
+        {
+          "action": "//灵活还款2期，不依赖lastSettleDate\n//首期非起息日占用天数需减去1天，提前结清-公共参数 首期还款会默认+1天\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay = \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay - 1",
+          "condition": "getDiffDays(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].firstInterestDate, INPUT.REPAY.repayDate) != 0\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo == 1",
+          "ruleKey": "rule_cbqexvgx",
+          "ruleName": "占用天数计算-首期非起息日",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_cgxcirvu",
+      "rulesetName": "计息天数初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_lrwsgygx",
+      "ruleList": [
+        {
+          "action": "//当期未还利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt = \nplan.baseAdjustAmountInfoBo.FEE.postLeftValue + plan.baseAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue + plan.baseAdjustAmountInfoBo.PRINCIPAL.postLeftValue +\nplan.baseAdjustAmountInfoBo.INTEREST.postLeftValue + plan.baseAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue + plan.baseAdjustAmountInfoBo.LATE_FEE.postLeftValue +\nplan.baseAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue + plan.baseAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseRepayPlanList\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo",
+          "ruleKey": "rule_lddfobrf",
+          "ruleName": "统计当期剩余未还",
+          "status": 1
+        },
+        {
+          "action": "//计息天数0,没有利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdCalDay = 0\n//到期结清再次还款放到下一期本金上,不计利息\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo + 1\n//非到期结清\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate = false",
+          "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isDueRepayDate &&\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt == 0",
+          "ruleKey": "rule_onwratzx",
+          "ruleName": "计息天数/应还分期-到期结清后再次还款",
+          "status": 1
+        },
+        {
+          "action": "//用完即重置,不重置会影响后续流程计算\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidTotAmt = 0",
+          "condition": "true",
+          "ruleKey": "rule_fvflpgsh",
+          "ruleName": "重置当期应还总金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zcpmmzmd",
+      "rulesetName": "计息天数/应还分期-到期结清后再次还款",
+      "status": 1
+    }
+  ]
+}

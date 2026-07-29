@@ -1,0 +1,249 @@
+package cn.sunline.cls.own.surface.loanManage;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+
+import cn.sunline.cls.base.facility.context.LoanInfo;
+import cn.sunline.cls.base.facility.loan.LoanManager;
+import cn.sunline.cls.base.facility.loan.action.ActionHandler;
+import cn.sunline.cls.base.facility.manager.OrderManager;
+import cn.sunline.cls.base.facility.posting.AcctingManager;
+import cn.sunline.cls.base.facility.query.ContrInquirer;
+import cn.sunline.cls.base.facility.query.LoanInquirer;
+import cn.sunline.cls.base.facility.rpccall.ParamManager;
+import cn.sunline.cls.infrastructure.shared.model.ClsLoan;
+import cn.sunline.cls.infrastructure.shared.model.ClsLoanAcct;
+import cn.sunline.cls.infrastructure.shared.model.ClsLoanFeeDef;
+import cn.sunline.cls.infrastructure.shared.model.ClsTerm;
+import cn.sunline.cls.infrastructure.shared.model.ClsTermFee;
+import cn.sunline.cls.infrastructure.shared.model.QClsLoan;
+import cn.sunline.cls.infrastructure.shared.model.QClsTerm;
+import cn.sunline.cls.own.surface.api.loanManage.ILoanTerminateSurface;
+import cn.sunline.cls.own.surface.api.loanManage.protocol.LoanTerminateReq;
+import cn.sunline.cls.own.surface.api.loanManage.protocol.LoanTerminateResp;
+import cn.sunline.cls.param.def.Product;
+import cn.sunline.cls.param.def.ProductSub;
+import cn.sunline.cls.param.enums.BalSheet;
+import cn.sunline.cls.param.enums.LoanAction;
+import cn.sunline.cls.param.enums.LoanStatus;
+import cn.sunline.cls.param.enums.TerminateReason;
+import cn.sunline.cls.param.sdk.UnifiedParameterFacility;
+import cn.sunline.common.KC;
+import cn.sunline.common.enums.Indicator;
+import cn.sunline.common.service.SystemStatusService;
+import cn.sunline.dbs.BaseQueryUtils;
+import cn.sunline.dbs.PageInfo;
+import cn.sunline.dbs.querydsl.QueryDslJpaBuilder;
+import cn.sunline.dbs.querydsl.abs.IResultMapper;
+
+@Transactional
+@Service
+public class LoanTerminateSuface implements ILoanTerminateSurface {
+
+	private Logger logger = LoggerFactory.getLogger(getClass());
+
+	@PersistenceContext(unitName = "default")
+	private EntityManager em;
+
+	@Autowired
+	private SystemStatusService globalManagementService;
+
+	@Autowired
+	private ActionHandler actionHandler;
+
+	@Autowired
+	private LoanManager loanManager;
+
+	@Autowired
+	private OrderManager orderManager;
+
+	@Autowired
+	private AcctingManager acctingManager;
+
+	@Autowired
+	private LoanInquirer loanInquirer;
+
+	@Autowired
+	private ContrInquirer contrInquiere;
+
+	@Autowired
+	private UnifiedParameterFacility parameterFacility;
+
+	@Autowired
+	private ParamManager paramManager;
+
+	private static final TerminateReason WRITE_OFF_REASON = TerminateReason.M;
+
+	QClsLoan qClsLoan = QClsLoan.clsLoan;
+	QClsTerm qClsTerm = QClsTerm.clsTerm;
+
+	@Override
+	public PageInfo<LoanTerminateResp> findLoanMessage(LoanTerminateReq param, PageInfo<LoanTerminateResp> pageInfo) {
+
+		return QueryDslJpaBuilder.getBuilder(em).selectFrom(qClsLoan).where(getBooleanBuilder(param))
+				.fetchPage(pageInfo, new IResultMapper<ClsLoan, LoanTerminateResp>() {
+					@Override
+					public LoanTerminateResp mapper(ClsLoan resource) {
+						LoanTerminateResp terminateResp = new LoanTerminateResp();
+						terminateResp.setClsLoan(resource);
+						if (terminateResp.getClsLoan().getOverDueDate() != null) {
+							terminateResp.setOverDueDays(
+									String.valueOf(KC.date.daysBetween(terminateResp.getClsLoan().getOverDueDate(),
+											globalManagementService.getSystemStatus().getBizDate())));
+						}
+						return terminateResp;
+					}
+				});
+	}
+
+	private BooleanBuilder getBooleanBuilder(LoanTerminateReq queryParam) {
+		BooleanBuilder bb = new BooleanBuilder();
+		bb.and(qClsLoan.isNotNull());
+//		bb.and(qClsLoan.loanStatus.eq(LoanStatus.O));
+		if (StringUtils.isNotBlank(queryParam.getContrNo())) {
+			bb.and(qClsLoan.loanAcctNo.like(BaseQueryUtils.like(queryParam.getContrNo())));
+		}
+		if (StringUtils.isNotBlank(queryParam.getqBillNo())) {
+			bb.and(qClsLoan.billNo.like(BaseQueryUtils.like(queryParam.getqBillNo())));
+		}
+		bb.and(qClsLoan.loanStatus.in(LoanStatus.O).or(qClsLoan.loanStatus.in(LoanStatus.N)));
+//				.or(qClsLoan.loanStatus.in(LoanStatus.T)));
+		return bb;
+	}
+
+	/**
+	 * 获取调整页面数据
+	 */
+	@Override
+	public LoanTerminateResp getLoanTier(String billNo) {
+		ClsLoan loan = new JPAQueryFactory(em).select(qClsLoan).from(qClsLoan)
+				.where(qClsLoan.isNotNull(), qClsLoan.billNo.eq(billNo))
+				.fetchOne();
+		LoanTerminateResp loanTerminateResp = new LoanTerminateResp();
+		loanTerminateResp.setClsLoan(loan);
+		return loanTerminateResp;
+	}
+
+	/**
+	 * 执行终止操作
+	 *
+	 * @param billNo
+	 */
+	@Override
+	public void doLoanTerminate(String billNo) throws Exception {
+		orderManager.checkJourneyOrder(billNo);
+		loanManager.checkJourneyLoanReg(billNo);
+		// 构建LoanInfo
+		LoanInfo info = this.buildLoanInfo(billNo);
+		ClsLoan loan = info.getLoan();
+		loan.setTerminateReason(WRITE_OFF_REASON);
+		loan.setTerminateDate(info.getProcessDate());
+
+		// 到期后终止
+		if (KC.date.truncatedDateCompareTo(info.getProcessDate(), loan.getExpireDate()) > 0) {
+			logger.debug("贷款到期后终止, 到期日期[{}]", loan.getExpireDate());
+			loanManager.updateLoanStatusHst(loan);
+			loan.setLoanStatus(LoanStatus.T);
+		} else {
+			logger.debug("贷款到期前终止, 到期日期[{}]", loan.getExpireDate());
+
+			// 生成loanReg信息
+			info.setLoanReg(loanManager.saveLoanReg(info.getContr(), loan, LoanAction.T, BigDecimal.ZERO, null, null,
+					WRITE_OFF_REASON.getDesc(), Indicator.N, null, info));
+			actionHandler.excute(info);
+		}
+	}
+
+	/**
+	 * 构建loanInfo
+	 *
+	 * @param billNo
+	 * @return
+	 */
+	private LoanInfo buildLoanInfo(String billNo) {
+		LoanInfo info = new LoanInfo();
+		info.setProcessDate(globalManagementService.getSystemStatus().getBizDate());
+		// 查找ClsLoan
+		ClsLoan loan = loanInquirer.findLoanByBillNo(billNo);
+		info.setLoan(loan);
+
+		// 查找List<ClsLoanFeeDef>
+		List<ClsLoanFeeDef> loanFeeDef = loanInquirer.findLoanFeeDefList(billNo);
+		info.setLoanFeeDefList(loanFeeDef);
+
+		// 查找ClsContract
+		ClsLoanAcct contract = contrInquiere.findContrByContrNo(loan.getLoanAcctNo());
+		info.setContr(contract);
+
+		// 查找List<ClsTerm>
+		List<ClsTerm> clsTerms = loanInquirer.findTermByBillNo(billNo);
+
+		Map<Integer, BalSheet> balSheetMap = Maps.newHashMap();
+		List<ClsTerm> termList = Lists.newArrayList();
+		List<ClsTerm> paidOutTermList = new ArrayList<ClsTerm>();
+		Map<Integer, ClsTerm> termMap = Maps.newLinkedHashMap();
+		int currTerm = info.getLoan().getTermNo();
+
+		for (ClsTerm term : clsTerms) {
+			balSheetMap.put(term.getTermNo(), acctingManager.getBalSheet(term, info.getProcessDate(), info.isBatch()));
+
+			termMap.put(term.getTermNo(), term);
+			if (term.getTermNo() < currTerm) {
+				termList.add(term);
+			}
+
+			if (term.getTermType().isXfrOut()) {
+				info.setXfrOutTerm(term);
+				continue;
+			}
+
+			if (term.getTermStatus().isEnd()) {
+				paidOutTermList.add(term);
+			}
+		}
+
+		termList.remove(info.getXfrOutTerm());
+		termList.removeAll(paidOutTermList);
+
+		if (termMap.get(currTerm).getTermStatus().isOverDue()) {
+			// loan到期后，currTerm也需要计息等处理
+			termList.add(termMap.get(currTerm));
+		}
+
+		info.setTermList(termList);
+		info.setTermMap(termMap);
+		info.setCurrTerm(termMap.get(currTerm));
+		info.setBalSheetMap(balSheetMap);
+
+		// 加载完整的termFeeMap
+		Map<String, ClsTermFee> termFeeMap = loanInquirer.findTermFeeByBillNo(loan.getBillNo());
+		info.setTermFeeMap(termFeeMap);
+
+		// 查找Product
+		Product product = parameterFacility.retrieveParameterObject(loan.getProductCd(), Product.class);
+		info.setProduct(product);
+
+		// 查找ProductSub
+		ProductSub productSub = paramManager.loadProductSub(loan.getProductSubCd(), info);
+		info.setProductSub(productSub);
+		return info;
+	}
+
+}

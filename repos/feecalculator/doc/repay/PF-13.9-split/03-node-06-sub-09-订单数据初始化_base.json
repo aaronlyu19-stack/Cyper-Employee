@@ -1,0 +1,30 @@
+{
+  "decisionFlowKey": "subFlow_vsujbrxi",
+  "lineList": [
+    {
+      "lineKey": "line_ivxolqra",
+      "order": 1,
+      "sourceNodeKey": "node_ufdjmwzr",
+      "targetNodeKey": "node_uthrjzhl"
+    },
+    {
+      "lineKey": "line_lbilpzto",
+      "order": 1,
+      "sourceNodeKey": "node_uthrjzhl",
+      "targetNodeKey": "node_ycgqizyo"
+    },
+    {
+      "lineKey": "line_pxndtisl",
+      "order": 1,
+      "sourceNodeKey": "node_ycgqizyo",
+      "targetNodeKey": "node_ndtwsedf"
+    },
+    {
+      "condition": "INNER.REPAY_DEDUCT.orderIndex < INNER.REPAY_DEDUCT.orderCount",
+      "lineKey": "line_lkaoflse",
+      "order": 1,
+      "sourceNodeKey": "node_ndtwsedf",
+      "targetNodeKey": "node_ycgqizyo"
+    }
+  ]
+}

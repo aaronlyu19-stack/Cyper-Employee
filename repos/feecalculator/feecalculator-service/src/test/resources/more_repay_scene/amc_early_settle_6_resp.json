@@ -1,0 +1,234 @@
+{
+  "orderResultMap": {
+    "CH202509181000063": {
+      "couponReduceValue": 0,
+      "earlySettleType": "NOT_EARLY_SETTLE",
+      "orderNo": "CH202509181000063",
+      "realTotAmcFee": 1,
+      "realTotCompoundInterest": 0,
+      "realTotEarlySettleFee": 0,
+      "realTotFee": 1999,
+      "realTotInterest": 0,
+      "realTotLateFee": 0,
+      "realTotMerchantFee": 0,
+      "realTotPrincipal": 15853,
+      "realTotWarrantyFee": 0,
+      "rebateValue": 0,
+      "recalculateStagePlan": false,
+      "refundAmount": 0,
+      "repayAmount": 17853,
+      "repayTxnModel": "OVERDUE_SINGLE_PART",
+      "repaymentPlanResults": [
+        {
+          "adjustAmountInfoBo": {
+            "FEE": {
+              "changeLeftValue": -1999,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 1999,
+              "preLeftValue": 1999,
+              "preRebateValue": 0,
+              "preValue": 1999,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 1999
+            },
+            "AMOUNT": {
+              "changeLeftValue": -17853,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 606,
+              "postRebateValue": 0,
+              "postValue": 18459,
+              "preLeftValue": 18459,
+              "preRebateValue": 0,
+              "preValue": 18459,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 17853
+            },
+            "AMC_FEE": {
+              "changeLeftValue": -1,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 606,
+              "postRebateValue": 0,
+              "postValue": 607,
+              "preLeftValue": 607,
+              "preRebateValue": 0,
+              "preValue": 607,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 1
+            },
+            "PRINCIPAL": {
+              "changeLeftValue": -15853,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 15853,
+              "preLeftValue": 15853,
+              "preRebateValue": 0,
+              "preValue": 15853,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 15853
+            }
+          },
+          "amount": 18459,
+          "leftAmount": 606,
+          "planStatus": "LENDING",
+          "pmtDueDate": 1760630400000,
+          "rechargeType": "NORMAL",
+          "repayAmount": 17853,
+          "repayScene": "OVERDUE_REPAY",
+          "stageNo": 1,
+          "stagePlanNo": "CH2025091810000630600"
+        }
+      ],
+      "settleFeeDate": 1760630400000,
+      "totalStage": 6
+    }
+  },
+  "repayTrialConfigsMap": {
+    "CH202509181000063": {
+      "algorithmType": "NORMAL",
+      "allowCouponComponents": [],
+      "capitalIrr": 0.35990000,
+      "containWarranty": false,
+      "couponEffectiveType": "",
+      "earlyRepayLimitRate": 0.3599,
+      "earlyRepayRule": "BY_FULL",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.359900000000000,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "rechargeType": "PF_RECHARGE",
+      "repayTxnModel": "OVERDUE_SINGLE_FULL",
+      "settle": true
+    }
+  },
+  "repaymentDetailByDeducts": [
+    {
+      "bizSerial": "21079f32-a6a4-47ef-9409-875bbdc585eb",
+      "couponUseAmount": 0,
+      "incomeOrder": 1,
+      "repaymentOrderInfos": [
+        {
+          "amount": 110755,
+          "billNo": "CH202509181000063",
+          "currentSettleDate": 1760630400000,
+          "earlySettleAmount": 0,
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -17853,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 606,
+                  "postRebateValue": 0,
+                  "postValue": 18459,
+                  "preLeftValue": 18459,
+                  "preRebateValue": 0,
+                  "preValue": 18459,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 17853
+                },
+                "FEE": {
+                  "changeLeftValue": -1999,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 1999,
+                  "preLeftValue": 1999,
+                  "preRebateValue": 0,
+                  "preValue": 1999,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1999
+                },
+                "AMC_FEE": {
+                  "changeLeftValue": -1,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 606,
+                  "postRebateValue": 0,
+                  "postValue": 607,
+                  "preLeftValue": 607,
+                  "preRebateValue": 0,
+                  "preValue": 607,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -15853,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 15853,
+                  "preLeftValue": 15853,
+                  "preRebateValue": 0,
+                  "preValue": 15853,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 15853
+                }
+              },
+              "amount": 18459,
+              "leftAmount": 606,
+              "repayAmount": 17853,
+              "repayScene": "OVERDUE_REPAY",
+              "termId": "CH2025091810000630600",
+              "termNo": "1"
+            }
+          ],
+          "leftAmount": 92902,
+          "loanTerm": 6,
+          "repayAmount": 17853,
+          "repayTxnModel": "OVERDUE_SINGLE_PART"
+        }
+      ]
+    }
+  ]
+}

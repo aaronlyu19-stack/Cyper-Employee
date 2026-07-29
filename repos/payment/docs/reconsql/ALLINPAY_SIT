@@ -1,0 +1,608 @@
+--- 1.
+同步bizcode到hive中
+
+--- 造假数据
+--- 创造 trans_share_log 临时数据  2022-02-08
+insert overwrite TABLE default.ods_loan_dspayment_payment_trans_share_log
+select `id`, `uid`, `member_id`, `trans_serial`, `third_party_channel`,
+`real_channel`, `biz_code`, `merch_date`, `share_member_Id`,
+`share_amount`, `share_status`, `share_recon_status`,
+`third_party_result`, `created_at`, `updated_at`,
+`merch_serial`
+from ods_loan.ods_loan_dspayment_payment_trans_share_log
+where third_party_channel = "ALLINPAY"
+and member_id = "200290000020153"
+and merch_date = "2022-02-08 00:00:00"
+order by id desc
+limit 10;
+
+insert into TABLE default.ods_loan_dspayment_payment_trans_share_log
+select id+100, uid, member_id, trans_serial, third_party_channel,
+real_channel, biz_code, merch_date,
+member_id, trd_amt-share_amount,
+share_status, share_recon_status,
+third_party_result, created_at, updated_at,
+merch_serial from default.ods_loan_dspayment_payment_trans_share_log sha
+left join dbank.dbank_f_reconciliation_allinpay_ins allinpay
+on sha.merch_serial = allinpay.bat_no
+and allinpay.day = "2022-02-08";
+
+--- 造假数据
+insert overwrite TABLE default.ods_loan_dspayment_payment_trans_share_log
+select * from  default.ods_loan_dspayment_payment_trans_share_log
+--- 还呗掉单
+where merch_serial != "200290000020153-202202080000000000256330"
+and id not in (71635366,71635365,71635364)
+union all
+--- 金额不一致
+select id, uid, member_id, trans_serial, third_party_channel, real_channel, biz_code, merch_date, share_member_id, 4055, share_status, share_recon_status, third_party_result, created_at, updated_at, merch_serial
+from  default.ods_loan_dspayment_payment_trans_share_log
+where id = 71635366
+union all
+--- 状态不一致
+select id, uid, member_id, trans_serial, third_party_channel, real_channel, biz_code, merch_date, share_member_id, share_amount, "FAILED", share_recon_status, third_party_result, created_at, updated_at, merch_serial
+from  default.ods_loan_dspayment_payment_trans_share_log
+where id = 71635365
+union all
+--- 状态与金额不一致
+select id, uid, member_id, trans_serial, third_party_channel, real_channel, biz_code, merch_date, share_member_id, 10, "FAILED", share_recon_status, third_party_result, created_at, updated_at, merch_serial
+from  default.ods_loan_dspayment_payment_trans_share_log
+where id = 71635364
+
+
+
+
+
+--- 2. 初始化主商户号与分账商户号映射关系
+insert overwrite TABLE default.cas_i_payment_mer_info partition (day, tra_typ, pay_cha, mer_id)
+select sha_mer_id,day, tra_typ, pay_cha, mer_id
+from (
+--- 初始化不分账的商户映射关系
+select
+  a.merchant_id  sha_mer_id,
+  "2022-02-08" as day,
+  (CASE a.channel_biz_type WHEN 'CONTRACT_WITHHOLD' THEN 'USER_PAY'
+   WHEN 'WITHHOLD' THEN 'USER_PAY'
+   else channel_biz_type
+  END) tra_typ,
+  a.pay_channel pay_cha,
+  a.merchant_id mer_id
+from
+  ods_latte.ods_latte_dspayment_payment_biz_code_config a
+where
+  length(share_merch_infos) < 5
+
+union all
+--- 初始化主商户号与分账商户号映射关系
+select
+  c.merchantId  sha_mer_id,
+  "2022-02-08" as day,
+  (CASE a.channel_biz_type WHEN 'CONTRACT_WITHHOLD' THEN 'USER_PAY'
+   WHEN 'WITHHOLD' THEN 'USER_PAY'
+   else channel_biz_type
+  END) tra_typ,
+  a.pay_channel pay_cha,
+  a.merchant_id mer_id
+from
+  ods_latte.ods_latte_dspayment_payment_biz_code_config a
+  lateral view explode(
+  default.json_to_array(
+  get_json_object(share_merch_infos, '$.mulShareInfos')
+  )
+  ) b as sub_json
+  lateral view json_tuple(
+  default.to_json(b.sub_json),
+  'shareCode',
+  'merchantId'
+  ) c as shareCode,
+  merchantId
+where
+  length(share_merch_infos) > 5
+) b
+group by sha_mer_id,mer_id,pay_cha,tra_typ,day
+
+
+
+-- 3. 初始化控制流-INIT
+insert overwrite TABLE default.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select
+  'INIT',"",current_timestamp, "2022-02-08", tra_typ, pay_cha,  mer_id,sha_mer_id
+from default.cas_i_payment_mer_info
+where pay_cha = 'ALLINPAY' and tra_typ = 'USER_PAY' and day = "2022-02-08"
+and sha_mer_id not in (
+select sha_mer_id from default.cas_i_payment_recon_flow
+where pay_cha = 'ALLINPAY' and tra_typ = 'USER_PAY' and day = "2022-02-08" and rcn_stt = "SUCCESS"
+group by sha_mer_id
+)
+group by tra_typ, pay_cha,mer_id,sha_mer_id;
+
+--- 4. 通联对账文件数据二次清洗
+--- 清洗主交易数据到中间表
+insert overwrite table default.cas_i_payment_allinpay_recon partition (day)
+select
+db1.bat_no bat_no,
+substr(db1.bat_no,0,15)  mer_id,
+substr(db1.bat_no,0,15)  sha_mer_id,
+db1.trd_amt trd_amt,
+db1.trd_amt-nvl(db2.trd_amt,0) sha_trd_amt,
+db1.fee fee,
+from_unixtime(unix_timestamp(db1.trd_tim,'yyyyMMddHHmmss'),'yyyy-MM-dd HH:mm:ss') trd_tim,
+current_timestamp dea_tim,
+db1.day day
+from dbank.dbank_f_reconciliation_allinpay_ins db1
+left join dbank.dbank_f_reconciliation_allinpay_ins db2
+on db1.day = db2.day
+and db1.bat_no = db2.def_usr_id
+where db1.day = "2022-02-08"
+and db1.trd_cod in ("100011","310011")
+union all
+--- 清洗分账交易数据到中间表
+select
+db1.def_usr_id  bat_no,
+substr(db1.def_usr_id,0,15)  mer_id,
+db1.oth_mct_no  sha_mer_id,
+db2.trd_amt trd_amt,
+db1.trd_amt sha_trd_amt,
+db1.fee fee,
+from_unixtime(unix_timestamp(db1.trd_tim,'yyyyMMddHHmmss'),'yyyy-MM-dd HH:mm:ss') trd_tim,
+current_timestamp dea_tim,
+db1.day day
+from dbank.dbank_f_reconciliation_allinpay_ins db1
+left join dbank.dbank_f_reconciliation_allinpay_ins db2
+on db1.day = db2.day
+and db1.def_usr_id = db2.bat_no
+where db1.day = "2022-02-08"
+and substr(db1.bat_no,0,7) = "LEDGER_"
+
+
+--- 5.更新控制流状态
+-- 对账文件数据同步-PROCESSING_DATA_SYNC
+insert overwrite TABLE default.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'PROCESSING_DATA_SYNC',
+       cast(current_timestamp as bigint),
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from default.cas_i_payment_recon_flow
+where day = "2022-02-08"
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALLINPAY'
+  and sha_mer_id in (select sha_mer_id
+                            from default.cas_i_payment_allinpay_recon
+                            where day = "2022-02-08"
+                            group by sha_mer_id
+           )
+  and rcn_stt = 'INIT';
+
+-- 6.大宽表洗数据
+insert overwrite TABLE default.cas_f_payment_recon_trans partition (day, tra_typ, pay_cha, mer_id)
+select * from (
+select p.bat_no                              as mer_ser,
+       trd_amt                               as amt,
+       fee                                   as fee,
+       'SUCCESS'                             as tra_sta,
+       f.sha_mer_id                          as sha_mer_id,
+       sha_trd_amt                           as sha_amt,
+       p.bat_no                              as cha_inn_ser,
+       p.day                                 as mer_dat,
+       p.trd_tim                             as set_tim,
+       current_timestamp                     as dea_tim,
+       f.day                                 as day,
+       f.tra_typ                             as tra_typ,
+       f.pay_cha                             as pay_cha,
+       f.mer_id                              as mer_id
+from default.cas_i_payment_recon_flow f
+            left join default.cas_i_payment_allinpay_recon p
+                      on f.day = p.day
+                       and f.tra_typ = 'USER_PAY'
+                       and f.pay_cha = 'ALLINPAY'
+                       and f.mer_id  = p.mer_id
+                       and f.sha_mer_id = p.sha_mer_id
+where f.day = "2022-02-08"
+  and f.rcn_stt = 'PROCESSING_DATA_SYNC') as tmp
+where mer_ser is not null;
+
+
+--- 7.更新控制流状态 PROCESSING_DATA_CLEAN
+-- 对账文件数据同步-PROCESSING_DATA_CLEAN
+insert overwrite TABLE default.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'PROCESSING_DATA_CLEAN',
+       bat_no,
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from default.cas_i_payment_recon_flow
+where day = "2022-02-08"
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALLINPAY'
+  and sha_mer_id in (select sha_mer_id
+                 from default.cas_f_payment_recon_trans
+                 where day = "2022-02-08"
+                   and tra_typ = 'USER_PAY'
+                   and pay_cha = 'ALLINPAY'
+                   group by sha_mer_id)
+  and rcn_stt = 'PROCESSING_DATA_SYNC';
+
+
+--- 8.差异明细
+insert overwrite TABLE default.cas_f_payment_recon_diff_detail partition (day, tra_typ, pay_cha, mer_id)
+select concat(mer_ser,"_",sha_mer_id,"_",mer_id,"_",pay_cha,"_",tra_typ,date_format(day,'yyyyMMdd')) rcn_no,
+       concat(sha_mer_id,"_",mer_id,"_",pay_cha,"_",tra_typ,date_format(day,'yyyyMMdd')) sum_rcn_no,
+       sha_mer_id,
+       if(hb_res == "SUCCESS",hb_amo,0) as hb_amo,
+       cha_amo,
+       if(hb_res == "SUCCESS",abs(hb_amo - cha_amo),abs(0 - cha_amo)) as dif_amo,
+       hb_fee,
+       cha_fee,
+       dif_fee,
+       hb_res,
+       cha_sta,
+       tra_ser,
+       mer_ser,
+       biz_cod,
+       bat_no,
+       dif_rsn,
+       (CASE dif_rsn
+          WHEN 'drop_hb' THEN '还呗掉单'
+          WHEN 'diff_amount_result' THEN '金额和状态不一致'
+          WHEN 'diff_amount' THEN '金额不一致'
+          WHEN 'diff_result' THEN '状态不一致'
+          WHEN 'drop_channel' THEN '渠道掉单'
+         END
+         )                   dif_dsc,
+       mer_dat,
+       rcn_tim,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id
+from (
+      -- 还呗掉单，金额差异，状态差异
+       select t1.sha_mer_id                                   sha_mer_id,
+              t2.biz_code                                     biz_cod,
+              t2.trans_serial                                 tra_ser,
+              t2.share_status                                 hb_res,
+              t1.mer_ser                                      mer_ser,
+              if(t2.share_amount is null, 0, t2.share_amount) hb_amo,
+              0                                               hb_fee,
+              0                                               cha_fee,
+              t1.tra_sta                                      cha_sta,
+              if(t1.sha_amt is null, 0, t1.sha_amt)           cha_amo,
+              0                                               dif_fee,
+              (CASE
+                 WHEN t2.merch_serial IS NULL THEN 'drop_hb' -- 还呗掉单
+                 WHEN (t2.share_amount <> t1.sha_amt OR t2.share_amount is null OR t1.sha_amt is null) AND
+                      (t2.share_status <> t1.tra_sta OR t2.share_status is null OR t1.tra_sta is null)
+                   THEN 'diff_amount_result'
+                 WHEN t2.share_amount <> t1.sha_amt OR t2.share_amount is null OR t1.sha_amt is null THEN 'diff_amount'
+                 WHEN t2.share_status <> t1.tra_sta OR t2.share_status is null OR t1.tra_sta is null THEN 'diff_result'
+                END
+                )                                             dif_rsn,
+              t1.mer_dat                                      mer_dat,
+              current_timestamp                               rcn_tim,
+              t1.bat_no                                       bat_no,
+              t1.day                                          day,
+              t1.tra_typ                                      tra_typ,
+              t1.pay_cha                                      pay_cha,
+              t1.mer_id                                       mer_id
+       from (select t.mer_ser, t.amt, t.fee, t.tra_sta,
+                    t.sha_amt, t.cha_inn_ser,
+                     t.mer_dat, t.set_tim, t.dea_tim,f.*
+             from default.cas_i_payment_recon_flow f
+                    left join default.cas_f_payment_recon_trans t
+                              on f.day = t.day
+                                and f.tra_typ = 'USER_PAY'
+                                and f.pay_cha = 'ALLINPAY'
+                                and f.mer_id = t.mer_id
+                                and f.sha_mer_id = t.sha_mer_id
+             where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and t.mer_ser is not null) t1
+              left join
+            (select p.*,f.bat_no,f.day
+             from default.cas_i_payment_recon_flow f
+                    left join default.ods_loan_dspayment_payment_trans_share_log p
+                              on f.day = p.merch_date
+                                and f.tra_typ = 'USER_PAY'
+                                and f.pay_cha = 'ALLINPAY'
+                                and f.mer_id = p.member_id
+                                and f.sha_mer_id = p.share_member_id
+             where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and p.merch_serial is not null) t2
+            on t1.mer_ser = t2.merch_serial
+              and t1.sha_mer_id = t2.share_member_id
+       where t2.share_amount IS NULL
+          OR t1.sha_amt IS NULL
+          OR t2.share_amount <> t1.sha_amt
+          OR t2.share_status IS NULL
+          OR t1.tra_sta IS NULL
+          OR t2.share_status <> t1.tra_sta
+       union all
+       -- 渠道掉单
+       select t1.share_member_id                              sha_mer_id,
+              t1.biz_code                                     biz_cod,
+              t1.trans_serial                                 tra_ser,
+              t1.share_status                                 hb_res,
+              t1.merch_serial                                 mer_ser,
+              if(t1.share_amount is null, 0, t1.share_amount) hb_amo,
+              0                                               hb_fee,
+              0                                               cha_fee,
+              t2.tra_sta                                      cha_sta,
+              if(t2.sha_amt is null, 0, t2.sha_amt)           cha_amo,
+              0                                               dif_fee,
+              'drop_channel'                                  dif_rsn,
+              t1.merch_date                                   mer_dat,
+              current_timestamp                               rcn_tim,
+              t1.bat_no                                       bat_no,
+              t1.day                                          day,
+              t1.tra_typ                                      tra_typ,
+              t1.third_party_channel                          pay_cha,
+              t1.member_id                                    mer_id
+       from (select p.*, f.tra_typ tra_typ, f.day,f.bat_no
+             from default.cas_i_payment_recon_flow f
+                    left join default.ods_loan_dspayment_payment_trans_share_log p
+                              on f.day = p.merch_date
+                                and f.tra_typ = 'USER_PAY'
+                                and f.pay_cha = 'ALLINPAY'
+                                and f.mer_id = p.member_id
+                                and f.sha_mer_id = p.share_member_id
+                                -- 只有HB状态为成功的交易,渠道没有才能算渠道掉单
+                                and p.share_status = "SUCCESS"
+             where f.rcn_stt = 'PROCESSING_DATA_CLEAN') t1
+              left join
+            (select t.*
+             from default.cas_i_payment_recon_flow f
+                    left join default.cas_f_payment_recon_trans t
+                              on f.day = t.day
+                                and f.tra_typ = 'USER_PAY'
+                                and f.pay_cha = 'ALLINPAY'
+                                and f.mer_id = t.mer_id
+                                and f.sha_mer_id = t.sha_mer_id
+             where f.rcn_stt = 'PROCESSING_DATA_CLEAN') t2
+            on t1.merch_serial = t2.mer_ser
+              and t1.share_member_id = t2.sha_mer_id
+       where t2.mer_ser is null and t1.merch_serial is not null) as tmp;
+
+
+-- 差异汇总
+insert overwrite TABLE default.cas_f_payment_recon_summary partition (day, tra_typ, pay_cha, mer_id)
+select concat(hb.sha_mer_id,"_",hb.mer_id,"_",hb.pay_cha,"_",hb.tra_typ,date_format(hb.day,'yyyyMMdd'))  rcn_no,
+       hb.sha_mer_id,
+       hb_sum_num,
+       cha_sum_num,
+       nvl(dif_sum_num,0) as dif_sum_num,
+       hb_sum_amo,
+       cha_sum_amo,
+       dif_sum_amo,
+       0                                hb_sum_fee,
+       0                                cha_sum_fee,
+       0                                dif_sum_fee,
+       if(dif_sum_num > 0, '不一致', '一致') rcn_rst,
+       hb.day                          mer_dat,
+       current_timestamp               rcn_tim,
+       hb.bat_no                        bat_no,
+       hb.day,
+       hb.tra_typ,
+       hb.pay_cha,
+       hb.mer_id
+       from
+       -- HB 汇总信息
+       (select f.day,
+            f.tra_typ,
+            f.pay_cha,
+            f.mer_id,
+            f.sha_mer_id,
+            f.exe_dat,
+            f.bat_no,
+            count(1)            hb_sum_num,
+            sum(p.share_amount) hb_sum_amo
+        from default.cas_i_payment_recon_flow f
+               left join default.ods_loan_dspayment_payment_trans_share_log p
+                         on f.day = p.merch_date
+                           and f.tra_typ = 'USER_PAY'
+                           and f.pay_cha = 'ALLINPAY'
+                           and f.mer_id = p.member_id
+                           and f.sha_mer_id = p.share_member_id
+                           and p.share_status = "SUCCESS"
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and p.merch_serial is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as hb
+        left join
+        --  渠道汇总信息
+       (select f.day,
+             f.tra_typ,
+             f.pay_cha,
+             f.mer_id,
+             f.sha_mer_id,
+             count(1)       cha_sum_num,
+             sum(t.sha_amt) cha_sum_amo
+        from default.cas_i_payment_recon_flow f
+             left join default.cas_f_payment_recon_trans t
+                       on f.day = t.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALLINPAY'
+                         and f.mer_id = t.mer_id
+                         and f.sha_mer_id = t.sha_mer_id
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and t.mer_ser is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as cha
+        on hb.day = cha.day
+        and hb.tra_typ = cha.tra_typ
+        and hb.pay_cha = cha.pay_cha
+        and hb.mer_id = cha.mer_id
+        and hb.sha_mer_id = cha.sha_mer_id
+        left join
+       --  差异汇总信息
+       (select  f.day,
+               f.tra_typ,
+               f.pay_cha,
+               f.mer_id,
+               f.sha_mer_id,
+               count(1)       dif_sum_num,
+               sum(r.dif_amo) dif_sum_amo
+      from default.cas_i_payment_recon_flow f
+             left join default.cas_f_payment_recon_diff_detail r
+                       on f.day = r.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALLINPAY'
+                         and f.mer_id = r.mer_id
+                         and f.sha_mer_id = r.sha_mer_id
+      where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and r.mer_ser is not null
+      group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as dif
+      on cha.day = dif.day
+      and cha.tra_typ = dif.tra_typ
+      and cha.pay_cha = dif.pay_cha
+      and cha.mer_id = dif.mer_id
+      and cha.sha_mer_id = dif.sha_mer_id
+
+
+insert overwrite TABLE default.cas_f_payment_recon_summary partition (day, tra_typ, pay_cha, mer_id)
+select concat(cha.sha_mer_id,"_",cha.mer_id,"_",cha.pay_cha,"_",cha.tra_typ,date_format(cha.day,'yyyyMMdd'))  rcn_no,
+       cha.sha_mer_id,
+       hb_sum_num,
+       cha_sum_num,
+       nvl(dif_sum_num,0) as dif_sum_num,
+       hb_sum_amo,
+       cha_sum_amo,
+       dif_sum_amo,
+       0                                hb_sum_fee,
+       0                                cha_sum_fee,
+       0                                dif_sum_fee,
+       if(dif_sum_num > 0, '不一致', '一致') rcn_rst,
+       cha.day                          mer_dat,
+       current_timestamp               rcn_tim,
+       cha.bat_no                        bat_no,
+       cha.day,
+       cha.tra_typ,
+       cha.pay_cha,
+       cha.mer_id
+       from
+        --  渠道汇总信息
+       (select f.day,
+             f.tra_typ,
+             f.pay_cha,
+             f.mer_id,
+             f.sha_mer_id,
+             f.exe_dat,
+             f.bat_no,
+             count(1)       cha_sum_num,
+             sum(t.sha_amt) cha_sum_amo
+        from default.cas_i_payment_recon_flow f
+             left join default.cas_f_payment_recon_trans t
+                       on f.day = t.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALLINPAY'
+                         and f.mer_id = t.mer_id
+                         and f.sha_mer_id = t.sha_mer_id
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and t.mer_ser is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as cha
+        left join
+       -- HB 汇总信息
+       (select f.day,
+            f.tra_typ,
+            f.pay_cha,
+            f.mer_id,
+            f.sha_mer_id,
+            count(1)            hb_sum_num,
+            sum(p.share_amount) hb_sum_amo
+        from default.cas_i_payment_recon_flow f
+               left join ods_loan.ods_loan_dspayment_payment_trans_share_log p
+                         on f.day = p.merch_date
+                           and f.tra_typ = 'USER_PAY'
+                           and f.pay_cha = 'ALLINPAY'
+                           and f.mer_id = p.member_id
+                           and f.sha_mer_id = p.share_member_id
+                           and p.share_status = "SUCCESS"
+        where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and p.merch_serial is not null
+        group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as hb
+        on hb.day = cha.day
+        and hb.tra_typ = cha.tra_typ
+        and hb.pay_cha = cha.pay_cha
+        and hb.mer_id = cha.mer_id
+        and hb.sha_mer_id = cha.sha_mer_id
+        left join
+       --  差异汇总信息
+       (select  f.day,
+               f.tra_typ,
+               f.pay_cha,
+               f.mer_id,
+               f.sha_mer_id,
+               count(1)       dif_sum_num,
+               sum(r.dif_amo) dif_sum_amo
+      from default.cas_i_payment_recon_flow f
+             left join default.cas_f_payment_recon_diff_detail r
+                       on f.day = r.day
+                         and f.tra_typ = 'USER_PAY'
+                         and f.pay_cha = 'ALLINPAY'
+                         and f.mer_id = r.mer_id
+                         and f.sha_mer_id = r.sha_mer_id
+      where f.rcn_stt = 'PROCESSING_DATA_CLEAN' and r.mer_ser is not null
+      group by f.day, f.tra_typ, f.pay_cha, f.mer_id, f.sha_mer_id,f.bat_no,f.exe_dat) as dif
+      on cha.day = dif.day
+      and cha.tra_typ = dif.tra_typ
+      and cha.pay_cha = dif.pay_cha
+      and cha.mer_id = dif.mer_id
+      and cha.sha_mer_id = dif.sha_mer_id
+
+
+
+
+
+
+
+
+--- 10. 对账成功
+insert overwrite TABLE default.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'SUCCESS',
+       bat_no,
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from default.cas_i_payment_recon_flow f
+where day = "2022-02-08"
+  and tra_typ = 'USER_PAY'
+  and pay_cha = 'ALLINPAY'
+  and sha_mer_id in (select sha_mer_id
+                   from default.cas_f_payment_recon_summary
+                   where day = "2022-02-08"
+                     and tra_typ = 'USER_PAY'
+                     and pay_cha = 'ALLINPAY'
+                     group by sha_mer_id)
+  and f.rcn_stt = 'PROCESSING_DATA_CLEAN'
+
+-- 差异数据归档到历史表中
+insert overwrite TABLE default.cas_h_payment_recon_diff_detail partition (day, tra_typ, pay_cha, mer_id,bat_no)
+select rcn_no, sum_rcn_no, sha_mer_id,
+hb_amo, cha_amo, dif_amo, hb_fee,
+cha_fee, dif_fee, hb_res, cha_sta, tra_ser,
+mer_ser, biz_cod, dif_rsn, dif_dsc,
+mer_dat, rcn_tim,
+day,tra_typ,pay_cha, mer_id,bat_no
+from default.cas_f_payment_recon_diff_detail
+where day = "2022-02-08"
+and tra_typ = 'USER_PAY'
+and pay_cha = 'ALLINPAY'
+
+--- 差异汇总归档到历史表中
+insert overwrite TABLE default.cas_h_payment_recon_summary partition (day, tra_typ, pay_cha, mer_id,bat_no)
+select rcn_no, sha_mer_id,
+hb_sum_num, cha_sum_num, dif_sum_num,
+hb_sum_amo, cha_sum_amo, dif_sum_amo,
+hb_sum_fee, cha_sum_fee, dif_sum_fee,
+rcn_rst, mer_dat, rcn_tim,
+day,tra_typ,pay_cha,mer_id, bat_no
+from default.cas_f_payment_recon_summary
+where day = "2022-02-08"
+and tra_typ = 'USER_PAY'
+and pay_cha = 'ALLINPAY'
+
+渠道掉单:
+200290000020153-202202080000000000256317
+还呗掉单：
+200290000020153-202202080000000000256330
+金额不一致：
+id = 71635366,金额从 4065 修改为 4055

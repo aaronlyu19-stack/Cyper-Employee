@@ -1,0 +1,294 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_jdiittvg",
+  "nodeName": "利息优惠券 决策流",
+  "nodeType": "SUB_FLOW",
+  "subFlowConfig": {
+    "decisionFlowKey": "subFlow_htgvevxi",
+    "lineList": [
+      {
+        "lineKey": "line_gvygfcut",
+        "order": 1,
+        "sourceNodeKey": "node_ogswcxog",
+        "targetNodeKey": "node_zmkhcodr"
+      },
+      {
+        "lineKey": "line_qrmoqvsg",
+        "order": 1,
+        "sourceNodeKey": "node_zmkhcodr",
+        "targetNodeKey": "node_ihtogxzr"
+      },
+      {
+        "lineKey": "line_fqzessbp",
+        "order": 1,
+        "sourceNodeKey": "node_ihtogxzr",
+        "targetNodeKey": "node_qfgmcdvo"
+      },
+      {
+        "condition": "(\ni <= INPUT.LEND.coupon.useConditions.offerPeriods \n    && INPUT.LEND.coupon.useConditions.offerPeriodsType == \"FRONT\"\n) || (\nINNER.LEND_TRIAL.totalStage - i < INPUT.LEND.coupon.useConditions.offerPeriods\n    && INPUT.LEND.coupon.useConditions.offerPeriodsType == \"BACK\"\n)",
+        "lineKey": "line_ykvbsitt",
+        "order": 1,
+        "sourceNodeKey": "node_qfgmcdvo",
+        "targetNodeKey": "node_ukxukeeo"
+      },
+      {
+        "condition": "!(\n    (\n    i <= INPUT.LEND.coupon.useConditions.offerPeriods \n        && INPUT.LEND.coupon.useConditions.offerPeriodsType == \"FRONT\"\n    ) || (\n    INNER.LEND_TRIAL.totalStage - i < INPUT.LEND.coupon.useConditions.offerPeriods\n        && INPUT.LEND.coupon.useConditions.offerPeriodsType == \"BACK\"\n    )\n)",
+        "lineKey": "line_bafkhgzb",
+        "order": 2,
+        "sourceNodeKey": "node_qfgmcdvo",
+        "targetNodeKey": "node_zplnjnkf"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.useConditions.offerType == \"RATECUT\"",
+        "lineKey": "line_lrereuwj",
+        "order": 1,
+        "sourceNodeKey": "node_ukxukeeo",
+        "targetNodeKey": "node_xupxlseu"
+      },
+      {
+        "lineKey": "line_eesqngkv",
+        "order": 1,
+        "sourceNodeKey": "node_xupxlseu",
+        "targetNodeKey": "node_hpuuilmf"
+      },
+      {
+        "lineKey": "line_uhhjetca",
+        "order": 1,
+        "sourceNodeKey": "node_hpuuilmf",
+        "targetNodeKey": "node_spwicbgd"
+      },
+      {
+        "condition": "i <= INNER.LEND_TRIAL.totalStage",
+        "lineKey": "line_wheuutys",
+        "order": 1,
+        "sourceNodeKey": "node_spwicbgd",
+        "targetNodeKey": "node_qfgmcdvo"
+      },
+      {
+        "condition": "INPUT.LEND.coupon.useConditions.offerType == \"RATEOUT\"",
+        "lineKey": "line_xddabsmv",
+        "order": 2,
+        "sourceNodeKey": "node_ukxukeeo",
+        "targetNodeKey": "node_nfnqdmiu"
+      },
+      {
+        "lineKey": "line_jpqpkvug",
+        "order": 1,
+        "sourceNodeKey": "node_nfnqdmiu",
+        "targetNodeKey": "node_hpuuilmf"
+      },
+      {
+        "lineKey": "line_puyiwxps",
+        "order": 1,
+        "sourceNodeKey": "node_zplnjnkf",
+        "targetNodeKey": "node_spwicbgd"
+      }
+    ],
+    "nodeList": [
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ogswcxog",
+        "nodeName": "开始节点",
+        "nodeType": "START"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zmkhcodr",
+        "nodeName": "利息优惠券",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_zmkhcodr",
+            "ruleList": [
+              {
+                "action": "TEMP.logRecords.Append(\"【开始处理优惠券\"+INPUT.LEND.coupon.couponType+\"】\");",
+                "condition": "true",
+                "ruleKey": "rule_rmnilcut",
+                "ruleName": "利息优惠券",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_tjcremox",
+            "rulesetName": "利息优惠券",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "i = 1;",
+        "executionMode": "ALL",
+        "nodeKey": "node_ihtogxzr",
+        "nodeName": "循环期数初始化",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "EXCLUSIVE",
+        "nodeKey": "node_qfgmcdvo",
+        "nodeName": "是否是优惠期数",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_qfgmcdvo",
+            "ruleList": [
+              {
+                "action": "tempIntegers.Append(i);",
+                "condition": "true",
+                "ruleKey": "rule_nqsdefec",
+                "ruleName": "是否是优惠期数",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_hcfinsjy",
+            "rulesetName": "是否是优惠期数",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_ukxukeeo",
+        "nodeName": "获取优惠方式",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_xupxlseu",
+        "nodeName": "计算费用直减金额",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_xupxlseu",
+            "ruleList": [
+              {
+                "action": "iStageInterest = plan.interest;\niStageWarrantyFee = plan.warrantyFee;\n// 减免总金额\ntempInteger = Min(iStageInterest + iStageWarrantyFee,yuanToFen(INPUT.LEND.coupon.value));\n\nTEMP.logRecords.Append(\"息费券每期减免金额：\"+tempInteger);",
+                "condition": "from plan in OUTPUT.LEND.trialPlans\nwhere plan.stageNo == TEMP.i",
+                "ruleKey": "rule_eedqotrh",
+                "ruleName": "计算费用直减金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_kyhzesdb",
+            "rulesetName": "计算费用直减金额",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_hpuuilmf",
+        "nodeName": "计算优惠金额并赋值",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_hpuuilmf",
+            "ruleList": [
+              {
+                "action": "// 优惠券剩余金额，小于0取0\nTEMP.leftCouponAmount = Max(tempInteger - iStageWarrantyFee,0);\n\n// 优惠后保费值，小于0取0\niStageWarrantyFee = Max(iStageWarrantyFee - tempInteger,0);\n\ntempInteger = TEMP.leftCouponAmount;",
+                "condition": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_WARRANTY_FEE) && tempInteger > 0",
+                "ruleKey": "rule_gdubriho",
+                "ruleName": "抵扣保费",
+                "status": 1
+              },
+              {
+                "action": "// 优惠后利息值 小于0取0\niStageInterest = Max(iStageInterest - tempInteger,0);",
+                "condition": "INPUT.LEND.coupon.useConditions.effectiveComponentList.Contains(CONSTANTS.COMPONENT_FEE) && tempInteger > 0",
+                "ruleKey": "rule_vocqplnx",
+                "ruleName": "抵扣利息",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_qakbvrkz",
+            "rulesetName": "获取优惠券抵扣",
+            "status": 1
+          },
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_hpuuilmf",
+            "ruleList": [
+              {
+                "action": "d.interest = iStageInterest;\nd.couponInterest = d.originalInterest - d.interest;\nd.warrantyFee = iStageWarrantyFee;\nd.couponWarrantyFee = d.originalWarrantyFee - d.warrantyFee",
+                "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == i",
+                "ruleKey": "rule_hdbfmxgh",
+                "ruleName": "抵扣金额赋值",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_fwucikzs",
+            "rulesetName": "抵扣金额赋值",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "action": "i ++;",
+        "executionMode": "ALL",
+        "nodeKey": "node_spwicbgd",
+        "nodeName": "循环参数增加",
+        "nodeType": "SCRIPT"
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_nfnqdmiu",
+        "nodeName": "计算息费折扣金额",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": [
+          {
+            "blockType": "RULESET",
+            "executionMode": "ALL",
+            "nodeKey": "node_nfnqdmiu",
+            "ruleList": [
+              {
+                "action": "iStageInterest = plan.interest;\niStageWarrantyFee = plan.warrantyFee;\n// 减免总金额\nTEMP.roundSupport = (iStageInterest + iStageWarrantyFee) * INPUT.LEND.coupon.useConditions.discountRatioValue;\ntempInteger = Min(roundHalfUp(TEMP.roundSupport,0),INPUT.LEND.coupon.useConditions.redeemAmtMaxLimit);\nTEMP.logRecords.Append(\"息费券每期折扣金额：\"+tempInteger);",
+                "condition": "from plan in OUTPUT.LEND.trialPlans\nwhere plan.stageNo == TEMP.i",
+                "ruleKey": "rule_jssbgwpu",
+                "ruleName": "计算息费折扣金额",
+                "status": 1
+              }
+            ],
+            "rulesetKey": "ruleset_ukzaqwio",
+            "rulesetName": "计算息费折扣金额",
+            "status": 1
+          }
+        ]
+      },
+      {
+        "executionMode": "ALL",
+        "nodeKey": "node_zplnjnkf",
+        "nodeName": "跳过处理",
+        "nodeType": "RULE",
+        "onEnter": "",
+        "onException": "",
+        "onExit": "",
+        "rulesetList": []
+      }
+    ]
+  }
+}

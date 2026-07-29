@@ -1,0 +1,37 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_gxofxbrh",
+  "nodeName": "计算本金-提前还当期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gxofxbrh",
+      "ruleList": [
+        {
+          "action": "plan.processInfo.prinLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.PRINCIPAL.postLeftValue, 0);\n\nFlowLog.Append(\"【计算本金剩余金额，分期：\"+plan.stagePlanNo+\",plan.processInfo.prinLeftAmount:\"+plan.processInfo.prinLeftAmount+\"】\");",
+          "condition": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo",
+          "ruleKey": "rule_oktprurr",
+          "ruleName": "计算本金剩余金额",
+          "status": 1
+        },
+        {
+          "action": "plan.processInfo.prinIncomeAmount = Min(plan.processInfo.prinLeftAmount, INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt);\n\nFlowLog.Append(\"【计算本金入账金额，分期：\"+plan.stagePlanNo+\",plan.processInfo.prinIncomeAmount:\"+plan.processInfo.prinIncomeAmount+\"】\");",
+          "condition": "from origOrder in INPUT.REPAY.orderList\nfrom plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nand origOrder.repayStagePlanNos.Contains(plan.stagePlanNo)",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_brwyixhd",
+          "ruleName": "计算本金入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_giqbzifx",
+      "rulesetName": "计算本金",
+      "status": 1
+    }
+  ]
+}

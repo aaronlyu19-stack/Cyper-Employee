@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_djbhcfbn",
+  "nodeName": "回灌计划备份",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_djbhcfbn",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_jjztvjle",
+          "ruleName": "回灌计划备份",
+          "status": 1
+        },
+        {
+          "action": "//amount为原始应还金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.freePayTrialPlans.Append(freePayTrialPlans with {\n\t\tprincipal = bankPlan.componentAmountMap.PRINCIPAL.amount,\n\t\tinterest = bankPlan.componentAmountMap.FEE.amount,\n\t\tstageNo = bankPlan.stageNo\n\t}\n)",
+          "condition": "from bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans",
+          "ruleKey": "rule_utwfkown",
+          "ruleName": "回灌计划备份1",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal = bankPlan.componentAmountMap.PRINCIPAL.repayAmount\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee = bankPlan.componentAmountMap.FEE.repayAmount\n//保费兜底逻辑\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveWarranty = \nMin(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.schdReceiveTotAmt, INNER.REPAY_EARLYSETTLE.repayAmount) -\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receivePrincipal - \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.receiveFee",
+          "condition": "from bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans\nwhere ToInteger(bankPlan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)",
+          "ruleKey": "rule_cgpujlaa",
+          "ruleName": "本息应收计算-已资方为准",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_codyqdrn",
+      "rulesetName": "回灌计划备份",
+      "status": 1
+    }
+  ]
+}

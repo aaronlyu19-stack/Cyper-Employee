@@ -1,0 +1,204 @@
+{
+  "orderResultMap": {
+    "BT202101071000078": {
+      "couponReduceValue": 0,
+      "earlySettleType": "NOT_EARLY_SETTLE",
+      "negotiatePlanResults": [
+        {
+          "amount": 22285,
+          "leftAmount": 12200,
+          "planStatus": "LENDING",
+          "repayAmount": 10085,
+          "stageNo": 1
+        },
+        {
+          "amount": 22285,
+          "leftAmount": 22285,
+          "planStatus": "LENDING",
+          "repayAmount": 0,
+          "stageNo": 2
+        },
+        {
+          "amount": 22287,
+          "leftAmount": 22287,
+          "planStatus": "LENDING",
+          "repayAmount": 0,
+          "stageNo": 3
+        }
+      ],
+      "orderNo": "BT202101071000078",
+      "realTotCompoundInterest": 0,
+      "realTotEarlySettleFee": 0,
+      "realTotFee": 0,
+      "realTotInterest": 0,
+      "realTotLateFee": 0,
+      "realTotMerchantFee": 0,
+      "realTotPrincipal": 10000,
+      "realTotWarrantyFee": 0,
+      "rebateValue": 0,
+      "refundAmount": 0,
+      "repayAmount": 10000,
+      "repaymentPlanResults": [
+        {
+          "adjustAmountInfoBo": {
+            "AMOUNT": {
+              "changeLeftValue": -10000,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 23333,
+              "postRebateValue": 0,
+              "postValue": 33333,
+              "preLeftValue": 33333,
+              "preRebateValue": 0,
+              "preValue": 33333,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 10000
+            },
+            "PRINCIPAL": {
+              "changeLeftValue": -10000,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 23333,
+              "postRebateValue": 0,
+              "postValue": 33333,
+              "preLeftValue": 33333,
+              "preRebateValue": 0,
+              "preValue": 33333,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 10000
+            }
+          },
+          "amount": 33333,
+          "leftAmount": 23333,
+          "planStatus": "LENDING",
+          "pmtDueDate": 1615046400000,
+          "repayAmount": 10000,
+          "stageNo": 2,
+          "stagePlanNo": "BT2021010710000780301"
+        }
+      ],
+      "totalStage": 3
+    }
+  },
+  "repayTrialConfigsMap": {
+    "BT202101071000078": {
+      "allowCouponComponents": [
+        "WARRANTY_FEE",
+        "FEE"
+      ],
+      "capitalIrr": 0.06700000,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.239900000000000,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repaymentDetailByDeducts": [
+    {
+      "bizSerial": "03b29ab4-b639-45bc-9134-a10a98207712",
+      "couponUseAmount": 0,
+      "incomeOrder": 1,
+      "repaymentOrderInfos": [
+        {
+          "amount": 67221,
+          "billNo": "BT202101071000078",
+          "earlySettleAmount": 0,
+          "incomeNegotiatePlanTrialList": [
+            {
+              "amount": 22285,
+              "leftAmount": 12200,
+              "repayAmount": 10000,
+              "termNo": 1
+            },
+            {
+              "amount": 22285,
+              "leftAmount": 22285,
+              "repayAmount": 0,
+              "termNo": 2
+            },
+            {
+              "amount": 22287,
+              "leftAmount": 22287,
+              "repayAmount": 0,
+              "termNo": 3
+            }
+          ],
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -10000,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 23333,
+                  "postRebateValue": 0,
+                  "postValue": 33333,
+                  "preLeftValue": 33333,
+                  "preRebateValue": 0,
+                  "preValue": 33333,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 10000
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -10000,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 23333,
+                  "postRebateValue": 0,
+                  "postValue": 33333,
+                  "preLeftValue": 33333,
+                  "preRebateValue": 0,
+                  "preValue": 33333,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 10000
+                }
+              },
+              "amount": 33333,
+              "leftAmount": 23333,
+              "repayAmount": 10000,
+              "termId": "BT2021010710000780301",
+              "termNo": "2"
+            }
+          ],
+          "leftAmount": 23333,
+          "loanTerm": 3,
+          "repayAmount": 10000
+        }
+      ],
+      "type": "CASH_PAY"
+    }
+  ]
+}

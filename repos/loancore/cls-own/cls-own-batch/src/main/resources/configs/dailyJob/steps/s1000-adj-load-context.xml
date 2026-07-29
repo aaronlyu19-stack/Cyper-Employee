@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 批量调账文件加载 -->
+	<bean id="r1001" class="cn.sunline.batch.VariableFileItemReader" scope="step">
+		<description>批量调账文件</description>
+		<property name="detailClass" value="cn.sunline.yer.dictionary.exchange.cls.TxnAdjItem" />
+		<property name="resource" ref="res1001TxnAdjItem" />
+	</bean>
+
+	<bean id="p1001" class="cn.sunline.cls.own.batch.daily.s1000.P1001LoadTxnAdj" scope="step"/>
+	
+	<bean id="w1001" class="cn.sunline.batch.NullItemWriter" scope="step"/>
+</beans>
+

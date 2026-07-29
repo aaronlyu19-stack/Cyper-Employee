@@ -1,0 +1,25 @@
+@startuml
+[*] -> APPLY #red : 代付交易申请
+APPLY : 交易初始状态
+
+APPLY -> PREPARE : 付款 bizflow 创建完成
+PREPARE : 付款 bizflow 创建成功
+
+PREPARE -> 付款 : 付款申请
+state 付款 {
+    [*] -> UNKNOWN : 付款申请
+    UNKNOWN : 付款结果未知
+
+    [*] -> PREPARE_MERGE #red : 合并付款
+    PREPARE_MERGE : 合并付款
+    PREPARE_MERGE -> UNKNOWN : 付款申请
+}
+
+付款 -> 付款结束 : 付款结束
+state 付款结束 {
+    [*] -> FAILED : 付款失败
+    [*] -> SUCCESS : 付款成功
+}
+
+付款结束 -> [*]
+@enduml

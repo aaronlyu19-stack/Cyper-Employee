@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_tgdmxinp",
+  "nodeName": "挡板分期计划备份",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_tgdmxinp",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standardPlanList.Append(standardPlanList with {\n    principal = plan.principal,\n    fee = plan.interest,\n    warrantyFee = plan.warrantyFee,\n    repayDay = plan.repaymentDate,\n    stage = plan.stageNo\n})\n",
+          "condition": "from plan in OUTPUT.LEND.trialPlans",
+          "ruleKey": "rule_gmlycgjs",
+          "ruleName": "挡板分期计划备份",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_jsnbcuwh",
+      "rulesetName": "挡板分期计划备份",
+      "status": 1
+    }
+  ]
+}

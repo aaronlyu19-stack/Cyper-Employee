@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+
+    <classPathEntry location="mysql-connector-java-5.1.47.jar"/>
+
+    <context id="default" targetRuntime="MyBatis3">
+
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+
+        <commentGenerator>
+            <property name="suppressDate" value="true"/>
+        </commentGenerator>
+
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver"
+                        connectionURL="jdbc:mysql://devloan.db.ali-bj-dev01.shuheo.net/datahub"
+                        userId="datahub" password="1qaz@WSX">
+        </jdbcConnection>
+
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false"/>
+        </javaTypeResolver>
+
+        <javaModelGenerator targetPackage="cn.caijiajia.payment.repository.datahub.dto"
+                            targetProject="../src/main/java">
+
+            <property name="constructorBased" value="true"/>
+
+
+            <property name="enableSubPackages" value="false"/>
+
+
+            <property name="immutable" value="false"/>
+
+
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+
+        <sqlMapGenerator targetPackage="cn.caijiajia.payment.repository.datahub.mapper"
+                         targetProject="../src/main/resources">
+            <property name="enableSubPackages" value="false"/>
+        </sqlMapGenerator>
+
+
+        <javaClientGenerator targetPackage="cn.caijiajia.payment.repository.datahub.mapper"
+                             targetProject="../src/main/java"
+                             type="MIXEDMAPPER">
+            <property name="enableSubPackages" value=""/>
+
+            <property name="exampleMethodVisibility" value=""/>
+
+            <property name="methodNameCalculator" value=""/>
+
+
+            <property name="rootInterface" value=""/>
+
+        </javaClientGenerator>
+
+        <table tableName="cas_f_refund_trial_result" delimitIdentifiers="true" delimitAllColumns="true"></table>
+
+    </context>
+</generatorConfiguration>

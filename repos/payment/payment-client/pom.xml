@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>payment-parent</artifactId>
+        <groupId>cn.caijiajia</groupId>
+        <version>1.0.0.RELEASE</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>payment-client</artifactId>
+    <version>${project.release.version}</version>
+
+    <properties>
+        <sonar.exclusions>
+            src/main/java/cn/caijiajia/payment/client/wrapper/filegw/**,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BindCardParamsRequest.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BindCardParamsResponse.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BindCardSignResultResponse.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BindCardSupportBanksRequest.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BindCardSupportBanksResponse.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/SignContractResultQueryPayGwRequest.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/SignContractResultQueryPayGwResponse.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/card/**,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/UserPayQueryPayGwRequest.java,
+            src/main/java/cn/caijiajia/payment/client/wrapper/paygw/BasePayGwRequest.java,
+            src/main/java/cn/caijiajia/payment/client/feign/filegw/impl/BindCardFileGwClientImpl.java,
+            src/main/java/cn/caijiajia/payment/client/feign/paygw/impl/SignContractPayGwClientImpl.java,
+            src/main/java/cn/caijiajia/payment/client/feign/paygw/ISignContractPayGwClient.java,
+            src/main/java/cn/caijiajia/payment/client/feign/CardDelegator.java,
+            src/main/java/cn/caijiajia/payment/client/feign/paygw/**,
+            src/main/java/cn/caijiajia/payment/client/**,
+            src/main/java/cn/caijiajia/payment/client/**,
+            src/main/java/cn/caijiajia/payment/client/**,
+        </sonar.exclusions>
+    </properties>
+
+    <dependencies>
+        <!-- 一方库:本工程内部子项目模块依赖的库(jar 包) -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-util</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>payment-common</artifactId>
+        </dependency>
+
+        <!-- 二方库:公司内部发布到中央仓库，可供公司内部其它应用依赖的库(jar 包) -->
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>confplus-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>card-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>fundgw-feign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>fundgw-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>filegw-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>personas-feignclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijj.dataphin</groupId>
+            <artifactId>dataphin-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.dataphin</groupId>
+            <artifactId>aliyun-java-sdk-dataphin-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.dataphin</groupId>
+            <artifactId>aliyun-java-sdk-dataphin</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>customercenter-feignclient</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

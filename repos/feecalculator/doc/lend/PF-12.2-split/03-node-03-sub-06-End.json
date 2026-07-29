@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_hdcoyfkr",
+  "nodeName": "End",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_hdcoyfkr",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.calcAnnualFeeRate = INNER.LEND_TRIAL.calcAnnualFeeRate;",
+          "condition": "true",
+          "ruleKey": "rule_rvxezuzm",
+          "ruleName": "响应统一处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_bjzyqhpq",
+      "rulesetName": "响应统一处理",
+      "status": 1
+    }
+  ]
+}

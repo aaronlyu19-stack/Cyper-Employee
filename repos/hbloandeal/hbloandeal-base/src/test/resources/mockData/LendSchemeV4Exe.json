@@ -1,0 +1,1452 @@
+{
+  "accountType": "H",
+  "assetId": "QINNOBANK_YNDF",
+  "availableMaxLend": 260000,
+  "bank": "QINNOBANK",
+  "bizType": "CASH",
+  "cardListSwitch": {
+    "newStyleSwitch": false,
+    "switchCardNoTrial": false
+  },
+  "couponDetailBo": {
+    "couponItem": "\u003Cspan style='color: #999999;'\u003E暂无优惠券\u003C/span\u003E",
+    "couponKey": "优惠券",
+    "newStyleFlag": true,
+    "styleV2Flag": false
+  },
+  "couponMarket": {
+    "message": "今日借款有机会获得提额降息"
+  },
+  "h5RepaymentMethodInfo": {
+    "repayWayInfoList": [
+      {
+        "disabled": false,
+        "rePayWayCode": "PLAN_REPAY",
+        "rePayWayDesc": "",
+        "rePayWayTitle": "分期还款",
+        "selected": true
+      }
+    ],
+    "showDesc": "首期04月14日，应还\u003Cfont color='#FF673F'\u003E261.19元\u003C/font\u003E",
+    "showKey": "怎么还",
+    "showValue": "每月等额"
+  },
+  "h5StageInfo": {
+    "disclaimers": "",
+    "dropDownBoxTag": false,
+    "rateDesc": "",
+    "stageKey": "借多久",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "layoutComponentList": [
+    {
+      "componentData": {
+        "data": {
+          "menus": [
+            {
+              "text": "在线客服",
+              "url": "huanbei://onlineConsult"
+            }
+          ],
+          "title": "借现金"
+        },
+        "trackName": "重资产借款标题"
+      },
+      "componentKey": "LEND_TITLE",
+      "componentOrder": 1,
+      "componentType": "LEND_NAV_BAR",
+      "freeComponent": true,
+      "parentComponentOrder": 1,
+      "status": "1"
+    },
+    {
+      "componentKey": "LEND_FIX_AREA",
+      "componentOrder": 2,
+      "componentType": "LEND_FIX_AREA",
+      "freeComponent": false
+    },
+    {
+      "componentData": {
+        "data": {
+
+        },
+        "trackName": "重资产借款个人信息"
+      },
+      "componentKey": "LEND_PERSONAL",
+      "componentOrder": 3,
+      "componentType": "LEND_PERSONAL",
+      "freeComponent": true,
+      "parentComponentOrder": 3,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "data": {
+
+        },
+        "trackName": "选择职业类型"
+      },
+      "componentKey": "LEND_OCCUPATION",
+      "componentOrder": 4,
+      "componentType": "LEND_OCCUPATION",
+      "freeComponent": true,
+      "parentComponentOrder": 4,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "trackName": "会员"
+      },
+      "componentKey": "LEND_VIP",
+      "componentOrder": 5,
+      "componentType": "LEND_VIP",
+      "freeComponent": true,
+      "parentComponentOrder": 5,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "bottomSuction": false,
+        "children": [
+          {
+            "bizKey": "LEND_LOCATION",
+            "data": {
+
+            },
+            "defaultItem": false,
+            "name": "重资产借款居住地",
+            "order": 1,
+            "trackName": "选择借款地址",
+            "type": "LEND_LOCATION"
+          },
+          {
+            "bizKey": "LEND_PURPOSE",
+            "data": {
+              "defaultLendPurposeContent": "本次借款用于",
+              "lendUseTypeBo": {
+                "lendUseDesc": "请您如实提交借款用途，并按照此借款用途实际使用借款资金。借款用途不得违反法律、行政法规、规章、规范性文件及司法解释的禁止性规定，如投资、购房等。",
+                "lendUseTypeBoList": [
+                  {
+                    "label": "装修",
+                    "key": {
+                      "QINNOBANK": "1"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "婚庆",
+                    "key": {
+                      "QINNOBANK": "2"
+                    },
+                    "selected": true
+                  },
+                  {
+                    "label": "旅游",
+                    "key": {
+                      "QINNOBANK": "3"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "教育",
+                    "key": {
+                      "QINNOBANK": "4"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "租房",
+                    "key": {
+                      "QINNOBANK": "5"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "汽车周边",
+                    "key": {
+                      "QINNOBANK": "6"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "电子数码产品",
+                    "key": {
+                      "QINNOBANK": "7"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "医疗",
+                    "key": {
+                      "QINNOBANK": "8"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "个人日常消费",
+                    "key": {
+                      "QINNOBANK": "9"
+                    },
+                    "selected": false
+                  }
+                ],
+                "doubleColumnTag": true,
+                "lendUseTypeKey": "借款用途"
+              }
+            },
+            "defaultItem": false,
+            "name": "借款用途",
+            "order": 2,
+            "trackName": "选择借款用途",
+            "type": "LEND_PURPOSE"
+          }
+        ],
+        "trackName": "借款描述区"
+      },
+      "componentKey": "LEND_DESC_AREA",
+      "componentOrder": 6,
+      "componentType": "LEND_DESC_AREA",
+      "freeComponent": false
+    },
+    {
+      "componentData": {
+        "bottomSuction": true,
+        "children": [
+          {
+            "bizKey": "LEND_AGREEMENT",
+            "data": {
+              "assetLoanAgreement": {
+                "needCheckBox": true,
+                "tipForUnchecked": "请确认并且同意借款及担保相关协议",
+                "checkDesc": "本人承诺非学生，且已阅读并同意",
+                "agreementList": [
+                  {
+                    "agreementUrl": "huanbei://protocols?protocolTrigger=LOAN_STEP&bank=QINNOBANK&useStep=LOAN_STEP&businessType=CASH&lendType=LOAN&assetId=QINNOBANK_YNDF&productCd=CASH&principle=2600.00&stage=12&lendCardNo=622***76&lendCardName=%E9%87%91%E7%A9%97%E9%80%9A%E5%AE%9D%E5%8D%A1%28%E9%93%B6%E8%81%94%E5%8D%A1%29&repayCardNo=622***76&repayCardName=%E9%87%91%E7%A9%97%E9%80%9A%E5%AE%9D%E5%8D%A1%28%E9%93%B6%E8%81%94%E5%8D%A1%29&fundGuaranteeMode=INDEPENDENT",
+                    "agreementName": "借款及担保相关协议",
+                    "index": 0
+                  }
+                ],
+                "defaultCheck": false,
+                "needPop": false
+              }
+            },
+            "defaultItem": false,
+            "name": "借款协议",
+            "order": 1,
+            "trackName": "协议弹窗",
+            "type": "LEND_AGREEMENT"
+          },
+          {
+            "bizKey": "LEND_RATE",
+            "data": {
+              "rateInfo": {
+
+              }
+            },
+            "defaultItem": false,
+            "name": "重资产借款利率",
+            "order": 2,
+            "trackName": "费率说明",
+            "type": "LEND_RATE"
+          },
+          {
+            "bizKey": "LEND_BANK_RATE",
+            "data": {
+
+            },
+            "defaultItem": false,
+            "name": "借款资方利率",
+            "order": 3,
+            "trackName": "银行年化利率",
+            "type": "LEND_BANK_RATE"
+          },
+          {
+            "bizKey": "LEND_SUBMIT_BUTTON",
+            "data": {
+              "fixedBottom": false,
+              "submitButtonText": "同意协议并提交借款"
+            },
+            "defaultItem": false,
+            "name": "借款提交按钮",
+            "order": 4,
+            "trackName": "提交借款申请",
+            "type": "LEND_SUBMIT_BUTTON"
+          },
+          {
+            "bizKey": "LEND_OPEN_ACCOUNT",
+            "data": {
+
+            },
+            "defaultItem": false,
+            "name": "借款开户信息",
+            "order": 5,
+            "trackName": "借款产品介绍",
+            "type": "LEND_OPEN_ACCOUNT"
+          }
+        ],
+        "trackName": "重资产借款提交区"
+      },
+      "componentKey": "LEND_SUBMIT_AREA",
+      "componentOrder": 7,
+      "componentType": "LEND_SUBMIT_AREA",
+      "freeComponent": false
+    }
+  ],
+  "lendAmountFocus": false,
+  "lendAmountPlaceholder": "借多少",
+  "lendCardInfoResp": {
+    "addCardAutoJump": false,
+    "lendCardInfo": {
+      "available": true,
+      "bankLogo": "https://lattestatic.lattebank.com/ic***e@3x.png",
+      "bankName": "农业银行",
+      "cardId": "6d870b76-8ca9-45ea-885a-98a3f8528193",
+      "msg": "正常30分钟（12:02前）内到账",
+      "operateType": "SET",
+      "outsideAssetBind": false,
+      "setCardMsg": "请设置还款储蓄卡",
+      "shortCardNo": "1576"
+    },
+    "lendCardKey": "收款储蓄卡",
+    "lendCardList": [
+      {
+        "available": true,
+        "bankLogo": "https://lattestatic.lattebank.com/ic***e@3x.png",
+        "bankName": "农业银行",
+        "cardAvailableTips": "",
+        "cardId": "49e10b42-228c-46da-8af3-8b82e407a0cf",
+        "cardType": "DEBIT",
+        "msg": "正常30分钟（12:02前）内到账",
+        "retryAuthAble": false,
+        "selected": true,
+        "shortCardNo": "1874",
+        "unSupportCardFlag": false
+      },
+      {
+        "available": true,
+        "bankLogo": "https://lattestatic.lattebank.com/ic***e@3x.png",
+        "bankName": "农业银行",
+        "cardAvailableTips": "",
+        "cardId": "6d870b76-8ca9-45ea-885a-98a3f8528193",
+        "cardType": "DEBIT",
+        "msg": "正常30分钟（12:02前）内到账",
+        "retryAuthAble": false,
+        "selected": false,
+        "shortCardNo": "1576",
+        "unSupportCardFlag": false
+      }
+    ],
+    "oneKeyBindGuideText": "",
+    "useLendCardAsRepayCard": true
+  },
+  "lendCompetingGray": false,
+  "lendNotice": "警惕“购物退款”等诈骗信息，切勿向陌生账户转账！",
+  "lendNoticeUrl": "",
+  "lendRateResp": {
+    "amountRateTemplate": "",
+    "dialog": {
+      "message": "年化综合息费率是通过计算内含报酬率（使用未来现金流入量现值等于未来现金流出量现值的折现率）后年化而得，并非您支付的息费/借款本金的比例。前述费率仅供参考，实际应支付的息费请以还款计划表为准。",
+      "negativeInfo": {
+        "text": "",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "我知道了",
+        "url": ""
+      },
+      "title": ""
+    },
+    "lendRateMappingInfo": {
+      "lendRateDeleteMapping": {
+        "dayNumberDelete": "0.001",
+        "dayPercentDelete": "0.1%",
+        "dayTenThousandMessageDelete": "10",
+        "dayThousandDelete": "1‰",
+        "dayThousandMessageDelete": "1",
+        "stageNumberDelete": "0.03",
+        "stagePercentDelete": "3%",
+        "stageThousandDelete": "30‰",
+        "yearNumberDelete": "0.3599",
+        "yearPercentDelete": "35.99%",
+        "yearThousandDelete": "359.9‰"
+      },
+      "lendRateMapping": {
+        "dayInterestMessage": "1.46",
+        "dayNumber": "0.001",
+        "dayPercent": "0.1%",
+        "dayTenThousandMessage": "10",
+        "dayThousand": "1‰",
+        "dayThousandMessage": "1",
+        "stageNumber": "0.03",
+        "stagePercent": "3%",
+        "stageThousand": "30‰",
+        "yearNumber": "0.3599",
+        "yearPercent": "35.99%",
+        "yearThousand": "359.9‰"
+      }
+    },
+    "rateTemplate": "年化综合息费率\u0028单利\u0029: {$yearPercent}",
+    "repayWayRateTemplate": ""
+  },
+  "lendTipMarkdownMap": {
+    "CORRECT_INPUT": {
+      "blurTip": "",
+      "realTimeTip": "单笔可借500至2600元，超过可分多笔借出",
+      "sumbitTip": "单笔可借500至2600元，超过可分多笔借出",
+      "toastTip": ""
+    },
+    "INPUT_LESS_THAN_MIN": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "toastTip": "单笔最低可借500元"
+    },
+    "INPUT_MORE_THAN_MAX": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最多可借2600元，超过可分下一笔借出\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最多可借2600元，超过可分下一笔借出\u003C/font\u003E",
+      "toastTip": "单笔最多可借2600元，超过可分下一笔借出"
+    },
+    "NOT_INPUT": {
+      "blurTip": "",
+      "realTimeTip": "单笔可借500至2600元，超过可分多笔借出",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E请输入借款金额\u003C/font\u003E",
+      "toastTip": "请输入借款金额"
+    },
+    "INPUT_UNIT_ERROR": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "toastTip": "借款金额需为100元的整数倍"
+    }
+  },
+  "lendType": "LOAN",
+  "lightProcess": false,
+  "loanLifeToken": "0d7d6d83-f74***e8bf8861c8d",
+  "maxAmount": 260000,
+  "minAmount": 50000,
+  "minUnit": 10000,
+  "needComponentProcess": true,
+  "needReroute": false,
+  "productCd": "CASH",
+  "recommendAmountInfo": {
+    "recommendAmountKey": "猜您会借",
+    "recommendAmountList": [
+      {
+        "amount": 240000,
+        "iconText": ""
+      },
+      {
+        "amount": 250000,
+        "iconText": ""
+      },
+      {
+        "amount": 260000,
+        "iconText": "推荐"
+      }
+    ]
+  },
+  "repayDetailBo": {
+    "firstMonthRepayInfo": "\u003Cfont size='14' color='333e45' \u003E¥261.19\u003C/font\u003E\u003Cfont size='11' color='9A9DA0' \u003E\u002804月14日\u0029\u003C/font\u003E",
+    "plans": [
+      {
+        "amount": "￥261.19",
+        "fee": "12.57",
+        "itemDetails": [
+          "本金￥210.96+ 利息￥12.57+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "210.96",
+        "repaymentDate": "2024.04.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "11.55",
+        "itemDetails": [
+          "本金￥211.98+ 利息￥11.55+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "211.98",
+        "repaymentDate": "2024.05.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "10.52",
+        "itemDetails": [
+          "本金￥213.01+ 利息￥10.52+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "213.01",
+        "repaymentDate": "2024.06.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "9.49",
+        "itemDetails": [
+          "本金￥214.04+ 利息￥9.49+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "214.04",
+        "repaymentDate": "2024.07.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "8.46",
+        "itemDetails": [
+          "本金￥215.07+ 利息￥8.46+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "215.07",
+        "repaymentDate": "2024.08.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "7.42",
+        "itemDetails": [
+          "本金￥216.11+ 利息￥7.42+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "216.11",
+        "repaymentDate": "2024.09.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "6.37",
+        "itemDetails": [
+          "本金￥217.16+ 利息￥6.37+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "217.16",
+        "repaymentDate": "2024.10.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "5.32",
+        "itemDetails": [
+          "本金￥218.21+ 利息￥5.32+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "218.21",
+        "repaymentDate": "2024.11.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "4.27",
+        "itemDetails": [
+          "本金￥219.26+ 利息￥4.27+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "219.26",
+        "repaymentDate": "2024.12.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "3.21",
+        "itemDetails": [
+          "本金￥220.32+ 利息￥3.21+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "220.32",
+        "repaymentDate": "2025.01.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.19",
+        "fee": "2.15",
+        "itemDetails": [
+          "本金￥221.38+ 利息￥2.15+ 担保费￥37.66"
+        ],
+        "preferentialInt": 0,
+        "principal": "221.38",
+        "repaymentDate": "2025.02.14",
+        "warrantyFee": "37.66"
+      },
+      {
+        "amount": "￥261.17",
+        "fee": "1.08",
+        "itemDetails": [
+          "本金￥222.50+ 利息￥1.08+ 担保费￥37.59"
+        ],
+        "preferentialInt": 0,
+        "principal": "222.50",
+        "repaymentDate": "2025.03.14",
+        "warrantyFee": "37.59"
+      }
+    ],
+    "repayDetailKey": "首期还款",
+    "repaymentInfoList": [
+      {
+        "key": "1",
+        "title": "每月还款",
+        "value": {
+          "amount": "261.19"
+        }
+      },
+      {
+        "key": "0",
+        "showInDetail": true,
+        "title": "息费总计",
+        "value": {
+          "amount": "534.26元",
+          "feeRateDsp": ""
+        }
+      }
+    ],
+    "useInterestFree": false
+  },
+  "repaymentMethodInfo": {
+    "repaymentMethodKey": "还款方式",
+    "repaymentMethodList": [
+      {
+        "defaultSelected": true,
+        "disabled": false,
+        "iconText": "",
+        "originTips": "提前还款正常计息,综合年化成本{nominalCost}",
+        "repaymentWayType": "PLAN_REPAY",
+        "tips": "",
+        "tipsDisplayLocation": "IN_RIGHT",
+        "title": "分期还款"
+      }
+    ],
+    "repaymentMethodNotice": ""
+  },
+  "stageInfo": {
+    "stageKey": "借款期限",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "title": "借现金",
+  "trackName": "借现金V2_重资产",
+  "useDebitCardLend": true,
+  "accountType": "H",
+  "assetId": "FOCUS_LOAN",
+  "availableMaxLend": 1000000,
+  "bank": "FOCUS_LOAN",
+  "bizType": "BALANCE_TRANSFER",
+  "cardListSwitch": {
+    "newStyleSwitch": false,
+    "switchCardNoTrial": false
+  },
+  "couponMarket": {
+    "message": "今日借款有机会获得提额降息"
+  },
+  "h5RepaymentMethodInfo": {
+    "repayWayInfoList": [
+      {
+        "disabled": false,
+        "rePayWayCode": "PLAN_REPAY",
+        "rePayWayDesc": "",
+        "rePayWayTitle": "分期还款",
+        "selected": true
+      },
+      {
+        "disabled": false,
+        "rePayWayCode": "ANY_REPAY",
+        "rePayWayDesc": "\u003Cfont size=12 color='9A9DA0'\u003E按日计息，提前结清无违约金\u003C/font\u003E",
+        "rePayWayTitle": "随借随还",
+        "selected": false
+      }
+    ],
+    "showDesc": "首期04月13日，应还\u003Cfont color='#FF673F'\u003E302.58元\u003C/font\u003E",
+    "showKey": "怎么还",
+    "showValue": "每月等额",
+    "tag": "随借随还"
+  },
+  "h5StageInfo": {
+    "disclaimers": "",
+    "dropDownBoxTag": false,
+    "rateDesc": "",
+    "stageKey": "借多久",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "layoutComponentList": [
+    {
+      "componentData": {
+        "data": {
+          "menus": [
+            {
+              "text": "在线客服",
+              "url": "huanbei://onlineConsult"
+            }
+          ],
+          "title": "借钱到信用卡"
+        },
+        "trackName": "666"
+      },
+      "componentKey": "LEND_TITLE",
+      "componentOrder": 1,
+      "componentType": "LEND_NAV_BAR",
+      "freeComponent": true,
+      "parentComponentOrder": 1,
+      "status": "1"
+    },
+    {
+      "componentKey": "LEND_FIX_AREA",
+      "componentOrder": 2,
+      "componentType": "LEND_FIX_AREA",
+      "freeComponent": false
+    },
+    {
+      "componentData": {
+        "data": {
+
+        },
+        "trackName": "重职业信息"
+      },
+      "componentKey": "LEND_OCCUPATION",
+      "componentOrder": 3,
+      "componentType": "LEND_OCCUPATION",
+      "freeComponent": true,
+      "parentComponentOrder": 3,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "data": {
+
+        },
+        "trackName": "重个人信息"
+      },
+      "componentKey": "LEND_LIGHT_PERSONAL",
+      "componentOrder": 4,
+      "componentType": "LEND_PERSONAL",
+      "freeComponent": true,
+      "parentComponentOrder": 4,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "trackName": "借款会员搭售"
+      },
+      "componentKey": "LEND_VIP",
+      "componentOrder": 5,
+      "componentType": "LEND_VIP",
+      "freeComponent": true,
+      "parentComponentOrder": 5,
+      "status": "1"
+    },
+    {
+      "componentData": {
+        "bottomSuction": true,
+        "children": [
+          {
+            "bizKey": "LEND_BANK_RATE",
+            "data": {
+
+            },
+            "defaultItem": false,
+            "name": "借款资方利率",
+            "order": 1,
+            "trackName": "666",
+            "type": "LEND_BANK_RATE"
+          },
+          {
+            "bizKey": "LEND_PURPOSE",
+            "data": {
+              "defaultLendPurposeContent": "本次借款用于",
+              "lendUseTypeBo": {
+                "lendUseDesc": "BT的借款用途说明，很长很长的提示 啊啊啊 啊 啊 嗷嗷啊，请如实提交借款用途，并按照此借款用途实际使用借款资金。借款用途不得违反法律、行政法规、规章、规范性文件及司法解释的禁止性规定，如投资、购房等。",
+                "lendUseTypeBoList": [
+                  {
+                    "label": "装修",
+                    "key": {
+                      "FOCUS_LOAN": "1"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "婚庆",
+                    "key": {
+                      "FOCUS_LOAN": "2"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "旅游",
+                    "key": {
+                      "FOCUS_LOAN": "3"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "教育",
+                    "key": {
+                      "FOCUS_LOAN": "4"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "租房",
+                    "key": {
+                      "FOCUS_LOAN": "5"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "汽车周边",
+                    "key": {
+                      "FOCUS_LOAN": "6"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "电子数码产品",
+                    "key": {
+                      "FOCUS_LOAN": "7"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "医疗",
+                    "key": {
+                      "FOCUS_LOAN": "8"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "label": "个人日常消费",
+                    "key": {
+                      "FOCUS_LOAN": "9"
+                    },
+                    "selected": true
+                  }
+                ],
+                "doubleColumnTag": true,
+                "lendUseTypeKey": "借款用途"
+              }
+            },
+            "defaultItem": false,
+            "name": "借款用途",
+            "order": 2,
+            "trackName": "333",
+            "type": "LEND_PURPOSE"
+          },
+          {
+            "bizKey": "LEND_LOCATION",
+            "data": {
+              "lendLocationDto": {
+                "lendLocationBoList": [
+                  {
+                    "selectedContentDesc": "江苏省南京市测超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案",
+                    "label": "江苏省/南京市测超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案超长文案",
+                    "key": {
+                      "FOCUS_LOAN": "1"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "selectedContentDesc": "江苏省南京市***1号",
+                    "label": "江苏省/南京市/南京南京11号",
+                    "key": {
+                      "FOCUS_LOAN": "2"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "selectedContentDesc": "江苏省苏州市苏州市苏州市苏州市苏州市",
+                    "label": "江苏省/苏州市/苏州市苏州市苏州市苏州市",
+                    "key": {
+                      "FOCUS_LOAN": "3"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "selectedContentDesc": "上海市浦东新区",
+                    "label": "上海市/浦东新区",
+                    "key": {
+                      "FOCUS_LOAN": "4"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "selectedContentDesc": "上海市",
+                    "label": "上海市",
+                    "key": {
+                      "FOCUS_LOAN": "5"
+                    },
+                    "selected": true
+                  },
+                  {
+                    "selectedContentDesc": "以上都不是",
+                    "label": "以上都不是",
+                    "key": {
+                      "FOCUS_LOAN": "6"
+                    },
+                    "selected": false
+                  }
+                ],
+                "lendLocationDesc": "免责申明本人/单位数禾科技，特做以下说明",
+                "defaultLocationContent": " 现居地/工作地",
+                "show": false,
+                "lendLocationKey": "现居住/工作地"
+              }
+            },
+            "defaultItem": false,
+            "name": "重资产借款居住地",
+            "order": 3,
+            "trackName": "33",
+            "type": "LEND_LOCATION"
+          }
+        ],
+        "trackName": "重描述"
+      },
+      "componentKey": "LEND_DESC_AREA",
+      "componentOrder": 6,
+      "componentType": "LEND_DESC_AREA",
+      "freeComponent": false
+    },
+    {
+      "componentData": {
+        "bottomSuction": true,
+        "children": [
+          {
+            "bizKey": "LEND_AGREEMENT",
+            "data": {
+              "assetLoanAgreement": {
+                "needCheckBox": false,
+                "tipForUnchecked": "请确认并且同意借款相关协议",
+                "checkDesc": "本人承诺非学生，请阅读",
+                "agreementList": [
+                  {
+                    "agreementUrl": "huanbei://protocols?protocolTrigger=LOAN_STEP&bank=FOCUS_LOAN&useStep=LOAN_STEP&businessType=BALANCE_TRANSFER&lendType=LOAN&assetId=FOCUS_LOAN&productCd=BALANCE_TRANSFER&principle=3200.00&stage=12&repayCardNo=621***46&repayCardName=%E9%93%B6%E8%81%94IC%E9%87%91%E5%8D%A1&fundGuaranteeMode=UNSECURED",
+                    "agreementName": "借款相关协议",
+                    "index": 0
+                  }
+                ],
+                "defaultCheck": false,
+                "needPop": true
+              }
+            },
+            "defaultItem": false,
+            "name": "借款协议",
+            "order": 1,
+            "trackName": "重协议",
+            "type": "LEND_AGREEMENT"
+          },
+          {
+            "bizKey": "LEND_RATE",
+            "data": {
+              "rateInfo": {
+
+              }
+            },
+            "defaultItem": false,
+            "name": "重资产借款利率",
+            "order": 2,
+            "trackName": "重借款利率",
+            "type": "LEND_RATE"
+          },
+          {
+            "bizKey": "LEND_SUBMIT_BUTTON",
+            "data": {
+              "fixedBottom": true,
+              "submitButtonText": "提交借款"
+            },
+            "defaultItem": false,
+            "name": "借款提交按钮",
+            "order": 3,
+            "trackName": "重提交按钮",
+            "type": "LEND_SUBMIT_BUTTON"
+          },
+          {
+            "bizKey": "LEND_OPEN_ACCOUNT",
+            "data": {
+
+            },
+            "defaultItem": false,
+            "name": "借款开户信息",
+            "order": 4,
+            "trackName": "借款开户",
+            "type": "LEND_OPEN_ACCOUNT"
+          }
+        ],
+        "trackName": "重提交"
+      },
+      "componentKey": "LEND_SUBMIT_AREA",
+      "componentOrder": 7,
+      "componentType": "LEND_SUBMIT_AREA",
+      "freeComponent": false
+    }
+  ],
+  "lendAmountFocus": false,
+  "lendAmountPlaceholder": "借多少",
+  "lendCardInfoResp": {
+    "addCardAutoJump": true,
+    "lendCardInfo": {
+      "addCardMsg": "请添加卡",
+      "available": false,
+      "lackCardSubmitToast": "请添加储蓄卡",
+      "operateType": "ADD",
+      "outsideAssetBind": false
+    },
+    "lendCardKey": "收款信用卡",
+    "lendCardList": [
+
+    ],
+    "oneKeyBindGuideText": "支持免输卡号",
+    "useLendCardAsRepayCard": false
+  },
+  "lendCompetingGray": false,
+  "lendNotice": "警惕“购物退款”等诈骗信息，切勿向陌生账户转账！",
+  "lendNoticeUrl": "",
+  "lendRateResp": {
+    "amountRateTemplate": "",
+    "dialog": {
+      "message": "年化综合息费率是通过计算内含报酬率（使用未来现金流入量现值等于未来现金流出量现值的折现率）后年化而得，并非您支付的息费/借款本金的比例。前述费率仅供参考，实际应支付的息费请以还款计划表为准。如果提前结清，按使用天数最高0.1%/日计费（一年按360日计）",
+      "negativeInfo": {
+        "text": "",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "我知道了",
+        "url": ""
+      },
+      "title": ""
+    },
+    "lendRateMappingInfo": {
+      "lendRateDeleteMapping": {
+        "dayNumberDelete": "0.0007",
+        "dayPercentDelete": "0.07%",
+        "dayTenThousandMessageDelete": "7",
+        "dayThousandDelete": "0.7‰",
+        "dayThousandMessageDelete": "0.7",
+        "stageNumberDelete": "0.02",
+        "stagePercentDelete": "2%",
+        "stageThousandDelete": "20‰",
+        "yearNumberDelete": "0.2399",
+        "yearPercentDelete": "23.99%",
+        "yearThousandDelete": "239.9‰"
+      },
+      "lendRateMapping": {
+        "dayInterestMessage": "1.18",
+        "dayNumber": "0.0007",
+        "dayPercent": "0.07%",
+        "dayTenThousandMessage": "7",
+        "dayThousand": "0.7‰",
+        "dayThousandMessage": "0.7",
+        "stageNumber": "0.02",
+        "stagePercent": "2%",
+        "stageThousand": "20‰",
+        "yearNumber": "0.2399",
+        "yearPercent": "23.99%",
+        "yearThousand": "239.9‰"
+      }
+    },
+    "rateTemplate": "年化综合息费率\u0028单利\u0029: {$yearPercent}"
+  },
+  "lendTipMarkdownMap": {
+    "CORRECT_INPUT": {
+      "blurTip": "",
+      "realTimeTip": "单笔可借500至10000元，超过可分多笔借出",
+      "sumbitTip": "单笔可借500至10000元，超过可分多笔借出",
+      "toastTip": ""
+    },
+    "INPUT_LESS_THAN_MIN": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+      "toastTip": "单笔最低可借500元"
+    },
+    "INPUT_MORE_THAN_MAX": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最多可借10000元，超过可分下一笔借出\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最多可借10000元，超过可分下一笔借出\u003C/font\u003E",
+      "toastTip": "单笔最多可借10000元，超过可分下一笔借出"
+    },
+    "NOT_INPUT": {
+      "blurTip": "",
+      "realTimeTip": "单笔可借500至10000元，超过可分多笔借出",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E请输入借款金额\u003C/font\u003E",
+      "toastTip": "请输入借款金额"
+    },
+    "INPUT_UNIT_ERROR": {
+      "blurTip": "",
+      "realTimeTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "sumbitTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+      "toastTip": "借款金额需为100元的整数倍"
+    }
+  },
+  "lendType": "LOAN",
+  "lightProcess": false,
+  "loanLifeToken": "1ed1799d-d3c8-43a1-a4c4-25110da592e8",
+  "maxAmount": 1000000,
+  "minAmount": 50000,
+  "minUnit": 10000,
+  "needComponentProcess": true,
+  "needReroute": false,
+  "productCd": "BALANCE_TRANSFER",
+  "recommendAmountInfo": {
+    "recommendAmountKey": "猜您会借",
+    "recommendAmountList": [
+      {
+        "amount": 980000,
+        "iconText": ""
+      },
+      {
+        "amount": 990000,
+        "iconText": ""
+      },
+      {
+        "amount": 1000000,
+        "iconText": "推1"
+      }
+    ]
+  },
+  "repayCardInfoResp": {
+    "addCardAutoJump": true,
+    "oneKeyBindGuideText": "支持免输卡号",
+    "repayCardInfo": {
+      "available": true,
+      "bankLogo": "http://lattestatic.lattebank.com/icon_zhaoshang@3x.png",
+      "bankName": "招商银行",
+      "cardId": "6e1113b9-2131-4a68-a997-32f892fd2927",
+      "lackCardSubmitToast": "当前储蓄卡不可用，请添加新卡",
+      "operateType": "SET",
+      "setCardMsg": "请添加卡",
+      "shortCardNo": "7146"
+    },
+    "repayCardKey": "还款储蓄卡",
+    "repayCardList": [
+      {
+        "available": true,
+        "bankLogo": "http://lattestatic.lattebank.com/icon_zhaoshang@3x.png",
+        "bankName": "招商银行",
+        "cardAvailableTips": "",
+        "cardId": "6e1113b9-2131-4a68-a997-32f892fd2927",
+        "cardType": "DEBIT",
+        "retryAuthAble": false,
+        "selected": true,
+        "shortCardNo": "7146",
+        "unSupportCardFlag": false
+      }
+    ],
+    "useLendCardAsRepayCard": false
+  },
+  "repayDetailBo": {
+    "firstMonthRepayInfo": "\u003Cfont size='14' color='333e45' \u003E¥302.58\u003C/font\u003E\u003Cfont size='11' color='9A9DA0' \u003E\u002804月13日\u0029\u003C/font\u003E",
+    "plans": [
+      {
+        "amount": "￥302.58",
+        "fee": "63.97",
+        "itemDetails": [
+          "本金￥238.61+ 利息￥63.97",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "238.61",
+        "repaymentDate": "2024.04.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "59.20",
+        "itemDetails": [
+          "本金￥243.38+ 利息￥59.20",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "243.38",
+        "repaymentDate": "2024.05.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "54.34",
+        "itemDetails": [
+          "本金￥248.24+ 利息￥54.34",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "248.24",
+        "repaymentDate": "2024.06.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "49.37",
+        "itemDetails": [
+          "本金￥253.21+ 利息￥49.37",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "253.21",
+        "repaymentDate": "2024.07.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "44.31",
+        "itemDetails": [
+          "本金￥258.27+ 利息￥44.31",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "258.27",
+        "repaymentDate": "2024.08.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "39.15",
+        "itemDetails": [
+          "本金￥263.43+ 利息￥39.15",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "263.43",
+        "repaymentDate": "2024.09.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "33.88",
+        "itemDetails": [
+          "本金￥268.70+ 利息￥33.88",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "268.70",
+        "repaymentDate": "2024.10.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "28.51",
+        "itemDetails": [
+          "本金￥274.07+ 利息￥28.51",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "274.07",
+        "repaymentDate": "2024.11.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "23.03",
+        "itemDetails": [
+          "本金￥279.55+ 利息￥23.03",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "279.55",
+        "repaymentDate": "2024.12.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "17.44",
+        "itemDetails": [
+          "本金￥285.14+ 利息￥17.44",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "285.14",
+        "repaymentDate": "2025.01.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.58",
+        "fee": "11.74",
+        "itemDetails": [
+          "本金￥290.84+ 利息￥11.74",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥18.88\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "290.84",
+        "repaymentDate": "2025.02.13",
+        "warrantyFee": "0.00"
+      },
+      {
+        "amount": "￥302.49",
+        "fee": "5.93",
+        "itemDetails": [
+          "本金￥296.56+ 利息￥5.93",
+          "\u003Cfont size='12' color='FF673F' \u003E优惠节省 ¥19.00\u003C/font\u003E"
+        ],
+        "preferentialInt": 0,
+        "principal": "296.56",
+        "repaymentDate": "2025.03.13",
+        "warrantyFee": "0.00"
+      }
+    ],
+    "repayDetailKey": "首期还款",
+    "repaymentInfoList": [
+      {
+        "key": "1",
+        "title": "每月还款",
+        "value": {
+          "amount": "302.58"
+        }
+      },
+      {
+        "key": "0",
+        "showInDetail": true,
+        "title": "息费总计",
+        "value": {
+          "amount": "430.87元",
+          "feeRateDsp": "\u003Cfont size='12' color='333E45'\u003E原657.55元，优质用户专享\u003C/font\u003E\u003Cfont size='12' color='#FF673F'\u003E-226.68元\u003C/font\u003E"
+        }
+      }
+    ],
+    "useInterestFree": false
+  },
+  "repaymentMethodInfo": {
+    "repaymentMethodKey": "还款方式",
+    "repaymentMethodList": [
+      {
+        "defaultSelected": true,
+        "disabled": false,
+        "iconText": "",
+        "originTips": "提前还款正常计息,综合年化成本{nominalCost}",
+        "repaymentWayType": "PLAN_REPAY",
+        "tips": "",
+        "tipsDisplayLocation": "IN_RIGHT",
+        "title": "分期还款"
+      },
+      {
+        "defaultSelected": false,
+        "disabled": false,
+        "iconText": "",
+        "originTips": "提前还款正常计息,综合年化成本{nominalCost}",
+        "repaymentWayType": "ANY_REPAY",
+        "tips": "\u003Cfont size=12 color='9A9DA0'\u003E按日计息，提前结清无违约金\u003C/font\u003E",
+        "tipsDisplayLocation": "IN_RIGHT",
+        "title": "随借随还"
+      }
+    ],
+    "repaymentMethodNotice": ""
+  },
+  "stageInfo": {
+    "stageKey": "借款期限",
+    "stageList": [
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      },
+      {
+        "defaultFlag": false,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "",
+        "tagText": "",
+        "text": "6个月"
+      },
+      {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 12,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "12个月"
+      }
+    ],
+    "stageNotice": ""
+  },
+  "title": "借钱到信用卡",
+  "trackName": "代还信用卡V2_重资产",
+  "useDebitCardLend": false,
+  "usersDiscountInfo": {
+    "discountList": [
+      {
+        "key": "优质用户专享减免",
+        "value": "-226.68元"
+      }
+    ],
+    "tagText": "含优质用户专享",
+    "totalDiscountItem": "-226.68元",
+    "totalDiscountKey": "优惠总计",
+    "usersDiscountItem": "\u003Cfont size='14' color='FF673F' \u003E-226.68元\u003C/font\u003E",
+    "usersDiscountKey": "优惠总计"
+  }
+}

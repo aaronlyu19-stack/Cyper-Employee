@@ -1,0 +1,176 @@
+{
+  "21000": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "抱歉，今日放款额度已用完，请您明天再试",
+      "trackName": "放款额度已用完"
+    }
+  },
+  "22000": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "抱歉，未能成功匹配到合适的借款产品，建议您更改借款金额、还款方式或期数，提高匹配借款产品成功率",
+      "trackName": "未能成功匹配到合适的借款产品"
+    }
+  },
+  "23000": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "您的额度不足，小于最低借款，请还款后重试",
+      "trackName": "额度不足，小于最低借款"
+    }
+  },
+  "24000": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "您的账户存在异常，暂时无法借款，请联系在线客服处理",
+      "trackName": "账户存在异常，暂时无法借款，请联系在线客服处理"
+    }
+  },
+  "50000": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "策略返回为空或异常报错"
+    }
+  },
+  "50001": {
+    "type": "confirmInfo",
+    "confirmInfo": {
+      "title": "提示",
+      "message": "",
+      "negativeInfo": {
+        "text": "取消",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "去提额",
+        "url": ""
+      },
+      "trackName": ""
+    }
+  },
+  "50002": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "轻资产路由返回不可借款"
+    }
+  },
+  "99999": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "系统异常"
+    }
+  },
+  "900001": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "传入参数异常"
+    }
+  },
+  "900002": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "根据productCd获取账户出错"
+    }
+  },
+  "900003": {
+    "type": "confirmInfo",
+    "confirmInfo": {
+      "title": "提示",
+      "message": "抱歉，您暂时无法使用%s，您可以至首页尝试其他借款产品",
+      "negativeInfo": {
+        "text": "取消",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "去看看",
+        "url": "huanbei://tab/O"
+      },
+      "trackName": "用户没有对应额度账户"
+    }
+  },
+  "900004": {
+    "type": "confirmInfo",
+    "confirmInfo": {
+      "title": "提示",
+      "message": "您的可用额度不足，您可以选择尝试提额。您也可以去首页尝试其他借款产品",
+      "negativeInfo": {
+        "text": "取消",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "去提额",
+        "url": "huanbei://lc/showRaiseCredit?hasRaise=1&title=%E6%8F%90%E9%A2%9D"
+      },
+      "trackName": "用户可用额度小于等于0"
+    },
+    "spareField": {
+      "lightRaiseUrl": "huanbei://lightRaiseLimitHandler"
+    }
+  },
+  "900005": {
+    "type": "confirmInfo",
+    "confirmInfo": {
+      "title": "提示",
+      "message": "本次最低借款%s，您的额度不足，请还款后重试",
+      "negativeInfo": {
+        "text": "去提额",
+        "url": "huanbei://lc/showRaiseCredit?hasRaise=1&title=%E6%8F%90%E9%A2%9D"
+      },
+      "positiveInfo": {
+        "text": "去还款",
+        "url": "huanbei://lc/repaymentList"
+      },
+      "trackName": "用户可用额度小于最小借款金额"
+    }
+  },
+  "900006": {
+    "type": "confirmInfo",
+    "confirmInfo": {
+      "title": "提示",
+      "message": "您的可用额度不足，您可以选择尝试提额。您也可以去首页尝试其他借款产品",
+      "negativeInfo": {
+        "text": "取消",
+        "url": ""
+      },
+      "positiveInfo": {
+        "text": "去提额",
+        "url": "huanbei://lc/showRaiseCredit?hasRaise=1&title=%E6%8F%90%E9%A2%9D"
+      },
+      "trackName": "用户可用额度小于等于0"
+    },
+    "spareField": {
+      "lightRaiseUrl": "huanbei://lightRaiseLimitHandler"
+    }
+  },
+  "102014077": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "很抱歉您当前金额或期限不符合，请回到首页重试",
+      "trackName": "当前金额或期限不符合"
+    }
+  },
+  "default": {
+    "type": "alertInfo",
+    "alertInfo": {
+      "title": "提示",
+      "message": "系统忙不过来了，请稍后重试",
+      "trackName": "系统异常"
+    }
+  }
+}

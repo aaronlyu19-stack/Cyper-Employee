@@ -1,0 +1,118 @@
+### 现金分期
+POST /loancore/test/cfgProductOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T12:13:59.316",
+  "operator": "SYS",
+  "product": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "order": 0,
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "order": 10,
+      "freeRepay": true
+    }],
+    "earlySettleParameterNo": "AdvancePayoff001",
+    "mappingRepayDateParameterNo": "PayDate001",
+    "maxAnnualRate": 0.2399,
+    "maxLendPrincipal": 20000000,
+    "maxSingleLendPrincipal": 10000000,
+    "minSingleLendPrincipal": 50000,
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "productCode": "CASH",
+    "productDescription": "现金分期",
+    "productName": "现金分期|CASH",
+    "productType": "D",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "cycleIntervalValue": 1,
+      "defaultMethod": true,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+       "order": 0,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlyRepay": true,
+       "order": 10,
+      "parameterNo": "RepayOrder002"
+    }],
+    "supportEarlyRepay": "Y",
+    "supportEarlyRepayPlan": "N",
+    "supportExceedPart": "N",
+    "supportFreeRepay": "N",
+    "supportGuaranteeFee": "N",
+    "supportNormalAndExceed": "N",
+    "supportNormalPart": "N",
+    "supportPackage": "N",
+    "supportReGood": "N",
+    "supportRefund": "N",
+    "supportTerms": [3, 6, 9, 12, 18, 24, 36],
+    "supportUnionLoan": "N",
+    "withdrawType": "CUSTOMER"
+  }
+}
+
+### 闪付交易
+POST /loancore/test/cfgProductOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "changeTime": "2024-08-28T12:13:59.333",
+  "operator": "SYS",
+  "product": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "freeRepay": true
+    }],
+    "earlyRepayParameterNo": "AdvancePayoff001",
+    "maxAnnualRate": 0.2399,
+    "maxLendPrincipal": 10000000,
+    "maxSingleLendPrincipal": 5000000,
+    "minSingleLendPrincipal": 500,
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "productCode": "ENJOY_PAY",
+    "productDescription": "闪付交易",
+    "productName": "闪付交易",
+    "productType": "Z",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "cycleIntervalValue": 1,
+      "defaultMethod": true,
+      "order": 0,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlyRepay": true,
+      "parameterNo": "RepayOrder002"
+    }],
+    "stmtRepayDateParameterNo": "PayDate002",
+    "supportEarlySettle": "Y",
+    "supportEarlyRepayPlan": "N",
+    "supportExceedPart": "N",
+    "supportFreeRepay": "N",
+    "supportGuaranteeFee": "N",
+    "supportNormalAndExceed": "N",
+    "supportNormalPart": "N",
+    "supportPackage": "N",
+    "supportReGood": "N",
+    "supportRefund": "N",
+    "supportTerms": [1, 3, 6, 9, 12],
+    "supportUnionLoan": "N",
+    "withdrawType": "COMPANY"
+  }
+}

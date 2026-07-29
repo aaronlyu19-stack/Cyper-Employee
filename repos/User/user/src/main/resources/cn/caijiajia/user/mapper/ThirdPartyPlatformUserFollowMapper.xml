@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.caijiajia.user.mapper.ThirdPartyPlatformUserFollowMapper" >
+    <resultMap id="BaseResultMap" type="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollow" >
+        <constructor >
+            <idArg column="id" jdbcType="BIGINT" javaType="java.lang.Long" />
+            <arg column="open_id" jdbcType="VARCHAR" javaType="java.lang.String" />
+            <arg column="follow_status" jdbcType="VARCHAR" javaType="java.lang.String" />
+            <arg column="first_follow_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+            <arg column="last_unfollow_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+            <arg column="created_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+            <arg column="updated_at" jdbcType="TIMESTAMP" javaType="java.util.Date" />
+        </constructor>
+    </resultMap>
+    <sql id="Example_Where_Clause" >
+        <where >
+            <foreach collection="oredCriteria" item="criteria" separator="or" >
+                <if test="criteria.valid" >
+                    <trim prefix="(" suffix=")" prefixOverrides="and" >
+                        <foreach collection="criteria.criteria" item="criterion" >
+                            <choose >
+                                <when test="criterion.noValue" >
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue" >
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue" >
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue" >
+                                    and ${criterion.condition}
+                                    <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <sql id="Update_By_Example_Where_Clause" >
+        <where >
+            <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+                <if test="criteria.valid" >
+                    <trim prefix="(" suffix=")" prefixOverrides="and" >
+                        <foreach collection="criteria.criteria" item="criterion" >
+                            <choose >
+                                <when test="criterion.noValue" >
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue" >
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue" >
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue" >
+                                    and ${criterion.condition}
+                                    <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <sql id="Base_Column_List" >
+        `id`, `open_id`, `follow_status`, `first_follow_at`, `last_unfollow_at`, `created_at`,
+    `updated_at`
+    </sql>
+    <select id="selectByExample" resultMap="BaseResultMap" parameterType="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollowExample" >
+        select
+        <if test="distinct" >
+            distinct
+        </if>
+        <include refid="Base_Column_List" />
+        from `third_party_platform_user_follow`
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+        <if test="orderByClause != null" >
+            order by ${orderByClause}
+        </if>
+    </select>
+    <delete id="deleteByExample" parameterType="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollowExample" >
+        delete from `third_party_platform_user_follow`
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+    </delete>
+    <insert id="insertSelective" parameterType="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollow" useGeneratedKeys="true" keyProperty="id" >
+        insert into `third_party_platform_user_follow`
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="openId != null" >
+                `open_id`,
+            </if>
+            <if test="followStatus != null" >
+                `follow_status`,
+            </if>
+            <if test="firstFollowAt != null" >
+                `first_follow_at`,
+            </if>
+            <if test="lastUnfollowAt != null" >
+                `last_unfollow_at`,
+            </if>
+            <if test="createdAt != null" >
+                `created_at`,
+            </if>
+            <if test="updatedAt != null" >
+                `updated_at`,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="openId != null" >
+                #{openId,jdbcType=VARCHAR},
+            </if>
+            <if test="followStatus != null" >
+                #{followStatus,jdbcType=VARCHAR},
+            </if>
+            <if test="firstFollowAt != null" >
+                #{firstFollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastUnfollowAt != null" >
+                #{lastUnfollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createdAt != null" >
+                #{createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updatedAt != null" >
+                #{updatedAt,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <select id="countByExample" parameterType="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollowExample" resultType="java.lang.Integer" >
+        select count(*) from `third_party_platform_user_follow`
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+    </select>
+    <update id="updateByExampleSelective" parameterType="map" >
+        update `third_party_platform_user_follow`
+        <set >
+            <if test="record.id != null" >
+                `id` = #{record.id,jdbcType=BIGINT},
+            </if>
+            <if test="record.openId != null" >
+                `open_id` = #{record.openId,jdbcType=VARCHAR},
+            </if>
+            <if test="record.followStatus != null" >
+                `follow_status` = #{record.followStatus,jdbcType=VARCHAR},
+            </if>
+            <if test="record.firstFollowAt != null" >
+                `first_follow_at` = #{record.firstFollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.lastUnfollowAt != null" >
+                `last_unfollow_at` = #{record.lastUnfollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.createdAt != null" >
+                `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.updatedAt != null" >
+                `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        <if test="_parameter != null" >
+            <include refid="Update_By_Example_Where_Clause" />
+        </if>
+    </update>
+    <update id="updateByExample" parameterType="map" >
+        update `third_party_platform_user_follow`
+        set `id` = #{record.id,jdbcType=BIGINT},
+        `open_id` = #{record.openId,jdbcType=VARCHAR},
+        `follow_status` = #{record.followStatus,jdbcType=VARCHAR},
+        `first_follow_at` = #{record.firstFollowAt,jdbcType=TIMESTAMP},
+        `last_unfollow_at` = #{record.lastUnfollowAt,jdbcType=TIMESTAMP},
+        `created_at` = #{record.createdAt,jdbcType=TIMESTAMP},
+        `updated_at` = #{record.updatedAt,jdbcType=TIMESTAMP}
+        <if test="_parameter != null" >
+            <include refid="Update_By_Example_Where_Clause" />
+        </if>
+    </update>
+    <update id="updateByPrimaryKeySelective" parameterType="cn.caijiajia.user.domain.ThirdPartyPlatformUserFollow" >
+        update `third_party_platform_user_follow`
+        <set >
+            <if test="openId != null" >
+                `open_id` = #{openId,jdbcType=VARCHAR},
+            </if>
+            <if test="followStatus != null" >
+                `follow_status` = #{followStatus,jdbcType=VARCHAR},
+            </if>
+            <if test="firstFollowAt != null" >
+                `first_follow_at` = #{firstFollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastUnfollowAt != null" >
+                `last_unfollow_at` = #{lastUnfollowAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createdAt != null" >
+                `created_at` = #{createdAt,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updatedAt != null" >
+                `updated_at` = #{updatedAt,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where `id` = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>

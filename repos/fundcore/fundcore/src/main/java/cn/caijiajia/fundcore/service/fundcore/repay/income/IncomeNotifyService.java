@@ -1,0 +1,1 @@
+package cn.caijiajia.fundcore.service.fundcore.repay.income;import cn.caijiajia.bankgateway.common.bo.IncomeNotify;import cn.caijiajia.fundcore.service.standard.bo.SparklingStrategyOutBo;public interface IncomeNotifyService {    void incomeNotify(IncomeNotify incomeNotify);}

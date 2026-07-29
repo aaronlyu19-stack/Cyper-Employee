@@ -1,0 +1,28 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_bjmndfny",
+  "nodeName": "首期利息计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_bjmndfny",
+      "ruleList": [
+        {
+          "action": "// 计息天数\nTEMP.calcFeeDays = getDiffDays(INNER.LEND_TRIAL.lendDate,firstBillRepayDay);\n// 首期按日计息利息\nTEMP.firstPlanInterest = calcFeeByDays(INNER.LEND_TRIAL.principal,INNER.LEND_TRIAL.calcAnnualFeeRate,TEMP.calcFeeDays);",
+          "condition": "true",
+          "ruleKey": "rule_lmnofnae",
+          "ruleName": "首期利息计算",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_teuqvfnm",
+      "rulesetName": "首期利息计算",
+      "status": 1
+    }
+  ]
+}

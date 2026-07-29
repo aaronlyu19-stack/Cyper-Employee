@@ -1,0 +1,37 @@
+@startuml
+
+participant 用户
+participant APP
+participant 用户中心前置
+participant 用户中心
+
+APP -> 用户中心前置: 检验交易密码是否正确(POST /userauth/dealpassword/correct/check)
+用户中心前置 -> 密码系统: 检查交易密码是否锁定
+return
+用户中心前置 -> 密码系统: 检查交易密码是否正确
+return
+
+alt 交易密码不正确
+用户中心前置 -> 用户中心前置: 记录错误次数
+end
+
+用户中心前置 -> APP:跳转到设置交易密码页面
+
+用户 -> APP:输入交易密码
+APP -> 用户中心前置: 检查交易密码是否合规(POST /userauth/dealpassword/check/rule)
+用户中心前置 -> 密码系统: 检查交易密码是否合规
+return
+用户中心前置 -> APP: 返回交易密码合规结果
+
+用户 -> APP:确认交易密码
+APP -> 用户中心前置: 校验两次输入是否一致(POST /userauth/password/compare)
+用户中心前置 -> 密码系统: 校验两次输入是否一致
+return
+
+alt 不一致
+用户中心前置 -> 用户中心前置: 更新交易密码流程状态为失败
+end
+
+用户中心前置 -> APP: 返回交易密码设置结果
+
+@enduml

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit" xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.caijiajia.cn/schema/cjjrabbit
+      http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+      http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+
+    <rabbit:fanout-exchange name="customer.exchange.cardAddBindChannel"/>
+    <rabbit:fanout-exchange name="customer.exchange.bindAndPreBindCard"/>
+    <rabbit:fanout-exchange name="customer.exchange.cardRemoveBindChannel"/>
+    <rabbit:fanout-exchange name="customer.exchange.contactCollection"/>
+    <rabbit:fanout-exchange name="customer.exchange.userInfoUpdate"/>
+    <rabbit:fanout-exchange name="xdcustomer.exchange.closeAction"/>
+    <rabbit:fanout-exchange name="customer.exchange.saveIdCardPhoto"/>
+    <rabbit:fanout-exchange name="customer.exchange.customerEvent"/>
+    <rabbit:fanout-exchange name="customer.exchange.cardEvent"/>
+
+
+    <!-- 接收paymentengine消息插入cardbin信息-->
+    <cjjrabbit:queue name="customercenter.queue.cardbin.result"/>
+    <rabbit:fanout-exchange name="paymentengine.exchange.cardbin.result">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.cardbin.result"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--接收客服系统消息，删除用户卡信息(个保法）-->
+    <cjjrabbit:queue name="customercenter.queue.deleteCardMsg"/>
+    <rabbit:fanout-exchange name="customersystem.exchange.deletePersonalInformation">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.deleteCardMsg"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--接受user系统用户注销消息，删除数据-->
+    <cjjrabbit:queue name="customercenter.queue.closeAccount"/>
+    <rabbit:fanout-exchange name="user.exchange.closeAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.closeAccount"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--接受bpm消息-->
+    <cjjrabbit:queue name="customercenter.queue.contactPermission"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.contactPermission" pattern="contact_permission.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:queue name="customercenter.queue.mobileChangeSuccess"/>
+    <rabbit:fanout-exchange name="userloan.exchange.mobileChangeSuccess">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.mobileChangeSuccess"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <!--    用户号码查询权限消息-->
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="10"
+                                  prefetch="15" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="customerConsumer" queues="customercenter.queue.contactPermission"
+                            method="receiveContactPermission"/>
+        <cjjrabbit:listener ref="customerConsumer" queues="customercenter.queue.mobileChangeSuccess"
+                            method="receiveMobileChangeSuccess"/>
+    </cjjrabbit:listener-container>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="cardBinConsumer" queues="customercenter.queue.cardbin.result"
+                            method="receiveCardBinInfo"/>
+        <cjjrabbit:listener ref="deleteCardConsumer" queues="customercenter.queue.deleteCardMsg"
+                            method="receiveDeleteCardMsg"/>
+        <cjjrabbit:listener ref="deleteCardConsumer" queues="customercenter.queue.closeAccount"
+                            method="receiveUserCloseMsg"/>
+    </cjjrabbit:listener-container>
+
+    <!-- 激活自动代理功能 -->
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+    <bean id="customercenterRedisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="customercenterRedisClient"/>
+    </bean>
+
+    <!--支付宝账户增量同步消息-->
+    <cjjrabbit:queue name="customercenter.queue.validAlipayAccount"/>
+    <rabbit:fanout-exchange name="coupontrade.exchange.validAlipayAccount">
+        <rabbit:bindings>
+            <rabbit:binding queue="customercenter.queue.validAlipayAccount"/>
+        </rabbit:bindings>
+    </rabbit:fanout-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="10"
+                                  prefetch="15" message-converter="jsonConverter" advice-chain="retryAdvice" listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="customerConsumer" queues="customercenter.queue.validAlipayAccount"
+                            method="receiveValidAccountMsg"/>
+    </cjjrabbit:listener-container>
+
+</beans>

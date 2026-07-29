@@ -1,0 +1,49 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_wgcrncnl",
+  "nodeName": "属性增强",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_wgcrncnl",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount += ToInteger(leftSum)\n",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.earlyRepayPlanList\nwhere INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayStagePlanNos.Contains(plan.stagePlanNo)\n//金额计算\nlet leftPrin = plan.earlyAdjustAmountInfoBo.PRINCIPAL.postLeftValue\nlet leftFee = plan.earlyAdjustAmountInfoBo.FEE.postLeftValue\nlet leftWarranty = plan.earlyAdjustAmountInfoBo.WARRANTY_FEE.postLeftValue\nlet leftLateFee = plan.earlyAdjustAmountInfoBo.LATE_FEE.postLeftValue\nlet leftInt = plan.earlyAdjustAmountInfoBo.INTEREST.postLeftValue\nlet leftMerchFee = plan.earlyAdjustAmountInfoBo.MERCHANT_FEE.postLeftValue\nlet leftEarlySettleFee = plan.earlyAdjustAmountInfoBo.EARLY_SETTLE_FEE.postLeftValue\nlet leftCompInterest = plan.earlyAdjustAmountInfoBo.COMPOUND_INTEREST.postLeftValue\nlet leftSum = ToInteger(leftPrin) + ToInteger(leftFee) + ToInteger(leftWarranty) \n+ ToInteger(leftInt) + ToInteger(leftMerchFee) + ToInteger(leftEarlySettleFee)+ ToInteger(leftCompInterest)",
+          "ruleKey": "rule_enwsjpzr",
+          "ruleName": "剩余待还总金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.NOT_EARLY_SETTLE",
+          "condition": "true",
+          "ruleKey": "rule_sichezlz",
+          "ruleName": "提前结清类型-非提前结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType = CONSTANTS.REPAY.earlySettleType.ALL_EARLY_SETTLE",
+          "condition": "INNER.REPAY_EARLYSETTLE.repayAmount >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount\nand \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].isEarlySettle",
+          "ruleKey": "rule_khoxitln",
+          "ruleName": "全部提前结清",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.repayAmount -= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].needRepayAmount\n",
+          "condition": "true",
+          "ruleKey": "rule_mudzujrp",
+          "ruleName": "还款金额更新",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_fynkaywr",
+      "rulesetName": "属性增强",
+      "status": 1
+    }
+  ]
+}

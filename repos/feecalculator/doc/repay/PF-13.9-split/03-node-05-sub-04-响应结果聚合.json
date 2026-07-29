@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_itvgelzi",
+  "nodeName": "响应结果聚合",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_itvgelzi",
+      "ruleList": [
+        {
+          "action": "OUTPUT.REPAY.orderInfo.Append(OUTPUT.REPAY.orderInfo with {\n    orderNo = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo,\n    earlySettleType = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlySettleType,\n    strategyEnum = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].strategyEnum,\n    repayResult = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult,\n    settleFeeDate = INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].settleFeeDate,\n    rechargeType = \"NORMAL\"\n})\n",
+          "condition": "true",
+          "ruleKey": "rule_lwsxcajv",
+          "ruleName": "结果聚合",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_nymtcyrl",
+      "rulesetName": "结果聚合",
+      "status": 1
+    }
+  ]
+}

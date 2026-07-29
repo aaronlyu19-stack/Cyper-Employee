@@ -1,0 +1,306 @@
+{
+  "calculated": false,
+  "childVariableList": [
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONFIGS.LEND.extraDealBankConfig.bank",
+              "required": true,
+              "varDesc": "bank",
+              "varKey": "bank",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 2,
+              "path": "CONFIGS.LEND.extraDealBankConfig.assetId",
+              "required": true,
+              "varDesc": "assetId",
+              "varKey": "assetId",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 3,
+              "path": "CONFIGS.LEND.extraDealBankConfig.valType",
+              "required": true,
+              "varDesc": "valType",
+              "varKey": "valType",
+              "varSource": "CONTEXT",
+              "varType": "String",
+              "visible": true
+            },
+            {
+              "calculated": false,
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 4,
+              "path": "CONFIGS.LEND.extraDealBankConfig.value",
+              "required": true,
+              "varDesc": "value",
+              "varKey": "value",
+              "varSource": "CONTEXT",
+              "varType": "Decimal",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "CONFIGS.LEND.extraDealBankConfig",
+          "required": true,
+          "subVarType": "Object",
+          "varDesc": "extraDealBankConfig",
+          "varKey": "extraDealBankConfig",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": true,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": "0.3599"
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "CONFIGS.LEND.defaultAnnualFeeRate",
+          "required": true,
+          "varDesc": "defaultAnnualFeeRate",
+          "varKey": "defaultAnnualFeeRate",
+          "varSource": "CONTEXT",
+          "varType": "Decimal",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 1,
+      "path": "CONFIGS.LEND",
+      "required": true,
+      "varDesc": "LEND",
+      "varKey": "LEND",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    },
+    {
+      "calculated": false,
+      "childVariableList": [
+        {
+          "calculated": false,
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 1,
+          "path": "CONFIGS.REPAY.rechargeBankList",
+          "required": true,
+          "subVarType": "String",
+          "varDesc": "rechargeBankList",
+          "varKey": "rechargeBankList",
+          "varRemark": "还款回灌资方列表",
+          "varSource": "CONTEXT",
+          "varType": "Array",
+          "visible": true
+        },
+        {
+          "calculated": false,
+          "childVariableList": [
+            {
+              "calculated": false,
+              "childVariableList": [
+                {
+                  "calculated": false,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": ""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 1,
+                  "path": "CONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.startStage",
+                  "required": true,
+                  "varDesc": "startStage",
+                  "varKey": "startStage",
+                  "varRemark": "起始分期",
+                  "varSource": "CONTEXT",
+                  "varType": "Integer",
+                  "visible": true
+                },
+                {
+                  "calculated": false,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": ""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 2,
+                  "path": "CONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.endStage",
+                  "required": true,
+                  "varDesc": "endStage",
+                  "varKey": "endStage",
+                  "varRemark": "结束分期",
+                  "varSource": "CONTEXT",
+                  "varType": "Integer",
+                  "visible": true
+                },
+                {
+                  "calculated": false,
+                  "defaultValue": "",
+                  "desensitizationFlag": "NOT",
+                  "exceptionValues": [],
+                  "expressionVo": {
+                    "expressionContent": ""
+                  },
+                  "level": 5,
+                  "monitorFlag": false,
+                  "orderNo": 3,
+                  "path": "CONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs.percent",
+                  "required": true,
+                  "varDesc": "percent",
+                  "varKey": "percent",
+                  "varRemark": "结清费率",
+                  "varSource": "CONTEXT",
+                  "varType": "Decimal",
+                  "visible": true
+                }
+              ],
+              "defaultValue": "",
+              "desensitizationFlag": "NOT",
+              "exceptionValues": [],
+              "expressionVo": {
+                "expressionContent": ""
+              },
+              "level": 4,
+              "monitorFlag": false,
+              "orderNo": 1,
+              "path": "CONFIGS.REPAY.principalEarlySettleConfig.feeRateConfigs",
+              "required": true,
+              "subVarType": "Object",
+              "varDesc": "feeRateConfigs",
+              "varKey": "feeRateConfigs",
+              "varRemark": "startStage <= 分期 <= endStage   \n满足分期的percent\n",
+              "varSource": "CONTEXT",
+              "varType": "Array",
+              "visible": true
+            }
+          ],
+          "defaultValue": "",
+          "desensitizationFlag": "NOT",
+          "exceptionValues": [],
+          "expressionVo": {
+            "expressionContent": ""
+          },
+          "level": 3,
+          "monitorFlag": false,
+          "orderNo": 2,
+          "path": "CONFIGS.REPAY.principalEarlySettleConfig",
+          "required": true,
+          "varDesc": "principalEarlySettleConfig",
+          "varKey": "principalEarlySettleConfig",
+          "varRemark": "直销提前结清配置",
+          "varSource": "CONTEXT",
+          "varType": "Object",
+          "visible": true
+        }
+      ],
+      "defaultValue": "",
+      "desensitizationFlag": "NOT",
+      "exceptionValues": [],
+      "expressionVo": {
+        "expressionContent": ""
+      },
+      "level": 2,
+      "monitorFlag": false,
+      "orderNo": 2,
+      "path": "CONFIGS.REPAY",
+      "required": true,
+      "varDesc": "REPAY",
+      "varKey": "REPAY",
+      "varSource": "CONTEXT",
+      "varType": "Object",
+      "visible": true
+    }
+  ],
+  "defaultValue": "",
+  "desensitizationFlag": "NOT",
+  "exceptionValues": [],
+  "expressionVo": {
+    "expressionContent": ""
+  },
+  "level": 1,
+  "monitorFlag": false,
+  "orderNo": 6,
+  "path": "CONFIGS",
+  "required": true,
+  "varDesc": "CONFIGS",
+  "varKey": "CONFIGS",
+  "varSource": "CONTEXT",
+  "varType": "Object",
+  "visible": true
+}

@@ -1,0 +1,22 @@
+{
+  "DailyCuttingJob": {
+    "ossConfigMap": {
+      "fileType": "oss",
+      "bucketName": "lattebank-xdloancore-sit",
+      "delimiter": ",",
+      "folderName": "SHUHE/loancorejob/data/test",
+      "readeSize": 20,
+      "maxFileSize": 60
+    }
+  },
+  "TestDailyCuttingJob": {
+    "ossConfigMap": {
+      "fileType": "oss",
+      "bucketName": "lattebank-xdloancore-sit",
+      "delimiter": ",",
+      "folderName": "SHUHE/loancorejob/data/test",
+      "readeSize": 20,
+      "maxFileSize": 60
+    }
+  }
+}

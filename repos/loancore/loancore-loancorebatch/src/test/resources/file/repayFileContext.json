@@ -1,0 +1,94 @@
+{
+  "key": "REPAY_20231015_001",
+  "repayFileDOMap": {
+    "SERIAL123456": {
+      "batchNo": "BATCH20231015",
+      "repaySerialNo": "SERIAL123456",
+      "deductType": "MANUAL_REPAY",
+      "uid": "USER789012",
+      "billNo": "LOAN20231015001",
+      "repayTime": "2023-10-15T14:30:00Z",
+      "repayAmount": 8500,
+      "handleStatus": "SUCCESS"
+    }
+  },
+  "repayDetailMap":{
+    "SERIAL123456": [
+      {
+        "batchNo": "BATCH20231015",
+        "repaySerialNo": "SERIAL123456",
+        "billNo": "LOAN20231015001",
+        "uid": "USER789012",
+        "termNo": 1,
+        "repayPrin": 5000,
+        "repayInt": 2000,
+        "repayGuarfee": 1000,
+        "repayPen": 300,
+        "repayPreFee": 200
+      },{
+          "batchNo": "BATCH20231015",
+          "repaySerialNo": "SERIAL123456",
+          "billNo": "LOAN20231015001",
+          "uid": "USER789012",
+          "termNo": 4,
+          "repayPrin": 3000,
+          "repayInt": 1500,
+          "repayGuarfee": 800,
+          "repayPen": 200,
+          "repayPreFee": 100
+        }
+    ]
+  },
+  "termFileDoMap": {
+    "LOAN20231015001": [
+      {
+        "batchNo": "BATCH20231015",
+        "billNo": "LOAN20231015001",
+        "uid": "USER789012",
+        "termNo": 1,
+        "pmtDueDate": "2023-11-15T00:00:00Z",
+        "schdTotalPrin": 5000,
+        "schdTotalInt": 2000,
+        "schdTotalGuarFee": 1000,
+        "schdTotalPen": 300,
+        "schdTotalPreFee": 200
+      },
+      {
+        "batchNo": "BATCH20231015",
+        "billNo": "LOAN20231015001",
+        "uid": "USER789012",
+        "termNo": 2,
+        "pmtDueDate": "2023-12-15T00:00:00Z",
+        "schdTotalPrin": 5000,
+        "schdTotalInt": 1800,
+        "schdTotalGuarFee": 900,
+        "schdTotalPen": 0,
+        "schdTotalPreFee": 0
+      },
+      {
+        "batchNo": "BATCH20231015",
+        "billNo": "LOAN20231015001",
+        "uid": "USER789012",
+        "termNo": 3,
+        "pmtDueDate": "2024-01-15T00:00:00Z",
+        "schdTotalPrin": 5000,
+        "schdTotalInt": 1600,
+        "schdTotalGuarFee": 850,
+        "schdTotalPen": 0,
+        "schdTotalPreFee": 0
+      },
+      {
+        "batchNo": "BATCH20231015",
+        "billNo": "LOAN20231015001",
+        "uid": "USER789012",
+        "termNo": 4,
+        "pmtDueDate": "2024-02-15T00:00:00Z",
+        "schdTotalPrin": 3000,
+        "schdTotalInt": 1500,
+        "schdTotalGuarFee": 800,
+        "schdTotalPen": 200,
+        "schdTotalPreFee": 100
+      }
+    ]
+  }
+}

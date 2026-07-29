@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_sdbioars",
+  "nodeName": "成分调整-尾差处理(灵活还款)",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_sdbioars",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotAmt += \nbank.componentAmountMap.PRINCIPAL.repayAmount + bank.componentAmountMap.FEE.repayAmount\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotPrincipal +=\nbank.componentAmountMap.PRINCIPAL.repayAmount",
+          "condition": "from bank in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans",
+          "ruleKey": "rule_kwpvxmtp",
+          "ruleName": "资方本息统计",
+          "status": 1
+        },
+        {
+          "action": "//尾差判断条件 1.资方本次实还本金 = 客户账剩余本金 2.资方回灌本息 > 扣款总金额\nfrom bankPlan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].baseBankRepayPlans\nwhere ToInteger(bankPlan.stageNo) == ToInteger(INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].dueRepayStageNo)\nand INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotPrincipal == \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin\nand \nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankRechargeTotAmt > INNER.REPAY_EARLYSETTLE.repayAmount\nupdate {\n\tbankPlan.componentAmountMap.PRINCIPAL.amount = bankPlan.componentAmountMap.PRINCIPAL.amount\n\tbankPlan.componentAmountMap.PRINCIPAL.repayAmount = bankPlan.componentAmountMap.PRINCIPAL.repayAmount\n\tbankPlan.componentAmountMap.FEE.amount = bankPlan.componentAmountMap.FEE.amount - (bankPlan.componentAmountMap.FEE.repayAmount - INNER.REPAY_EARLYSETTLE.repayAmount + bankPlan.componentAmountMap.PRINCIPAL.repayAmount)\n\tbankPlan.componentAmountMap.FEE.repayAmount = INNER.REPAY_EARLYSETTLE.repayAmount - bankPlan.componentAmountMap.PRINCIPAL.repayAmount\n}",
+          "condition": "true",
+          "ruleKey": "rule_ogbusphr",
+          "ruleName": "尾差处理",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_leozpbnx",
+      "rulesetName": "成分调整-尾差处理(灵活还款)",
+      "status": 1
+    }
+  ]
+}

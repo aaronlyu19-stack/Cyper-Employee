@@ -1,0 +1,45 @@
+@startuml
+title:轻资产优化
+participant 用户
+participant app
+participant hbloandeal
+participant lendengine
+alt 发起借款
+用户-> app:点击借款
+app -> hbloandeal: 开始借款：hbloandeal/lend/v2/tryLend
+hbloandeal->lendengine:调用lenengine/lendfacade/lend_match
+lendengine-->hbloandeal: 返回轻资产借款撮合信息
+alt 资方准入
+hbloandeal->hbloandeal:校验是否轻资产借款阻断
+hbloandeal-->app:返回阻断弹框信息
+app-->用户:弹框提示
+end
+hbloandeal->hbloandeal:组装页面信息
+hbloandeal --> app: 返回轻资产资方卡片列表
+app -> app: 根据defaultBank默认资方信息，以及最大可借金额、默认还款方式、默认期限组装参数
+app->hbloandeal:发起试算：：hbloandeal/lend/v2/trialScheme
+hbloandeal->lendengine:调用调用lenengine/lend/lend_scheme，进行试算
+lendengine-->hbloandeal: 返回试算相关信息
+hbloandeal->hbloandeal:组装试算结果信息
+hbloandeal--> app: 返回试算结果：去除首期还款和还款方式，合并成新的还款计划
+app->app: 结合tryLend 和 trialScheme 返回的信息，组装页面
+app-->用户:返回轻资产借款页面
+end
+alt 借款提交
+用户-> app:借款提交
+app -> hbloandeal: 开始借款：hbloandeal/lend/v2/preLend
+hbloandeal->lendengine:调用lenengine/lendfacade/lend_submit
+end
+alt confirmLend 借款确认
+用户-> app:借款确认
+app -> hbloandeal: 开始借款：hbloandeal/lend/v2/confirmLend
+hbloandeal -> cardengine: 动码验证(/resume_bind)
+activate hbloandeal
+activate cardengine
+hbloandeal <-- cardengine: 动码验证通过
+deactivate cardengine
+deactivate hbloandeal
+hbloandeal -> tradeorder: 提交借款订单，包括保险(/trade/submit)
+tradeorder -> lendengine: 提交借款订单(pre_lend_confirm)
+end
+@enduml

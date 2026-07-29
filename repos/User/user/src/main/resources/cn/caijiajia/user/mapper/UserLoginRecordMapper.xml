@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserLoginRecordMapper">
+
+    <insert id="saveLoginRecord" parameterType="cn.caijiajia.user.domain.UserLoginRecord" flushCache="true">
+        insert into user_login_record(uid, mobile, cjj_id, app_name, session_id, os_name, imei, idfa_uuid, created_at,channel
+        ,longitude
+        ,latitude
+        ,lbs_country
+        ,lbs_province
+        ,lbs_city
+        ,android_id
+        ,brand_name
+        ,brand_manufacturer
+        ,device_model
+        ,client_ip
+        ,ssid
+        ,bssid
+        )
+        values (#{uid}, #{mobile}, #{cjjId}, #{appName}, #{sessionId}, #{osName}, #{imei}, #{idfaUuid}, now(), #{channel}
+        ,#{longitude}
+        ,#{latitude}
+        ,#{lbsCountry}
+        ,#{lbsProvince}
+        ,#{lbsCity}
+        ,#{androidId}
+        ,#{brandName}
+        ,#{brandManufacturer}
+        ,#{deviceModel}
+        ,#{clientIp}
+        ,#{ssid}
+        ,#{bssid})
+    </insert>
+
+    <delete id="cleanUserLoginRecord">
+        delete from user_login_record where uid = #{uid} AND app_name = #{appName} and id != #{minId} and created_at &lt;= #{minTime} limit #{deleteNum}
+    </delete>
+
+    <select id="getLatestByUidAndAppName" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid
+        FROM user_login_record
+        WHERE uid = #{uid} AND app_name = #{appName}
+        ORDER BY id DESC
+        Limit 1;
+    </select>
+
+    <select id="getFirstLoginRecord" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt
+        FROM user_login_record
+        WHERE uid = #{uid} AND app_name = #{appName}
+        ORDER BY id ASC
+        Limit 1;
+    </select>
+
+    <select id="getExactFirstLoginRecord" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt
+        FROM user_login_record
+        <trim prefix="WHERE" prefixOverrides="AND">
+            uid = #{uid}
+            <if test="appNameList != null and appNameList.size() > 0">
+                AND app_name IN
+                <foreach item="item" index="index" collection="appNameList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </trim>
+        ORDER BY id ASC
+        Limit 1;
+    </select>
+
+    <select id="getFuzzyFirstLoginRecord" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt
+        FROM user_login_record
+        WHERE uid = #{uid} AND app_name like #{appName}
+        ORDER BY id ASC
+        Limit 1;
+    </select>
+
+    <select id="countByUidAndAppNameAndDate" resultType="java.util.Map">
+        select app_name as appName,count(*) as c
+        from user_login_record
+        where uid = #{uid} and created_at &lt;= #{minTime}
+        group by appName
+    </select>
+
+    <delete id="deleteUserLoginRecord">
+        delete from user_login_record where uid = #{uid}
+        <choose>
+            <when test="appName != null ">
+                and app_name = #{appName}
+            </when>
+            <otherwise>
+                and app_name is null
+            </otherwise>
+        </choose>
+        and id not in (#{maxId},#{minId})
+        and created_at &lt;= #{minTime} limit #{deleteNum}
+    </delete>
+
+    <select id="selectMinAndMaxId" resultType="java.util.Map">
+        select min(id) as minId ,max(id) as maxId from user_login_record
+        where uid = #{uid}
+        <choose>
+            <when test="appName != null ">
+                and app_name = #{appName}
+            </when>
+            <otherwise>
+                and app_name is null
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="checkFirstAppLoginRecord" resultType="java.lang.Integer">
+        SELECT
+            1
+        FROM
+            user_login_record
+        WHERE
+            uid = #{uid}
+            AND ( app_name = #{appName} OR app_name LIKE #{fuzzyAppName} )
+            LIMIT 1
+    </select>
+
+    <delete id="deleteByUid" >
+        delete from user_login_record where uid = #{uid}
+    </delete>
+
+    <select id="getFirstLoginByUid" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt
+        FROM user_login_record
+        WHERE uid = #{uid}
+        ORDER BY created_at
+        Limit 1
+    </select>
+
+    <select id="selectByUid" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid
+        FROM user_login_record
+        WHERE uid = #{uid}
+        ORDER BY updated_at DESC
+        Limit 2
+    </select>
+
+    <select id="selectHbByUid" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt,
+        updated_at as updatedAt
+        FROM user_login_record
+        WHERE uid = #{uid} and app_name like 'hb%'
+        ORDER BY created_at DESC
+        Limit 2
+    </select>
+    <select id="selectLastNoHbByUid" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+        id,
+        uid,
+        mobile,
+        cjj_id AS cjjId,
+        app_name AS appName,
+        session_id AS sessionId,
+        os_name AS osName,
+        imei,
+        idfa_uuid AS idfaUuid,
+        created_at as createdAt
+        FROM user_login_record
+        WHERE uid = #{uid} and app_name not like 'hb%'
+        ORDER BY updated_at DESC
+        Limit 1
+    </select>
+
+    <select id="selectOneByUidAndWeappAndLast3" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        select `id`, `created_at` as createdAt
+        from users.`user_login_record`
+        where app_name in ('weapp','weapp_zhxloan','weapp_cash')
+          and created_at >= date_sub(date(now()), interval 3 day)
+          and uid = #{uid}
+        order by created_at
+        limit 1
+    </select>
+
+    <select id="firstLoginByChannel" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+            id,
+            uid,
+            mobile,
+            cjj_id AS cjjId,
+            app_name AS appName,
+            session_id AS sessionId,
+            os_name AS osName,
+            imei,
+            idfa_uuid AS idfaUuid,
+            created_at as createdAt
+        FROM user_login_record a
+        where uid = #{uid} and app_name is not null
+          and not exists (
+            select 1 from users.user_login_record b where uid = #{uid} and b.created_at <![CDATA[ <  ]]> a.created_at and a.app_name = b.app_name
+        ) order by created_at
+    </select>
+
+    <select id="lastLoginRecord" resultType="cn.caijiajia.user.domain.UserLoginRecord">
+        SELECT
+            id,
+            uid,
+            mobile,
+            cjj_id AS cjjId,
+            app_name AS appName,
+            session_id AS sessionId,
+            os_name AS osName,
+            imei,
+            idfa_uuid AS idfaUuid,
+            created_at as createdAt
+        FROM user_login_record
+        where uid = #{uid}
+        order by created_at desc limit 1
+    </select>
+</mapper>

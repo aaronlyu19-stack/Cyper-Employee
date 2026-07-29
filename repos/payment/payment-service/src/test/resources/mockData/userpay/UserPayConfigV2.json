@@ -1,0 +1,119 @@
+{
+  "bizFlowConfig": {
+    "bizflowKey": "Payment_UserPay_V1.0.0"
+  },
+  "thirdPartyConfigMap": {
+    "WEIXINPAY": {
+      "callBackResultDiffHandleSwitch": true,
+      "individualizationParamMap": {},
+      "notFoundRetryTimeInterval": 360,
+      "realChannelConfigMap": {
+        "WEIXINPAY_SDK": {
+          "asyncBizFlowKey": [],
+          "asyncLedgerAccount": false,
+          "contractPayFlag": false,
+          "needSignFlag": false,
+          "nextHandleTimeDelayTime": 10,
+          "notifyUrl": "http://openapi.sit.lattebank.com/paygw/reMsg/weixinpay/withholdResult/nofity",
+          "payGwConfigMap": {
+            "PRE_APPLY": {
+              "appId": "payment.weixinpay",
+              "interfaceId": "weixinpay.userpay.pre.apply.interface"
+            },
+            "QUERY": {
+              "appId": "payment.weixinpay",
+              "interfaceId": "weixinpay.userpay.query.interface"
+            }
+          },
+          "requestChannelConfigMap": {
+            "loanweb": {
+              "appId": "wx8f0a1d97bdf916c8",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "default": {
+              "appId": "wx8c6fa712f7c69610",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "hb_cash": {
+              "appId": "wx8c6fa712f7c69610",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "weapp_cash": {
+              "appId": "wxadd88d26cb299bea",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "hb": {
+              "appId": "wx8c6fa712f7c69610",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "hb_pay": {
+              "appId": "wx8c6fa712f7c69610",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            },
+            "weapp": {
+              "appId": "wx975a334ca26f0f2f",
+              "md5Key": "B9YqNXB9Yq5Dtz39Dtz39NX5Yq5Dtz39"
+            }
+          }
+        }
+      },
+      "timeoutTimeInterval": 6,
+      "unknownRetryTimeInterval": 360,
+      "unknownTimeOutCloseTradeSwitch": false
+    },
+    "ALIPAY": {
+      "callBackResultDiffHandleSwitch": true,
+      "individualizationParamMap": {},
+      "notFoundRetryTimeInterval": 120,
+      "realChannelConfigMap": {
+        "ALIPAY_API": {
+          "asyncBizFlowKey": [
+            "Payment_UserPay_Ledger_Account_V1.0.0"
+          ],
+          "asyncLedgerAccount": true,
+          "contractPayFlag": true,
+          "needSignFlag": false,
+          "nextHandleTimeDelayTime": 10,
+          "notifyUrl": "http://openapi.sit.lattebank.com/paygw/reForm/alipay/withholdResult/nofity",
+          "payGwConfigMap": {
+            "QUERY": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.contractpay.query.interface"
+            },
+            "APPLY": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.contractpay.apply.interface"
+            },
+            "LEDGER_ACCOUNT": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.ledgeraccount.apply.interface"
+            },
+            "LEDGER_ACCOUNT_QUERY": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.ledgeraccount.query.interface"
+            },
+            "SETTLE_APPLY": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.tradesettle.apply.interface"
+            },
+            "SETTLE_QUERY": {
+              "appId": "payment.alipay",
+              "interfaceId": "alipay.userpay.tradesettle.query.interface"
+            }
+          },
+          "requestChannelConfigMap": {}
+        }
+      },
+      "timeoutTimeInterval": 60,
+      "unknownRetryTimeInterval": 120,
+      "unknownTimeOutCloseTradeSwitch": false
+    }
+  },
+  "threadPoolConfig": {
+    "corePoolSize": 20,
+    "keepAliveSeconds": 300,
+    "maxPoolSize": 200,
+    "queueCapacity": 2000
+  },
+  "transactionCloseTimeInterval": 24
+}

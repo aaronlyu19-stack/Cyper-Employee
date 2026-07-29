@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+
+    <classPathEntry location="mysql-connector-java-5.1.47.jar"/>
+
+    <context id="default" targetRuntime="MyBatis3">
+
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+
+        <commentGenerator>
+            <property name="suppressDate" value="true"/>
+        </commentGenerator>
+
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver"
+                        connectionURL="jdbc:mysql://devcommon.db.ali-bj-dev01.shuheo.net/payment?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;allowMultiQueries=true"
+                        userId="payment" password="1qaz@WSX">
+        </jdbcConnection>
+
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false"/>
+        </javaTypeResolver>
+
+
+        <javaModelGenerator targetPackage="cn.caijiajia.payment.repository.dto" targetProject="../src/main/java">
+
+            <property name="constructorBased" value="true"/>
+
+
+            <property name="enableSubPackages" value="false"/>
+
+
+            <property name="immutable" value="false"/>
+
+
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+
+        <sqlMapGenerator targetPackage="cn.caijiajia.payment.repository.master" targetProject="../src/main/resources">
+            <property name="enableSubPackages" value="false"/>
+        </sqlMapGenerator>
+
+
+        <javaClientGenerator targetPackage="cn.caijiajia.payment.repository.master" targetProject="../src/main/java"
+                             type="MIXEDMAPPER">
+            <property name="enableSubPackages" value=""/>
+
+            <property name="exampleMethodVisibility" value=""/>
+
+            <property name="methodNameCalculator" value=""/>
+
+
+            <property name="rootInterface" value=""/>
+
+        </javaClientGenerator>
+
+        <!--        <table tableName="biz_data_statistics" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--               domainObjectName="TBizDataStatistics"/>-->
+        <!--        <table tableName="cas_f_payment_pay_channel_merchant_statistics" delimitIdentifiers="true"-->
+        <!--               delimitAllColumns="true"-->
+        <!--               domainObjectName="TPayChannelMerchantStatistics"></table>-->
+        <!--<table tableName="biz_code_config" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--domainObjectName="TBizCodeConfig"></table>-->
+        <!--        <table tableName="merchant_id_info" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--               domainObjectName="TMerchantIdInfo"></table>-->
+<!--                <table tableName="biz_code_config" delimitIdentifiers="true" delimitAllColumns="true"
+                       domainObjectName="TBizCodeConfig"></table>-->
+<!--                <table tableName="merchant_id_info" delimitIdentifiers="true" delimitAllColumns="true"-->
+<!--                       domainObjectName="TMerchantIdInfo"></table>-->
+        <!--        <table tableName="mgr_snapshoot" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--               domainObjectName="TMgrSnapshoot"></table>-->
+        <!--        <table tableName="credit_card_repay_trans_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="allinpay_move_data_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="channel_register" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="usrpay_reconciliation_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="reconciliation_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="usrpay_clearing_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="merchpay_reconciliation_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="bank_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="super_net_bank_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="bf_banding_card_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="channel_change_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="bank_abbreviation" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="validation_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="async_repay_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="async_repay_log_history" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="trans_log_extend" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="pipeline_process_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="pipeline_task_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="trans_share_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="validation_history_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="card_tmp" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="sign_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--<table tableName="trans_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+<!--        <table tableName="payment_trans" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+<!--        <table tableName="account_info" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+<!--        <table tableName="account_balance_snapshot" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+<!--        <table tableName="account_electronic_bill_info" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+<!--        <table tableName="unify_operation_log" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+<!--        <table tableName="account_trans_info" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+<!--        <table tableName="task" delimitIdentifiers="true" delimitAllColumns="true">-->
+<!--            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>-->
+<!--        </table>-->
+        <!--<table tableName="trans_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="trans_history_log" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="trans_failed_message_info" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="trans_failed_message_maintenance_log" delimitIdentifiers="true"-->
+        <!--               delimitAllColumns="true"></table>-->
+        <!--        <table tableName="batch_job_status" delimitIdentifiers="true" delimitAllColumns="true"></table>-->
+        <!--        <table tableName="service_fee_sync_log" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--               domainObjectName="TServiceFeeSyncLog"></table>-->
+        <!--        <table tableName="bigprd_f_pay_channel_reconciliation" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--               domainObjectName="TBigprdFPayChannelReconciliation"></table>-->
+        <!--<table tableName="payment_trans" delimitIdentifiers="true" delimitAllColumns="true"-->
+        <!--domainObjectName="PaymentTrans"></table>-->
+<!--        <table tableName="t_event" delimitIdentifiers="true" delimitAllColumns="true" domainObjectName="TEvent"></table>-->
+<!--        <table tableName="unify_bpm_rel" delimitIdentifiers="true" delimitAllColumns="true"-->
+<!--               domainObjectName="TUnifyBpmRel"></table>-->
+<!--        <table tableName="account" domainObjectName="TAccount" delimitIdentifiers="true" delimitAllColumns="true"/>-->
+        <table tableName="account_log" domainObjectName="TAccountLog" delimitIdentifiers="true" delimitAllColumns="true"/>
+<!--        <table tableName="account_log" domainObjectName="TAccountLog" delimitIdentifiers="true" delimitAllColumns="true"/>-->
+<!--        <table tableName="account_detail" domainObjectName="TAccountDetail" delimitIdentifiers="true" delimitAllColumns="true"/>-->
+<!--        <table tableName="account_file" domainObjectName="TAccountFile" delimitIdentifiers="true" delimitAllColumns="true"/>-->
+
+    </context>
+</generatorConfiguration>

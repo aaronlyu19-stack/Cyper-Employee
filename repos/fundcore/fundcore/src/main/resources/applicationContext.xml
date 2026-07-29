@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/rabbit
+       http://www.springframework.org/schema/rabbit/spring-rabbit.xsd
+       http://www.caijiajia.cn/schema/cjjrabbit
+       http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd">
+
+    <!-- 新决策流所需配置 BEGIN -->
+    <!-- 异步执行线程池 -->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+    <!--防并发redis配置 bizflow为应用名称-->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="bizflow"/>
+    </bean>
+    <!-- 新决策流所需配置 END -->
+
+    <!-- Jasmine使用BEGIN -->
+    <bean id="rateLimiterClientLua" class="org.springframework.data.redis.core.script.DefaultRedisScript">
+        <property name="location" value="classpath:rate_limiter_client.lua"/>
+        <property name="resultType" value="java.lang.Long"/>
+    </bean>
+    <!-- Jasmine使用END -->
+
+    <rabbit:fanout-exchange name="pay.exchange.lendFailReason"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.lendAndCredit"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.reconResultMsg"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.reconDiffInfoMsg"/>
+    <rabbit:fanout-exchange name="loan.exchange.appendAccountTrader"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.compensateIncome"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.bankRepayDateInfo"/>
+    <rabbit:fanout-exchange name="bankgateway.exchange.lendSuccess"/>
+    <rabbit:fanout-exchange name="fundcore_stoporder_notice"/>
+    <!--  协议回灌  -->
+    <rabbit:fanout-exchange name="esign.exchange.secondSign"/>
+    <!--  esign推送  -->
+    <rabbit:fanout-exchange name="esign.exchange.sign"/>
+    <!-- 提现失败推送Exchange -->
+    <rabbit:direct-exchange name="accountsettlement.exchange.specialSettlementNotice"/>
+    <!-- 轻资产订单结清时：抛出结清消息 -->
+    <rabbit:fanout-exchange name="fundcore.exchange.orderPayOff"/>
+    <!-- 授信信息变更通知：抛出变更消息 -->
+    <rabbit:fanout-exchange name="fundcore.credit.changeMsg"/>
+    <!-- 二清实结算通知：抛出变更消息 -->
+    <rabbit:fanout-exchange name="fundcore.exchange.clear.actual.settlement"/>
+    <!-- 绑卡结果回调,通知上游-->
+    <rabbit:fanout-exchange name="fundcore.verify.card.changeMsg"/>
+    <!-- 存放消费失败消息的queue -->
+    <!--<cjjrabbit:queue name="alert.queue.dead"/>-->
+    <!-- 绑卡结果回调,通知上游-->
+    <rabbit:fanout-exchange name="fundcore.exchange.credit.finish.msg"/>
+    <!-- 订单全生命周期业务流节点状态-->
+    <rabbit:fanout-exchange name="fundcore.exchange.bizFlow.status.msg"/>
+    <!-- 清结算分期变更汇总消息-->
+    <rabbit:fanout-exchange name="fundcore.clearing.settlement.plan.summary"/>
+    <!-- 文件上送发送消息-->
+    <rabbit:fanout-exchange name="fundcore.exchange.fund.file.transfer"/>
+    <!-- 权益订单信息变更通知 -->
+    <rabbit:fanout-exchange name="fundcore.equity.order.change.notify"/>
+
+
+    <bean id="taskExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="100"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+</beans>

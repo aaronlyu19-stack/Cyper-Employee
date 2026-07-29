@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="rDaily6000" class="cn.sunline.cls.own.batch.daily.s6000.R6000LoanInfo" scope="step"/>
+
+	<bean id="pDaily6000" class="org.springframework.batch.item.support.CompositeItemProcessor">
+		<property name="delegates">
+			<list>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6001SplitLine"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6003UJumpIJump"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6005CheckData"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6007InterestAcruFillUp"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6008InterestAcctingFillUp"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6010LoanTransfer"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6013AcctingTransfer"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6015CouponHierarchy"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6016DepositHierarchy"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6020LoanAge"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6024WriteOff"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6023LoanTerminate"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6025FiveTier"/>
+				<!-- 累计罚息前需要更新loan的状态 -->
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6060StatLoan"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6027InterestAcruToday"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6035GenerateMulctFee"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6036GenerateLateFee"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6050CycleDay"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6055InterestAccting"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6060StatLoan"/>
+				<bean class="cn.sunline.cls.own.batch.daily.s6000.P6070Collection"/>
+				<!-- <bean class="cn.sunline.cls.own.batch.daily.s6000.P6080Impairment"/> -->
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="wDaily6000" class="cn.sunline.batch.NullItemWriter" scope="step"/>
+	
+</beans>
+

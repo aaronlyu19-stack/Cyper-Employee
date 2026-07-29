@@ -1,0 +1,36 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_agyjcmdp",
+  "nodeName": "计算利息-提前还当期",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_agyjcmdp",
+      "ruleList": [
+        {
+          "action": "plan.processInfo.feeLeftAmount = \nMax(INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.postLeftValue, 0);\n\nplan.processInfo.feeAdjustAmount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].incomeAdjustAmountInfoBo.FEE.reduceValue;\n\nFlowLog.Append(\"【计算利息剩余金额，分期：\"+plan.stagePlanNo+\",plan.processInfo.feeLeftAmount:\"+plan.processInfo.feeLeftAmount+\",plan.processInfo.feeAdjustAmount:\"+plan.processInfo.feeAdjustAmount+\"】\");",
+          "condition": "from plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo",
+          "ruleKey": "rule_owfowxvg",
+          "ruleName": "计算利息剩余金额",
+          "status": 1
+        },
+        {
+          "action": "plan.processInfo.feeIncomeAmount = Min(plan.processInfo.feeLeftAmount, INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt);\n\nFlowLog.Append(\"【计算利息入账金额，分期：\"+plan.stagePlanNo+\"，plan.processInfo.feeIncomeAmount:\"+plan.processInfo.feeIncomeAmount+\"】\");",
+          "condition": "from origOrder in INPUT.REPAY.orderList\nfrom plan in INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList\nwhere plan.stagePlanNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stagePlanNo\nand origOrder.repayStagePlanNos.Contains(plan.stagePlanNo)",
+          "elseAction": "",
+          "ruleKey": "rule_giixtwse",
+          "ruleName": "计算利息入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_gnjtxnlf",
+      "rulesetName": "计算利息",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "orderResultMap": {
+    "CH202008051006973": {
+      "couponReduceValue": 0,
+      "earlySettleType": "ALL_EARLY_SETTLE",
+      "orderNo": "CH202008051006973",
+      "repayAmount": 14064,
+      "repaymentPlanResults": [
+        {
+          "adjustAmountInfoBo": {
+            "FEE": {
+              "changeLeftValue": -76,
+              "changeRebateValue": 0,
+              "changeValue": -2,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 74,
+              "preLeftValue": 76,
+              "preRebateValue": 0,
+              "preValue": 76,
+              "reduceValue": 2,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 74
+            },
+            "WARRANTY_FEE": {
+              "changeLeftValue": -1846,
+              "changeRebateValue": 0,
+              "changeValue": -1556,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 290,
+              "preLeftValue": 1846,
+              "preRebateValue": 0,
+              "preValue": 1846,
+              "reduceValue": 1556,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 290
+            },
+            "PRINCIPAL": {
+              "changeLeftValue": -12144,
+              "changeRebateValue": 0,
+              "changeValue": 0,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 12144,
+              "preLeftValue": 12144,
+              "preRebateValue": 0,
+              "preValue": 12144,
+              "reduceValue": 0,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 12144
+            },
+            "AMOUNT": {
+              "changeLeftValue": -14066,
+              "changeRebateValue": 0,
+              "changeValue": -2,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 14064,
+              "preLeftValue": 14066,
+              "preRebateValue": 0,
+              "preValue": 14066,
+              "reduceValue": 2,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 14064
+            },
+            "EARLY_SETTLE_FEE": {
+              "changeLeftValue": 0,
+              "changeRebateValue": 0,
+              "changeValue": 1556,
+              "postLeftValue": 0,
+              "postRebateValue": 0,
+              "postValue": 1556,
+              "preLeftValue": 0,
+              "preRebateValue": 0,
+              "preValue": 0,
+              "reduceValue": -1556,
+              "repayCouponDownValue": 0,
+              "repayCouponReverseValue": 0,
+              "repayValue": 1556
+            }
+          },
+          "amount": 14064,
+          "leftAmount": 0,
+          "planStatus": "ONCE_PAY_OFF",
+          "repayAmount": 14064,
+          "stageNo": 12,
+          "stagePlanNo": "CH2020080510069731211"
+        }
+      ],
+      "totalStage": 12
+    }
+  },
+  "repayTrialConfigsMap": {
+    "CH202008051006973": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.073,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "PRINCIPAL_AND_FEE",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repaymentDetailByDeducts": [
+    {
+      "bizSerial": "ddf662d4-1c71-4fb9-8b99-b402a64d9c76",
+      "couponUseAmount": 0,
+      "incomeOrder": 1,
+      "repaymentOrderInfos": [
+        {
+          "amount": 168768,
+          "billNo": "CH202008051006973",
+          "earlySettleAmount": 2,
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -12220,
+                  "changeValue": -2,
+                  "postLeftValue": 1846,
+                  "postValue": 14064,
+                  "preLeftValue": 14066,
+                  "preValue": 14066,
+                  "reduceValue": 2,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 12218
+                },
+                "FEE": {
+                  "changeLeftValue": -76,
+                  "changeRebateValue": 0,
+                  "changeValue": -2,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 74,
+                  "preLeftValue": 76,
+                  "preRebateValue": 0,
+                  "preValue": 76,
+                  "reduceValue": 2,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 74
+                },
+                "PRINCIPAL": {
+                  "changeLeftValue": -12144,
+                  "changeRebateValue": 0,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 12144,
+                  "preLeftValue": 12144,
+                  "preRebateValue": 0,
+                  "preValue": 12144,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 12144
+                }
+              },
+              "amount": 14064,
+              "leftAmount": 1846,
+              "repayAmount": 12218,
+              "termId": "CH2020080510069731211",
+              "termNo": "12"
+            }
+          ],
+          "leftAmount": 1846,
+          "repayAmount": 12218
+        }
+      ]
+    },
+    {
+      "bizSerial": "3ff791c4-5771-4303-88cb-e4d5fc2d1e1f",
+      "couponUseAmount": 0,
+      "incomeOrder": 2,
+      "repaymentOrderInfos": [
+        {
+          "amount": 156550,
+          "billNo": "CH202008051006973",
+          "earlySettleAmount": 0,
+          "incomePlanTrialList": [
+            {
+              "adjustAmountInfoMap": {
+                "AMOUNT": {
+                  "changeLeftValue": -1846,
+                  "changeValue": 0,
+                  "postLeftValue": 0,
+                  "postValue": 1846,
+                  "preLeftValue": 1846,
+                  "preValue": 1846,
+                  "reduceValue": 0,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1846
+                },
+                "WARRANTY_FEE": {
+                  "changeLeftValue": -1846,
+                  "changeRebateValue": 0,
+                  "changeValue": -1556,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 290,
+                  "preLeftValue": 1846,
+                  "preRebateValue": 0,
+                  "preValue": 1846,
+                  "reduceValue": 1556,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 290
+                },
+                "EARLY_SETTLE_FEE": {
+                  "changeLeftValue": 0,
+                  "changeRebateValue": 0,
+                  "changeValue": 1556,
+                  "postLeftValue": 0,
+                  "postRebateValue": 0,
+                  "postValue": 1556,
+                  "preLeftValue": 0,
+                  "preRebateValue": 0,
+                  "preValue": 0,
+                  "reduceValue": -1556,
+                  "repayCouponDownValue": 0,
+                  "repayCouponReverseValue": 0,
+                  "repayValue": 1556
+                }
+              },
+              "amount": 1846,
+              "leftAmount": 0,
+              "repayAmount": 1846,
+              "termId": "CH2020080510069731211",
+              "termNo": "12"
+            }
+          ],
+          "leftAmount": 0,
+          "repayAmount": 1846
+        }
+      ]
+    }
+  ]
+}

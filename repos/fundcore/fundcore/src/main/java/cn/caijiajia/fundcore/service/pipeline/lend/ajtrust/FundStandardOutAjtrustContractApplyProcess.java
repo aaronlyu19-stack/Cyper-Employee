@@ -1,0 +1,63 @@
+package cn.caijiajia.fundcore.service.pipeline.lend.ajtrust;
+
+import cn.caijiajia.bankgateway.common.constant.StageOrderLifeCycleStatusEnum;
+import cn.caijiajia.bizflow.common.api.ProcessContext;
+import cn.caijiajia.bizflow.common.api.ProcessResult;
+import cn.caijiajia.fundcore.annotation.SupportBizFlowStatus;
+import cn.caijiajia.fundcore.bo.common.QuotaHandleResult;
+import cn.caijiajia.fundcore.bo.fundcorebo.LendTransBo;
+import cn.caijiajia.fundcore.constant.decision.DecisionInputConstant;
+import cn.caijiajia.fundcore.enums.StatusEnum;
+import cn.caijiajia.fundcore.enums.TransCodeEnum;
+import cn.caijiajia.fundcore.service.CommonService;
+import cn.caijiajia.fundcore.service.gateway.fundgw.FundGatewayAdaptor;
+import cn.caijiajia.fundcore.service.pipeline.AutoNameProcess;
+import com.alibaba.fastjson.JSONObject;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+/**
+ * 爱建信托合同申请
+ */
+@Slf4j
+@Service
+@SupportBizFlowStatus(value = StageOrderLifeCycleStatusEnum.LEND_BEFORE_PERSONALIZATION)
+public class FundStandardOutAjtrustContractApplyProcess extends AutoNameProcess<LendTransBo> {
+
+    @Autowired
+    private FundGatewayAdaptor fundGatewayAdaptor;
+    @Autowired
+    private CommonService commonService;
+
+    @Override
+    protected ProcessResult doProcess(ProcessContext<LendTransBo> context, LendTransBo lendTransBo) {
+        String bank = lendTransBo.getBank();
+
+        QuotaHandleResult contractResult = fundGatewayAdaptor.sendMsg(bank, TransCodeEnum.CONTRACT_APPLY,
+                JSONObject.toJSONString(lendTransBo), QuotaHandleResult.class);
+
+        if (contractResult == null || contractResult.getStatus() == StatusEnum.PROCESS) {
+            return createPausedProcessResult("爱建信托合同申请未返回终态");
+        }
+
+        if (commonService.verifyTimeOut(context, lendTransBo.getLendForm(), getName()) && contractResult.getStatus() == StatusEnum.FAIL) {
+            context.addFact(DecisionInputConstant.FUNDSTANDARD_LEND_PERSONALIZED_STATUS, StatusEnum.FAIL);
+            context.addFact(DecisionInputConstant.FACT_LEND_STATUS, StatusEnum.FAIL);
+            QuotaHandleResult result = QuotaHandleResult.builder()
+                    .status(StatusEnum.FAIL)
+                    .retMsg(contractResult.getRetMsg())
+                    .retCode(contractResult.getRetCode())
+                    .build();
+            lendTransBo.getLendProcess().setLendResult(result);
+            return createSuccessProcessResult();
+        }
+
+        return createSuccessProcessResult();
+    }
+
+    @Override
+    public String getName() {
+        return this.getClass().getSimpleName();
+    }
+}

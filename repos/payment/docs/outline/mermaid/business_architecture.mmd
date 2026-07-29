@@ -1,0 +1,131 @@
+graph TB
+    subgraph EXT["外部系统依赖"]
+        FUNDGW[资金网关 fundgw]
+        CUSTOMER[客户中心 customercenter]
+        CARD[卡服务 card]
+        USER[用户服务 user]
+        LOAN[贷款服务 loan]
+        OAPLUS[OA系统 oaplus]
+        CBS[CBS联行号服务]
+    end
+
+    subgraph CORE["Payment 支付系统核心功能"]
+        subgraph CTL["接口层"]
+            PC[支付控制器 PaymentController]
+            AC[账户控制器 AccountController]
+            CC[回调控制器 CallbackController]
+            CBSC[CBS控制器 CbsController]
+            PMC[支付管理控制器 PaymentMgrController]
+        end
+
+        subgraph SVC["业务服务层"]
+            PS[支付服务 PaymentService]
+            AS[账户服务 AccountService]
+            RS[退款服务 RefundService]
+            SS[签约服务 SignContractService]
+            WS[代扣服务 WithholdService]
+            CRS[信用卡还款服务 CreditCardRepayService]
+            CBSS[CBS同步服务 CbsSyncService]
+        end
+
+        subgraph ADP["渠道适配层"]
+            PGA[支付网关适配器 PayGatewayAdaptor]
+            TLA[通联适配器 TonglianAdaptor]
+            UPA[银联适配器 UnionPayAdaptor]
+            APA[支付宝适配器 AlipayAdaptor]
+            CBSA[CBS渠道适配器 CbsBankDataChannel]
+        end
+
+        subgraph REPO["数据访问层"]
+            TR[交易仓储 TransRepository]
+            AR[账户仓储 AccountRepository]
+            SCR[签约仓储 SignContractRepository]
+            CBSR[CBS数据仓储 CbsCnapsInfoMapper]
+        end
+
+        subgraph JOB["定时任务"]
+            MBJ[营销余额轮询Job MarketingBalancePollingJob]
+            CBJ[CBS同步Job CbsSyncJob]
+            FRJ[结果拉取Job FetchResultJob]
+        end
+    end
+
+    subgraph CHN["支付渠道"]
+        TL[通联支付]
+        UP[银联支付]
+        AP[支付宝]
+        WX[微信支付]
+        CBSP[CBS银行]
+    end
+
+    subgraph INFRA["基础设施"]
+        DB[(MySQL数据库)]
+        REDIS[Redis缓存/分布式锁]
+        KAFKA[Kafka消息队列]
+        CONFIG[配置中心]
+        SCHEDULER[调度平台]
+    end
+
+    %% 样式定义
+    style EXT fill:#A6CCE9,color:#000000
+    style CORE fill:#EED8B8,color:#000000
+    style CHN fill:#A6CCE9,color:#000000
+    style INFRA fill:#A6CCE9,color:#000000
+
+    %% 外部系统调用关系
+    FUNDGW --> PC
+    CUSTOMER --> PC
+    CARD --> PC
+    USER --> PC
+    LOAN --> PC
+    OAPLUS --> PC
+
+    %% 接口层到服务层
+    PC --> PS
+    PC --> AS
+    PC --> RS
+    AC --> AS
+    CC --> PS
+    CBSC --> CBSS
+    PMC --> PS
+
+    %% 服务层到渠道层
+    PS --> PGA
+    RS --> PGA
+    SS --> PGA
+    WS --> PGA
+    CRS --> PGA
+    CBSS --> CBSA
+
+    %% 渠道层到外部渠道
+    PGA --> TLA
+    PGA --> UPA
+    PGA --> APA
+    TLA --> TL
+    UPA --> UP
+    APA --> AP
+    CBSA --> CBSP
+
+    %% 服务层到数据层
+    PS --> TR
+    AS --> AR
+    SS --> SCR
+    CBSS --> CBSR
+
+    %% 定时任务
+    MBJ --> AS
+    CBJ --> CBSS
+    FRJ --> PS
+
+    %% 基础设施依赖
+    PS -.-> REDIS
+    AS -.-> REDIS
+    TR -.-> DB
+    AR -.-> DB
+    SCR -.-> DB
+    CBSR -.-> DB
+    PS -.-> KAFKA
+    MBJ -.-> SCHEDULER
+    CBJ -.-> SCHEDULER
+    FRJ -.-> SCHEDULER
+    PS -.-> CONFIG

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.AppChannelMapper">
+
+    <insert id="save" parameterType="cn.caijiajia.user.domain.AppChannel" flushCache="true"  useGeneratedKeys="true" keyProperty="id">
+        insert into app_channel(tdid, app_name, spread_url, spread_name, channel_package_id, activated_at, click_time)
+        	values (#{tdid}, #{appName}, #{spreadUrl}, #{spreadName}, #{channelPackageId}, #{activatedAt}, #{clickTime})
+    </insert>
+
+    <select id="getAppChannelByCjjIdAndAppName" resultType="cn.caijiajia.user.domain.AppChannel">
+        select ac.tdid, ac.app_name as appName, spread_url as spreadUrl, spread_name as spreadName, channel_package_id as channelPackageId, activated_at as activatedAt from app_channel ac
+			inner join app a on ac.tdid = a.tdid and ac.app_name = #{appName} and a.cjj_id = #{cjjId} and a.app_name = #{appName}
+    </select>
+
+    <select id="getAppChannelByTdIdAndAppName" resultType="cn.caijiajia.user.domain.AppChannel">
+        select ac.tdid, ac.app_name as appName, spread_url as spreadUrl, spread_name as spreadName, channel_package_id as channelPackageId, activated_at as activatedAt, click_time as clickTime
+        from app_channel ac
+        where tdid = #{tdid} and app_name LIKE concat(#{appName}, '%')
+        limit 1
+    </select>
+
+</mapper>

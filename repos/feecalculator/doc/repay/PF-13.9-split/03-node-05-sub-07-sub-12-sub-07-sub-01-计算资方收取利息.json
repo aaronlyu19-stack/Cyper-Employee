@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_gpbalddv",
+  "nodeName": "计算资方收取利息",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_gpbalddv",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.bankFee =\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.bankEarlySettleInfo.bankAdjustedComponents.FEE",
+          "condition": "true",
+          "ruleKey": "rule_nryplkiq",
+          "ruleName": "计算资方收取利息",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_iyycssml",
+      "rulesetName": "计算资方收取利息",
+      "status": 1
+    }
+  ]
+}

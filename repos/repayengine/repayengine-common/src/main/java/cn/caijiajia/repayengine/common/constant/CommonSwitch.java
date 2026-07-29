@@ -1,0 +1,31 @@
+package cn.caijiajia.repayengine.common.constant;
+
+
+/**
+ * @author liMingLiang
+ * @date 2019-04-17
+ */
+public class CommonSwitch implements IFunSwitch {
+
+    private final String funName;
+    private final boolean signal;
+
+    private CommonSwitch(String funName, boolean signal) {
+        this.funName = funName;
+        this.signal = signal;
+    }
+
+    public static CommonSwitch of(String funName, boolean signal) {
+        return new CommonSwitch(funName, signal);
+    }
+
+    @Override
+    public String getFunName() {
+        return funName;
+    }
+
+    @Override
+    public Boolean getSignal() {
+        return signal;
+    }
+}

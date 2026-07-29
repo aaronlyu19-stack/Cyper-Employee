@@ -1,0 +1,106 @@
+{
+  "orderList": [
+    {
+      "orderNo": "HE202206251055078",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "HE2022062510550781200"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "HE2022062510550781201"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "HE2022062510550781202"
+        },
+        {
+          "stageNo": 4,
+          "stagePlanNo": "HE2022062510550781203"
+        },
+        {
+          "stageNo": 5,
+          "stagePlanNo": "HE2022062510550781204"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "HE2022062510550781205"
+        },
+        {
+          "stageNo": 7,
+          "stagePlanNo": "HE2022062510550781206"
+        },
+        {
+          "stageNo": 8,
+          "stagePlanNo": "HE2022062510550781207"
+        },
+        {
+          "stageNo": 9,
+          "stagePlanNo": "HE2022062510550781208"
+        },
+        {
+          "stageNo": 10,
+          "stagePlanNo": "HE2022062510550781209"
+        },
+        {
+          "stageNo": 11,
+          "stagePlanNo": "HE2022062510550781210"
+        },
+        {
+          "stageNo": 12,
+          "stagePlanNo": "HE2022062510550781211"
+        }
+      ],
+      "uid": "8762ccdf-100b-4545-8094-67ebb2f389cb"
+    }
+  ],
+  "repayAmount": 0,
+  "repayDate": 1658419200000,
+  "trialType": "BY_ORDER",
+  "repayTrialConfigsMap": {
+    "BT202108171000021": {
+      "allowCouponComponents": [],
+      "amountItemChangeBo": {
+        "componentsEnumList": [
+          "WARRANTY_FEE",
+          "FEE"
+        ],
+        "stageCycle": "DAY",
+        "val": 5,
+        "valType": "COUPON"
+      },
+      "capitalIrr": 0.09,
+      "couponEffectiveType": "REDUCE",
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  }
+}

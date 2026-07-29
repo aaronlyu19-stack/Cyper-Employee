@@ -1,0 +1,26 @@
+@startuml
+
+title 平安付营销池余额异常告警Job
+
+actor marketingBalancePollingJob
+
+marketingBalancePollingJob -> payment : 触发Job
+activate payment
+
+payment -> paygw : 调用平安付接口发起营销池余额查询请求
+
+paygw -> 支付渠道 : 实际查询请求
+paygw <-- 支付渠道
+
+payment <-- paygw
+
+alt 余额异常
+
+payment -> alert : 发送邮件告警
+alert -> 运营部门 : 邮件触达业务运营
+end
+
+marketingBalancePollingJob <-- payment : job执行结束
+deactivate payment
+
+@enduml

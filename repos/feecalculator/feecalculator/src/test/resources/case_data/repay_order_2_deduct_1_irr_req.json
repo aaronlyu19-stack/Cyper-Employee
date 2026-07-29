@@ -1,0 +1,109 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "EP202107241067408",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "EP2021072410674080100"
+        }
+      ],
+      "uid": "5331cf89-e9f2-43c2-85ed-c3601b94a9cb"
+    },
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202107241067546",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021072410675460300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2021072410675460301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2021072410675460302"
+        }
+      ],
+      "uid": "5331cf89-e9f2-43c2-85ed-c3601b94a9cb"
+    }
+  ],
+  "repayTrialConfigsMap": {
+    "CH202107241067546": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.071,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    },
+    "EP202107241067408": {
+      "allowCouponComponents": [
+        "FEE",
+        "WARRANTY_FEE"
+      ],
+      "capitalIrr": 0.072,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repayAmount": 201599,
+  "repayDate": "2021-08-03 19:49:04",
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT"
+}

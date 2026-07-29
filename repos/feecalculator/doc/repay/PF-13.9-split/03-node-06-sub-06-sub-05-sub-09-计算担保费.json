@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_xhjizlmy",
+  "nodeName": "计算担保费",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_xhjizlmy",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount = \nMax(ToInteger(warrantyIncomeAmt), 0)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyAdjustAmount = \nToInteger(warrantyAdjustAmt)\nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyCouponAmount = \nToInteger(warrantyCouponAmt)",
+          "condition": "from freePlan in INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].deductFreePayPlansList\nwhere freePlan.stageNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].stageNo\n//还款金额\nlet warrantyIncomeAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.repayAmount - freePlan.deductFreePaycomponentMap.WARRANTY_FEE.deductAmount\nlet warrantyAdjustAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.adjustAmount\nlet warrantyCouponAmt = freePlan.deductFreePaycomponentMap.WARRANTY_FEE.coupAmount",
+          "ruleKey": "rule_zmrmeyln",
+          "ruleName": "计算担保费还款金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyIncomeAmount = \nMin(INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList[INNER.REPAY_DEDUCT.stageIndex].processInfo.warrantyLeftAmount, \nINNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].repaymentAmt\n)",
+          "condition": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].trialComponents.Contains(CONSTANTS.REPAY.componentType.WARRANTY_FEE)",
+          "ruleKey": "rule_vdnmkrod",
+          "ruleName": "计算担保费入账金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_zibjkhew",
+      "rulesetName": "计算担保费",
+      "status": 1
+    }
+  ]
+}

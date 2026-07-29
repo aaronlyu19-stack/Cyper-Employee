@@ -1,0 +1,6 @@
+org.springframework.context.ApplicationListener=\
+cn.caijiajia.repayengine.service.test.base.ProplusListener
+#
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+cn.caijiajia.consul.starter.RouteConfiguration,\
+cn.caijiajia.repayengine.service.test.mock.config.ConfigurationMock

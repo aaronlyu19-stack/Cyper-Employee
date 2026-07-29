@@ -1,0 +1,42 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_tfslcqhw",
+  "nodeName": "前置处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_tfslcqhw",
+      "ruleList": [
+        {
+          "action": "TEMP.trialPlans.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_yqpatbnc",
+          "ruleName": "清空备份数据",
+          "status": 1
+        },
+        {
+          "action": "TEMP.trialPlans.Append(TEMP.trialPlans with{\n    principal = plan.principal,\n    interest = plan.interest,\n    warrantyFee = plan.warrantyFee,\n    originalPrincipal = plan.originalPrincipal,\n    originalInterest = plan.originalInterest,\n    originalWarrantyFee = plan.originalWarrantyFee,\n    couponPrincipal = plan.couponPrincipal,\n    couponInterest = plan.couponInterest,\n    couponWarrantyFee = plan.couponWarrantyFee,\n    adjustPrincipal = plan.adjustPrincipal,\n    adjustInterest = plan.adjustInterest,\n    adjustWarrantyFee = plan.adjustWarrantyFee,\n    schdTotRebatePrincipal = plan.schdTotRebatePrincipal,\n    schdTotRebateInterest = plan.schdTotRebateInterest,\n    schdTotRebateWarrantyFee = plan.schdTotRebateWarrantyFee,\n    stageNo = plan.stageNo,\n    repaymentDate = plan.repaymentDate\n});",
+          "condition": "from plan in OUTPUT.LEND.trialPlans",
+          "ruleKey": "rule_pyjswqyo",
+          "ruleName": "备份试算结果",
+          "status": 1
+        },
+        {
+          "action": "INNER.LEND_TRIAL.calcAnnualFeeRate = CONFIGS.LEND.defaultAnnualFeeRate;\nTEMP.calcAnnualFeeRate = OUTPUT.LEND.calcAnnualFeeRate;",
+          "condition": "true",
+          "ruleKey": "rule_pktxrmvm",
+          "ruleName": "设定试算利率",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_veesydsu",
+      "rulesetName": "前置处理",
+      "status": 1
+    }
+  ]
+}

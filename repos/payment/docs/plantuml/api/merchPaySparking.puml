@@ -1,0 +1,25 @@
+@startuml
+title 代付子流程：代付策略
+
+actor actorfront
+participant payment
+participant sparking
+participant confplus
+
+actorfront -> payment: 代付策略请求:bizCode,金额,bizCode可用渠道列表,付款类型（TOC-公/TOP-私）,uid,指标（单日累计笔数，金额等数据，沉淀资金消耗金额累计）,申请时间
+
+payment -> payment: 代付策略前置处理
+
+payment -> sparking: 代付策略
+
+group
+    payment -> payment: 代付策略后置处理
+    alt sparking异常
+        payment -> confplus: 兜底配置（兜底配置都是走正常出款流程）
+    end
+end
+
+payment -> payment: 构建策略结果
+
+actorfront <-- payment: 代付策略响应:渠道,费率,是否审批,审批流key,是否合并出款,支付场景（还享花：调用CMBC哪个支付接口）
+@enduml

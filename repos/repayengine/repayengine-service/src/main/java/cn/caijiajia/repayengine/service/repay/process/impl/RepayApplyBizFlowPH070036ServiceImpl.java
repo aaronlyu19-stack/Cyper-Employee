@@ -1,0 +1,277 @@
+package cn.caijiajia.repayengine.service.repay.process.impl;
+
+import cn.caijiajia.bankgateway.common.req.CommonRepayTrialReq;
+import cn.caijiajia.bankgateway.common.resp.CommonRepayTrialResp;
+import cn.caijiajia.bizflow.common.api.ProcessResult;
+import cn.caijiajia.feecalculator.common.v3.bo.BankStagePlan;
+import cn.caijiajia.loan.common.bo.OrdersInfo;
+import cn.caijiajia.loan.common.constants.StageOrderStatus;
+import cn.caijiajia.repayengine.client.feign.BankGateWayClient;
+import cn.caijiajia.repayengine.common.constant.BizFlowConstants;
+import cn.caijiajia.repayengine.common.constant.CommonConst;
+import cn.caijiajia.repayengine.common.enums.DeductStatus;
+import cn.caijiajia.repayengine.common.enums.ErrorCode;
+import cn.caijiajia.repayengine.common.enums.PayChannel;
+import cn.caijiajia.repayengine.common.enums.PayType;
+import cn.caijiajia.repayengine.domain.bill.deduct.DeductBill;
+import cn.caijiajia.repayengine.domain.bo.common.StagePlanItem;
+import cn.caijiajia.repayengine.domain.bo.repay.RepayApplyBo;
+import cn.caijiajia.repayengine.domain.bo.wrapper.StageOrderWrapper;
+import cn.caijiajia.repayengine.domain.context.RepayApplyContext;
+import cn.caijiajia.repayengine.repository.dto.TRepaymentStagePlanItem;
+import cn.caijiajia.repayengine.repository.dto.TRepaymentStagePlanItemExample;
+import cn.caijiajia.repayengine.repository.mapper.TRepaymentStagePlanItemMapper;
+import cn.caijiajia.repayengine.service.bill.IDeductBillService;
+import cn.caijiajia.repayengine.service.flowtrace.FlowTraceBo;
+import cn.caijiajia.repayengine.service.flowtrace.RepayFlowTraceProxy;
+import cn.caijiajia.repayengine.service.impl.function.ConfigFunctions;
+import cn.caijiajia.repayengine.service.impl.repay.bill.bo.StagePlanStatus;
+import cn.caijiajia.repayengine.service.loan.LoanCoreRepayService;
+import cn.caijiajia.repayengine.service.repay.persistence.IRepayDataService;
+import cn.caijiajia.repayengine.service.repay.repaytrialformer.RepayTrialV3Tool;
+import cn.caijiajia.repayengine.service.repaytrial.repository.impl.RepayTrialBillUtils;
+import cn.caijiajia.repayengine.util.REExceptionUtils;
+import cn.caijiajia.repayengine.util.RELog;
+import cn.caijiajia.repayengine.util.dto.LogPayLoad;
+import cn.sunline.feignclient.model.tfc.repay.RepayIncomeV2RespFeign;
+import cn.sunline.feignclient.model.tfc.repay.RepayLoanInfo;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import com.google.common.collect.Sets;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * @description: 重资产分期制还款入账
+ * @author: wuqingwu
+ * @create: 2021/08/30 10:36
+ */
+@Slf4j
+@Builder
+@Getter
+@Setter
+public class RepayApplyBizFlowPH070036ServiceImpl extends AbstractRepayBizFlowServiceImpl {
+
+    private static final RELog RE_LOG = RELog.of(log);
+    /**
+     * 扣款结束状态
+     */
+    private static final Set<DeductStatus> DEDUCT_FINISH_SET = Sets.newHashSet(DeductStatus.DEDUCT_SUCCESS, DeductStatus.DEDUCT_FAILED);
+
+    @Autowired
+    private IDeductBillService deductBillService;
+    @Autowired
+    private IRepayDataService repayDataService;
+    @Autowired
+    private LoanCoreRepayService loanCoreRepayService;
+    @Autowired
+    private TRepaymentStagePlanItemMapper repaymentStagePlanItemMapper;
+    @Autowired
+    private RepayTrialV3Tool repayTrialV3Tool;
+    @Autowired
+    private BankGateWayClient bankGateWayClient;
+    @Autowired
+    private ConfigFunctions configFunctions;
+    @Autowired
+    private RepayFlowTraceProxy repayFlowTraceProxy;
+
+    @Override
+    public void init() {
+        this.currentPid = BizFlowConstants.REPAY_APPLY_SUBMIT_PROCESS_NODE_PH070036;
+    }
+
+    @Override
+    public void destroy() {
+
+    }
+
+    @Override
+    public ProcessResult process(RepayApplyContext repayContext) {
+        try {
+            doIncome(repayContext);
+        } catch (Exception e) {
+            RE_LOG.warn(e, "分期制重资产入账「PH070036」异常");
+            throw e;
+        }
+        return createSuccessProcessResult();
+    }
+
+    private void doIncome(RepayApplyContext repayContext) {
+        //添加还款视图埋点
+        repayFlowTraceProxy.dealRepayIncome(FlowTraceBo.builder().uid(repayContext.getUid()).repayLifeToken(repayContext.getBizSerial()).build());
+
+        //所有未入账的扣款单列表
+        List<DeductBill> unRecordDeductBillList = deductBillService.getByRepayApplyNo(repayContext.getBo().getRepayApplyNo()).stream()
+                .filter(item -> !item.getDeductStatus().isRepayFinished())
+                .collect(Collectors.toList());
+
+        //分期制因为涉及多订单拆单分别扣款入账，所以仅处理当前流程应该处理的扣款单
+        if (StringUtils.isNotBlank(repayContext.getSubBizSerial())) {
+            unRecordDeductBillList = unRecordDeductBillList.stream()
+                    .filter(deductBill -> deductBill.getRepaymentBillNo().equals(repayContext.getSubBizSerial()))
+                    .collect(Collectors.toList());
+        } else if(StringUtils.isNotBlank(repayContext.getBo().getCurrentRepaymentBillNo())) {
+            unRecordDeductBillList = unRecordDeductBillList.stream()
+                    .filter(deductBill -> deductBill.getRepaymentBillNo().equals(repayContext.getBo().getCurrentRepaymentBillNo()))
+                    .collect(Collectors.toList());
+        }
+
+        //需要入账的扣款单只能是扣款成功或者扣款失败的扣款单
+        if (!unRecordDeductBillList.stream().allMatch(item -> DEDUCT_FINISH_SET.contains(item.getDeductStatus()))) {
+            RE_LOG.warn(null, LogPayLoad.of(ErrorCode.REPAY_DEDUCT_BILL_STATUS_ERROR.getMsg(), repayContext.getBo().getRepayApplyNo()));
+            throw REExceptionUtils.newClientException(ErrorCode.REPAY_DEDUCT_BILL_STATUS_ERROR);
+        }
+
+        //扣款失败的扣款单直接置为入账失败
+        updateDeductFailedBill(unRecordDeductBillList);
+
+        List<DeductBill> deductSuccessBillList = unRecordDeductBillList.stream()
+                .filter(item -> DeductStatus.DEDUCT_SUCCESS.equals(item.getDeductStatus()))
+                .sorted(Comparator.comparing(DeductBill::getDeductSeqNo))
+                .collect(Collectors.toList());
+
+        //扣款成功，则需要入账，否则直接更新当前扣款单为入账失败
+        if (CollectionUtils.isEmpty(deductSuccessBillList)) {
+            return;
+        }
+
+
+        repayContext.getBo().setCurrentDeductBillList(deductSuccessBillList);
+        List<StageOrderWrapper> stageOrderWrapperList = refreshStageOrderWrapperByRepaymentBillNo(repayContext.getBo());
+        List<RepayLoanInfo> repayLoanInfoList = Lists.newArrayList();
+        stageOrderWrapperList.forEach(stageOrderWrapper -> {
+            RepayLoanInfo repayLoanInfo = new RepayLoanInfo();
+            repayLoanInfo.setBillNo(stageOrderWrapper.getStageOrderNo());
+            repayLoanInfo.setRepayTermInfos(mergeRepayTermInfo(stageOrderWrapper.getPlanInfoList()));
+            //中原、海尔分润只有单订单，也不会拆单。只有一个扣款单
+            repayLoanInfo.setBankRepayPlans(buildBankRepayPlanList(repayContext.getBo(), deductSuccessBillList.get(0), stageOrderWrapper.getStageOrderNo()));
+            repayLoanInfoList.add(repayLoanInfo);
+        });
+        String repaymentBillNo = StringUtils.isNotBlank(repayContext.getSubBizSerial()) ? repayContext.getSubBizSerial() : repayContext.getBo().getCurrentRepaymentBillNo();
+        RepayIncomeV2RespFeign incomeV2Resp ;
+        List<DeductBill> finalUnRecordDeductBillList = unRecordDeductBillList;
+        Map<String,List<DeductBill>> sdeductBillListByRepaymentBillNoMap = new HashMap<String,List<DeductBill>>(){{put(repaymentBillNo, finalUnRecordDeductBillList);}};
+        Map<String,List<RepayLoanInfo>> repayLoanInfoListByRepaymentBillNoMap = new HashMap<String,List<RepayLoanInfo>>(){{put(repaymentBillNo,repayLoanInfoList);}};
+        incomeV2Resp = loanCoreRepayService.packageRepayIncome(repayContext.getBo(), sdeductBillListByRepaymentBillNoMap, Maps.newHashMap(),
+                repayLoanInfoListByRepaymentBillNoMap, repaymentBillNo);
+        // 结清订单状态更新
+        Set<String> settleOrderNoSet = new HashSet<>(incomeV2Resp.getSettleLoanList());
+        Set<String> settlePlanNoSet = new HashSet<>(incomeV2Resp.getSettleTermList());
+        //结清订单状态更新
+        if (CollectionUtils.isNotEmpty(repayContext.getBo().getStagePlanItemList())) {
+            repayContext.getBo().getStagePlanItemList().forEach(stagePlanItem -> {
+                if (settleOrderNoSet.contains(stagePlanItem.getStageOrderNo())) {
+                    stagePlanItem.setOrderStatus(StageOrderStatus.PAY_OFF.name());
+                }
+                if (settlePlanNoSet.contains(stagePlanItem.getStagePlanNo())) {
+                    stagePlanItem.setLendStatus(StagePlanStatus.PAY_OFF.name());
+                }
+            });
+        }
+        //更新入账成功
+        deductSuccessBillList.forEach(deductBill -> {
+            repayDataService.repayDeductBillSuccessful(deductBill);
+        });
+    }
+
+    private List<BankStagePlan> buildBankRepayPlanList(RepayApplyBo repayApplyBo, DeductBill deductBill, String stageOrderNo) {
+        //回灌类支付方式一定需要，跳过内部判断
+        if (!PayType.isSuccessRecharge(deductBill.getPayType())){
+            //有不需要资方入账明细配置的资方直接返回null
+            if (!configFunctions.needFundIncomeDetail(deductBill.getAssetBank(), deductBill.fetchExtInfo().getAssetId())
+                    //ZAFR资方线下还款以客账为准所以也不需要,此处只有needFundIncomeDetail为true的资方才会进到此判断，
+                    // 目前为true资方只有ZAFR有AO_OFFLINE_PAY还款方式,后续新增此类资方此处存在风险,暂不动。
+                    || PayType.AO_OFFLINE_PAY.equals(deductBill.getPayType())) {
+                return null;
+            }
+        }
+        //回灌时、美团api数据回灌时，此条件为true。
+        if (CollectionUtils.isNotEmpty(repayApplyBo.getStagePlanRepayComponentList())) {
+            return repayTrialV3Tool.assembleBankStagePlansV3(repayApplyBo.getStagePlanRepayComponentList());
+        }
+        //如果是数禾扣款则不需要查询资方入账明细，也查询不到。XWBANK新增，XWBANK回购后由数禾扣款，客账不以资账入账。
+        if (PayChannel.PAYMENT.name().equals(deductBill.getPayChannel().name())) {
+            return null;
+        }
+
+        CommonRepayTrialResp commonRepayTrialResp = getComponentAmount(deductBill.getAssetBank().name(), stageOrderNo, deductBill.getDeductBillNo(),repayApplyBo.getBizSerial(),deductBill.getUid());
+        return repayTrialV3Tool.assembleBankStagePlansV3(commonRepayTrialResp);
+    }
+
+    private List<StageOrderWrapper> refreshStageOrderWrapperByRepaymentBillNo(RepayApplyBo repayApplyBo) {
+        List<String> repaymentBillNoList = repayApplyBo.getCurrentDeductBillList().stream().map(DeductBill::getRepaymentBillNo).distinct().collect(Collectors.toList());
+        if (CollectionUtils.isEmpty(repaymentBillNoList)) {
+            throw REExceptionUtils.newServerException(ErrorCode.REPAYMENT_BILL_NOT_NULL_ERROR);
+        }
+        List<StagePlanItem> stagePlanItemList = Lists.newArrayList();
+        TRepaymentStagePlanItemExample stagePlanItemExample = new TRepaymentStagePlanItemExample();
+        TRepaymentStagePlanItemExample.Criteria criteria = stagePlanItemExample.createCriteria();
+        if (repaymentBillNoList.size() == 1) {
+            criteria.andRepaymentBillNoEqualTo(repaymentBillNoList.get(0));
+        } else {
+            criteria.andRepaymentBillNoIn(repaymentBillNoList);
+        }
+        List<TRepaymentStagePlanItem> tRepaymentStagePlanList = repaymentStagePlanItemMapper.selectByExample(stagePlanItemExample);
+        tRepaymentStagePlanList.forEach(tRepaymentStagePlanItem -> {
+            StagePlanItem stagePlanWrapper = StagePlanItem.builder()
+                    .stageOrderNo(tRepaymentStagePlanItem.getStageOrderNo())
+                    .stagePlanNo(tRepaymentStagePlanItem.getStagePlanNo())
+                    .stageNo(tRepaymentStagePlanItem.getStageNo())
+                    .build();
+            stagePlanItemList.add(stagePlanWrapper);
+        });
+
+        return RepayTrialBillUtils.convert2StageOrderWrapperList(stagePlanItemList, repayApplyBo);
+    }
+
+    private List<RepayLoanInfo.RepayTermInfo> mergeRepayTermInfo(List<OrdersInfo.PlanInfo> stagePlanList) {
+        List<RepayLoanInfo.RepayTermInfo> termInfoList = Lists.newArrayList();
+        stagePlanList.forEach(stagePlan -> {
+            RepayLoanInfo.RepayTermInfo termInfo = new RepayLoanInfo.RepayTermInfo();
+            termInfo.setTermId(stagePlan.getStagePlanNo());
+            termInfo.setTermNo(stagePlan.getStageNo());
+            termInfoList.add(termInfo);
+        });
+        return termInfoList;
+    }
+
+    //将扣款结果失败的扣款单自动置换为入账失败状态
+    private void updateDeductFailedBill(List<DeductBill> deductBillList) {
+        deductBillList = deductBillList.stream()
+                .filter(item -> DeductStatus.DEDUCT_FAILED.equals(item.getDeductStatus()))
+                .sorted(Comparator.comparing(DeductBill::getDeductSeqNo))
+                .collect(Collectors.toList());
+        for (DeductBill deductBill : deductBillList) {
+            repayDataService.repayDeductBillFailure(deductBill);
+        }
+    }
+
+
+    private CommonRepayTrialResp getComponentAmount(String bankName, String orderNo, String deductBillNo,String bizSerial,String uid) {
+        // 获取资方入账成分金额
+        CommonRepayTrialReq req = CommonRepayTrialReq.builder()
+                .bank(bankName)
+                .orderNo(orderNo)
+                .uid(uid)
+                .repayLiftToken(bizSerial)
+                .build();
+        if (StringUtils.isNotBlank(deductBillNo)) {
+            Map<String, Object> extParam = Maps.newHashMap();
+            extParam.put(CommonConst.REPAY_BIZ_SERIAL, deductBillNo);
+            req.setExt(extParam);
+        }
+        CommonRepayTrialResp resp = bankGateWayClient.commonTrial(req);
+        if (resp == null || CollectionUtils.isEmpty(resp.getBalanceItemList())) {
+            throw REExceptionUtils.newServerException(ErrorCode.REPAY_COMPONENT_ERROR);
+        }
+        return resp;
+    }
+}

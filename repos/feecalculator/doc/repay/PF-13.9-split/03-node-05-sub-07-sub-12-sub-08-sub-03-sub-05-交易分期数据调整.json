@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_zaapaeze",
+  "nodeName": "交易分期数据调整",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_zaapaeze",
+      "ruleList": [
+        {
+          "action": "d.originalInterest = TEMP.firstPlanInterest;\nd.interest = TEMP.firstPlanInterest;",
+          "condition": "from d in OUTPUT.LEND.trialPlans\nwhere d.stageNo == 1",
+          "ruleKey": "rule_cijhtwqz",
+          "ruleName": "交易分期数据调整（首期金额）",
+          "status": 1
+        },
+        {
+          "action": "d.repaymentDate = firstBillRepayDay.AddMonths(d.stageNo - 1);",
+          "condition": "from d in OUTPUT.LEND.trialPlans",
+          "ruleKey": "rule_bjidwmgq",
+          "ruleName": "交易分期数据调整（还款日）",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_npbijxes",
+      "rulesetName": "交易分期数据调整",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_urvfqilf",
+  "nodeName": "初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_urvfqilf",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderTotNum = INPUT.REPAY.orderList.Count()\nINNER.REPAY_EARLYSETTLE.orderNum = 0\nINNER.REPAY_EARLYSETTLE.repayAmount = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayResult = \"FULL\";",
+          "condition": "true",
+          "ruleKey": "rule_dmkdomqf",
+          "ruleName": "初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo.Clear()\nINNER.REPAY_EARLYSETTLE.orderNosSort.Clear()\nINNER.REPAY_EARLYSETTLE.earlyRepayPlanList.Clear()\nINNER.REPAY_EARLYSETTLE.earlyMergeRepayPlanList.Clear()\nINNER.REPAY_EARLYSETTLE.earlyStagePlanNos.Clear()\nOUTPUT.REPAY.orderInfo.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_ovwmoifg",
+          "ruleName": "还款分期清空",
+          "status": 1
+        },
+        {
+          "action": "//计算还款总金额\nINNER.REPAY_EARLYSETTLE.repayAmount += ToInteger(trialAmt)",
+          "condition": "from trialDeduct in INPUT.REPAY.trialDeducts\nlet trialAmt = trialDeduct.trialAmount",
+          "ruleKey": "rule_ffpqkdab",
+          "ruleName": "根据试算单计算还款金额",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_COUPON.coupRepayPlanList = \nfrom plan in INNER.REPAY_COUPON.coupRepayPlanList\norderby plan.repaymentDate ascending, plan.orderNo ascending",
+          "condition": "INPUT.REPAY.repayCoupon.couponId == \"\"",
+          "ruleKey": "rule_eqmooiyq",
+          "ruleName": "优惠券分期列表排序",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderNosSort.Append(plan.orderNo)",
+          "condition": "from plan in INNER.REPAY_COUPON.coupRepayPlanList\nwhere !INNER.REPAY_EARLYSETTLE.orderNosSort.Contains(plan.orderNo)",
+          "ruleKey": "rule_tgtcrlzp",
+          "ruleName": "订单序号初始化",
+          "status": 1
+        },
+        {
+          "action": "//PF_RECHARGE 为南京灵活还款入账时的算法，还款试算为FREE_PAY_TOW\nINNER.REPAY_EARLYSETTLE.freePayStrategyEnums.Append(CONSTANTS.REPAY.trailStrategyEnum.PF_RECHARGE) \nINNER.REPAY_EARLYSETTLE.freePayStrategyEnums.Append(CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_ONE) \nINNER.REPAY_EARLYSETTLE.freePayStrategyEnums.Append(CONSTANTS.REPAY.trailStrategyEnum.FREE_PAY_TOW) \n",
+          "condition": "true",
+          "ruleKey": "rule_xonhlqep",
+          "ruleName": "灵活还款策略初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_mcnixwak",
+      "rulesetName": "初始化",
+      "status": 1
+    }
+  ]
+}

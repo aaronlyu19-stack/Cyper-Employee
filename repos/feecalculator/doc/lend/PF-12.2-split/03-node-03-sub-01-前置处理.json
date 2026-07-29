@@ -1,0 +1,46 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_nbjqsfhm",
+  "nodeName": "前置处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nbjqsfhm",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Clear();\ntempStrings.Append(\"开始试算，利率：\"+INNER.LEND_TRIAL.calcAnnualFeeRate);",
+          "condition": "true",
+          "ruleKey": "rule_xbzmubnj",
+          "ruleName": "初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_bvrxbmba",
+      "rulesetName": "初始化",
+      "status": 1
+    },
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_nbjqsfhm",
+      "ruleList": [
+        {
+          "action": "INNER.LEND_TRIAL.TEMP.lendtrialScene = lendtrialSceneEnum.放款入账场景",
+          "condition": "INNER.LEND_TRIAL.bankStagePlans.Count() > 0;",
+          "elseAction": "INNER.LEND_TRIAL.TEMP.lendtrialScene = lendtrialSceneEnum.借款试算场景",
+          "ruleKey": "rule_rskhnbni",
+          "ruleName": "放款入账",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_qmraumnc",
+      "rulesetName": "调用场景",
+      "status": 0
+    }
+  ]
+}

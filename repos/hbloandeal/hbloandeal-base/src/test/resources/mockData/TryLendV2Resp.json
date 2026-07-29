@@ -1,0 +1,126 @@
+{
+  "accountType": "heavy",
+  "lendInfo": {
+    "bizType": "CASH",
+    "h5RepaymentMethodInfo": {
+      "repayWayInfoList": [{
+        "disabled": false,
+        "rePayWayCode": "PLAN_REPAY",
+        "rePayWayTitle": "分期还款",
+        "selected": true
+      }],
+      "showKey": "怎么还",
+      "showValue": "每月等额"
+    },
+    "h5StageInfo": {
+      "disclaimers": "",
+      "rateDesc": "",
+      "stageKey": "借多久",
+      "stageList": [{
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      }, {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "6个月"
+      }],
+      "stageNotice": ""
+    },
+    "lendAmountFocus": false,
+    "lendAmountPlaceholder": "借多少",
+    "lendNotice": "警惕“购物退款”等诈骗信息，切勿向陌生账户转账！",
+    "lendNoticeUrl": "",
+    "lendTipMarkdownMap": {
+      "CORRECT_INPUT": {
+        "realTimeTip": "单笔可借500至16500元，超过可分多笔借出",
+        "sumbitTip": "单笔可借500至16500元，超过可分多笔借出",
+        "toastTip": ""
+      },
+      "INPUT_LESS_THAN_MIN": {
+        "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+        "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最低可借500元\u003C/font\u003E",
+        "toastTip": "单笔最低可借500元"
+      },
+      "INPUT_MORE_THAN_MAX": {
+        "realTimeTip": "\u003Cfont color='FF322C'\u003E单笔最多可借16500元，超过可分下一笔借出\u003C/font\u003E",
+        "sumbitTip": "\u003Cfont color='FF322C'\u003E单笔最多可借16500元，超过可分下一笔借出\u003C/font\u003E",
+        "toastTip": "单笔最多可借16500元，超过可分下一笔借出"
+      },
+      "NOT_INPUT": {
+        "realTimeTip": "单笔可借500至16500元，超过可分多笔借出",
+        "sumbitTip": "\u003Cfont color='FF322C'\u003E请输入借款金额\u003C/font\u003E",
+        "toastTip": "请输入借款金额"
+      },
+      "INPUT_UNIT_ERROR": {
+        "realTimeTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+        "sumbitTip": "\u003Cfont color='FF322C'\u003E借款金额需为100元的整数倍\u003C/font\u003E",
+        "toastTip": "借款金额需为100元的整数倍"
+      }
+    },
+    "lendType": "LOAN",
+    "loanLifeToken": "76771f30-c984-4893-957f-582a280d028f",
+    "maxAmount": 1650000,
+    "minAmount": 50000,
+    "minUnit": 10000,
+    "needReroute": false,
+    "recommendAmountInfo": {
+      "recommendAmountKey": "猜您会借",
+      "recommendAmountList": [{
+        "amount": 1630000,
+        "iconText": ""
+      }, {
+        "amount": 1640000,
+        "iconText": ""
+      }, {
+        "amount": 1650000,
+        "iconText": "推荐"
+      }]
+    },
+    "repaymentMethodInfo": {
+      "repaymentMethodKey": "还款方式",
+      "repaymentMethodList": [{
+        "defaultSelected": true,
+        "disabled": false,
+        "iconText": "",
+        "originTips": "",
+        "repaymentWayType": "PLAN_REPAY",
+        "tips": "每期固定金额还款",
+        "title": "分期还款"
+      }],
+      "repaymentMethodNotice": ""
+    },
+    "stageInfo": {
+      "stageKey": "借款期限",
+      "stageList": [{
+        "defaultFlag": false,
+        "enable": true,
+        "key": 3,
+        "stageDesc": "3期单笔最高可借26000",
+        "tagText": "",
+        "text": "3个月"
+      }, {
+        "defaultFlag": true,
+        "enable": true,
+        "key": 6,
+        "stageDesc": "借款期限越长，还款压力越小",
+        "tagText": "推荐",
+        "text": "6个月"
+      }],
+      "stageNotice": ""
+    },
+    "title": "借现金",
+    "trackName": "借现金V2_重资产",
+    "useDebitCardLend": true
+  },
+  "mpaasRouteUrl": "huanbei://mPaaS/huanbeiBorrowMPaaS?mpaasLoanVersion=v2",
+  "needAutoTrialScheme": true,
+  "needSupplementContact": false,
+  "nextStep": "NEXT_STEP_LEND_LOGIC_MPAAS"
+}

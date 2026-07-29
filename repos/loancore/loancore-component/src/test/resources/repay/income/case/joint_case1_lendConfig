@@ -1,0 +1,54 @@
+{
+  "businessType": "CASH_JOINT",
+  "cycleIntervalValue": 1,
+  "cycleType": "M",
+  "defaultCalcInterestType": "BY_TERM",
+  "doubleGuarantee": "N",
+  "guarantee": "N",
+  "guaranteeRecharge": "N",
+  "jointLoanConfig": {
+    "jointLoan": true,
+    "jointLoanAssetConfigList": [
+      {
+        "backUp": true,
+        "billNoPreFix": "XD",
+        "contributionRatio": 0.3,
+        "jointLoanAsset": "AIBANK_LHD_ZSPH_FOCUS_LOAN_XD",
+        "jointLoanAssetName": "小贷资方",
+        "jointLoanFundCostIntRate": 0.999
+      },
+      {
+        "backUp": false,
+        "billNoPreFix": "AI",
+        "contributionRatio": 0.7,
+        "jointLoanAsset": "AIBANK_LHD_ZSPH_AIBANK",
+        "jointLoanAssetName": "B资方",
+        "jointLoanFundCostIntRate": 0.999
+      }
+    ]
+  },
+  "penCalcAmtType": "TERM_UNPAID_PRINCIPAL",
+  "penGraceDays": 3,
+  "penParameter": {
+    "fixPenDayRate": 0.000666,
+    "maxPenDayRate": 0.000666,
+    "parameterDescription": "23.99的最高罚息",
+    "parameterName": "罚息",
+    "parameterNo": "PenRate001",
+    "penCalcAmtType": "TERM_UNPAID_PRINCIPAL",
+    "penRateType": "FIX",
+    "penTerminalType": "OVER_DUE_DAYS",
+    "penTerminalValue": "90"
+  },
+  "penParameterNo": "PenRate001",
+  "penRate": 0.000666,
+  "penRateCycleType": "D",
+  "principalAndInterestRecharge": "N",
+  "rateParameterNo": "InterestRate0002",
+  "repayMethod": "AI",
+  "repayMethodParameterNo": "RepayMethod001",
+  "stmt": "N",
+  "supportAdjustRepayDate": "N",
+  "supportMappingRepayDay": "N",
+  "supportStmtRepayDate": "N"
+}

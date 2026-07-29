@@ -1,0 +1,165 @@
+{
+  "orderList": [
+    {
+      "orderNo": "CH202207121000029",
+      "uid": "c607b295-7782-4601-a844-be8d76f5fc73",
+      "principal": 100000,
+      "totalStage": 6,
+      "riskIntRate": 0.3599,
+      "annualFeeRate": 0.3599,
+      "fundCostIntRate": 0.07,
+      "productCd": "CASH",
+      "productSubCd": "CASH_6",
+      "firstInterestDate": "2022-07-12",
+      "bank": "ZBBANK",
+      "assetId": "ZBBANK_YLC_36",
+      "channel": "",
+      "couponType": "YHQ_INTEREST",
+      "repayStagePlanList": [
+        {
+          "stagePlanNo": "CH2022071210000290600",
+          "stageNo": 1,
+          "repaymentDate": "2022-08-12",
+          "principal": 16426,
+          "fee": 583,
+          "warrantyFee": 800,
+          "couponFee": null,
+          "couponWarrantyFee": 650,
+          "warrantyFeeIn": 800,
+          "warrantyFeeOut": 0,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 43,
+          "couponWarrantyFeeOut": 607
+        },
+        {
+          "stagePlanNo": "CH2022071210000290601",
+          "stageNo": 2,
+          "repaymentDate": "2022-09-12",
+          "principal": 16521,
+          "fee": 488,
+          "warrantyFee": 1450,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "warrantyFeeIn": 843,
+          "warrantyFeeOut": 607,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022071210000290602",
+          "stageNo": 3,
+          "repaymentDate": "2022-10-12",
+          "principal": 16618,
+          "fee": 391,
+          "warrantyFee": 1450,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "warrantyFeeIn": 843,
+          "warrantyFeeOut": 607,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022071210000290603",
+          "stageNo": 4,
+          "repaymentDate": "2022-11-12",
+          "principal": 16715,
+          "fee": 294,
+          "warrantyFee": 1450,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "warrantyFeeIn": 843,
+          "warrantyFeeOut": 607,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022071210000290604",
+          "stageNo": 5,
+          "repaymentDate": "2022-12-12",
+          "principal": 16812,
+          "fee": 197,
+          "warrantyFee": 1450,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "warrantyFeeIn": 843,
+          "warrantyFeeOut": 607,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "CH2022071210000290605",
+          "stageNo": 6,
+          "repaymentDate": "2023-01-12",
+          "principal": 16908,
+          "fee": 99,
+          "warrantyFee": 1453,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "warrantyFeeIn": 845,
+          "warrantyFeeOut": 608,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        }
+      ]
+    }
+  ],
+  "repayAmount": 101100,
+  "repayDate": "2022-07-22",
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH202207121000029": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.359900000000000,
+      "capitalIrr": 0.07000000,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [
+        "WARRANTY_FEE"
+      ],
+      "bankEarlySettleInfo": {
+      },
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": null,
+      "couponEffectiveType": "REDUCE",
+      "bankRepayPlans": null,
+      "coupExtList": null
+    }
+  }
+}

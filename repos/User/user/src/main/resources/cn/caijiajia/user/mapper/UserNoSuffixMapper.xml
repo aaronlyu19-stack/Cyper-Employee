@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserNoSuffixMapper">
+    <select id="selectByNickNameNotInAndLimit" resultType="cn.caijiajia.user.domain.User">
+        select uid,mobile
+        from user_no_suffix
+        where (nickname is null or nickname != #{nickname})
+        limit #{limit}
+    </select>
+
+    <update id="updateVirtualByUid">
+        update user_no_suffix set nickname = #{nickname} ,updated_at = updated_at where uid = #{uid}
+    </update>
+</mapper>

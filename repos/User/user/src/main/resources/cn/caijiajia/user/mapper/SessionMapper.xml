@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.SessionMapper">
+    
+    <insert id="saveSession">
+        insert into session (uid, session_id, app_name, device_id, created_at, updated_at)
+        values (#{uid}, #{sessionId}, #{appName}, #{deviceId}, now(), now())
+        on duplicate key update
+        session_id = #{sessionId},
+        device_id = #{deviceId},
+        created_at = now(),
+        updated_at = now()
+    </insert>
+    <insert id="saveOrUpdateSessionButNotUpdateSessionId">
+        insert into session (uid, session_id, app_name, device_id, created_at, updated_at)
+        values (#{uid}, #{sessionId}, #{appName}, #{deviceId}, now(), now())
+        on duplicate key update
+        device_id = #{deviceId},
+        updated_at = now()
+    </insert>
+
+    <delete id="deleteSession">
+    	delete from session where uid = #{uid} and app_name = #{appName}
+    </delete>
+
+    <delete id="deleteSessionByUid" parameterType="String">
+        delete from session where uid = #{uid}
+    </delete>
+    
+    <update id="updateSession">
+    	update session
+    	set updated_at = now()
+    	where uid = #{uid} and app_name = #{appName} and session_id = #{sessionId} and date_add(updated_at, interval #{timeout} minute) > now()
+    </update>
+    <update id="refreshSessionUpdateTime">
+        update session
+        set updated_at = now()
+        where uid = #{uid} and app_name = #{appName}
+    </update>
+
+    <select id="findSessionByUidAndAppName" resultType="cn.caijiajia.user.domain.Session">
+    	select session_id as sessionId, device_id as deviceId, app_name as appName, updated_at as updatedAt , created_at as createdAt from session where uid = #{uid} and app_name = #{appName}
+    </select>
+
+    <select id="findSessionByUid" resultType="cn.caijiajia.user.domain.Session">
+        select session_id as sessionId, device_id as deviceId, app_name as appName, updated_at as updatedAt , created_at as createdAt
+        from session where uid = #{uid}
+    </select>
+
+    <select id="getLatestSessionByUid" resultType="cn.caijiajia.user.domain.Session">
+        select session_id as sessionId, device_id as deviceId, app_name as appName, updated_at as updatedAt , created_at as createdAt
+        from session where uid = #{uid} order by updated_at desc limit 1
+    </select>
+
+</mapper> 

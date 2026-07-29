@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 逾期扣款 -->
+	<bean id="t6001OnlinePay" class="cn.sunline.cls.own.batch.pay.s6000.T6001OnlinePay" scope="step"/>
+
+</beans>
+

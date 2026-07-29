@@ -1,0 +1,152 @@
+//多订单，逾期订单，部分结清
+{
+  "orderList": [
+    {
+      "orderNo": "BT202103251000063",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "BT2021032510000630300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "BT2021032510000630301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "BT2021032510000630302"
+        }
+      ],
+      "uid": "84f2eb01-500c-4e01-b747-97bab71c19eb"
+    },
+    {
+      "orderNo": "BT202103251000064",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "BT2021032510000640300"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "BT2021032510000640301"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "BT2021032510000640302"
+        }
+      ],
+      "uid": "84f2eb01-500c-4e01-b747-97bab71c19eb"
+    }
+  ],
+  "repayAmount": 212197,
+  "repayDate": "2021-04-30",
+  "repayTrialConfigsMap": {
+    "BT202103251000068": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.154,
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "startStage": 1,
+            "endStage": 3,
+            "percent": 0
+          },
+          {
+            "startStage": 4,
+            "endStage": 9,
+            "percent": 3
+          },
+          {
+            "startStage": 10,
+            "endStage": 24,
+            "percent": 0
+          }
+        ]
+      }
+    },
+    "BT202103251000069": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.154,
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 2
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": {
+        "feeRateConfigs": [
+          {
+            "startStage": 1,
+            "endStage": 3,
+            "percent": 0
+          },
+          {
+            "startStage": 4,
+            "endStage": 9,
+            "percent": 3
+          },
+          {
+            "startStage": 10,
+            "endStage": 24,
+            "percent": 0
+          }
+        ]
+      }
+    }
+  },
+  "trialType": "BY_AMOUNT"
+}

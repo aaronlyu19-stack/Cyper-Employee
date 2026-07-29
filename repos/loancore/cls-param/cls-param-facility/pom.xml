@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.sunline.cls.param</groupId>
+    <artifactId>cls-param</artifactId>
+    <version>1.0.0.RELEASE</version>
+  </parent>
+  <artifactId>cls-param-facility</artifactId>
+  <name>cls-param-facility</name>
+  <url>http://maven.apache.org</url>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <!-- 本项目模块 -->
+		<dependency>
+			<groupId>cn.sunline.cls.param</groupId>
+			<artifactId>cls-param-infrastructure</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>aliyun-service-oss-starter</artifactId>
+                    <groupId>cn.caijiajia</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+		 <dependency>
+            <groupId>cn.caijiajia</groupId>
+            <artifactId>flowplus-feignclient</artifactId>
+           <version>${project.release.version}</version>
+        </dependency>
+  </dependencies>
+  <version>${project.release.version}</version>
+</project>

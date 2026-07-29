@@ -1,0 +1,47 @@
+{
+  "decisionFlowKey": "subFlow_zzujiski",
+  "lineList": [
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.earlyRepayRule == INNER.CONSTANTS.REPAY.earlyRepayRule.BY_FULL",
+      "lineKey": "line_hhdiljbk",
+      "order": 1,
+      "sourceNodeKey": "node_foootzpc",
+      "targetNodeKey": "node_nxwriopu"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.earlyRepayRule == INNER.CONSTANTS.REPAY.earlyRepayRule.BY_CUST_IRR\n||  INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.earlyRepayRule == INNER.CONSTANTS.REPAY.earlyRepayRule.BY_HIGHEST_IRR",
+      "lineKey": "line_felxoyqr",
+      "order": 2,
+      "sourceNodeKey": "node_foootzpc",
+      "targetNodeKey": "node_ufnlybls"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayPeriod == \"EARLY\" && INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayCount == \"SINGLE\"",
+      "lineKey": "line_jksyxvlo",
+      "order": 1,
+      "sourceNodeKey": "node_umpwzuxw",
+      "targetNodeKey": "node_zkloafpp"
+    },
+    {
+      "condition": "",
+      "lineKey": "line_gljbatkd",
+      "order": 1,
+      "sourceNodeKey": "node_zkloafpp",
+      "targetNodeKey": "node_foootzpc"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal != 0",
+      "lineKey": "line_svbkydul",
+      "order": 1,
+      "sourceNodeKey": "node_ufnlybls",
+      "targetNodeKey": "node_vkrhecyq"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidPrincipal == 0",
+      "lineKey": "line_mccnqdws",
+      "order": 2,
+      "sourceNodeKey": "node_ufnlybls",
+      "targetNodeKey": "node_nxwriopu"
+    }
+  ]
+}

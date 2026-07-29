@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_krclgsna",
+  "nodeName": "单期账单",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_krclgsna",
+      "ruleList": [
+        {
+          "action": "iStageInterest = TEMP.firstPlanInterest;\niStagePrincipal = INNER.LEND_TRIAL.principal;\niRepaymentDate = firstBillRepayDay;\ni = INNER.LEND_TRIAL.totalStage;",
+          "condition": "true",
+          "ruleKey": "rule_izogbjir",
+          "ruleName": "单期账单",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_cjqkkdmn",
+      "rulesetName": "单期账单",
+      "status": 1
+    }
+  ]
+}

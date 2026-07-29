@@ -1,0 +1,7 @@
+{
+  "action": "//循环变量初始化\nINNER.REPAY_COUPON.stageNum = 0\nINNER.REPAY_COUPON.stageTotNum = INNER.REPAY_COUPON.coupRepayPlanList.Count()\n\n//优惠金额初始化\nINNER.REPAY_COUPON.couponValue = INPUT.REPAY.repayCoupon.leftValue\n//优惠券类型\nINNER.REPAY_COUPON.couponType = INPUT.REPAY.repayCoupon.couponType\n//折扣初始化\nINNER.REPAY_COUPON.discountRate = Round(ToDecimal(INPUT.REPAY.repayCoupon.rate)/100, CONSTANTS.REPAY.compute.SIX_PRECISION)",
+  "executionMode": "ALL",
+  "nodeKey": "node_rftovyfi",
+  "nodeName": "初始化",
+  "nodeType": "SCRIPT"
+}

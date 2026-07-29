@@ -1,0 +1,66 @@
+@startuml
+
+title 信用卡还款主流程
+
+actor 上游应用
+participant payment
+participant 信用卡还款渠道
+
+== 查询是否完成签约 ==
+
+上游应用 -> payment : 查询是否完成签约
+activate payment
+
+上游应用 <-- payment : 响应当前签约状态
+
+deactivate payment
+
+== 信用卡还款交易预签约 ==
+
+上游应用 -> payment : 交易预签约
+activate payment
+
+payment -> 信用卡还款渠道 : 交易预签约
+payment <-- 信用卡还款渠道 :
+
+上游应用 <-- payment : 响应签约流水号
+
+deactivate payment
+
+== 信用卡还款交易确认签约 ==
+
+上游应用 -> payment : 交易确认签约
+activate payment
+
+payment -> 信用卡还款渠道 : 交易确认签约
+payment <-- 信用卡还款渠道 :
+
+上游应用 <-- payment : 响应签约结果
+
+deactivate payment
+
+== 信用卡还款提交 ==
+
+上游应用 -> payment : 信用卡还款提交
+activate payment
+
+payment -> 信用卡还款渠道 : 信用卡还款提交
+payment <-- 信用卡还款渠道 :
+
+上游应用 <-- payment : 提交成功
+
+deactivate payment
+
+== 信用卡还款结果查询 ==
+
+上游应用 -> payment : 信用卡还款结果查询
+activate payment
+
+payment -> 信用卡还款渠道 : 信用卡还款结果查询
+payment <-- 信用卡还款渠道 :
+
+上游应用 <-- payment : 响应信用卡还款结果
+
+deactivate payment
+
+@enduml

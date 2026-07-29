@@ -1,0 +1,51 @@
+{
+  "changeTime": "2024-08-28T12:13:59.316",
+  "operator": "SYS",
+  "product": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "freeRepay": true
+    }],
+    "earlyRepayParameterNo": "AdvancePayoff001",
+    "mappingRepayDateParameterNo": "PayDate001",
+    "maxAnnualRate": 0.2399,
+    "maxLendPrincipal": 20000000,
+    "maxSingleLendPrincipal": 10000000,
+    "minSingleLendPrincipal": 50000,
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "productCode": "CASH",
+    "productDescription": "现金分期",
+    "productName": "现金分期|CASH",
+    "productType": "D",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "cycleIntervalValue": 1,
+      "defaultMethod": true,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlyRepay": true,
+      "parameterNo": "RepayOrder002"
+    }],
+    "supportEarlyRepay": "Y",
+    "supportEarlyRepayPlan": "N",
+    "supportExceedPart": "N",
+    "supportFreeRepay": "N",
+    "supportGuaranteeFee": "N",
+    "supportNormalAndExceed": "N",
+    "supportNormalPart": "N",
+    "supportPackage": "N",
+    "supportReGood": "N",
+    "supportRefund": "N",
+    "supportTerms": [3, 6, 9, 12, 18, 24, 36],
+    "supportUnionLoan": "N",
+    "withdrawType": "CUSTOMER"
+  }
+}

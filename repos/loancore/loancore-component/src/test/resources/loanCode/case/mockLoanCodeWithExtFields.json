@@ -1,0 +1,38 @@
+[
+  {
+    "amount": 1000,
+    "balanceComponent": "PRINCIPAL",
+    "billNo": "CH20241223001001",
+    "bizSerial": "bizSerial001",
+    "event": "REBATE",
+    "loanCode": "2001",
+    "loanCodeName": "返现本金",
+    "termId": "CH202408240017151200",
+    "termNo": 1,
+    "uid": "uid001"
+  },
+  {
+    "amount": 500,
+    "balanceComponent": "LEGAL_INTEREST",
+    "billNo": "CH20241223001001",
+    "bizSerial": "bizSerial002",
+    "event": "ACCTING",
+    "loanCode": "2002",
+    "loanCodeName": "已计提利息",
+    "termId": "CH202408240017151200",
+    "termNo": 1,
+    "uid": "uid002"
+  },
+  {
+    "amount": 300,
+    "balanceComponent": "LEGAL_INTEREST",
+    "billNo": "CH20241223001001",
+    "bizSerial": "bizSerial003",
+    "event": "UN_ACCTING",
+    "loanCode": "2003",
+    "loanCodeName": "未计提利息",
+    "termId": "CH202408240017151200",
+    "termNo": 1,
+    "uid": "uid003"
+  }
+]

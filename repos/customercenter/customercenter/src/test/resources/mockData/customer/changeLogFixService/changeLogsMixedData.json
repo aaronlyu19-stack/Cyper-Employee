@@ -1,0 +1,50 @@
+[
+  {
+    "id": 8001,
+    "uid": "test_uid_009",
+    "bizSerial": "biz_014",
+    "channel": "APP",
+    "scene": "APPLY",
+    "reason": "申请",
+    "action": "CREATE",
+    "lastInfo": "{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"customerMainInfo\":{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"name\":\"吴九\",\"certificateNo\":\"110101199009091234\",\"latestMobile\":\"13300133000\",\"gender\":\"MALE\",\"birthday\":\"1990-09-09\",\"marriage\":\"UNMARRIED\",\"highestAcademic\":\"BACHELOR\",\"incomeLowerLimit\":5000,\"incomeUpperLimit\":10000}}",
+    "currInfo": "{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"customerMainInfo\":{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"name\":\"吴九\",\"certificateNo\":\"110101199009091234\",\"latestMobile\":\"13300133000\",\"gender\":\"MALE\",\"birthday\":\"1990-09-09\",\"marriage\":\"UNMARRIED\",\"highestAcademic\":\"BACHELOR\",\"incomeLowerLimit\":5000,\"incomeUpperLimit\":10000}}",
+    "modifyBy": "applycenter",
+    "operator": "system",
+    "processResult": "SUCCESS",
+    "createdAt": "2025-05-01 10:00:00",
+    "updatedAt": "2025-05-01 10:00:00"
+  },
+  {
+    "id": 8002,
+    "uid": "test_uid_009",
+    "bizSerial": "biz_015",
+    "channel": "APP",
+    "scene": "SUPPLEMENT",
+    "reason": "补件",
+    "action": "UPDATE",
+    "lastInfo": "{invalid json for mixed test}",
+    "currInfo": "{invalid json for mixed test}",
+    "modifyBy": "applycenter",
+    "operator": "system",
+    "processResult": "SUCCESS",
+    "createdAt": "2025-05-05 10:00:00",
+    "updatedAt": "2025-05-05 10:00:00"
+  },
+  {
+    "id": 8003,
+    "uid": "test_uid_009",
+    "bizSerial": "biz_016",
+    "channel": "APP",
+    "scene": "SUPPLEMENT",
+    "reason": "补件",
+    "action": "UPDATE",
+    "lastInfo": "{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"customerMainInfo\":{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"name\":\"吴九\",\"certificateNo\":\"110101199009091234\",\"latestMobile\":\"13300133000\",\"gender\":\"MALE\",\"birthday\":\"1990-09-09\",\"marriage\":\"MARRIED\",\"highestAcademic\":\"MASTER\",\"incomeLowerLimit\":10000,\"incomeUpperLimit\":20000}}",
+    "currInfo": "{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"customerMainInfo\":{\"uid\":\"test_uid_009\",\"customerNo\":\"C009\",\"name\":\"吴九\",\"certificateNo\":\"110101199009091234\",\"latestMobile\":\"13300133000\",\"gender\":\"MALE\",\"birthday\":\"1990-09-09\",\"marriage\":\"MARRIED\",\"highestAcademic\":\"MASTER\",\"incomeLowerLimit\":10000,\"incomeUpperLimit\":20000}}",
+    "modifyBy": "applycenter",
+    "operator": "system",
+    "processResult": "SUCCESS",
+    "createdAt": "2025-05-08 10:00:00",
+    "updatedAt": "2025-05-08 10:00:00"
+  }
+]

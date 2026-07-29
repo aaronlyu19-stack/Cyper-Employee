@@ -1,0 +1,98 @@
+### 现金分期
+POST /loancore/test/cfgAccountingOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "assetId": "*",
+  "description":"现金分期",
+  "cfgAccounting": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "order": 0,
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "order": 10,
+      "freeRepay": true
+    }],
+    "earlySettleParameterNo": "AdvancePayoff001",
+    "earlyRepayPlanParameterNo": "PrepayCurrent001",
+    "mappingRepayDateParameterNo": "PayDate001",
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "cycleIntervalValue": 1,
+      "defaultMethod": true,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+      "order": 0,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlySettle": true,
+      "order": 10,
+      "parameterNo": "RepayOrder002"
+    }],
+    "reverseLoanType": "CANCEL",
+    "supportDoubleGuaranteeFee": "N",
+    "supportGuaranteeFee": "N",
+    "supportRefund": "N",
+    "supportReverseLoan": "Y",
+    "termRechargeType": "NONE"
+  },
+  "changeTime": "2024-08-28T12:25:16.230",
+  "channel": "*",
+  "operator": "SYS",
+  "productCode": "CASH"
+}
+
+### 闪付交易
+POST /loancore/test/cfgAccountingOperationJob HTTP/1.1
+Host: localhost:8484
+Content-Type: application/json
+
+{
+  "assetId": "*",
+  "description":"闪付交易",
+  "cfgAccounting": {
+    "calcInterestTypes": [{
+      "calcInterestType": "BY_TERM",
+      "defaultType": true
+    }, {
+      "calcInterestType": "BY_DAY",
+      "freeRepay": true
+    }],
+    "earlyRepayParameterNo": "AdvancePayoff001",
+    "earlyRepayPlanParameterNo": "PrepayCurrent001",
+    "penGraceDays": 3,
+    "penParameterNo": "PenRate001",
+    "rateParameterNos": ["InterestRate0001", "InterestRate0002"],
+    "repayMethodParameterNos": [{
+      "cycleIntervalValue": 1,
+      "defaultMethod": true,
+      "order": 0,
+      "parameterNo": "RepayMethod001"
+    }],
+    "repayOrderParameterNos": [{
+      "defaultOrder": true,
+      "parameterNo": "RepayOrder001"
+    }, {
+      "earlySettle": true,
+      "parameterNo": "RepayOrder002"
+    }],
+    "reverseLoanType": "CANCEL",
+    "stmtRepayDateParameterNo": "PayDate002",
+    "supportDoubleGuaranteeFee": "N",
+    "supportGuaranteeFee": "N",
+    "supportRefund": "N",
+    "supportReverseLoan": "Y",
+    "termRechargeType": "NONE"
+  },
+  "changeTime": "2024-08-28T12:25:16.249",
+  "channel": "*",
+  "operator": "SYS",
+  "productCode": "ENJOY_PAY"
+}

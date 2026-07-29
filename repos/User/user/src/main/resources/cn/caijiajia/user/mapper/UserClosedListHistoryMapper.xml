@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserClosedListHistoryMapper">
+    <update id="updateUserClosedListHistoryStatusBatch">
+        update user_closed_list_history
+        set status = #{status}
+        where uid IN
+        <foreach collection="uids" open="(" close=")" separator="," item="uid">
+            #{uid}
+        </foreach>
+    </update>
+    <update id="updateUserClosedListHistoryStatus">
+        update user_closed_list_history
+        set status = #{status}
+        where uid = #{uid}
+    </update>
+    <update id="updateUserClosedListHistoryStatusByLock">
+        update user_closed_list_history
+        set status = #{toStatus}
+        where uid = #{uid} and status = #{fromStatus}
+    </update>
+
+    <select id="selectByStatusAndLimit" resultType="cn.caijiajia.user.domain.UserClosedListHistory">
+        select `uid`,`mobile`,`status`, `created_at` as createdAt, `updated_at` as updatedAt
+        from user_closed_list_history
+        where status IN
+        <foreach collection="statusList" open="(" close=")" separator="," item="status">
+            #{status}
+        </foreach>
+        order by updated_at asc
+        limit #{limit}
+    </select>
+</mapper>

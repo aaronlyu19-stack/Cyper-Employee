@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.caijiajia.user.mapper.UserAuthorizedDeviceMapper">
+
+    <resultMap id="deviceMap" type="cn.caijiajia.user.domain.UserAuthorizedDevice">
+        <id property="id" column="id" />
+        <result property="uid" column="uid" jdbcType="VARCHAR" />
+        <result property="cjjId" column="cjj_id" jdbcType="VARCHAR" />
+        <result property="osName" column="os_name" jdbcType="VARCHAR" />
+        <result property="imei" column="imei" jdbcType="VARCHAR" />
+        <result property="idfaUuid" column="idfa_uuid" jdbcType="VARCHAR" />
+        <result property="deviceModel" column="device_model" jdbcType="VARCHAR" />
+        <result property="deviceName" column="device_name" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <select id="getUserAuthorizedDevices" parameterType="String" resultMap="deviceMap">
+        select id, uid, cjj_id, os_name, imei, idfa_uuid, device_model, device_name from user_authorized_device
+        where uid = #{uid}
+    </select>
+
+    <insert id="saveUserAuthorizedDevices" parameterType="cn.caijiajia.user.domain.UserAuthorizedDevice" flushCache="true" useGeneratedKeys="true" keyProperty="id">
+        insert into user_authorized_device(uid, cjj_id, os_name, imei, idfa_uuid, device_model, device_name)
+        	values (#{uid}, #{cjjId}, #{osName}, #{imei}, #{idfaUuid}, #{deviceModel}, #{deviceName})
+    </insert>
+
+    <delete id="deleteAuthorizedDevice" parameterType="cn.caijiajia.user.domain.UserAuthorizedDevice">
+        delete from user_authorized_device where uid = #{uid}
+        <if test="idfaUuid != null and idfaUuid != ''">
+            and idfa_uuid = #{idfaUuid}
+        </if>
+        <if test="imei != null and imei != ''">
+            and imei = #{imei}
+        </if>
+    </delete>
+
+    <select id="countOfDevice" resultType="java.lang.Integer">
+        select count(distinct cjj_id) from user_authorized_device
+        where uid = #{uid}
+        <if test="beforeDate != null">
+            and created_at &gt; #{beforeDate}
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,86 @@
+{
+  "executionMode": "EXCLUSIVE",
+  "nodeKey": "node_yxwtdulp",
+  "nodeName": "原始金额计算",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_yxwtdulp",
+      "ruleList": [
+        {
+          "action": "// 历史期以`应还金额`作为还款金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origPaidTotFeeAndW += (ToInteger(paidFee) + ToInteger(paidW)) \n",
+          "condition": "from order in INPUT.REPAY.orderList\nfrom plan in order.originalStagePlanList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nand \nToInteger(plan.stageNo) < INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet paidFee = plan.adjustAmountInfoBo.FEE.postValue\nlet paidW = plan.adjustAmountInfoBo.WARRANTY_FEE.postValue  ",
+          "ruleKey": "rule_sduhlzqo",
+          "ruleName": "原始已还息费-历史期",
+          "status": 1
+        },
+        {
+          "action": "// 当期以`应还金额 - 剩余未还`作为还款金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origPaidTotFeeAndW += (ToInteger(paidFee) + ToInteger(paidW));\n\nFlowLog.Append(plan.stagePlanNo + \"当期已还金额处理，已还利息：\"+paidFee+\"保费：\"+paidW);\n",
+          "condition": "from order in INPUT.REPAY.orderList\nfrom plan in order.originalStagePlanList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nand \nToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nand (plan.adjustAmountInfoBo.FEE.postValue != plan.adjustAmountInfoBo.FEE.postLeftValue or plan.adjustAmountInfoBo.WARRANTY_FEE.postValue != plan.adjustAmountInfoBo.WARRANTY_FEE.postLeftValue)\nlet paidFee = plan.adjustAmountInfoBo.FEE.postValue - plan.adjustAmountInfoBo.FEE.postLeftValue\nlet paidW = plan.adjustAmountInfoBo.WARRANTY_FEE.postValue - plan.adjustAmountInfoBo.WARRANTY_FEE.postLeftValue  ",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ewqnrwpc",
+          "ruleName": "原始已还息费-当期及未来期",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotFeeAndW += (ToInteger(unPaidFee) + ToInteger(unPaidW)) ",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\n//防止跳期或提前还多期再结清情况\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nand ToInteger(plan.stageNo) < INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo\nlet unPaidFee = plan.adjustAmountInfoBo.FEE.postLeftValue\nlet unPaidW = plan.adjustAmountInfoBo.WARRANTY_FEE.postLeftValue",
+          "ruleKey": "rule_fuobblin",
+          "ruleName": "原始未还总息费",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotFeeAndW += (ToInteger(unPaidFee) + ToInteger(unPaidW)) ",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo\nlet unPaidFee = plan.couponAmountInfoNewBo.FEE.postLeftValue\nlet unPaidW = plan.couponAmountInfoNewBo.WARRANTY_FEE.postLeftValue",
+          "ruleKey": "rule_lgsagsgh",
+          "ruleName": "原始未还总息费1",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.origUnpaidTotPrin += ToInteger(leftPrin)",
+          "condition": "from order in INPUT.REPAY.orderList\nwhere order.orderNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].orderNo\nfrom plan in order.originalStagePlanList\nwhere ToInteger(plan.stageNo) >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet leftPrin = plan.adjustAmountInfoBo.PRINCIPAL.postValue",
+          "ruleKey": "rule_eupsvmnj",
+          "ruleName": "原始未还总本金",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standUnpaidTotPrin += ToInteger(leftPrin)\n",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standardPlanList\nwhere plan.stage >= INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet leftPrin = plan.principal",
+          "ruleKey": "rule_upehougf",
+          "ruleName": "挡板剩余未还总本金",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standPaidTotFeeAndW += ToInteger(paidSum)",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.standardPlanList\nwhere plan.stage < INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo\nlet paidFee = plan.fee\nlet paidW = plan.warrantyFee\nlet paidSum = ToInteger(paidFee) + ToInteger(paidW)",
+          "ruleKey": "rule_mzihtkzh",
+          "ruleName": "挡板已还息费",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee = 0\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarranty = 0",
+          "condition": "true",
+          "ruleKey": "rule_mhpkkzda",
+          "ruleName": "提前结清首期应还金额初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidFee = \nplan.couponAmountInfoNewBo.FEE.postLeftValue\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarranty = \nplan.couponAmountInfoNewBo.WARRANTY_FEE.postLeftValue\n//提前结清首期子保费未还金额\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarrantyIn = \nplan.subCouponAmountInfoNewBo.WARRANTY_FEE_IN.postLeftValue\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.curUnpaidWarrantyOut = \nplan.subCouponAmountInfoNewBo.WARRANTY_FEE_OUT.postLeftValue",
+          "condition": "from plan in INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.couponRepayPlanListNew\nwhere ToInteger(plan.stageNo) == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo\nand \n//当前提前结清逻辑\nINNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayEarlyStageNo == INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].earlyStageNo",
+          "ruleKey": "rule_htltcowp",
+          "ruleName": "提前结清首期应还金额",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_ksyvwlaj",
+      "rulesetName": "计算原始金额",
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_zifnwbgs",
+  "nodeName": "分期索引初始化",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_zifnwbgs",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.stageIndex = 0\nINNER.REPAY_DEDUCT.stageCount = 0",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_lntaltrj",
+          "ruleName": "决策节点11",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.stageIndex = 0\nINNER.REPAY_DEDUCT.stageCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList.Count()",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_wgnrlvmx",
+          "ruleName": "决策节点12",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_xnqfhwir",
+      "rulesetName": "决策节点1",
+      "status": 1
+    }
+  ]
+}

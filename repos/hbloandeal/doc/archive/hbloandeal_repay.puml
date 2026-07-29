@@ -1,0 +1,32 @@
+@startuml
+title:还款流程
+participant app
+participant hbloandeal
+participant tradeorder
+participant repayengine
+participant cardengine
+participant loan
+participant docking或payment
+app -> hbloandeal: 立即还款
+hbloandeal -> hbloandeal: 还款置灰检查
+hbloandeal -> hbloandeal: 还款金额检查（核心和docking金额校验）
+hbloandeal -> loan: 还款试算
+hbloandeal <-- loan: 还款试算结果
+app -> hbloandeal: 还款确认
+hbloandeal -> hbloandeal: 还款置灰检查
+hbloandeal -> hbloandeal: 还款金额检查（核心和docking金额校验）
+hbloandeal -> cardengine: 获取验证码
+hbloandeal <-- cardengine: 返回验证码流水
+hbloandeal -> tradeorder: 提交还款
+tradeorder -> repayengine: 提交还款
+repayengine -> loan : 锁分期
+repayengine -> docking或payment: 是否拆分
+hbloandeal <-- repayengine: 接受还款拆分消息
+repayengine -> docking或payment: 扣款请求
+loop 查询扣款结果
+repayengine -> docking或payment: 扣款结果
+end
+repayengine -> loan: 返回扣款结果后，进行入账
+
+hbloandeal <-- repayengine: 接受还款结果消息
+@enduml

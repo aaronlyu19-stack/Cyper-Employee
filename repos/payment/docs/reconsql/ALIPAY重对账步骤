@@ -1,0 +1,28 @@
+--- 清洗当天的差异明细数据
+insert overwrite TABLE cas.cas_f_payment_recon_diff_detail
+partition (day = "2022-01-14", tra_typ = "USER_PAY", pay_cha = "ALIPAY",mer_id = "2088241630472483")
+select rcn_no, sum_rcn_no, sha_mer_id,
+hb_amo, cha_amo, dif_amo,
+hb_fee, cha_fee, dif_fee, hb_res,
+cha_sta, tra_ser, mer_ser,
+biz_cod, bat_no, dif_rsn, dif_dsc,
+mer_dat, rcn_tim
+from cas.cas_f_payment_recon_diff_detail
+where day = "2022-01-14"
+and tra_typ = "USER_PAY"
+and pay_cha = "ALIPAY"
+and sha_mer_id not in ("2088310806676696")
+
+-- 修改当天控制流状态
+-- 大宽表数据清洗完成-PROCESSING_DATA_CLEAN
+insert overwrite TABLE cas.cas_i_payment_recon_flow partition (day, tra_typ, pay_cha, mer_id,sha_mer_id)
+select 'PROCESSING_DATA_CLEAN',
+       bat_no,
+       exe_dat,
+       day,
+       tra_typ,
+       pay_cha,
+       mer_id,
+       sha_mer_id
+from cas.cas_i_payment_recon_flow
+where day = date_add(current_date,-1)

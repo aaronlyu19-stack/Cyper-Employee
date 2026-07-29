@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<bean id="r3001WithdrawOrderHeadClear" class="cn.sunline.cls.own.batch.export.s3000.R3001WithdrawOrderHeadExport" scope="step" />
+
+	<bean id="w3001WithdrawOrderHeadClear" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s3000.OrderHeadExportItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3001WithdrawOrderHeadExportItem" />
+	</bean>
+
+	<bean id="r3002WithdrawOrderDetailClear" class="cn.sunline.cls.own.batch.export.s3000.R3002WithdrawOrderDetailExport" scope="step" />
+
+	<bean id="w3002WithdrawOrderDetailClear" class="cn.sunline.batch.VariableFileItemWriter" scope="step">
+		<property name="detailClass" value="cn.sunline.cls.own.batch.export.s3000.WithdrawOrderDetailExportItem" />
+		<property name="containLastSeparator" value="false" />
+		<property name="lineSeparator" value="\\|"></property>
+		<property name="resource" ref="res3002WithdrawOrderDetailExportItem" />
+	</bean>
+</beans>
+

@@ -1,0 +1,112 @@
+--补对账使用
+--insert overwrite TABLE default.default_f_reconciliation_execute_date PARTITION (day)
+--select t1.execute_date ,'2019-08-21' day from (select date('2019-08-22') execute_date) t1;
+
+set channels = 'KUAIQIANPAY';
+-- 对账当天
+insert overwrite table default.default_f_reconciliation_diff_detail PARTITION(day)
+select
+  null pay_cha,null dif_typ,null mer_dat,null mer_id,null tra_ser,null biz_ser,null mer_ser,
+  null cha_inn_ser,null sel_amo,null cha_amo,null sel_res,null cha_sta,null dea_tim,null ope_tim,execute_date
+from default.default_f_reconciliation_execute_date
+where day = '{{params.today}}';
+
+insert overwrite table default.default_f_reconciliation_diff_detail PARTITION(day)
+select
+  t1.pay_cha,
+  (CASE WHEN t2.merch_serial IS NULL THEN 'self_lose'
+		WHEN t2.amount <> t1.act_amo OR t2.amount is null OR t1.act_amo is null THEN 'amount_diff'
+		WHEN t2.result <> t1.tra_sta OR t2.result is null OR t1.tra_sta is null THEN 'result_diff'
+		WHEN t1.nonFullPayoutFlag <> t2.nonFullPayoutFlag THEN 'non_full_payout_diff'
+		END
+	)dif_typ,t1.mer_dat,t1.mer_id,t2.trans_serial tra_ser,
+	t2.biz_serial biz_ser,t1.mer_ser,
+	t1.cha_inn_ser,t2.amount sel_amo,t1.act_amo cha_amo,
+	t2.result sel_res,t1.tra_sta cha_sta,t1.dea_tim, current_timestamp ope_tim,to_date(t1.day) as day
+from
+  (select
+  	pay_cha,mer_id,tra_typ,mer_ser,cha_inn_ser,tra_sta,act_amo,dea_tim,mer_dat,t1.day,ext_fie,
+  	if(get_json_object( ext_fie, '$.nonFullPayoutFlag' ) is null,"",get_json_object( ext_fie, '$.nonFullPayoutFlag' )) nonFullPayoutFlag
+  from
+  	dbank.dbank_f_reconciliation_pay_channel t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+  	t1.day = t2.execute_date
+  	and t2.day = '{{params.today}}'
+  	and t1.tra_sta = 'SUCCESS'
+  	and t1.pay_cha in (${hiveconf:channels})) t1 left join
+  (select
+    merch_date,trans_type,merch_serial,amount,result,biz_serial,trans_serial,third_party_channel,merch_id,extend,
+    if(get_json_object(extend, '$.nonFullPayoutFlag') is null,"",get_json_object(extend, '$.nonFullPayoutFlag')) nonFullPayoutFlag
+  from
+    ods_latte.ods_latte_biz_payment_trans_log t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+    t1.merch_date >= date_sub(t2.execute_date,1)
+    and t1.merch_date <= date_add(t2.execute_date,1)
+    and t2.day = '{{params.today}}'
+    and t1.third_party_channel in (${hiveconf:channels})) t2 on t1.mer_ser = t2.merch_serial
+where t2.amount IS NULL OR t1.act_amo IS NULL OR t2.amount<> t1.act_amo
+	OR t2.result IS NULL OR t1.tra_sta IS NULL OR t2.result <> t1.tra_sta
+    OR if(get_json_object( t1.ext_fie, '$.nonFullPayoutFlag' ) is null,"",get_json_object( t1.ext_fie, '$.nonFullPayoutFlag' ))
+    <> if(get_json_object( t2.extend, '$.nonFullPayoutFlag' ) is null,"",get_json_object( t2.extend, '$.nonFullPayoutFlag' ))
+UNION ALL
+select
+    t1.third_party_channel pay_cha,'channel_lose' dif_typ,
+    t1.merch_date mer_dat,t1.merch_id mer_id,t1.trans_serial tra_ser,
+    t1.biz_serial biz_ser,t1.merch_serial mer_ser,
+    t2.cha_inn_ser,t1.amount sel_amo,t2.act_amo cha_amo,
+    t1.result sel_res,t2.tra_sta cha_sta,t2.dea_tim, current_timestamp ope_tim,to_date(t1.merch_date) as day
+from
+  (select
+    merch_date,trans_type,merch_serial,amount,result,biz_serial,trans_serial,third_party_channel,merch_id
+  from
+    ods_latte.ods_latte_biz_payment_trans_log t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+    t1.merch_date = t2.execute_date
+    and t1.result = 'SUCCESS'
+    and t2.day = '{{params.today}}'
+    and t1.third_party_channel in (${hiveconf:channels})) t1 left join
+  (select
+  	pay_cha,mer_id,tra_typ,mer_ser,cha_inn_ser,tra_sta,act_amo,dea_tim,mer_dat
+  from
+  	dbank.dbank_f_reconciliation_pay_channel t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+  	t1.day >= date_sub(t2.execute_date,1)
+    and t1.day <= date_add(t2.execute_date,1)
+  	and t2.day = '{{params.today}}'
+  	and t1.pay_cha in (${hiveconf:channels})) t2 on t1.merch_serial = t2.mer_ser
+where t2.mer_ser is null
+UNION ALL
+select
+  t1.pay_cha,
+  ('non_full_payout_diff')dif_typ,t1.mer_dat,t1.mer_id,t2.trans_serial tra_ser,
+	t2.biz_serial biz_ser,t1.mer_ser,
+	t1.cha_inn_ser,t2.amount sel_amo,t1.act_amo cha_amo,
+	t2.result sel_res,t1.tra_sta cha_sta,t1.dea_tim, current_timestamp ope_tim,to_date(t1.day) as day
+from
+  (select
+  	pay_cha,mer_id,tra_typ,mer_ser,cha_inn_ser,tra_sta,act_amo,dea_tim,mer_dat,t1.day,ext_fie,
+  	if(get_json_object( ext_fie, '$.nonFullPayoutFlag' ) is null,"",get_json_object( ext_fie, '$.nonFullPayoutFlag' )) nonFullPayoutFlag
+  from
+  	dbank.dbank_f_reconciliation_pay_channel t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+  	t1.day = t2.execute_date
+  	and t2.day = '{{params.today}}'
+  	and t1.tra_sta = 'FAILED'
+  	and t1.pay_cha in (${hiveconf:channels})) t1 left join
+  (select
+    merch_date,trans_type,merch_serial,amount,result,biz_serial,trans_serial,third_party_channel,merch_id,extend,
+    if(get_json_object(extend, '$.nonFullPayoutFlag') is null,"",get_json_object(extend, '$.nonFullPayoutFlag')) nonFullPayoutFlag
+  from
+    ods_latte.ods_latte_biz_payment_trans_log t1,
+    default.default_f_reconciliation_execute_date t2
+  where
+    t1.merch_date >= date_sub(t2.execute_date,1)
+    and t1.merch_date <= date_add(t2.execute_date,1)
+    and t2.day = '{{params.today}}'
+    and t1.third_party_channel in (${hiveconf:channels})) t2 on t1.mer_ser = t2.merch_serial
+where t1.nonFullPayoutFlag <> t2.nonFullPayoutFlag or t2.merch_serial IS NULL;

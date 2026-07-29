@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_dsnyezoq",
+  "nodeName": "初始化-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_dsnyezoq",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeIndex = 0\nINNER.REPAY_DEDUCT.incomeCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder.Count()\nINNER.REPAY_DEDUCT.incomeComponents.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_kzvtfyrp",
+          "ruleName": "初始化",
+          "status": 1
+        },
+        {
+          "action": "INNER.REPAY_DEDUCT.deductInfo[INNER.REPAY_DEDUCT.deductIndex].deducteRepayPlanList.Append(deducteRepayPlanList with {\n    orderNo = plan.orderNo,\n    stagePlanNo  = plan.stagePlanNo,\n    stageNo =  plan.stageNo,\n    stmtNo = plan.stmtNo,\n    repaymentDate = plan.repaymentDate,\n    strategyEnum = order.strategyEnum\n})",
+          "condition": "from plan in  INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].incomeRepayPlanList\nfrom order in INNER.REPAY_EARLYSETTLE.orderInfo\nwhere order.orderNo == INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].orderNo",
+          "ruleKey": "rule_fehooxvm",
+          "ruleName": "分期计划初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_vbabzvsb",
+      "rulesetName": "初始化",
+      "status": 1
+    }
+  ]
+}

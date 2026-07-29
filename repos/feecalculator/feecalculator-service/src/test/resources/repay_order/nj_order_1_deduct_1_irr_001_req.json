@@ -1,0 +1,109 @@
+{
+  "extraInfo": {},
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH2023***47",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2023010411057471200"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2023010411057471201"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2023010411057471202"
+        },
+        {
+          "stageNo": 4,
+          "stagePlanNo": "CH2023010411057471203"
+        },
+        {
+          "stageNo": 5,
+          "stagePlanNo": "CH2023010411057471204"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "CH2023010411057471205"
+        },
+        {
+          "stageNo": 7,
+          "stagePlanNo": "CH2023010411057471206"
+        },
+        {
+          "stageNo": 8,
+          "stagePlanNo": "CH2023010411057471207"
+        },
+        {
+          "stageNo": 9,
+          "stagePlanNo": "CH2023010411057471208"
+        },
+        {
+          "stageNo": 10,
+          "stagePlanNo": "CH2023010411057471209"
+        },
+        {
+          "stageNo": 11,
+          "stagePlanNo": "CH2023010411057471210"
+        },
+        {
+          "stageNo": 12,
+          "stagePlanNo": "CH2023010411057471211"
+        }
+      ],
+      "uid": "b20159c3-1c31-4c64-a570-587cd46aa438"
+    }
+  ],
+  "repayAmount": 1829162,
+  "repayDate": 1673097805309,
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "CH2023***47": {
+      "highestIrr": 0.3599,
+      "capitalIrr": 0.062,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_FREE_PAY",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "couponEffectiveType": "",
+      "bankEarlySettleInfo": {
+        "bankEarlySettle": false,
+        "bankAdjustedComponents": {
+          "FEE": 0
+        }
+      },
+      "amountItemChangeBo": {
+        "val": 0,
+        "componentsEnumList": []
+      },
+      "incomeOrder": [
+        {
+          "element": "FEE",
+          "order": 0
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 3
+        },
+        {
+          "element": "INTEREST",
+          "order": 4
+        },
+        {
+          "element": "PRINCIPAL",
+          "order": 5
+        }
+      ]
+  }}
+}

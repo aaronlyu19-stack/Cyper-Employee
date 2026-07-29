@@ -1,0 +1,32 @@
+{
+  "decisionFlowKey": "subFlow_qvxaofiv",
+  "lineList": [
+    {
+      "lineKey": "line_drqnfcmx",
+      "order": 1,
+      "sourceNodeKey": "node_pqydxysy",
+      "targetNodeKey": "node_lppidxxi"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].processInfo.coupType == CONSTANTS.REPAY.couponType.YHQ_INTEREST\nand !INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].coupNoRecovery",
+      "lineKey": "line_vgtorgbs",
+      "order": 1,
+      "sourceNodeKey": "node_lppidxxi",
+      "targetNodeKey": "node_tbhkbfod"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.couponEffectiveType == CONSTANTS.REPAY.couponEffectiveType.REDUCE",
+      "lineKey": "line_udcyhhqs",
+      "order": 1,
+      "sourceNodeKey": "node_tbhkbfod",
+      "targetNodeKey": "node_syqhvrck"
+    },
+    {
+      "condition": "INNER.REPAY_EARLYSETTLE.orderInfo[INNER.REPAY_EARLYSETTLE.orderNum].repayTrialOrderConfigs.couponEffectiveType == CONSTANTS.REPAY.couponEffectiveType.REBATE",
+      "lineKey": "line_finlyrpj",
+      "order": 2,
+      "sourceNodeKey": "node_tbhkbfod",
+      "targetNodeKey": "node_djhonrxc"
+    }
+  ]
+}

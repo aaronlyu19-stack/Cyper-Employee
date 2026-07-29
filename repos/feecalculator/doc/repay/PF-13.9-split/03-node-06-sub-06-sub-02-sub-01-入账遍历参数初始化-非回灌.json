@@ -1,0 +1,28 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_aszxzlia",
+  "nodeName": "入账遍历参数初始化-非回灌",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_aszxzlia",
+      "ruleList": [
+        {
+          "action": "INNER.REPAY_DEDUCT.incomeIndex = 0\nINNER.REPAY_DEDUCT.incomeCount = INNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder.Count()\nINNER.REPAY_DEDUCT.incomeComponents.Clear()",
+          "condition": "true",
+          "ruleKey": "rule_kncpmuyx",
+          "ruleName": "初始化",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_hhaxnvkc",
+      "rulesetName": "初始化",
+      "status": 1
+    }
+  ]
+}

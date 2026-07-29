@@ -1,0 +1,62 @@
+{
+  "decisionFlowKey": "subFlow_bmasigdi",
+  "lineList": [
+    {
+      "lineKey": "line_csclielv",
+      "order": 1,
+      "sourceNodeKey": "node_dmwngmyx",
+      "targetNodeKey": "node_rftovyfi"
+    },
+    {
+      "lineKey": "line_lawprqlj",
+      "order": 1,
+      "sourceNodeKey": "node_rftovyfi",
+      "targetNodeKey": "node_xtsxsmay"
+    },
+    {
+      "lineKey": "line_nvjhanfm",
+      "order": 1,
+      "sourceNodeKey": "node_xtsxsmay",
+      "targetNodeKey": "node_uupifxur"
+    },
+    {
+      "condition": "INNER.REPAY_COUPON.couponType == CONSTANTS.REPAY.couponType.REPAY_INTEREST",
+      "lineKey": "line_wfgmttat",
+      "order": 1,
+      "sourceNodeKey": "node_uupifxur",
+      "targetNodeKey": "node_fmmkvudk"
+    },
+    {
+      "condition": "INNER.REPAY_COUPON.couponType == CONSTANTS.REPAY.couponType.REPAY_INTEREST_DISCOUNT",
+      "lineKey": "line_zvzidmdw",
+      "order": 2,
+      "sourceNodeKey": "node_uupifxur",
+      "targetNodeKey": "node_dwbquktv"
+    },
+    {
+      "lineKey": "line_vogdreyd",
+      "order": 1,
+      "sourceNodeKey": "node_fmmkvudk",
+      "targetNodeKey": "node_ckzzxpev"
+    },
+    {
+      "lineKey": "line_lyyxwlis",
+      "order": 1,
+      "sourceNodeKey": "node_ckzzxpev",
+      "targetNodeKey": "node_onynuwmp"
+    },
+    {
+      "condition": "INNER.REPAY_COUPON.stageNum < INNER.REPAY_COUPON.stageTotNum",
+      "lineKey": "line_utvgyysn",
+      "order": 1,
+      "sourceNodeKey": "node_onynuwmp",
+      "targetNodeKey": "node_uupifxur"
+    },
+    {
+      "lineKey": "line_vlaobsuc",
+      "order": 1,
+      "sourceNodeKey": "node_dwbquktv",
+      "targetNodeKey": "node_ckzzxpev"
+    }
+  ]
+}

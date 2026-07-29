@@ -1,0 +1,75 @@
+@startuml trylend锁机制流程图
+
+title TryLend 分布式锁机制流程图
+
+|异步预加载线程|
+start
+
+:接收预加载请求\n(cacheResp=true);
+
+:🔒 获取锁;
+
+partition "持有锁期间" {
+    :执行 tryLend;
+    :调用 lendengine;
+    :获取试算结果;
+    :缓存到 Redis;
+}
+
+:🔓 释放锁;
+
+stop
+
+|正式请求线程|
+start
+
+:接收正式请求\n(cacheResp=false);
+
+:第一次读缓存;
+
+if (缓存命中?) then (是)
+    :直接返回\n⚡️ 极速 (~10ms);
+    stop
+else (否)
+    :尝试获取锁\n(最多等待300ms);
+
+    if (获取锁成功?) then (是)
+        partition "持有锁期间" {
+            :读取缓存;
+        }
+        :🔓 释放锁;
+
+        if (缓存有数据?) then (是)
+            :返回缓存结果\n⏱️ 等待后 (~50-300ms);
+            stop
+        else (否)
+            :兜底: 重新执行 tryLend\n🔄 保障 (~300-500ms);
+            stop
+        endif
+
+    else (超时)
+        :兜底: 重新执行 tryLend\n🔄 保障 (~300-500ms);
+        stop
+    endif
+endif
+
+legend right
+    <b>核心机制:</b>
+
+    <b>异步线程:</b>
+    1. 加锁
+    2. 执行 + 缓存
+    3. 释放锁
+
+    <b>正式请求:</b>
+    1. 读缓存 → 命中直接返回
+    2. 未命中 → 尝试获取锁
+    3. 获取成功 → 读缓存返回
+    4. 获取超时 → 兜底执行
+
+    <b>关键:</b>
+    锁覆盖"执行+缓存"全过程
+    正式请求能等待异步完成
+end legend
+
+@enduml

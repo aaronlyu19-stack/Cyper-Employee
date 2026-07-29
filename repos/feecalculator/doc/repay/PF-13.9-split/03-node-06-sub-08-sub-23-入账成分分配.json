@@ -1,0 +1,33 @@
+{
+  "exceptionAction": "",
+  "executionMode": "ALL",
+  "nodeKey": "node_hlvqpkwr",
+  "nodeName": "入账成分分配",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "condition": "",
+      "defaultAction": "",
+      "executionMode": "ALL",
+      "nodeKey": "node_hlvqpkwr",
+      "ruleList": [
+        {
+          "action": "//入账成分分支临时变量\nINNER.REPAY_DEDUCT.incomeComponent =\nINNER.REPAY_DEDUCT.incomeRepayOrderList[INNER.REPAY_DEDUCT.orderIndex].deductIncomeOrder[INNER.REPAY_DEDUCT.incomeIndex].element",
+          "condition": "true",
+          "elseAction": "",
+          "guard": "",
+          "ruleKey": "rule_ntkdxlrv",
+          "ruleName": "入账成分分配",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_cpohawyr",
+      "rulesetName": "入账分配-成分遍历1",
+      "status": 1
+    }
+  ]
+}

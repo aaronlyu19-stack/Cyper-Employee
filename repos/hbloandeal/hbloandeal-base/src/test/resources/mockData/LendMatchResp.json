@@ -1,0 +1,80 @@
+{
+  "appLayout": "Y",
+  "assetBank": "PSBCXJ",
+  "assetProductId": "PSBCXJ",
+  "lendType":"LOAN",
+  "banksInfo": [
+    {
+      "accountType": "TT_CASH",
+      "assetId": "PSBCXJ",
+      "assetName": "中邮消金",
+      "availableLimit": 1132142,
+      "bank": "PSBCXJ",
+      "bankName": "中邮消金",
+      "cornerMark": "推荐",
+      "enable": true,
+      "minLoanAmount": 50000,
+      "repayType": "PLAN_REPAY",
+      "stageBos": [
+        {
+          "defaultStage": false,
+          "enable": true,
+          "max": 50000000,
+          "min": 50000,
+          "stage": 3
+        },
+        {
+          "defaultStage": false,
+          "enable": true,
+          "max": 50000000,
+          "min": 50000,
+          "stage": 6
+        },
+        {
+          "defaultStage": true,
+          "enable": true,
+          "max": 50000000,
+          "min": 50000,
+          "stage": 12
+        }
+      ]
+    }
+  ],
+  "lendBlockInfo": {
+    "executionItems": [
+      {
+        "code": "PEOPLE_CREDIT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "FACE_RECOGNITION",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "OPEN_ACCOUNT",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "DYNAMIC_VERIFICATION_CODE",
+        "type": "BUSINESS"
+      },
+      {
+        "code": "TRANSACTION_PWD",
+        "type": "BUSINESS"
+      }
+    ]
+  },
+  "loanAllow": "1",
+  "respCode": 200,
+  "resultNo": [
+    "D2003",
+    "D3003",
+    "D5001",
+    "D6001",
+    "D9002",
+    "D1102",
+    "D1303",
+    "D1403"
+  ],
+  "success": true
+}

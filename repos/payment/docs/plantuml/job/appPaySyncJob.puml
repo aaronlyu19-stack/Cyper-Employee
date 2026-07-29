@@ -1,0 +1,27 @@
+@startuml
+
+title App支付结果查询Job
+
+actor appPaySyncJob
+participant payment
+database MySQL
+
+appPaySyncJob -> payment : App支付结果查询
+activate payment
+
+payment -> MySQL : 查询未处于终态的微信支付交易记录
+payment -> MySQL : 查询未处于终态的支付宝交易记录
+
+payment -> paygw : 调用App渠道发起交易结果查询请求
+
+paygw -> 支付渠道 : 实际查询请求
+paygw <-- 支付渠道
+
+payment <-- paygw
+
+payment -> MySQL : 更新交易结果
+
+appPaySyncJob <-- payment : job执行结束
+deactivate payment
+
+@enduml

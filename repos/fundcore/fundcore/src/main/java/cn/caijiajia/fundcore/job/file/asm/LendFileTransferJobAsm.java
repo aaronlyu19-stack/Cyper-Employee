@@ -1,0 +1,21 @@
+package cn.caijiajia.fundcore.job.file.asm;
+
+import cn.caijiajia.fundcore.enums.FileGenTypeEnum;
+import cn.caijiajia.fundcore.job.annotations.AutoGenerate;
+import cn.caijiajia.schedulerplus.client.JobInfo;
+
+/**
+ * 放款文件传输通用Job类，相当于模版，asm根据资方生成class并注册
+ *
+ * @author wangyue
+ */
+@AutoGenerate(autoDateSource = true)
+@JobInfo
+public class LendFileTransferJobAsm extends AbstractFileTransferJobAsm {
+
+    @Override
+    protected FileGenTypeEnum getGenType() {
+        return FileGenTypeEnum.LEND;
+    }
+
+}

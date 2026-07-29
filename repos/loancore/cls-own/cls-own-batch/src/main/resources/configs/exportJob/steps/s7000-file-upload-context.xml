@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- 订单对账文件上传 -->
+	<bean id="t7000FileUpload" class="cn.sunline.cls.base.batch.common.FileUploadTasklet" scope="step" >
+		<property name="ftpClient" ref="withdrawRepayFtpClient" />
+		<property name="extensionLocalFileName" value=".data"/>
+		<property name="fileResourceList">
+			<list>
+				<ref bean="res3001WithdrawOrderHeadExportItem"/>
+				<ref bean="res3002WithdrawOrderDetailExportItem"/>
+				<ref bean="res3011RepayOrderHeadExportItem"/>
+				<ref bean="res3012RepayOrderDetailExportItem"/>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 核算文件上传 -->
+	<bean id="gl7000FileUpload" class="cn.sunline.cls.base.batch.common.FileUploadTasklet" scope="step" >
+		<property name="ftpClient" ref="glFtpClient" />
+		<property name="extensionLocalFileName" value=".data"/>
+		<property name="fileResourceList">
+			<list>
+				<ref bean="res2001TxnGlFile"/>
+			</list>
+		</property>
+	</bean>
+</beans>
+

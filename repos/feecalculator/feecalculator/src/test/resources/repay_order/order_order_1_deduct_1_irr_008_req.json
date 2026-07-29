@@ -1,0 +1,98 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [],
+      "orderNo": "CH202107301053771",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021073010537711200"
+        },
+        {
+          "stageNo": 2,
+          "stagePlanNo": "CH2021073010537711201"
+        },
+        {
+          "stageNo": 3,
+          "stagePlanNo": "CH2021073010537711202"
+        },
+        {
+          "stageNo": 4,
+          "stagePlanNo": "CH2021073010537711203"
+        },
+        {
+          "stageNo": 5,
+          "stagePlanNo": "CH2021073010537711204"
+        },
+        {
+          "stageNo": 6,
+          "stagePlanNo": "CH2021073010537711205"
+        },
+        {
+          "stageNo": 7,
+          "stagePlanNo": "CH2021073010537711206"
+        },
+        {
+          "stageNo": 8,
+          "stagePlanNo": "CH2021073010537711207"
+        },
+        {
+          "stageNo": 9,
+          "stagePlanNo": "CH2021073010537711208"
+        },
+        {
+          "stageNo": 10,
+          "stagePlanNo": "CH2021073010537711209"
+        },
+        {
+          "stageNo": 11,
+          "stagePlanNo": "CH2021073010537711210"
+        },
+        {
+          "stageNo": 12,
+          "stagePlanNo": "CH2021073010537711211"
+        }
+      ],
+      "uid": "81746bd7-6f44-4834-bb3f-ad03e13377d1"
+    }
+  ],
+  "repayTrialConfigsMap": {
+    "CH202107301053771": {
+      "allowCouponComponents": [],
+      "capitalIrr": 0.07,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ]
+    }
+  },
+  "repayAmount": 239097,
+  "repayDate": "2021-08-17 10:10:48",
+  "trialDeducts": [],
+  "trialType": "BY_AMOUNT"
+}

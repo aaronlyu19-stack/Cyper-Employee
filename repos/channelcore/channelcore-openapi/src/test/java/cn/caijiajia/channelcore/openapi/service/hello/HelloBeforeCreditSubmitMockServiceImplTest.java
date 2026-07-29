@@ -27,12 +27,12 @@ public class HelloBeforeCreditSubmitMockServiceImplTest {
     public void beforeCreditSubmit() {
         CreditApplyRequest applyRequest = CreditApplyRequest.builder().build();
         applyRequest.setFaceInfoBO(FaceInfoReq.builder().facePhoto(
-                ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=LTAIsm7RWG696r8U&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build()
+                ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=xxx&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build()
         ).build());
 
         applyRequest.setIdentificationInfoBO(IdentificationInfoReq.builder()
-                .idCardBack(ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=LTAIsm7RWG696r8U&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build())
-                .idCardFront(ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=LTAIsm7RWG696r8U&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build())
+                .idCardBack(ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=xxx&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build())
+                .idCardFront(ImageInfoReq.builder().filePath("https://hello-finance.cn-hangzhou.oss.aliyuncs.com/fat/user/id/out/0/5517542451094487189-1722492020943.jpg?Expires=1724293450&OSSAccessKeyId=xxx&Signature=pxA7JTjauEulMO0yI%2BYoPTJj8hI%3D").build())
                 .build());
         helloBeforeCreditSubmitMockService.beforeCreditSubmit(applyRequest);
     }

@@ -1,0 +1,99 @@
+{
+  "orderList": [
+    {
+      "bankRepayPlans": [
+        {
+          "componentAmountMap": {
+            "WARRANTY_FEE": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "FEE": {
+              "amount": 21702,
+              "repayAmount": 23
+            },
+            "PRINCIPAL": {
+              "amount": 49623,
+              "repayAmount": 0
+            },
+            "COMPOUND_INTEREST": {
+              "amount": 0,
+              "repayAmount": 0
+            },
+            "AMOUNT": {
+              "amount": 71325,
+              "repayAmount": 23
+            }
+          },
+          "stageNo": 1
+        }
+      ],
+      "orderNo": "CH202107031019962",
+      "repayStagePlanList": [
+        {
+          "stageNo": 1,
+          "stagePlanNo": "CH2021070310199621200"
+        }
+      ],
+      "uid": "013a58e5-7822-4b59-8fd8-ab4fe0e2eb0b"
+    }
+  ],
+  "repayAmount": 23,
+  "repayDate": "2021-08-03 06:32:10",
+  "repayTrialConfigsMap": {
+    "CH202107031019962": {
+      "allowCouponComponents": [],
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "highestIrr": 0.3599,
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR"
+    }
+  },
+  "trialDeducts": [
+    {
+      "bizSerial": "7803c8da-6c71-46dc-90d2-a5db6cfd0357",
+      "order": 1,
+      "trialAmount": 23,
+      "trialComponents": [
+        "PRINCIPAL",
+        "FEE",
+        "EARLY_SETTLE_FEE",
+        "WARRANTY_FEE",
+        "INTEREST",
+        "LATE_FEE",
+        "COMPOUND_INTEREST"
+      ]
+    }
+  ],
+  "trialType": "BY_AMOUNT"
+}

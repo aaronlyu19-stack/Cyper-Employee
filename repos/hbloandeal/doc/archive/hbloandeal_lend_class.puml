@@ -1,0 +1,97 @@
+@startuml
+class LendController {
+    {method} TryLendResp tryLend(TryLendReq tryLendReq)
+    {method} TrailSchemeResp trailScheme(TrailSchemeReq trailSchemeReq)
+    {method} PreLendResp preLend(PreLendReq preLendReq)
+    {method} ConfirmLendResp confirmLend(ConfirmLendReq confirmLendReq)
+}
+interface ILendservice {
+    {method} TryLendResp tryLend(TryLendReq tryLendReq)
+    {method} TrailSchemeResp trailScheme(TrailSchemeReq trailSchemeReq)
+    {method} PreLendResp preLend(PreLendReq preLendReq)
+    {method} ConfirmLendResp confirmLend(ConfirmLendReq confirmLendReq)
+}
+LendController --> "dependency" ILendservice
+class LendServiceImpl {
+    TryLendService tryLendService
+    {method} TryLendResp tryLend(TryLendReq tryLendReq)
+    {method} TrailSchemeResp trailScheme(TrailSchemeReq trailSchemeReq)
+    {method} PreLendResp preLend(PreLendReq preLendReq)
+    {method} ConfirmLendResp confirmLend(ConfirmLendReq confirmLendReq)
+}
+ILendservice <|-- "implements" LendServiceImpl
+LendServiceImpl --> "dependency" TryLendService
+LendServiceImpl --> "dependency" TrialSchemeService
+LendServiceImpl --> "dependency" PreLendService
+LendServiceImpl --> "dependency" ConfirmLendService
+
+class LendVerify {
+    {method} checkVerify(uid) 优化灰度
+    {method} checkLendSwitch() 切换开关
+    {method} checkUserInfo() 实时风控/用户状态
+    {method} checkTTCredit() 查看用户TT授信状态
+}
+class TTNoCreditTryLendService {
+    Configs configs
+    {method} buildTryLendResp() 根据配置组装信息返回
+}
+class TryLendService {
+    LendVerify lendVerify
+    TTNoCreditTryLendService ttNoCreditTryLendService
+    {method} checkUser() lendVerify中各项校验
+    {method} ttNoCreditTryLend() 用户TT未授信，通过ttNoCreditTryLendService获取数据
+    {method} tryLend() 调用lendengine获取可用额度等信息(如果是拆单，灰掉随借随还，其他情况，只要用户有资格就显示)
+    {method} buildTryLendResp() 组装信息返回客户端
+}
+TryLendService --> "dependency" LendVerify
+TryLendService --> "dependency" TTNoCreditTryLendService
+
+class CardSwitchService {
+    {method} checkReRoute() 二次路由的开关
+    {method} checkSplitOrder() 拆单
+    {method} switchCheck() 调用lendengine进行切卡，并返回资方
+    {method} signCard() 根据返回的资方进行协议支付
+}
+
+class TTNoCreditTrialSchemeService {
+    Configs configs
+    {method} buildTrialSchemeResp() 根据配置组装信息返回
+}
+
+class TrialSchemeService {
+    TTNoCreditTrialSchemeService ttNoCreditTrialSchemeService
+    {method} cardList() 调用lendengine获取卡信息
+    {method} ttNoCreditTrialScheme()
+    {method} trialScheme() 调用lendengine获取试算（二次路由，拆分返回新的资方token)
+    {method} buildTrialSchemeResp() 组装信息返回客户端
+}
+TrialSchemeService --> "dependency" TTNoCreditTrialSchemeService
+
+class TTNoCreditPreLendService {
+    {method} checkUserInfo() 校验用户相关信息，看是否需要补充资料
+    {method} buildPreLendResp() 发送接口动码，组装信息返回客户端
+}
+
+class PreLendService {
+    TTNoCreditPreLendService ttNoCreditPreLendService
+    {method} ttNoCreditPreLend()
+    {method} preLend() 调用lendengine进行提交（正常借款，二次路由）
+    {method} splitOrderOpenAccount() 拆单开户调用lendengine进行开户校验
+    {method} splitOrderPreLend() 拆单调用lendengine进行提交
+    {method} buildPreLendResp() 组装信息返回客户端
+}
+PreLendService --> "dependency" TTNoCreditPreLendService
+
+class TTNoCreditConfirmLendService {
+    {method} buildPreLendResp() 提交还款确认给风控，组装信息返回客户端
+}
+
+class ConfirmLendService {
+    TTNoCreditConfirmLendService ttNoCreditConfirmLendService
+    {method} ttNoCreditConfirmLend()
+    {method} confirmLend() 调用tradeorder进行提交（正常借款，二次路由）
+    {method} splitOrderCodeVerify() 根据token问询协议支付，全部提交后再提交订单，可数据库记录发送动码情况/传给前端记录/放到redis中，借款确认后remove掉
+    {method} buildPreLendResp() 组装信息返回客户端
+}
+ConfirmLendService --> "dependency" TTNoCreditConfirmLendService
+@enduml

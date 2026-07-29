@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <contextName>${APP_NAME}|${HOST_IP:-${SERVER_IP}}|${SERVER_PORT}</contextName>
+    <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+        <resetJUL>true</resetJUL>
+    </contextListener>
+
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH:-/tmp}/sys.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+            <fileNamePattern>${LOG_PATH:-/tmp}/sys.%i.log</fileNamePattern>
+            <minIndex>1</minIndex>
+            <maxIndex>5</maxIndex>
+            <!--<maxHistory>10</maxHistory>-->
+            <!--<timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">-->
+            <!--<maxFileSize>100MB</maxFileSize>-->
+            <!--</timeBasedFileNamingAndTriggeringPolicy>-->
+        </rollingPolicy>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>200MB</maxFileSize>
+        </triggeringPolicy>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="cn.caijiajia.framework.logcontrol.CaijjLogPatternLayout">
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%contextName] [%thread] [%logger{36}] [%-5level] [%line] - %msg%n</pattern>
+            </layout>
+            <charset>UTF-8</charset>
+        </encoder>
+        <filter class="cn.caijiajia.framework.logcontrol.LogEventFilter" />
+        <!--<filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator>
+                <matcher>
+                    <Name>sys</Name>
+                    &lt;!&ndash; filter out confplus and health check statements &ndash;&gt;
+                    <regex>
+                        /enabledappconfigs|/enabledapprules|/enabledmobileconfigs|/mobileconfigchangerecords|/enabledmobilerules|/urlAllowedPaths|/haproxy|HomeController\.home()|/rsrc/|HomeMapper|/actuator/|/registryplus/weight/get
+                    </regex>
+                </matcher>
+                <expression>sys.matches(formattedMessage)</expression>
+            </evaluator>
+            <OnMismatch>NEUTRAL</OnMismatch>
+            <OnMatch>DENY</OnMatch>
+        </filter>-->
+    </appender>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="cn.caijiajia.framework.logcontrol.CaijjLogPatternLayout">
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%logger{36}] [%-5level] [%line] - %msg%n</pattern>
+            </layout>
+            <charset>UTF-8</charset>
+        </encoder>
+        <filter class="cn.caijiajia.framework.logcontrol.LogEventFilter" />
+        <!--<filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator>
+                <matcher>
+                    <Name>sys</Name>
+                    &lt;!&ndash; filter out confplus and health check statements &ndash;&gt;
+                    <regex>
+                        /enabledappconfigs|/enabledapprules|/enabledmobileconfigs|/mobileconfigchangerecords|/enabledmobilerules|/urlAllowedPaths|/haproxy|HomeController\.home()|/rsrc/|HomeMapper|/actuator/|/registryplus/weight/get
+                    </regex>
+                </matcher>
+                <expression>sys.matches(formattedMessage)</expression>
+            </evaluator>
+            <OnMismatch>NEUTRAL</OnMismatch>
+            <OnMatch>DENY</OnMatch>
+        </filter>-->
+
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

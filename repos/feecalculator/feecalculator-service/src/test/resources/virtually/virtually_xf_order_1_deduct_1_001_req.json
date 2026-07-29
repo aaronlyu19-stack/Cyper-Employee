@@ -1,0 +1,111 @@
+{
+  "orderList": [
+    {
+      "orderNo": "BT202209231000010",
+      "uid": "32a4384d-470c-48b3-b65f-3d5968010402",
+      "principal": 50000,
+      "totalStage": 3,
+      "riskIntRate": 0.3599,
+      "annualFeeRate": 0.2399,
+      "fundCostIntRate": 0.083,
+      "productCd": "BALANCE_TRANSFER",
+      "productSubCd": "BALANCE_TRANSFER_3",
+      "firstInterestDate": "2022-09-23",
+      "bank": "FOCUS_LOAN",
+      "assetId": "FOCUS_LOAN",
+      "channel": "",
+      "couponType": "YHQ_INTEREST",
+      "repayStagePlanList": [
+        {
+          "stagePlanNo": "BT2022092310000100300",
+          "stageNo": 1,
+          "repaymentDate": "2045-03-18",
+          "principal": 32676,
+          "fee": 1999,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 1000,
+          "rebateWarrantyFee": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "BT2022092310000100301",
+          "stageNo": 2,
+          "repaymentDate": "2045-04-18",
+          "principal": 33329,
+          "fee": 1346,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 1000,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        },
+        {
+          "stagePlanNo": "BT2022092310000100302",
+          "stageNo": 3,
+          "repaymentDate": "2045-05-18",
+          "principal": 33995,
+          "fee": 680,
+          "warrantyFee": 0,
+          "couponFee": null,
+          "couponWarrantyFee": null,
+          "rebateFee": 0,
+          "rebateWarrantyFee": 0,
+          "warrantyFeeIn": 0,
+          "warrantyFeeOut": 0,
+          "couponWarrantyFeeIn": 0,
+          "couponWarrantyFeeOut": 0
+        }
+      ]
+    }
+  ],
+  "repayAmount": 69350,
+  "repayDate": "2022-09-23",
+  "trialType": "BY_AMOUNT",
+  "repayTrialConfigsMap": {
+    "BT202209231000010": {
+      "earlySettleFeeRule": "EARLY_SETTLE_BY_HIGHEST_IRR",
+      "highestIrr": 0.3599,
+      "capitalIrr": 0.3599,
+      "earlySettleJudgeTypeEnum": "ALL",
+      "allowCouponComponents": [],
+      "bankEarlySettleInfo": null,
+      "incomeOrder": [
+        {
+          "element": "PRINCIPAL",
+          "order": 0
+        },
+        {
+          "element": "FEE",
+          "order": 1
+        },
+        {
+          "element": "EARLY_SETTLE_FEE",
+          "order": 2
+        },
+        {
+          "element": "WARRANTY_FEE",
+          "order": 3
+        },
+        {
+          "element": "LATE_FEE",
+          "order": 4
+        },
+        {
+          "element": "INTEREST",
+          "order": 5
+        }
+      ],
+      "principalEarlySettleConfig": null,
+      "amountItemChangeBo": null,
+      "couponEffectiveType": "REBATE",
+      "bankRepayPlans": null
+    }
+  }
+}

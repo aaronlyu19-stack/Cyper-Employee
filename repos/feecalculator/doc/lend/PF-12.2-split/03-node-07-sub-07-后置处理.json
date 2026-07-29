@@ -1,0 +1,35 @@
+{
+  "executionMode": "ALL",
+  "nodeKey": "node_wqlivzkz",
+  "nodeName": "后置处理",
+  "nodeType": "RULE",
+  "onEnter": "",
+  "onException": "",
+  "onExit": "",
+  "rulesetList": [
+    {
+      "blockType": "RULESET",
+      "executionMode": "ALL",
+      "nodeKey": "node_wqlivzkz",
+      "ruleList": [
+        {
+          "action": "OUTPUT.LEND.trialPlans.Clear();\nOUTPUT.LEND.calcAnnualFeeRate = TEMP.calcAnnualFeeRate;",
+          "condition": "true",
+          "ruleKey": "rule_fwagyqdv",
+          "ruleName": "清空输出并赋值实际计算利率",
+          "status": 1
+        },
+        {
+          "action": "OUTPUT.LEND.trialPlans.Append(OUTPUT.LEND.trialPlans with{\n    principal = plan.principal,\n    interest = plan.interest,\n    warrantyFee = plan.warrantyFee,\n    originalPrincipal = plan.originalPrincipal,\n    originalInterest = plan.originalInterest,\n    originalWarrantyFee = plan.originalWarrantyFee,\n    couponPrincipal = plan.couponPrincipal,\n    couponInterest = plan.couponInterest,\n    couponWarrantyFee = plan.couponWarrantyFee,\n    adjustPrincipal = plan.adjustPrincipal,\n    adjustInterest = plan.adjustInterest,\n    adjustWarrantyFee = plan.adjustWarrantyFee,\n    schdTotRebatePrincipal = plan.schdTotRebatePrincipal,\n    schdTotRebateInterest = plan.schdTotRebateInterest,\n    schdTotRebateWarrantyFee = plan.schdTotRebateWarrantyFee,\n    stageNo = plan.stageNo,\n    repaymentDate = plan.repaymentDate,\n    cutInterestRates = plan.cutInterestRates\n});",
+          "condition": "from plan in TEMP.trialPlans",
+          "ruleKey": "rule_kzwctmys",
+          "ruleName": "输出赋值",
+          "status": 1
+        }
+      ],
+      "rulesetKey": "ruleset_knpcnasz",
+      "rulesetName": "后置处理",
+      "status": 1
+    }
+  ]
+}

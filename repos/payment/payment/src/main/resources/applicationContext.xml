@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:cjjrabbit="http://www.caijiajia.cn/schema/cjjrabbit"
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+      http://www.caijiajia.cn/schema/cjjrabbit
+      http://www.caijiajia.cn/schema/cjjrabbit/cjj-rabbit.xsd
+      http://www.springframework.org/schema/rabbit http://www.springframework.org/schema/rabbit/spring-rabbit.xsd">
+
+    <rabbit:fanout-exchange name="payment.exchange.appPayCallBack"/>
+    <rabbit:fanout-exchange name="payment.exchange.merchPayResult"/>
+    <rabbit:fanout-exchange name="payment.exchange.sendPayMonitorInfo"/>
+    <rabbit:fanout-exchange name="payment.exchange.userPayResult"/>
+
+    <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+        <property name="defaultEncoding" value="UTF-8"/>
+        <!-- 指定所上传文件的总大小不能超过50M。注意maxUploadSize属性的限制不是针对单个文件，而是所有文件的容量之和 -->
+        <property name="maxUploadSize" value="15728640"/>
+        <!-- 最大内存大小 (40960)-->
+        <property name="maxInMemorySize" value="40960" />
+    </bean>
+
+    <bean id="taskExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="false">
+        <property name="corePoolSize" value="${payment.threadPoll.corePoolSize}"/>
+        <property name="maxPoolSize" value="${payment.threadPoll.maxPoolSize}"/>
+        <property name="queueCapacity" value="${payment.threadPoll.queueCapacity}"/>
+        <property name="keepAliveSeconds" value="${payment.threadPoll.keepAliveSeconds}"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$AbortPolicy"/>
+        </property>
+    </bean>
+
+    <bean id="paymentAsyncHandleExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="queueCapacity" value="5000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+    <!-- 执行或重试线程池 需要应用方根据自己实际业务数量灵活配置-->
+    <bean id="bizflowThreadPoolExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor"
+          lazy-init="true">
+        <property name="corePoolSize" value="20"/>
+        <property name="maxPoolSize" value="200"/>
+        <property name="queueCapacity" value="1000"/>
+        <property name="keepAliveSeconds" value="300"/>
+    </bean>
+
+    <!-- 防并发redis配置 bizflow为应用名称 -->
+    <bean id="redisClientWrapper" class="cn.caijiajia.risktool.cache.RedisClientWrapper">
+        <property name="redisClient" ref="payment"/>
+    </bean>
+
+    <!--日志监控组件-->
+    <import resource="applicationContext-trade-logmonitor.xml"/>
+
+
+    <!--消费 BPM 发送的 审批通过的支付策略配置信息-->
+    <cjjrabbit:queue name="bizCode.config.passed.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="bizCode.config.passed.bpm.queue" pattern="bizCode_bpm_process.STATUS_APPROVED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmConsumer" queues="bizCode.config.passed.bpm.queue"
+                            method="receiveBizCodeBpmPassedNotice"/>
+    </cjjrabbit:listener-container>
+
+
+    <!--消费 BPM 发送的 审批拒绝的支付策略配置信息-->
+    <cjjrabbit:queue name="bizCode.config.rejected.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="bizCode.config.rejected.bpm.queue" pattern="bizCode_bpm_process.STATUS_REJECTED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmConsumer" queues="bizCode.config.rejected.bpm.queue"
+                            method="receiveBizCodeBpmRejectedNotice"/>
+    </cjjrabbit:listener-container>
+
+
+    <!--消费 BPM 发送的 审批通过的商户号配置信息-->
+    <cjjrabbit:queue name="merchant.config.passed.bpm.queue"/>
+    <!-- 财务打款 -->
+    <cjjrabbit:queue name="merchpay.oracle.passed.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="merchant.config.passed.bpm.queue" pattern="merchant_bpm_process.STATUS_APPROVED"/>
+            <rabbit:binding queue="merchpay.oracle.passed.bpm.queue" pattern="payment_merchpay_oracle_process_key.STATUS_APPROVED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmConsumer" queues="merchant.config.passed.bpm.queue"
+                            method="receiveMerchantBpmPassedNotice"/>
+
+        <cjjrabbit:listener ref="bpmConsumer" queues="merchpay.oracle.passed.bpm.queue"
+                            method="receiveMerchPayOracleBpmPassedNotice"/>
+    </cjjrabbit:listener-container>
+
+    <!--消费 BPM 发送的 审批拒绝的商户号配置信息-->
+    <cjjrabbit:queue name="merchant.config.rejected.bpm.queue"/>
+    <cjjrabbit:queue name="merchpay.oracle.rejected.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="merchant.config.rejected.bpm.queue" pattern="merchant_bpm_process.STATUS_REJECTED"/>
+
+            <rabbit:binding queue="merchpay.oracle.rejected.bpm.queue" pattern="payment_merchpay_oracle_process_key.STATUS_REJECTED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmConsumer" queues="merchant.config.rejected.bpm.queue"
+                            method="receiveMerchantBpmRejectedNotice"/>
+
+        <cjjrabbit:listener ref="bpmConsumer" queues="merchpay.oracle.rejected.bpm.queue"
+                            method="receiveMerchPayOracleBpmRejectedNotice"/>
+    </cjjrabbit:listener-container>
+
+    <!--消费 BPM 发送的 审批通过的导入规则配置信息-->
+    <cjjrabbit:queue name="trans.info.import.rule.config.passed.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="trans.info.import.rule.config.passed.bpm.queue" pattern="payment_trans_info_import_rule_process.STATUS_APPROVED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmMgrConsumer" queues="trans.info.import.rule.config.passed.bpm.queue"
+                            method="receiveImportRuleBpmPassedNotice"/>
+    </cjjrabbit:listener-container>
+
+    <!--消费 BPM 发送的 审批拒绝的导入规则配置信息-->
+    <cjjrabbit:queue name="trans.info.import.rule.config.rejected.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="trans.info.import.rule.config.rejected.bpm.queue" pattern="payment_trans_info_import_rule_process.STATUS_REJECTED"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmMgrConsumer" queues="trans.info.import.rule.config.rejected.bpm.queue"
+                            method="receiveImportRuleBpmRejectedNotice"/>
+    </cjjrabbit:listener-container>
+
+
+    <!--BPM 发送的 苏商开户审批结果信息-->
+    <cjjrabbit:queue name="open.account.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="open.account.bpm.queue" pattern="bpm_account_open_process.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmMgrConsumer" queues="open.account.bpm.queue"
+                            method="receiveOpenAccountResultNotice"/>
+    </cjjrabbit:listener-container>
+
+    <!--BPM 发送的 苏商账户启停用审批结果信息-->
+    <cjjrabbit:queue name="enable.account.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="enable.account.bpm.queue" pattern="bpm_account_status_process.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmMgrConsumer" queues="enable.account.bpm.queue"
+                            method="receiveEnableAccountResultNotice"/>
+    </cjjrabbit:listener-container>
+
+ <!--BPM 发送的 苏商账户修改审批结果信息-->
+    <cjjrabbit:queue name="edit.account.bpm.queue"/>
+    <rabbit:topic-exchange name="flowplus.exchange.workOrder2">
+        <rabbit:bindings>
+            <rabbit:binding queue="edit.account.bpm.queue" pattern="bpm_account_edit_process.#"/>
+        </rabbit:bindings>
+    </rabbit:topic-exchange>
+
+    <cjjrabbit:listener-container connection-factory="connectionFactory" concurrency="3"
+                                  prefetch="5" message-converter="jsonConverter" advice-chain="retryAdvice"
+                                  listener-init="${rabbit.listener.init}">
+        <cjjrabbit:listener ref="bpmMgrConsumer" queues="edit.account.bpm.queue"
+                            method="receiveEditAccountResultNotice"/>
+    </cjjrabbit:listener-container>
+
+</beans>
